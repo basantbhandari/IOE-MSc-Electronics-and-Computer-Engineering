@@ -92,3 +92,15 @@ The chapter will be long (60-150 KB). Write it in several parts: create the file
 theory, then append question batches (e.g. 20 at a time) together with matching key and
 solution entries kept in separate scratch files, then assemble. Re-run the checker after
 assembling. Do not try to emit the whole chapter in one tool call.
+
+## Tag mapping for research sources
+- BEA Thapathali / other coaching mock papers -> `\tagmodel{key}`.
+- NEC licence (official model, or memory-based recall sets) -> `\tagext{NEC Licence}{key}` or `\tagext{NEC Licence 2080 (recall)}{key}`.
+- GATE -> `\tagext{GATE CS 2010}{key}` (exam + year); PSC/Lok Sewa -> `\tagext{PSC}{key}`; GRE official -> `\tagext{GRE (ETS)}{key}`; GeeksforGeeks drills -> `\tagext{GfG}{key}`.
+- No public IOE-MSc past questions were found, so `\tagpast` should normally NOT appear.
+- Research notes flag some source keys as wrong. Re-solve every question; the key you publish must be correct, and the solution should note "source key says X; correct is Y".
+- Research files contain GATE questions with numerical answers (no options). Convert them into 4-option MCQs and keep the \tagext label.
+
+## Robustness (sessions can be interrupted)
+- If your chapter file already exists, READ it and CONTINUE from where it stops; do not restart.
+- Save progress to disk often: after the theory, and after every batch of 15-20 questions (keep scratch files for keys and solutions in build/parts/<NN>/).

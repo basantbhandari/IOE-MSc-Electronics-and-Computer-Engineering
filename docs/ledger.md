@@ -9,3 +9,4 @@ Ruling: Mocks = 100 Q (Eng 10 / Math 40 / EC 50), per the user's correction.
 
 Task 1: complete (commit a3b153c) — checker FAIL on broken sample, PASS on good; sample + book build 0 errors.
 Task 3: complete (front matter built, 18pp)
+Task 2: 5/6 research blocks complete; ec-circuits-electronics-comm interrupted, re-dispatched
