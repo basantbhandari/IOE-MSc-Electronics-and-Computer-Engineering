@@ -1,0 +1,109 @@
+% ================================================================
+%  preamble.tex  --  shared by main.tex and tools/build_one.sh
+%  Engine: XeLaTeX (latexmk -xelatex), bibliography: biber
+% ================================================================
+\usepackage[a4paper,top=22mm,bottom=24mm,inner=24mm,outer=18mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.92]
+\usepackage{microtype}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs,array,tabularx,longtable,multirow}
+\usepackage{multicol}
+\usepackage[shortlabels]{enumitem}
+\usepackage[skins,breakable,most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,automata,positioning,calc,shapes,decorations.pathreplacing,patterns}
+\usepackage[american,siunitx]{circuitikz}
+\usepackage{siunitx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{listings}
+\usepackage{tasks}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[backend=bibtex,style=numeric,sorting=none]{biblatex}
+\providecommand{\bookroot}{.}
+\addbibresource{\bookroot/sources.bib}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=OliveGreen,urlcolor=RoyalBlue]{hyperref}
+
+% ---------------- colours ----------------
+\definecolor{ioeblue}{HTML}{1F3A68}
+\definecolor{ioered}{HTML}{B22222}
+\definecolor{ioegreen}{HTML}{2E7D32}
+\definecolor{ioeamber}{HTML}{E69500}
+
+% ---------------- headers ----------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\sffamily\leftmark}
+\fancyhead[RO]{\small\sffamily\rightmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ioeblue}}{\Large\chaptertitlename\ \thechapter}{8pt}{\Huge}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ioeblue}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ioeblue!85!black}}{\thesubsection}{0.8em}{}
+
+% ---------------- code ----------------
+\lstset{language=C++,basicstyle=\ttfamily\small,keywordstyle=\color{ioeblue}\bfseries,
+  commentstyle=\color{gray}\itshape,stringstyle=\color{ioered},columns=fullflexible,
+  keepspaces=true,showstringspaces=false,frame=single,framerule=0.3pt,rulecolor=\color{gray!50},
+  numbers=none,breaklines=true,xleftmargin=2pt,xrightmargin=2pt}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% ---------------- boxes ----------------
+\tcbset{boxbase/.style={breakable,enhanced,arc=2mm,boxrule=0.6pt,left=2mm,right=2mm,top=1mm,bottom=1mm,
+  fonttitle=\sffamily\bfseries}}
+\newtcolorbox{formulabox}[1][Key Formulas]{boxbase,colback=ioeblue!4,colframe=ioeblue,title={#1}}
+\newtcolorbox{notebox}[1][Note]{boxbase,colback=gray!5,colframe=gray!60!black,title={#1}}
+\newtcolorbox{tipbox}[1][Shortcut / Exam Trick]{boxbase,colback=ioegreen!5,colframe=ioegreen,title={#1}}
+\newtcolorbox{trapbox}[1][Common Trap]{boxbase,colback=ioered!4,colframe=ioered,title={#1}}
+\newtcolorbox{examplebox}[1][Worked Example]{boxbase,colback=ioeamber!6,colframe=ioeamber!80!black,title={#1}}
+
+% ---------------- question tags ----------------
+% \tagpast{year BS}{bibkey}  -> verified past / memory-based question with public source
+% \tagmodel{bibkey}          -> official or coaching model-set question
+% \tagpractice               -> original practice question
+\newcommand{\tagpast}[2]{\textcolor{ioered}{\sffamily\scriptsize\bfseries[Past #1~\cite{#2}]}~}
+\newcommand{\tagmodel}[1]{\textcolor{ioeamber!80!black}{\sffamily\scriptsize\bfseries[Model~\cite{#1}]}~}
+\newcommand{\tagpractice}{}
+
+% ---------------- MCQs ----------------
+% \mcq{<tag>}{<stem>}{<a>}{<b>}{<c>}{<d>}
+% For stems that need verbatim/listings use:
+%   \begin{mcqx}{<tag>} stem ... \options{<a>}{<b>}{<c>}{<d>} \end{mcqx}
+\newcounter{mcqnum}[chapter]
+\settasks{label=(\alph*),label-width=1.6em,item-indent=2.0em,column-sep=1em,after-skip=0.3em,before-skip=0.2em}
+\newcommand{\mcqlabel}{\refstepcounter{mcqnum}\textbf{\sffamily\color{ioeblue}\thechapter.\arabic{mcqnum}}\enspace}
+\newcommand{\options}[4]{%
+  \begin{tasks}(2)\task #1 \task #2 \task #3 \task #4\end{tasks}}
+\newcommand{\mcq}[6]{%
+  \par\noindent\begin{minipage}{\linewidth}\mcqlabel#1#2\par\options{#3}{#4}{#5}{#6}\end{minipage}\par\medskip}
+\newenvironment{mcqx}[1]{\par\noindent\mcqlabel#1}{\par\medskip}
+\newenvironment{mcqs}{\par\setlength{\parindent}{0pt}}{\par}
+
+% four-row variant for long options
+\newcommand{\mcqlong}[6]{%
+  \par\noindent\mcqlabel#1#2\par\begin{tasks}(1)\task #3 \task #4 \task #5 \task #6\end{tasks}\par\medskip}
+
+% ---------------- answer key & solutions ----------------
+\newenvironment{answerkey}{\begin{multicols}{6}\small\setlength{\parindent}{0pt}}{\end{multicols}}
+\newcommand{\ans}[2]{\textbf{\thechapter.#1}~(#2)\par}
+\newenvironment{solutions}{\small\setlength{\parindent}{0pt}}{}
+\newcommand{\sol}[2]{\par\smallskip\noindent\textbf{\sffamily\color{ioeblue}\thechapter.#1}\enspace #2\par}
+
+% ---------------- misc ----------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\vect}[1]{\vec{#1}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Lap}{\mathcal{L}}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\divg}{div}
