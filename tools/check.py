@@ -53,6 +53,7 @@ def check(path: Path, keys: set) -> list:
             errs.append(f"answer {n} has invalid letter '{a}'")
     used = set(re.findall(r"\\tagpast\{[^}]*\}\{\s*([^}]*)\}", t))
     used |= set(re.findall(r"\\tagmodel\{\s*([^}]*)\}", t))
+    used |= set(re.findall(r"\\tagext\{[^}]*\}\{\s*([^}]*)\}", t))
     for c in re.findall(r"\\cite\{([^}]*)\}", t):
         used |= {k.strip() for k in c.split(",")}
     for k in sorted(used):
