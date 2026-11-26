@@ -368,7 +368,7 @@ Cartesian result above), $\nabla\cdot\hat a_r=2/r$. Volume elements: $\rho\,d\rh
 \item ``Find the constant that makes $\vec F$ solenoidal'': only the \emph{diagonal} derivatives $\partial_xF_1,\partial_yF_2,\partial_zF_3$ matter.
 \item ``Irrotational'': only the \emph{off-diagonal} derivatives matter; pair them up: $\partial_yF_3=\partial_zF_2$, $\partial_zF_1=\partial_xF_3$, $\partial_xF_2=\partial_yF_1$.
 \item A field whose $i$-th component depends only on the $i$-th variable, e.g.\ $(x^2,y^2,z^2)$, always has zero curl.
-\item Any question ``$\nabla\cdot(\nabla\times\cdot)$'' or ``$\nabla\times(\nabla\cdot)$'' is $0$ without calculation. ($\nabla\times(\nabla\cdot\vec F)$ is meaningless; do not pick it.)
+\item Any question ``$\nabla\cdot(\nabla\times\vec F)$'' or ``$\nabla\times(\nabla\phi)$'' is $0$ without calculation. ($\nabla\times(\nabla\cdot\vec F)$ is meaningless; do not pick it.)
 \item Scalar potential: integrate $F_1$ w.r.t.\ $x$, then add only the new terms found from $F_2$ and $F_3$.
 \end{itemize}
 \end{tipbox}
@@ -676,10 +676,10 @@ Direct check: $\oint y\,dx=\int_0^{2\pi}a\sin t(-a\sin t)\,dt=-\pi a^2$.
 \sol{20}{$\frac16[\vec a\,\vec b\,\vec c]=\frac16(2\cdot3\cdot4)=4$. $24$ is the parallelepiped; $8$ and $12$ use factors $\frac13$ and $\frac12$.}
 \sol{21}{It equals $(\vec a\cdot\vec c)\vec b-(\vec a\cdot\vec b)\vec c$, a combination of $\vec b$ and $\vec c$. It is perpendicular to $\vec b\times\vec c$ and to $\vec a$, so the last two options are wrong.}
 \sol{22}{$\vec a\cdot\vec a'=\vec b\cdot\vec b'=1$ and mixed products vanish: $(1+0)+(1+0)+(0+1)=3$. (Stem as printed in the mock; the last bracket also contains $\vec a\cdot\vec a'=1$.)}
-\sol{23}{By definition $\vec a'=\vec b\times\vec c/[\vec a\,\vec b\,\vec c]$, which gives $\vec a\cdot\vec a'=1$, $\vec b\cdot\vec a'=\vec c\cdot\vec a'=0$. The third option is $\frac{\vec a\times\vec c}{[\vec b\,\vec a\,\vec c]}=\frac{\vec c\times\vec a}{[\vec a\,\vec b\,\vec c]}=\vec b'$, not $\vec a'$; the last has the wrong normalisation. (Source option D ``None'' replaced by a unit-normal distractor.)}
+\sol{23}{By definition $\vec a'=\vec b\times\vec c/[\vec a\,\vec b\,\vec c]$, which gives $\vec a\cdot\vec a'=1$, $\vec b\cdot\vec a'=\vec c\cdot\vec a'=0$. The last option is $\frac{\vec a\times\vec c}{[\vec b\,\vec a\,\vec c]}=\frac{\vec c\times\vec a}{[\vec a\,\vec b\,\vec c]}=\vec b'$, not $\vec a'$; the third (a unit vector) has the wrong normalisation. (Source option D ``None'' replaced by a unit-normal distractor.)}
 \sol{24}{$(\vec a\cdot\vec c)(\vec b\cdot\vec d)-(\vec a\cdot\vec d)(\vec b\cdot\vec c)=(1)(1)-(0)(1)=1$. Direct check: $\hat k\cdot(1,-1,1)=1$.}
-\sol{25}{Treat $\vec u=\vec a\times\vec b$: $\vec u\times(\vec c\times\vec d)=(\vec u\cdot\vec d)\vec c-(\vec u\cdot\vec c)\vec d$. The first distractor is the negative; the last is the \emph{scalar} product of the two cross products.}
-\sol{26}{$[\vec a\,\vec b\,\vec c]=2$, $\vec b\times\vec c=(1,1,-1)$, so $\vec a'=\frac12(1,1,-1)$. Check $\vec a\cdot\vec a'=1$, $\vec b\cdot\vec a'=0$. The other two halves are $\vec b'$ and $\vec c'$; the first forgets the division by 2.}
+\sol{25}{Treat $\vec u=\vec a\times\vec b$: $\vec u\times(\vec c\times\vec d)=(\vec u\cdot\vec d)\vec c-(\vec u\cdot\vec c)\vec d$. The third option is the negative; the second is the \emph{scalar} product of the two cross products; the last puts the wrong vectors outside the brackets.}
+\sol{26}{$[\vec a\,\vec b\,\vec c]=2$, $\vec b\times\vec c=(1,1,-1)$, so $\vec a'=\frac12(1,1,-1)$. Check $\vec a\cdot\vec a'=1$, $\vec b\cdot\vec a'=0$. The second and third options are $\vec b'$ and $\vec c'$; the last forgets the division by 2.}
 \sol{27}{$[\vec a'\,\vec b'\,\vec c']=\frac{[\vec b\times\vec c,\ \vec c\times\vec a,\ \vec a\times\vec b]}{[\vec a\,\vec b\,\vec c]^3}=\frac{[\ ]^2}{[\ ]^3}=\frac1{[\vec a\,\vec b\,\vec c]}=\frac14$.}
 \sol{28}{Expand each term with Binet--Cauchy: $(\vec b\cdot\vec a)(\vec c\cdot\vec d)-(\vec b\cdot\vec d)(\vec c\cdot\vec a)+(\vec c\cdot\vec b)(\vec a\cdot\vec d)-(\vec c\cdot\vec d)(\vec a\cdot\vec b)+(\vec a\cdot\vec c)(\vec b\cdot\vec d)-(\vec a\cdot\vec d)(\vec b\cdot\vec c)=0$ (verified symbolically).}
 \sol{29}{$\vec a\times(\vec b\times\vec c)+\vec b\times(\vec c\times\vec a)+\vec c\times(\vec a\times\vec b)=\vec 0$ (Jacobi identity), divided by $[\vec a\,\vec b\,\vec c]$. ``3'' is the sum of the \emph{dot} products $\vec a\cdot\vec a'+\dots$, and is a scalar anyway.}
@@ -712,7 +712,7 @@ Direct check: $\oint y\,dx=\int_0^{2\pi}a\sin t(-a\sin t)\,dt=-\pi a^2$.
 \sol{56}{$\nabla\cdot(5\vec r)=15$, so the flux is $15V$. $5V$ forgets $\nabla\cdot\vec r=3$; $3V$ forgets the 5.}
 \sol{57}{$x=a\cos^3t$, $y=a\sin^3t$; $\frac12\oint(x\,dy-y\,dx)=\frac{3a^2}{2}\int_0^{2\pi}\sin^2t\cos^2t\,dt=\frac{3a^2}{2}\cdot\frac{\pi}{4}=\frac38\pi a^2$. $\frac34\pi a^2$ drops the $\frac12$.}
 \sol{58}{$N_x-M_y=2x-x=x$; $\int_0^1\!\int_0^xx\,dy\,dx=\int_0^1x^2dx=\frac13$ (anticlockwise orientation, so positive). Using $M_y-N_x$ gives $-\frac13$; direct evaluation of the three edges also gives $0+1-\frac23=\frac13$.}
-\sol{59}{$\nabla\cdot\vec F=4z-2y+y=4z-y$; $\iiint=4\cdot\frac12-\frac12=\frac32$. Writing $\partial_y(-y^2)=+2y$ gives $\frac52$.}
+\sol{59}{$\nabla\cdot\vec F=4z-2y+y=4z-y$; $\iiint=4\cdot\frac12-\frac12=\frac32$. Dropping the $-2y$ term (i.e.\ $\nabla\cdot\vec F=4z+y$) gives $\frac52$; keeping only $4z$ gives $2$.}
 \sol{60}{$\nabla\times\vec F=(-1,-1,-1)$, $\hat n=\hat k$: circulation $=-1\cdot\pi a^2$. $-3\pi a^2$ adds all three curl components instead of taking the normal one.}
 \sol{61}{$\nabla\cdot\vec F=3(x^2+y^2+z^2)=3r^2$; $\iiint3r^2\,dV=3\int_0^a r^2\cdot4\pi r^2\,dr=\frac{12}{5}\pi a^5$. $\frac45\pi a^5$ omits the factor 3; $4\pi a^5$ multiplies $3a^2$ by the volume.}
 \sol{62}{Gauss: $\iiint\nabla\cdot(\nabla\times\vec F)\,dV=0$. (Equivalently, a closed surface has no boundary curve for Stokes.)}

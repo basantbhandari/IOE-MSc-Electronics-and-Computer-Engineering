@@ -609,7 +609,7 @@ $\;SD=\dfrac{\abs{(\vec a_2-\vec a_1)\cdot(\vec b_1\times\vec b_2)}}{\abs{\vec b
 \sol{1}{De Morgan: $(A\cup B)'=A'\cap B'$. So the expression is $(A'\cap B')\cup(A'\cap B)=A'\cap(B'\cup B)=A'$. (The scanned mock reads ``$(A\cup B)'$ and $(A'\cap B)$''; it is read here as the union, which matches the mock's highlighted answer $A'$.)}
 \sol{2}{$n(A\cup B)=20+15-5=30$. $35$ forgets to subtract the intersection.}
 \sol{3}{$2^5-1=31$. $32$ counts all subsets; $30$ also removes $\varnothing$ (non-empty proper subsets).}
-\sol{4}{Exactly one $=60+50-2(20)=70$. $90$ is $n(C\cup P)$ (at least one); $50$ subtracts the intersection only once from the wrong total.}
+\sol{4}{Exactly one $=60+50-2(20)=70$. $90$ is $n(C\cup P)$ (at least one); $50=90-2(20)$ subtracts $2n(C\cap P)$ from the union instead of from $n(C)+n(P)$.}
 \sol{5}{$A\triangle B=(A-B)\cup(B-A)=\{1,2\}\cup\{5\}$. $\{3,4\}$ is $A\cap B$; $\{1,2\}$ is only $A-B$.}
 \sol{6}{$\mathcal P(\varnothing)=\{\varnothing\}$ has 1 element, so its power set has $2^1=2$ elements: $\varnothing$ and $\{\varnothing\}$.}
 \sol{7}{$A-(B\cup C)=A\cap(B\cup C)'=A\cap B'\cap C'=(A\cap B')\cap(A\cap C')$. The union form is De Morgan for $A-(B\cap C)$, and so is $A\cap(B'\cup C')$. Counter-example to $(A-B)\cup C$: $A=\{1,2\}$, $B=\{1\}$, $C=\{2\}$ gives $\varnothing$ on the left and $\{2\}$ on the right.}

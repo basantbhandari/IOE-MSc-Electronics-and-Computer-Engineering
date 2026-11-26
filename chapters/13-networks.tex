@@ -165,7 +165,7 @@ Let $a=T_p/T_t$, so a window of $W$ frames keeps the sender busy for $W T_t$ out
 Stop-and-wait efficiency & $\eta=\dfrac{T_t}{T_t+2T_p}=\dfrac{1}{1+2a}$ \\[2mm]
 Sliding window ($W$ frames) & $\eta=\min\!\left(1,\ \dfrac{W}{1+2a}\right)$; throughput $=\eta R$ \\[2mm]
 Window for 100\% use & $W_{opt}=1+2a$ \ (\,$\approx R\cdot RTT/L$ when $T_t\ll RTT$) \\
-Sequence bits for $W$ & $n=\lceil\log_2 (1+2a)\rceil$ (GBN-style) \\
+Sequence bits for $W$ & smallest $n$ with $2^n-1\ge 1+2a$ (GBN); $2^{n-1}\ge 1+2a$ (SR) \\
 Go-Back-$N$ ($n$-bit seq.) & $W_s\le 2^n-1$, \ $W_r=1$ \\
 Selective Repeat & $W_s=W_r\le 2^{n-1}$ \\
 Stop-and-wait & $W_s=W_r=1$, sequence numbers 0/1 (1 bit) \\
@@ -513,7 +513,7 @@ firewall'' is not a firewall type.
 \mcq{\tagpractice}{A 1 Mbps link carries 1000-bit frames with one-way propagation delay 10 ms. A sliding window of 5 frames is used. The maximum throughput is about:}{238 kbps}{455 kbps}{500 kbps}{1 Mbps}
 \mcq{\tagpractice}{A link has $T_t=1$ ms and $T_p=12.5$ ms. The minimum number of sequence-number bits that lets Go-Back-N keep the link fully busy is:}{4}{6}{5}{3}
 \mcq{\tagext{NEC Licence Model (AExE)}{ec2_scribd_necec}}{In Ethernet CSMA/CD, the special bit sequence transmitted by media access management to handle a collision is called:}{Preamble}{Postamble}{Jam}{Jitter}
-\mcq{\tagext{GATE CS 2005}{ec2_mywbut_cn}}{The round-trip propagation delay of a 10 Mbps Ethernet having a 48-bit jamming signal is 46.4 $\mu$s. The minimum frame size (bits) is:}{94}{416}{464}{512}
+\mcq{\tagext{GATE CS 2005}{ec2_mywbut_cn}}{The round-trip propagation delay of a 10 Mbps Ethernet having a 48-bit jamming signal is 46.4 $\mu$s. Assuming the sender must still be transmitting when the whole jam signal has come back, the minimum frame size (bits) is:}{94}{416}{464}{512}
 \mcq{\tagext{GATE CS 2007}{ec2_mywbut_cn}}{There are $n$ stations in a slotted LAN. Each station attempts to transmit with probability $p$ in each time slot. The probability that ONLY one station transmits in a given slot is:}{$np(1-p)^{n-1}$}{$(1-p)^{n-1}$}{$p(1-p)^{n-1}$}{$1-(1-p)^{n-1}$}
 \mcqlong{\tagext{GATE CS 2004}{ec2_mywbut_cn}}{Which of the following is NOT true with respect to a transparent bridge and a router?}{Both bridge and router selectively forward data packets}{A bridge uses IP addresses while a router uses MAC addresses}{A bridge builds up its routing table by inspecting incoming packets}{A router can connect between a LAN and a WAN}
 \mcq{\tagext{GATE CS 2005}{ec2_mywbut_cn}}{In a network of LANs connected by bridges with multiple possible paths, why is the spanning tree algorithm used?}{For shortest path routing between LANs}{For avoiding loops in the routing paths}{For fault tolerance}{For minimizing collisions}
@@ -691,7 +691,7 @@ firewall'' is not a firewall type.
 \sol{30}{$T_t=1$ ms and $a=10$, so $\eta=W/(1+2a)=5/21=0.238$, which is about 238 kbps. The answer 455 kbps uses $5/(1+a)$.}
 \sol{31}{We need $W\ge1+2a=26$. GBN allows $W\le2^n-1$, and $2^5-1=31\ge26$ while $2^4-1=15$ is too small. So $n=5$.}
 \sol{32}{On detecting a collision a station sends a 32/48-bit jam signal so that every station notices the collision. The preamble is for clock synchronisation. The source has no key; this is our answer.}
-\sol{33}{$RTT\times R=46.4\times10^{-6}\times10^7=464$ bits. Adding the 48-bit jam gives 512 bits, which is the classic 64-byte Ethernet minimum. The answer 464 forgets the jam. (The source PDF lost the $\mu$; we restored it.)}
+\sol{33}{$RTT\times R=46.4\times10^{-6}\times10^7=464$ bits. Adding the 48-bit jam gives 512 bits, which is the classic 64-byte Ethernet minimum. The answer 464 forgets the jam. As originally set (without the assumption in the stem), this GATE question is disputed: many keys give 464 ($L_{min}=\text{RTT}\times R$ alone). The added assumption makes 512 the only answer. (The source PDF lost the $\mu$; we restored it.)}
 \sol{34}{Any one of the $n$ stations may be the one that transmits ($n$ choices). It transmits with probability $p$ and the other $n-1$ stay silent with probability $(1-p)^{n-1}$. Option (c) is the probability that one \emph{particular} station succeeds.}
 \sol{35}{It is the other way round: a bridge forwards on MAC addresses (layer 2) and a router on IP addresses (layer 3). The other three statements are true. (The source misspells ``forward\textquotedblright{}; corrected here.)}
 \sol{36}{Transparent bridges flood unknown and broadcast frames, so redundant links would create endless loops (broadcast storms). STP blocks ports to form a loop-free tree. It does not guarantee shortest paths.}
