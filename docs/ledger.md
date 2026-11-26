@@ -20,3 +20,4 @@ Resume 2026-11-26 21:30: wrote docs/verify-brief.md (file-script-only tool rule)
 Verify V1 dispatched (deleg_10a2dd30): ch 12,11,6,4,14,10,16,15. V2 (13,3,1,2,5,7,8,9) after V1 returns.
 V1 complete: ch 4,6,10,11,12,14,15,16 verified (1 key fix: 12.Q132 b->c per GATE CS 2005; 12.Q137/142/179, 11.Q48/74 two-answer fixes; solution/typo fixes). Parent: 12.Q94 stem made explicit (rounding). Full build 408pp OK. V2 dispatched (deleg_32cec409): ch 13,3,1,2,5,7,8,9.
 V2 complete: ch 1,2,3,5,7,8,9,13 verified; 0 key changes. Fixes: 13.Q33 stem (jam assumption -> 512 unique), 13 seq-bits formula, solution/theory text in 1,3,5,8. Parent: 07.Q2/Q12 'population variance'; ch1 intro marks wording. All 16 chapters verified. Full build 408pp OK. Next: Task 6 mocks.
+Task 6+7 dispatched (deleg_076f6c3b): mocks 1-4 (docs/mock-brief.md) + appendix/formula-sheets.tex. Then: blind-verify mocks, dedupe stems vs chapters, final build.
