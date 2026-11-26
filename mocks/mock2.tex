@@ -1,0 +1,449 @@
+\chapter{Mock Test 2}\label{mock:2}
+\begin{notebox}[Instructions]
+\begin{itemize}
+\item 100 multiple-choice questions, 1 mark each; exactly one option is correct.
+\item Time allowed: 120 minutes. Negative marking: $-0.1$ for every wrong answer; a blank costs nothing.
+\item Suggested time split: English 10 min, Mathematics 50 min, Electronics \& Computer 50 min, review 10 min.
+\item Only a non-programmable calculator is allowed. Record your answers on paper, then score yourself with the key and the score sheet that follow.
+\item This mock leans towards numerical items: always check the \emph{unit} of your answer before marking an option.
+\end{itemize}
+\end{notebox}
+
+\section{Questions}
+\begin{mcqs}
+\subsection*{Section A: Communication English (Q1--10)}
+\mcq{\tagpractice}{The compiler's error messages were notoriously \underline{\hspace{1.6cm}}; developers often spent an hour working out what a single line was trying to say.}{verbose}{lucid}{sporadic}{cryptic}
+\mcq{\tagpractice}{\emph{(Sentence equivalence: pick the pair that both fit and give the same meaning.)} The company's response to the data breach was \underline{\hspace{1.6cm}}: it issued its first statement only after three weeks of silence.}{prompt, swift}{dilatory, tardy}{tardy, candid}{belated, transparent}
+\begin{notebox}[Passage A (computing/AI): shrinking the model]
+A neural network is, at bottom, a very long list of numbers called weights. A language model with seven billion weights, each stored as a 16-bit floating-point value, occupies about fourteen gigabytes before it has answered a single question, which is more memory than most phones possess. For years the obvious remedy was to keep such models in data centres and send every query over the network.
+\par\smallskip
+Quantization offers another route. Instead of storing each weight with sixteen bits, engineers round it to one of a small number of levels and store only the level, often with eight or even four bits. A four-bit model is a quarter of the size of its sixteen-bit parent, and because moving data out of memory is usually slower than doing arithmetic on it, the smaller model frequently runs faster as well.
+\par\smallskip
+The price is precision. Rounding introduces a small error into every weight, and although most of these errors cancel out, some layers are far more sensitive than others. Careful schemes therefore keep a few critical weights at higher precision, or calibrate the rounding on sample data. Done well, quantization costs a large model only a point or two of accuracy on standard tests; done carelessly, it can make the model confidently wrong.
+\par\smallskip
+None of this makes data centres unnecessary. Training still demands full precision and enormous computing power. But for answering questions, the boundary between what must run in a server hall and what can run in a pocket is being redrawn.
+\end{notebox}
+\mcqlong{\tagpractice}{(Passage A) According to the passage, a quantized model often runs faster than the original because:}{it contains fewer layers than the original model}{its arithmetic is carried out at higher precision}{less data has to be moved out of memory, which is usually the slower step}{it is calibrated on sample data before use}
+\mcqlong{\tagpractice}{(Passage A) Using the figures in the passage, the same seven-billion-weight model stored with 8-bit weights would occupy about:}{3.5 GB}{7 GB}{14 GB}{56 GB}
+\begin{notebox}[Passage B (economics/environment): pricing carbon]
+Economists who disagree about almost everything else tend to agree that the cheapest way to cut carbon emissions is to put a price on them. A price lets each firm decide for itself whether to reduce its emissions or to pay, so the cuts are made first wherever they are cheapest. The disagreement begins with how the price should be set.
+\par\smallskip
+A carbon tax fixes the price and lets the quantity of emissions adjust. Firms know in advance what each tonne will cost them, which makes investment easier to plan, but the government cannot know exactly how far pollution will fall. A cap-and-trade scheme does the opposite. It fixes the total quantity, issues permits for that amount and lets firms trade them, so the price floats with demand. The environmental outcome is certain; the cost is not. In the early years of the European scheme, permits were issued so generously that their price collapsed to almost nothing, removing any incentive to cut.
+\par\smallskip
+Each design has a familiar remedy for its weakness. A tax can be scheduled to rise until emissions meet a target; a trading scheme can be given a price floor and a ceiling. Applied far enough, these fixes make the two instruments closely resemble each other. The choice between them therefore often turns less on economics than on politics: on which one a country's legislature can be persuaded to pass and its industries to accept.
+\end{notebox}
+\mcqlong{\tagpractice}{(Passage B) According to the passage, the main advantage of a carbon tax over cap-and-trade is that:}{firms know in advance what each tonne of emissions will cost}{the total quantity of emissions is fixed with certainty}{it raises more revenue for the government}{permits can be traded between firms}
+\mcqlong{\tagpractice}{(Passage B) The author mentions the early years of the European scheme in order to illustrate:}{that cap-and-trade schemes always fail}{that a carbon tax is easier to pass politically}{the risk that a floating permit price falls so low that it no longer encourages cuts}{that firms prefer predictable costs to certain outcomes}
+\mcqlong{\tagpractice}{Identify the segment that contains an error (choose (d) if there is none):\\ \emph{The number of applicants / have increased steadily / every year since 2015. / No error}}{The number of applicants}{have increased steadily}{every year since 2015.}{No error}
+\mcqlong{\tagpractice}{Identify the segment that contains an error (choose (d) if there is none):\\ \emph{The supervisor insisted that / each of the students / submits the report before Friday. / No error}}{The supervisor insisted that}{each of the students}{submits the report before Friday.}{No error}
+\mcq{\tagpractice}{VOLT : POTENTIAL DIFFERENCE :: ?}{ampere : resistance}{watt : energy}{henry : inductance}{tesla : magnetic flux}
+\mcq{\tagpractice}{ALGORITHM : PROGRAM :: ?}{blueprint : building}{code : compiler}{brick : wall}{author : book}
+\subsection*{Section A: Mathematics (Q11--50)}
+\mcq{\tagpractice}{Of 120 students, 70 study C++, 55 study Python and 20 study neither. How many study both?}{5}{45}{25}{15}
+\mcq{\tagpractice}{The distance between the parallel lines $3x+4y=7$ and $6x+8y+11=0$ is}{3.6}{0.3}{1.25}{2.5}
+\mcq{\tagpractice}{The acute angle between the planes $x+2y+2z=5$ and $2x-y+2z=1$ is}{$\cos^{-1}(8/9)$}{$90^\circ$}{$\cos^{-1}(2/9)$}{$\cos^{-1}(4/9)$}
+\mcq{\tagpractice}{If $\alpha,\beta,\gamma$ are the roots of $x^3-6x^2+11x-6=0$, then $\alpha^2+\beta^2+\gamma^2=$}{14}{36}{22}{58}
+\mcq{\tagpractice}{$(1+i)^{10}=$}{$32i$}{$-32i$}{$32$}{$1024i$}
+\mcq{\tagpractice}{The sum of the infinite series $1+\dfrac{2}{3}+\dfrac{3}{9}+\dfrac{4}{27}+\cdots$ is}{$3/2$}{$9/4$}{$3$}{$27/8$}
+\mcq{\tagpractice}{How many 8-bit binary strings contain exactly three 1s with no two 1s adjacent?}{56}{20}{10}{35}
+\mcq{\tagpractice}{$\det\begin{pmatrix}2&1&0\\1&3&1\\0&1&2\end{pmatrix}=$}{8}{10}{12}{6}
+\mcq{\tagpractice}{For $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$, the value of $\det(A^2-2A+I)$ is}{10}{4}{16}{17}
+\mcq{\tagpractice}{Maximise $Z=3x+2y$ subject to $x+y\le4$, $x+3y\le6$, $x,y\ge0$. The maximum of $Z$ is}{11}{12}{13}{8}
+\mcq{\tagpractice}{The solution set of $\abs{2x-3}<5$ is}{$(-4,1)$}{$(-1,4]$}{$(-\infty,-1)\cup(4,\infty)$}{$(-1,4)$}
+\mcq{\tagpractice}{The scalar projection of $\vec a=2\hat i+3\hat j-\hat k$ on $\vec b=\hat i-2\hat j+2\hat k$ is}{$-2$}{$2$}{$-6$}{$-6/\sqrt{14}$}
+\mcq{\tagpractice}{The volume of the parallelepiped with coterminous edges $\hat i+\hat j$, $\hat j+\hat k$ and $\hat k+\hat i$ is}{1}{2}{0}{3}
+\mcq{\tagpractice}{The directional derivative of $\phi=x^2y+yz^2$ at $(1,2,1)$ in the direction of $2\hat i-\hat j+2\hat k$ is}{$14$}{$6$}{$14/3$}{$10/3$}
+\mcqlong{\tagpractice}{For $\vec F=(x^2-yz)\hat i+(y^2-zx)\hat j+(z^2-xy)\hat k$, which statement is correct?}{$\vec F$ is solenoidal and irrotational}{$\vec F$ is solenoidal but not irrotational}{$\vec F$ is irrotational and $\nabla\cdot\vec F=2(x+y+z)$}{$\vec F$ is neither solenoidal nor irrotational}
+\mcq{\tagpractice}{The value of $\oint_C(-y\,dx+x\,dy)$, where $C$ is the circle $x^2+y^2=4$ traversed anticlockwise, is}{$4\pi$}{$16\pi$}{$0$}{$8\pi$}
+\mcq{\tagpractice}{The outward flux of $\vec F=2x\hat i+3y\hat j-z\hat k$ through the surface of the cube $0\le x,y,z\le2$ is}{32}{16}{8}{48}
+\mcq{\tagpractice}{$\displaystyle\lim_{x\to0}\frac{1-\cos2x}{x\sin x}=$}{2}{1}{4}{$1/2$}
+\mcq{\tagpractice}{$\displaystyle\lim_{x\to\infty}\left(1+\frac3x\right)^{2x}=$}{$e^6$}{$e^{3/2}$}{$e^5$}{$1$}
+\mcq{\tagpractice}{$f(x)=ax+1$ for $x\le2$ and $f(x)=x^2-a$ for $x>2$. For $f$ to be continuous at $x=2$, $a=$}{3}{$-1$}{1}{2}
+\mcq{\tagpractice}{If $y=x^x$, then $\dfrac{dy}{dx}$ at $x=e$ is}{$e^e$}{$e^{e+1}$}{$0$}{$2e^e$}
+\mcq{\tagpractice}{If $u=\sin^{-1}\!\left(\dfrac{x^2+y^2}{x+y}\right)$, then $x\dfrac{\partial u}{\partial x}+y\dfrac{\partial u}{\partial y}=$}{$\tan u$}{$\sin u$}{$u$}{$2\tan u$}
+\mcq{\tagpractice}{$\displaystyle\int\frac{dx}{x^2+4x+13}=$}{$\tan^{-1}\tfrac{x+2}{3}+C$}{$\tfrac13\tan^{-1}\tfrac{x-2}{3}+C$}{$\tfrac19\tan^{-1}\tfrac{x+2}{3}+C$}{$\tfrac13\tan^{-1}\tfrac{x+2}{3}+C$}
+\mcq{\tagpractice}{$\displaystyle\int_0^{\pi/2}\sin^4x\,dx=$}{$3\pi/16$}{$3\pi/8$}{$\pi/4$}{$3/8$}
+\mcq{\tagpractice}{The general solution of $y''+4y'+13y=0$ is}{$e^{2x}(A\cos3x+B\sin3x)$}{$Ae^{-2x}+Be^{3x}$}{$e^{-3x}(A\cos2x+B\sin2x)$}{$e^{-2x}(A\cos3x+B\sin3x)$}
+\mcq{\tagpractice}{An open-top box with a square base must hold $32\ \mathrm{cm^3}$. The least possible area of sheet metal used is}{$48\ \mathrm{cm^2}$}{$64\ \mathrm{cm^2}$}{$32\ \mathrm{cm^2}$}{$48\ \mathrm{cm^3}$}
+\mcq{\tagpractice}{The radius of a spherical balloon grows at $0.2\ \mathrm{cm/s}$. When $r=10$ cm, its volume grows at}{$80\pi\ \mathrm{cm^2/s}$}{$40\pi\ \mathrm{cm^3/s}$}{$80\pi\ \mathrm{cm^3/s}$}{$800\pi/3\ \mathrm{cm^3/s}$}
+\mcq{\tagpractice}{The area enclosed between $y=x^2$ and $y=2x$ is}{$8/3$}{$2/3$}{$4$}{$4/3$}
+\mcq{\tagpractice}{If $\dfrac{dy}{dx}+\dfrac yx=x^2$ with $y(1)=1$, then $y(2)=$}{$19/8$}{$17/8$}{$5/2$}{$9/4$}
+\mcq{\tagpractice}{1\% of chips are defective. A test flags a defective chip with probability 0.95 and a good chip with probability 0.02. If a chip is flagged, the probability that it is really defective is about}{0.95}{0.32}{0.49}{0.01}
+\mcq{\tagpractice}{Packets arrive at a router as a Poisson process with mean rate 2 per millisecond. The probability that no packet arrives in a 1.5 ms interval is about}{0.135}{0.223}{0.050}{0.368}
+\mcq{\tagpractice}{The regression coefficients of $y$ on $x$ and of $x$ on $y$ are $0.8$ and $0.45$. The correlation coefficient is}{0.36}{0.6}{0.625}{1.25}
+\mcq{\tagpractice}{$\sin\!\left(2\tan^{-1}\tfrac13\right)=$}{$4/5$}{$2/3$}{$1/3$}{$3/5$}
+\mcq{\tagpractice}{In a triangle with sides 5, 7 and 8, the angle opposite the side 7 is}{$45^\circ$}{$120^\circ$}{$30^\circ$}{$60^\circ$}
+\mcq{\tagpractice}{If $\log_2x+\log_4x+\log_{16}x=7$, then $x=$}{16}{4}{8}{256}
+\mcq{\tagpractice}{Given $\log_{10}2=0.30103$, the number of digits in $2^{100}$ is}{30}{31}{32}{100}
+\mcq{\tagpractice}{$\Lap\{t\,e^{-2t}\sin t\}=$}{$\dfrac{2(s+2)}{[(s+2)^2+1]^2}$}{$\dfrac{2s}{(s^2+1)^2}$}{$\dfrac{1}{[(s+2)^2+1]^2}$}{$\dfrac{2(s-2)}{[(s-2)^2+1]^2}$}
+\mcq{\tagpractice}{$\Lap^{-1}\left\{\dfrac{s+3}{s^2+6s+13}\right\}=$}{$e^{3t}\cos2t$}{$e^{-3t}\sin2t$}{$e^{-3t}\cos\sqrt{13}\,t$}{$e^{-3t}\cos2t$}
+\mcq{\tagpractice}{The final value of $f(t)$ for $F(s)=\dfrac{10(s+2)}{s(s^2+3s+5)}$ is}{10}{4}{0}{2}
+\mcq{\tagpractice}{In the Fourier series of $f(x)=x^2$ on $(-\pi,\pi)$, the coefficient $a_n$ $(n\ge1)$ is}{$\dfrac{2(-1)^n}{n^2}$}{$\dfrac{4}{n^2}$}{$\dfrac{4(-1)^n}{n^2}$}{$0$}
+\subsection*{Section B: Electronics and Computer Engineering (Q51--100)}
+\mcq{\tagpractice}{A 24 V source in series with $6\ \Omega$ feeds a $3\ \Omega$ resistor connected across the output terminals. The maximum power that can be delivered to a load connected across these terminals is}{16 W}{32 W}{8 W}{4 W}
+\mcq{\tagpractice}{A balanced star-connected load of $(16+j12)\ \Omega$ per phase is supplied from a 400 V (line), 50 Hz three-phase system. The total active power drawn is}{8.0 kW}{19.2 kW}{4.8 kW}{6.4 kW}
+\mcq{\tagpractice}{A series RLC circuit has $R=10\ \Omega$, $L=10$ mH and $C=1\ \mu$F. Its half-power bandwidth is about}{1000 Hz}{1592 Hz}{159 Hz}{15.9 Hz}
+\mcq{\tagpractice}{An uncharged $100\ \mu$F capacitor is charged from a 10 V source through $10$ k$\Omega$. The time for its voltage to reach 5 V is about}{1 s}{0.5 s}{0.69 s}{6.9 ms}
+\mcq{\tagpractice}{A T-network has series arms of $2\ \Omega$ (port 1 side) and $4\ \Omega$ (port 2 side) and a shunt arm of $6\ \Omega$. Its $z_{11}$ and $z_{12}$ are}{$8\ \Omega,\ 6\ \Omega$}{$2\ \Omega,\ 6\ \Omega$}{$8\ \Omega,\ 4\ \Omega$}{$10\ \Omega,\ 6\ \Omega$}
+\mcq{\tagpractice}{An inverting summing amplifier has $R_f=20$ k$\Omega$. Input $V_1=1$ V is applied through 10 k$\Omega$ and $V_2=-2$ V through 40 k$\Omega$. The output is}{$+1$ V}{$-1$ V}{$-3$ V}{$+3$ V}
+\mcq{\tagpractice}{An op-amp has a slew rate of $0.5\ \mathrm{V/\mu s}$. The highest frequency at which it can deliver an undistorted 10 V-peak sine wave is about}{50 kHz}{79.6 kHz}{796 Hz}{7.96 kHz}
+\mcq{\tagpractice}{The tank of a tuned amplifier has $L=100\ \mu$H and $C=253$ pF, and the loaded $Q$ is 50. The 3-dB bandwidth is about}{20 kHz}{1 MHz}{126 kHz}{50 kHz}
+\mcq{\tagpractice}{An ideal boost converter operates from 12 V with duty ratio $D=0.6$ in continuous conduction. The output voltage is}{7.2 V}{20 V}{4.8 V}{30 V}
+\mcq{\tagpractice}{A 12 V Zener regulator is fed from 20 V through a $200\ \Omega$ series resistor and supplies a 1 k$\Omega$ load. The Zener current is}{40 mA}{12 mA}{52 mA}{28 mA}
+\mcq{\tagpractice}{A full-wave rectifier with a $1000\ \mu$F capacitor-input filter supplies 100 mA from 50 Hz mains. The peak-to-peak ripple voltage is about}{2 V}{1 V}{0.5 V}{10 V}
+\mcq{\tagpractice}{An RC phase-shift oscillator uses three identical sections with $R=10$ k$\Omega$ and $C=10$ nF. Its frequency of oscillation is about}{1.59 kHz}{3.90 kHz}{650 Hz}{265 Hz}
+\mcq{\tagpractice}{In a transistor log amplifier at room temperature ($V_T\approx26$ mV), a tenfold increase in input voltage changes the output by about}{60 mV}{26 mV}{0.6 V}{10 mV}
+\mcq{\tagpractice}{The number of comparators in a 6-bit flash ADC is}{63}{64}{6}{32}
+\mcqlong{\tagpractice}{In a three-op-amp instrumentation amplifier, each input-stage feedback resistor is 24.5 k$\Omega$, the gain resistor is $R_G=1$ k$\Omega$, and the difference stage has gain $R_3/R_2=20\text{ k}\Omega/10\text{ k}\Omega$. The differential gain is}{50}{100}{51}{98}
+\mcq{\tagpractice}{The 8-bit two's-complement representation of $-45$ is}{11010010}{10101101}{00101101}{11010011}
+\mcq{\tagpractice}{The IEEE 754 single-precision word \code{0xC1480000} represents}{$12.5$}{$-25.0$}{$-12.5$}{$-6.25$}
+\mcq{\tagpractice}{The minimal sum-of-products form of $F(A,B,C)=\sum m(0,2,3,4,6)$ is}{$\bar A\bar C+B$}{$\bar C+A\bar B$}{$\bar A\bar B+\bar C$}{$\bar C+\bar AB$}
+\mcq{\tagpractice}{The minimum number of 2-input NAND gates needed to realise a 2-input XOR gate is}{5}{4}{3}{6}
+\mcq{\tagpractice}{The minimum number of 4:1 multiplexers needed to build a 32:1 multiplexer (tree structure, no extra gates) is}{8}{11}{10}{16}
+\mcq{\tagpractice}{A 4-bit ripple (asynchronous) counter uses flip-flops with a propagation delay of 10 ns each. The maximum clock frequency for reliable counting is}{25 MHz}{100 MHz}{40 MHz}{250 MHz}
+\mcq{\tagpractice}{A $16\text{K}\times8$ memory is built from $2\text{K}\times4$ chips. The number of chips and the number of address lines are}{8 chips, 14 lines}{16 chips, 14 lines}{16 chips, 11 lines}{32 chips, 14 lines}
+\mcq{\tagpractice}{A cache has hit ratio 0.9 and access time 10 ns; main memory takes 100 ns. On a miss the cache is checked first and then main memory is accessed. The average memory access time is}{19 ns}{11 ns}{110 ns}{20 ns}
+\mcq{\tagpractice}{A non-pipelined processor takes 100 ns per instruction. It is split into a 5-stage pipeline with 20 ns per stage (no latch overhead). For a program of 100 instructions with no stalls, the speed-up is about}{5.00}{4.00}{4.81}{5.20}
+\mcq{\tagpractice}{A system has 32-bit virtual addresses, 4 KB pages and 4-byte page-table entries. The size of a single-level page table per process is}{1 MB}{4 MB}{4 KB}{16 MB}
+\mcq{\tagpractice}{The broadcast address of the subnet containing host 192.168.10.75/26 is}{192.168.10.255}{192.168.10.127}{192.168.10.63}{192.168.10.128}
+\mcq{\tagpractice}{Stop-and-wait ARQ sends 1500-byte frames over a 10 Mbps, 2000 km link (propagation speed $2\times10^8$ m/s). Ignoring ACK size and processing, the link utilisation is about}{5.7\%}{10.7\%}{12\%}{50\%}
+\mcq{\tagpractice}{Using the CRC generator $x^3+x+1$, the transmitted frame for the message 1101 is}{1101011}{1101000}{1101001}{1101101}
+\mcq{\tagpractice}{A TCP connection has a fixed 65\,535-byte receive window (no scaling) and a round-trip time of 50 ms. The maximum throughput is about}{1.31 Mbps}{21 Mbps}{10.5 Mbps}{5.2 Mbps}
+\mcq{\tagpractice}{Which device separates broadcast domains?}{Layer-2 switch}{Hub}{Repeater}{Router}
+\mcq{\tagpractice}{An AM transmitter radiates 10 kW of carrier power. With modulation index 0.6, the total radiated power is}{13.6 kW}{16 kW}{11.8 kW}{10.9 kW}
+\mcq{\tagpractice}{An FM signal has peak deviation 75 kHz and maximum modulating frequency 15 kHz. Its Carson's-rule bandwidth is}{150 kHz}{180 kHz}{30 kHz}{90 kHz}
+\mcq{\tagpractice}{A signal band-limited to 4 kHz is sampled at 25\% above the Nyquist rate and quantised into 256 levels. The PCM bit rate is}{80 kbps}{64 kbps}{40 kbps}{2048 kbps}
+\mcq{\tagpractice}{A 3 kHz channel has a signal-to-noise ratio of 30 dB. Its Shannon capacity is about}{90 kbps}{30 kbps}{15 kbps}{10 kbps}
+\emph{In Q85--90 assume \code{\#include <iostream>} and \code{using namespace std;}.}\par\smallskip
+\begin{mcqx}{\tagpractice}
+What does the program print?
+\begin{lstlisting}
+struct A { A(){cout<<"A";} ~A(){cout<<"a";} };
+struct B : A { B(){cout<<"B";} ~B(){cout<<"b";} };
+int main(){ B obj; cout<<"|"; }
+\end{lstlisting}
+\options{\code{BA|ab}}{\code{AB|ab}}{\code{BA|ba}}{\code{AB|ba}}
+\end{mcqx}
+\begin{mcqx}{\tagpractice}
+What does the program print?
+\begin{lstlisting}
+struct Base { virtual void f(){cout<<"B";} void g(){cout<<"b";} };
+struct Der : Base { void f(){cout<<"D";} void g(){cout<<"d";} };
+int main(){ Der d; Base* p = &d; p->f(); p->g(); }
+\end{lstlisting}
+\options{\code{Dd}}{\code{Db}}{\code{Bb}}{\code{Bd}}
+\end{mcqx}
+\begin{mcqx}{\tagpractice}
+What does the program print?
+\begin{lstlisting}
+class C { int v;
+public:
+  C(int x) : v(x) {}
+  C& operator++()    { v += 10; return *this; }
+  C  operator++(int) { C t = *this; v += 1; return t; }
+  int get() const { return v; }
+};
+int main(){ C c(5); C d = c++; ++c; cout << d.get() << " " << c.get(); }
+\end{lstlisting}
+\options{\code{6 16}}{\code{16 16}}{\code{5 15}}{\code{5 16}}
+\end{mcqx}
+\begin{mcqx}{\tagpractice}
+What does the program print?
+\begin{lstlisting}
+class Counter { static int n;
+public:
+  Counter() { ++n; }
+  static int count() { return n; }
+};
+int Counter::n = 0;
+int main(){ Counter a, b[3]; Counter* p = new Counter;
+            { Counter c; } cout << Counter::count(); delete p; }
+\end{lstlisting}
+\options{6}{5}{4}{2}
+\end{mcqx}
+\begin{mcqx}{\tagpractice}
+What does the program print?
+\begin{lstlisting}
+template <typename T> T mx(T a, T b) { return a > b ? a : b; }
+int main(){ cout << mx(3, 7) << " " << mx<double>(2.5, 2)
+                 << " " << mx('a', 'B'); }
+\end{lstlisting}
+\options{\code{7 2 B}}{\code{7 2.5 B}}{Compilation error}{\code{7 2.5 a}}
+\end{mcqx}
+\begin{mcqx}{\tagpractice}
+What does the program print?
+\begin{lstlisting}
+void f(int a, int& b, int* c){ a++; b++; (*c)++; }
+int main(){ int x = 1, y = 1, z = 1; f(x, y, &z); cout << x << y << z; }
+\end{lstlisting}
+\options{\code{222}}{\code{122}}{\code{112}}{\code{111}}
+\end{mcqx}
+\mcq{\tagpractice}{Which of the following can \emph{not} be declared \code{virtual} in C++?}{A destructor}{A member operator function}{A constructor}{A const member function}
+\mcq{\tagpractice}{Which file-open mode makes \emph{every} write go to the end of the file, even after a call to \code{seekp()}?}{\code{ios::app}}{\code{ios::ate}}{\code{ios::trunc}}{\code{ios::out}}
+\mcq{\tagpractice}{Which of the following is a tautology?}{$(q\wedge(p\to q))\to p$}{$(p\wedge(p\to q))\to q$}{$(p\to q)\to(q\to p)$}{$p\wedge\neg p$}
+\mcq{\tagpractice}{The negation of $\forall x\,\exists y\,P(x,y)$ is}{$\forall x\,\exists y\,\neg P(x,y)$}{$\exists x\,\exists y\,\neg P(x,y)$}{$\exists x\,\forall y\,\neg P(x,y)$}{$\forall x\,\forall y\,\neg P(x,y)$}
+\mcq{\tagpractice}{How many relations on a 4-element set are both reflexive and symmetric?}{1024}{4096}{65536}{64}
+\mcq{\tagpractice}{Grades are one of A, B, C, D, E, F. The minimum number of students needed to guarantee that at least 5 receive the same grade is}{30}{24}{25}{31}
+\mcq{\tagpractice}{The minimum number of states in a DFA that accepts binary strings (read MSB first) whose value is divisible by 5 is}{6}{5}{4}{32}
+\mcq{\tagpractice}{If $a_n=5a_{n-1}-6a_{n-2}$ with $a_0=1$, $a_1=4$, then $a_4=$}{146}{130}{162}{98}
+\mcq{\tagpractice}{A connected planar graph has 10 vertices and 15 edges. The number of regions (including the outer one) in any planar drawing is}{5}{6}{25}{7}
+\mcq{\tagpractice}{A weighted graph has edges AB\,4, AC\,1, BC\,2, BD\,5, CD\,8, CE\,10, DE\,2, BE\,6. The weight of its minimum spanning tree is}{12}{11}{10}{15}
+\end{mcqs}
+
+\section{Answer Key}
+\begin{answerkey}
+\ans{1}{d}
+\ans{2}{b}
+\ans{3}{c}
+\ans{4}{b}
+\ans{5}{a}
+\ans{6}{c}
+\ans{7}{b}
+\ans{8}{c}
+\ans{9}{c}
+\ans{10}{a}
+\ans{11}{c}
+\ans{12}{d}
+\ans{13}{d}
+\ans{14}{a}
+\ans{15}{a}
+\ans{16}{b}
+\ans{17}{b}
+\ans{18}{a}
+\ans{19}{c}
+\ans{20}{b}
+\ans{21}{d}
+\ans{22}{a}
+\ans{23}{b}
+\ans{24}{c}
+\ans{25}{c}
+\ans{26}{d}
+\ans{27}{a}
+\ans{28}{a}
+\ans{29}{a}
+\ans{30}{c}
+\ans{31}{d}
+\ans{32}{a}
+\ans{33}{d}
+\ans{34}{a}
+\ans{35}{d}
+\ans{36}{a}
+\ans{37}{c}
+\ans{38}{d}
+\ans{39}{a}
+\ans{40}{b}
+\ans{41}{c}
+\ans{42}{b}
+\ans{43}{d}
+\ans{44}{d}
+\ans{45}{a}
+\ans{46}{b}
+\ans{47}{a}
+\ans{48}{d}
+\ans{49}{b}
+\ans{50}{c}
+\ans{51}{c}
+\ans{52}{d}
+\ans{53}{c}
+\ans{54}{c}
+\ans{55}{a}
+\ans{56}{b}
+\ans{57}{d}
+\ans{58}{a}
+\ans{59}{d}
+\ans{60}{d}
+\ans{61}{b}
+\ans{62}{c}
+\ans{63}{a}
+\ans{64}{a}
+\ans{65}{b}
+\ans{66}{d}
+\ans{67}{c}
+\ans{68}{d}
+\ans{69}{b}
+\ans{70}{b}
+\ans{71}{a}
+\ans{72}{b}
+\ans{73}{d}
+\ans{74}{c}
+\ans{75}{b}
+\ans{76}{b}
+\ans{77}{a}
+\ans{78}{c}
+\ans{79}{c}
+\ans{80}{d}
+\ans{81}{c}
+\ans{82}{b}
+\ans{83}{a}
+\ans{84}{b}
+\ans{85}{d}
+\ans{86}{b}
+\ans{87}{d}
+\ans{88}{a}
+\ans{89}{d}
+\ans{90}{b}
+\ans{91}{c}
+\ans{92}{a}
+\ans{93}{b}
+\ans{94}{c}
+\ans{95}{d}
+\ans{96}{c}
+\ans{97}{b}
+\ans{98}{a}
+\ans{99}{d}
+\ans{100}{c}
+\end{answerkey}
+
+\section{Score Sheet}
+Mark each answer against the key, then fill in the tables. Net score $=C-0.1W$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Section} & \textbf{Questions} & \textbf{Correct (C)} & \textbf{Wrong (W)} & \textbf{Blank} & \textbf{Net} \\ \hline
+English (Q1--10) & 10 & & & & \\ \hline
+Mathematics (Q11--50) & 40 & & & & \\ \hline
+Electronics \& Computer (Q51--100) & 50 & & & & \\ \hline
+\textbf{Total} & \textbf{100} & & & & \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection*{Error tally by topic}
+\begin{center}
+\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|p{5.2cm}|p{2.4cm}|c|c|c|p{2.1cm}|}
+\hline
+\textbf{Topic} & \textbf{Questions} & \textbf{No.} & \textbf{Wrong} & \textbf{Blank} & \textbf{Revise} \\ \hline
+Text completion / sentence equivalence & 1--2 & 2 & & & Ch.~\ref{ch:eng1} \\ \hline
+Reading comprehension & 3--6 & 4 & & & Ch.~\ref{ch:eng1} \\ \hline
+Error spotting and analogies & 7--10 & 4 & & & Ch.~\ref{ch:eng2} \\ \hline
+Sets, functions, coordinate geometry & 11--13 & 3 & & & Ch.~\ref{ch:mathbasic} \\ \hline
+Algebra & 14--21 & 8 & & & Ch.~\ref{ch:algebra} \\ \hline
+Vector analysis & 22--27 & 6 & & & Ch.~\ref{ch:vector} \\ \hline
+Calculus & 28--39 & 12 & & & Ch.~\ref{ch:calculus} \\ \hline
+Statistics and probability & 40--42 & 3 & & & Ch.~\ref{ch:stats} \\ \hline
+Trigonometry and logarithm & 43--46 & 4 & & & Ch.~\ref{ch:trig} \\ \hline
+Laplace transform and Fourier series & 47--50 & 4 & & & Ch.~\ref{ch:transforms} \\ \hline
+Electrical circuits & 51--55 & 5 & & & Ch.~\ref{ch:circuits} \\ \hline
+Electronics circuits & 56--65 & 10 & & & Ch.~\ref{ch:electronics} \\ \hline
+Computer architecture and digital logic & 66--75 & 10 & & & Ch.~\ref{ch:comparch} \\ \hline
+Computer networks & 76--80 & 5 & & & Ch.~\ref{ch:networks} \\ \hline
+Communication systems & 81--84 & 4 & & & Ch.~\ref{ch:comm} \\ \hline
+OOP in C++ & 85--92 & 8 & & & Ch.~\ref{ch:oop} \\ \hline
+Discrete structure & 93--100 & 8 & & & Ch.~\ref{ch:discrete} \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection*{What your net score means}
+\begin{itemize}
+\item \textbf{75 and above: excellent.} Rank-1 territory; polish speed and keep the error tally near zero.
+\item \textbf{60--75: good.} Revise the two or three topics with the most wrong answers.
+\item \textbf{45--60: needs work.} Re-read the theory and traps of every topic with two or more errors, then retake a mock.
+\item \textbf{Below 45: rebuild.} Work systematically through the chapters before attempting another full mock.
+\end{itemize}
+A wrong answer costs 0.1 of a mark, so guessing between two remaining options still has positive expected value ($0.5-0.05$); a blind four-way guess is worth only $0.25-0.075=0.175$.
+
+\section{Solutions}
+\begin{solutions}
+\sol{1}{\textbf{(d)} Needing an hour to decode one line means the messages were obscure: \emph{cryptic}. \emph{Verbose} (wordy) is tempting, but the difficulty is meaning, not length (a \emph{single line}); \emph{lucid} is the opposite.}
+\sol{2}{\textbf{(b)} Three weeks of silence means the response was slow: \emph{dilatory} and \emph{tardy} both fit and mean the same. In (tardy, candid) and (belated, transparent) only one word fits; (prompt, swift) is an equivalent pair with the opposite meaning.}
+\sol{3}{\textbf{(c)} Paragraph 2: moving data out of memory is usually slower than doing arithmetic on it, so a smaller model runs faster. Calibration is how accuracy is protected, not why speed improves; the number of layers is unchanged.}
+\sol{4}{\textbf{(b)} 8 bits = 1 byte per weight, so $7\times10^9$ bytes $\approx 7$ GB (half of the 14 GB at 16 bits). 3.5 GB is the 4-bit size; 56 GB comes from treating 8 bits as 8 bytes.}
+\sol{5}{\textbf{(a)} Paragraph 2: ``Firms know in advance what each tonne will cost them''. Certainty of quantity and tradable permits are features of cap-and-trade; revenue is never compared.}
+\sol{6}{\textbf{(c)} The example shows the stated weakness of cap-and-trade (the cost is not certain): the price collapsed and the incentive vanished. ``Always fail'' is too extreme; the author goes on to offer remedies such as a price floor.}
+\sol{7}{\textbf{(b)} The subject is \emph{the number} (singular), so the verb must be \emph{has increased}. Contrast \emph{A number of applicants have}, which is plural.}
+\sol{8}{\textbf{(c)} After verbs of demand or insistence (\emph{insist, demand, recommend that}) formal English uses the base-form subjunctive: \emph{that each of the students submit}. Segment (b) looks suspicious but \emph{each of the students} is correct.}
+\sol{9}{\textbf{(c)} Unit : quantity it measures. The henry is the unit of inductance. The watt measures power (energy is the joule); the tesla measures flux \emph{density} (flux is the weber).}
+\sol{10}{\textbf{(a)} An algorithm is the plan that a program realises, as a blueprint is the plan a building realises. Brick : wall is part : whole; author : book is maker : product; code is the \emph{input} to a compiler.}
+\sol{11}{\textbf{(c)} $n(C\cup P)=120-20=100$, so $n(C\cap P)=70+55-100=25$. Forgetting the 20 who study neither gives $125-120=5$.}
+\sol{12}{\textbf{(d)} Make the coefficients equal: $3x+4y-7=0$ and $3x+4y+5.5=0$, so $d=\abs{-7-5.5}/5=2.5$. Using $11$ without halving gives $18/5=3.6$; a sign slip gives $\abs{-7+5.5}/5=0.3$.}
+\sol{13}{\textbf{(d)} $\cos\theta=\dfrac{\abs{\vec n_1\cdot\vec n_2}}{\abs{\vec n_1}\abs{\vec n_2}}=\dfrac{2-2+4}{3\cdot 3}=\dfrac49$. Dropping the $-2$ term gives $8/9$.}
+\sol{14}{\textbf{(a)} $\sum\alpha^2=(\sum\alpha)^2-2\sum\alpha\beta=36-22=14$ (roots 1, 2, 3 confirm). 58 adds instead of subtracting $2\sum\alpha\beta$.}
+\sol{15}{\textbf{(a)} $(1+i)^2=2i$, so $(1+i)^{10}=(2i)^5=32\,i^5=32i$. $1024i$ uses $2^{10}$ instead of $(\sqrt2)^{10}=32$.}
+\sol{16}{\textbf{(b)} $\sum_{n\ge0}(n+1)r^n=\dfrac{1}{(1-r)^2}$ with $r=\tfrac13$: $\dfrac{1}{(2/3)^2}=\dfrac94$. $3/2$ is the plain GP sum $1/(1-r)$.}
+\sol{17}{\textbf{(b)} Place the five 0s; they create 6 gaps, choose 3 for the 1s: $\binom63=20$. 56 $=\binom83$ ignores the adjacency rule. (Checked by enumeration.)}
+\sol{18}{\textbf{(a)} Expand along row 1: $2(6-1)-1(2-0)+0=8$. Forgetting the alternating sign gives $10+2=12$.}
+\sol{19}{\textbf{(c)} Eigenvalues of $A$: $\lambda^2-7\lambda+10=0\Rightarrow 5,2$. Those of $(A-I)^2$ are $16,1$, so the determinant is $16$. 10 is $\det A$; 17 is the trace of $A^2-2A+I$.}
+\sol{20}{\textbf{(b)} Corner points $(0,0),(4,0),(3,1),(0,2)$ give $Z=0,12,11,4$; max $12$ at $(4,0)$. 11 comes from assuming the optimum is at the intersection of the two constraints.}
+\sol{21}{\textbf{(d)} $-5<2x-3<5\Rightarrow -1<x<4$; strict inequality, so open interval. The union is the solution of $\abs{2x-3}>5$.}
+\sol{22}{\textbf{(a)} $\vec a\cdot\vec b/\abs{\vec b}=(2-6-2)/3=-2$. $-6/\sqrt{14}$ divides by $\abs{\vec a}$ (projection of $\vec b$ on $\vec a$); the sign matters.}
+\sol{23}{\textbf{(b)} $[\vec a\,\vec b\,\vec c]=\det\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}=1(1)-1(0-1)=2$ cubic units. 0 would mean coplanar edges, which they are not.}
+\sol{24}{\textbf{(c)} $\nabla\phi=(2xy,\;x^2+z^2,\;2yz)=(4,2,4)$; unit direction $(2,-1,2)/3$; $(8-2+8)/3=14/3$. 14 forgets to normalise; 6 is $\abs{\nabla\phi}$ (the maximum rate).}
+\sol{25}{\textbf{(c)} $\nabla\times\vec F$: $x$-component $\partial_y(z^2-xy)-\partial_z(y^2-zx)=-x+x=0$, similarly the others, so curl $=\vec 0$. $\nabla\cdot\vec F=2x+2y+2z\ne0$, so not solenoidal.}
+\sol{26}{\textbf{(d)} Green: $\oint(-y\,dx+x\,dy)=\iint(1+1)\,dA=2\cdot\pi(2)^2=8\pi$. $4\pi$ forgets the factor 2 (it is the area); 0 would hold for an exact differential.}
+\sol{27}{\textbf{(a)} Gauss: $\nabla\cdot\vec F=2+3-1=4$, volume $=8$, flux $=32$. 48 uses $\nabla\cdot\vec F=6$ (ignoring the sign of $-z$).}
+\sol{28}{\textbf{(a)} $1-\cos2x=2\sin^2x$, so the ratio is $2\sin x/x\to2$. Using $1-\cos2x\approx x^2$ (forgetting the $(2x)^2/2$) gives 1.}
+\sol{29}{\textbf{(a)} $\lim(1+a/x)^{bx}=e^{ab}=e^{6}$. Answering 1 treats $1^\infty$ as 1.}
+\sol{30}{\textbf{(c)} Equate the one-sided limits: $2a+1=4-a\Rightarrow a=1$ (both sides then equal 3). Writing the right-hand limit as $4+a$ gives $a=3$.}
+\sol{31}{\textbf{(d)} $\ln y=x\ln x\Rightarrow y'=x^x(1+\ln x)$; at $x=e$: $2e^e$. Either shortcut alone (power rule $x\cdot x^{x-1}$, or exponential rule $x^x\ln x$) gives only $e^e$; the true derivative is their sum.}
+\sol{32}{\textbf{(a)} $\sin u$ is homogeneous of degree 1, so Euler gives $x(\sin u)_x+y(\sin u)_y=\sin u$, i.e.\ $\cos u\,(xu_x+yu_y)=\sin u$, hence $\tan u$. $\sin u$ forgets that $u$ itself is not homogeneous; $2\tan u$ uses degree 2.}
+\sol{33}{\textbf{(d)} $x^2+4x+13=(x+2)^2+9$ and $\int\frac{du}{u^2+a^2}=\frac1a\tan^{-1}\frac ua$ with $a=3$. Missing the $1/a$ factor or the sign of the shift gives the distractors.}
+\sol{34}{\textbf{(a)} Wallis: $\frac{3}{4}\cdot\frac12\cdot\frac\pi2=\frac{3\pi}{16}$ (even power, so the factor $\pi/2$ appears). $3/8$ drops $\pi/2$; $3\pi/8$ is the integral over $[0,\pi]$.}
+\sol{35}{\textbf{(d)} $m^2+4m+13=0\Rightarrow m=-2\pm3i$. Real part $\to$ exponent, imaginary part $\to$ frequency; swapping them gives the last option.}
+\sol{36}{\textbf{(a)} $S=x^2+4xh$, $h=32/x^2\Rightarrow S=x^2+128/x$; $S'=0\Rightarrow x^3=64$, $x=4$, $h=2$, $S=16+32=48\ \mathrm{cm^2}$. An area cannot be in $\mathrm{cm^3}$ (unit check).}
+\sol{37}{\textbf{(c)} $\dot V=4\pi r^2\dot r=4\pi(100)(0.2)=80\pi\ \mathrm{cm^3/s}$. The $\mathrm{cm^2/s}$ option has the right number but the wrong unit (that is a rate of area).}
+\sol{38}{\textbf{(d)} They meet at $x=0,2$: $\int_0^2(2x-x^2)\,dx=4-\tfrac83=\tfrac43$. $8/3$ is $\int_0^2x^2dx$ alone; 4 is $\int_0^2 2x\,dx$ alone.}
+\sol{39}{\textbf{(a)} IF $=x$: $(xy)'=x^3\Rightarrow xy=\tfrac{x^4}{4}+C$; $y(1)=1\Rightarrow C=\tfrac34$. $y(2)=\tfrac12(4+\tfrac34)=\tfrac{19}{8}$. Taking $C=1$ (ignoring the $x^4/4$ at $x=1$) gives $5/2$.}
+\sol{40}{\textbf{(b)} Bayes: $\dfrac{0.01(0.95)}{0.01(0.95)+0.99(0.02)}=\dfrac{0.0095}{0.0293}\approx0.32$. Quoting 0.95 confuses $P(\text{flag}\mid D)$ with $P(D\mid\text{flag})$ (base-rate neglect).}
+\sol{41}{\textbf{(c)} Scale the rate to the interval: $\lambda t=2\times1.5=3$, $P(0)=e^{-3}\approx0.0498$. 0.135 $=e^{-2}$ ignores the interval length; 0.223 $=e^{-1.5}$ uses the time alone.}
+\sol{42}{\textbf{(b)} $r=\pm\sqrt{b_{yx}b_{xy}}=\sqrt{0.36}=0.6$ (positive, like the coefficients). 0.36 is $r^2$.}
+\sol{43}{\textbf{(d)} $\sin2\theta=\dfrac{2\tan\theta}{1+\tan^2\theta}=\dfrac{2/3}{10/9}=\dfrac35$. $4/5$ is $\cos2\theta$; $2/3$ is $2\tan\theta$.}
+\sol{44}{\textbf{(d)} $\cos\theta=\dfrac{25+64-49}{2\cdot5\cdot8}=\dfrac{40}{80}=\dfrac12$, so $60^\circ$. A sign slip gives $\cos\theta=-\tfrac12$, i.e.\ $120^\circ$.}
+\sol{45}{\textbf{(a)} Convert to base 2: $(1+\tfrac12+\tfrac14)\log_2x=\tfrac74\log_2x=7\Rightarrow\log_2x=4$, $x=16$. Adding the coefficients wrongly as $\tfrac78$ gives $\log_2x=8$, i.e.\ 256.}
+\sol{46}{\textbf{(b)} $\log_{10}2^{100}=30.103$; digits $=\lfloor30.103\rfloor+1=31$. Forgetting the $+1$ gives 30.}
+\sol{47}{\textbf{(a)} $\Lap\{t\sin t\}=\dfrac{2s}{(s^2+1)^2}$; the factor $e^{-2t}$ shifts $s\to s+2$. Shifting to $s-2$ is the classic sign error; the second option forgets the shift.}
+\sol{48}{\textbf{(d)} $s^2+6s+13=(s+3)^2+4$, so the transform is $\dfrac{s+3}{(s+3)^2+2^2}\to e^{-3t}\cos2t$. $\sqrt{13}$ forgets to complete the square.}
+\sol{49}{\textbf{(b)} All poles of $sF(s)$ are in the left half-plane, so $f(\infty)=\lim_{s\to0}sF(s)=\dfrac{10\cdot2}{5}=4$. 0 comes from taking $\lim F(s)$ without the factor $s$.}
+\sol{50}{\textbf{(c)} $a_n=\frac1\pi\int_{-\pi}^{\pi}x^2\cos nx\,dx=\frac{4(-1)^n}{n^2}$ (e.g.\ $a_1=-4$). 0 is $b_n$ (even function), not $a_n$.}
+\sol{51}{\textbf{(c)} Th\'evenin: $V_{th}=24\cdot\frac{3}{9}=8$ V, $R_{th}=6\parallel3=2\ \Omega$; $P_{max}=V_{th}^2/(4R_{th})=64/8=8$ W. 32 W uses $V_{th}^2/R_{th}$ (forgets the 4).}
+\sol{52}{\textbf{(d)} $V_{ph}=400/\sqrt3=230.9$ V, $\abs{Z}=20\ \Omega$, $I=11.55$ A; $P=3I^2R=3(133.3)(16)=6.4$ kW. 8.0 is the apparent power in kVA, 4.8 the reactive power in kvar; 19.2 kW uses 400 V as the phase voltage.}
+\sol{53}{\textbf{(c)} $\mathrm{BW}=R/L=1000$ rad/s $=1000/(2\pi)\approx159$ Hz (also $f_0/Q=1592/10$). Quoting 1000 Hz mixes rad/s with Hz; 1592 Hz is $f_0$.}
+\sol{54}{\textbf{(c)} $\tau=RC=10^4\times10^{-4}=1$ s; $5=10(1-e^{-t/\tau})\Rightarrow t=\tau\ln2\approx0.69$ s. 1 s is one time constant (63\%, not 50\%).}
+\sol{55}{\textbf{(a)} With port 2 open, $z_{11}=2+6=8\ \Omega$; the shared (shunt) arm gives $z_{12}=z_{21}=6\ \Omega$. $10\ \Omega$ is $z_{22}=4+6$.}
+\sol{56}{\textbf{(b)} $V_o=-\left(\frac{20}{10}(1)+\frac{20}{40}(-2)\right)=-(2-1)=-1$ V. Ignoring the sign of $V_2$ gives $-3$ V.}
+\sol{57}{\textbf{(d)} $f_{max}=\dfrac{SR}{2\pi V_p}=\dfrac{0.5\times10^6}{2\pi(10)}\approx7.96$ kHz. 50 kHz forgets $2\pi$; 79.6 kHz or 796 Hz come from mishandling $\mu$s.}
+\sol{58}{\textbf{(a)} $f_0=1/(2\pi\sqrt{LC})\approx1.00$ MHz; $\mathrm{BW}=f_0/Q\approx20$ kHz. 126 kHz is $\omega_0/Q$ in krad/s mislabelled as kHz.}
+\sol{59}{\textbf{(d)} Boost: $V_o=V_{in}/(1-D)=12/0.4=30$ V. 7.2 V is the buck result $DV_{in}$; 4.8 V is $(1-D)V_{in}$.}
+\sol{60}{\textbf{(d)} $I_S=(20-12)/200=40$ mA, $I_L=12/1000=12$ mA, $I_Z=I_S-I_L=28$ mA. 40 mA forgets the load; 52 mA adds instead of subtracting.}
+\sol{61}{\textbf{(b)} $V_{r(pp)}\approx\dfrac{I}{2fC}=\dfrac{0.1}{2(50)(10^{-3})}=1$ V (full wave: ripple frequency 100 Hz). 2 V uses the half-wave formula $I/(fC)$.}
+\sol{62}{\textbf{(c)} $f=\dfrac{1}{2\pi\sqrt6\,RC}=\dfrac{1}{2\pi(2.449)(10^{-4})}\approx650$ Hz (gain needed 29). 1.59 kHz is the Wien-bridge formula $1/(2\pi RC)$; 3.90 kHz multiplies by $\sqrt6$ instead of dividing.}
+\sol{63}{\textbf{(a)} $V_o=-V_T\ln(V_i/RI_s)$, so $\Delta V_o=V_T\ln10\approx2.303\times26\approx60$ mV per decade. 26 mV forgets the $\ln10$; 0.6 V is a diode drop, not a change.}
+\sol{64}{\textbf{(a)} A flash ADC needs $2^n-1=63$ comparators. 6 would be the number of clock cycles of a 6-bit successive-approximation ADC.}
+\sol{65}{\textbf{(b)} $A_d=\left(1+\dfrac{2R}{R_G}\right)\dfrac{R_3}{R_2}=(1+49)(2)=100$. 51 forgets the 2 in $2R/R_G$; 98 forgets the $+1$; 50 omits the difference-stage gain.}
+\sol{66}{\textbf{(d)} $45=00101101$; invert $\to11010010$ (one's complement); add 1 $\to11010011$. 10101101 is sign-magnitude.}
+\sol{67}{\textbf{(c)} Bits: sign 1; exponent $10000010_2=130\Rightarrow2^{3}$; mantissa $1.1001_2=1.5625$. Value $-1.5625\times8=-12.5$. Off-by-one in the bias gives $-25$ or $-6.25$.}
+\sol{68}{\textbf{(d)} Minterms 0, 2, 4, 6 (all with $C=0$) form the quad $\bar C$; minterm 3 ($011$) pairs with 2 to give $\bar AB$. $\bar A\bar C+B$ would wrongly include $m_7$.}
+\sol{69}{\textbf{(b)} Standard circuit: $G_1=\overline{AB}$, then $\overline{A G_1}$, $\overline{B G_1}$, and a final NAND: 4 gates. 5 is the XNOR count (or the naive form with two inverters).}
+\sol{70}{\textbf{(b)} Levels: $32/4=8$, then $8/4=2$, then one more 4:1 (using two of its inputs) $\Rightarrow8+2+1=11$. 8 counts only the first level; 10 assumes $2$ can be combined without a third level.}
+\sol{71}{\textbf{(a)} Worst-case settling $=4\times10=40$ ns, so $f_{max}=1/40\text{ ns}=25$ MHz. 100 MHz is the synchronous-counter answer (one delay); 40 MHz confuses ns with MHz.}
+\sol{72}{\textbf{(b)} Chips $=\frac{16\text{K}}{2\text{K}}\times\frac84=8\times2=16$; $16\text{K}=2^{14}$ words need 14 address lines. 11 lines addresses a single chip only; 8 chips ignores the width doubling.}
+\sol{73}{\textbf{(d)} Hierarchical access: $0.9(10)+0.1(10+100)=20$ ns. 19 ns is the simultaneous-access model $0.9(10)+0.1(100)$, which the question rules out.}
+\sol{74}{\textbf{(c)} Pipelined time $=(5+100-1)\times20=2080$ ns; non-pipelined $=100\times100=10\,000$ ns; speed-up $=10000/2080\approx4.81$. 5.00 is the ideal limit for an infinite instruction stream.}
+\sol{75}{\textbf{(b)} Pages $=2^{32}/2^{12}=2^{20}$; size $=2^{20}\times4$ B $=4$ MB. 1 MB counts entries, not bytes.}
+\sol{76}{\textbf{(b)} /26 gives blocks of 64: 0--63, 64--127, \ldots; .75 lies in 64--127, so the broadcast is .127. .255 is the /24 broadcast; .128 is the next network address.}
+\sol{77}{\textbf{(a)} $T_t=12000/10^7=1.2$ ms, $T_p=2\times10^6/(2\times10^8)=10$ ms; $U=T_t/(T_t+2T_p)=1.2/21.2\approx5.7\%$. 10.7\% forgets the round trip ($T_t/(T_t+T_p)$).}
+\sol{78}{\textbf{(c)} Divide $1101000$ by $1011$ (mod-2): remainder $001$, so the frame is $1101\,001$. 1101000 forgets to append the remainder.}
+\sol{79}{\textbf{(c)} Throughput $\le W/\mathrm{RTT}=65535\times8/0.05\approx10.5$ Mbps. 1.31 Mbps forgets the bytes-to-bits factor 8 (it is 1.31 MB/s).}
+\sol{80}{\textbf{(d)} A router does not forward layer-2 broadcasts. A switch separates \emph{collision} domains but floods broadcasts; hubs and repeaters separate neither.}
+\sol{81}{\textbf{(c)} $P_t=P_c(1+m^2/2)=10(1.18)=11.8$ kW. 13.6 kW forgets the $/2$; 16 kW uses $m$ instead of $m^2$.}
+\sol{82}{\textbf{(b)} $B=2(\Delta f+f_m)=2(90)=180$ kHz. 150 kHz drops $f_m$; 30 kHz is the AM-style $2f_m$.}
+\sol{83}{\textbf{(a)} Nyquist rate $8$ kHz; $\times1.25=10$ ksamples/s; $\log_2256=8$ bits; $10\times8=80$ kbps. 64 kbps samples at exactly Nyquist; 2048 uses 256 bits per sample.}
+\sol{84}{\textbf{(b)} 30 dB $\Rightarrow S/N=1000$; $C=3000\log_2(1001)\approx29.9$ kbps. 90 kbps multiplies by the dB value; 15 kbps treats 30 dB as $S/N=30$.}
+\sol{85}{\textbf{(d)} Base constructed first, derived destroyed first: \code{AB|ba} (verified with clang++). \code{AB|ab} wrongly destroys in construction order.}
+\sol{86}{\textbf{(b)} \code{f} is virtual, so dynamic binding calls \code{Der::f} (\code{D}); \code{g} is non-virtual, so the static type \code{Base*} selects \code{Base::g} (\code{b}). \code{Dd} assumes every override is dynamic.}
+\sol{87}{\textbf{(d)} \code{c++} calls \code{operator++(int)}: returns the old copy (5) and makes \code{v}=6; \code{++c} adds 10 $\to16$. Output \code{5 16} (verified). \code{6 16} assumes the postfix copy is taken after incrementing.}
+\sol{88}{\textbf{(a)} Constructors run for \code{a} (1), the array (3), the \code{new} object (1) and \code{c} (1): 6. The counter is never decremented, so \code{c} going out of scope does not reduce it; 5 assumes it does.}
+\sol{89}{\textbf{(d)} Explicit \code{<double>} lets the int 2 convert, so no deduction conflict: 2.5. For chars, \code{'a'} (97) $>$ \code{'B'} (66), so \code{a}. Without \code{<double>}, \code{mx(2.5,2)} would not compile.}
+\sol{90}{\textbf{(b)} \code{a} is a copy (x stays 1); the reference and the pointer both modify the caller's variables: \code{122}.}
+\sol{91}{\textbf{(c)} An object's dynamic type does not exist until construction, so constructors cannot be virtual. Destructors not only can be but should be virtual in polymorphic base classes.}
+\sol{92}{\textbf{(a)} \code{ios::app} forces each output operation to the end. \code{ios::ate} only positions the pointer at the end when the file is opened; later seeks are honoured.}
+\sol{93}{\textbf{(b)} The first is modus ponens and is true in all four rows. The second is the fallacy of affirming the consequent (false for $p=F,q=T$); the third confuses a conditional with its converse; the last is a contradiction.}
+\sol{94}{\textbf{(c)} Push $\neg$ inward, flipping each quantifier: $\neg\forall x\exists y P\equiv\exists x\neg\exists yP\equiv\exists x\forall y\neg P$. Negating only $P$ without flipping quantifiers is the trap.}
+\sol{95}{\textbf{(d)} Diagonal pairs are forced; each of the $\binom42=6$ unordered off-diagonal pairs is in or out together: $2^6=64$. 4096 $=2^{12}$ counts reflexive relations; 1024 $=2^{10}$ counts symmetric ones.}
+\sol{96}{\textbf{(c)} Generalised pigeonhole: $6(5-1)+1=25$. With 24 students each grade could have exactly 4; 30 is $6\times5$.}
+\sol{97}{\textbf{(b)} States are the remainders 0--4 (transition $r\to(2r+b)\bmod5$); all five are distinguishable, so 5. 6 adds an unnecessary start state.}
+\sol{98}{\textbf{(a)} Roots 2, 3: $a_n=2\cdot3^n-2^n$ (fits $a_0=1$, $a_1=4$). $a_4=162-16=146$; iterating also gives $1,4,14,46,146$. 162 forgets the $-2^n$ term.}
+\sol{99}{\textbf{(d)} Euler: $V-E+F=2\Rightarrow F=15-10+2=7$. 6 forgets the outer region; 5 uses $E-V$.}
+\sol{100}{\textbf{(c)} Kruskal: AC(1), BC(2), DE(2), skip AB(4) (cycle A--B--C), BD(5) joins the two parts: $1+2+2+5=10$. 12 uses AB(4) in place of BC(2); Prim from any start vertex also gives 10.}
+\end{solutions}

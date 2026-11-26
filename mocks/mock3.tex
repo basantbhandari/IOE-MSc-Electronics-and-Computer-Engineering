@@ -1,0 +1,497 @@
+\chapter{Mock Test 3}\label{mock:3}
+
+\begin{notebox}[Instructions]
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item 100 multiple-choice questions, 1 mark each; exactly one option is correct.
+\item Time allowed: 120 minutes. Each wrong answer costs 0.1 mark; a blank costs nothing.
+\item Suggested time split: English 10 min, Mathematics 50 min, Electronics and Computer Engineering 50 min, review 10 min.
+\item This mock is deliberately \emph{harder} than the real paper (about 25\% easy, 45\% medium, 30\% hard) and is heavy on conceptual traps and boundary cases. Read every stem twice: a few items ask which statement is \textbf{FALSE}.
+\item A non-programmable calculator is allowed. Do not look at the key until you have finished.
+\end{itemize}
+\end{notebox}
+
+\section{Questions}
+\begin{mcqs}
+\subsection*{Section A: Communication English (Q1--10)}
+
+\mcqlong{\tagpractice}{Choose the option that best completes the sentence.\\ The committee's report was anything but (i) \underline{\hspace{1.6cm}}: every recommendation was hedged with so many qualifications that critics called the whole document (ii) \underline{\hspace{1.6cm}}.}{tentative \ldots{} decisive}{categorical \ldots{} equivocal}{equivocal \ldots{} categorical}{categorical \ldots{} incisive}
+\mcqlong{\tagpractice}{Choose the pair of words that both complete the sentence and give two sentences alike in meaning.\\ Although the vaccine's benefits were well established, the minister's public remarks were strangely \underline{\hspace{1.6cm}}, as if he feared committing himself to anything.}{diffident, tentative}{emphatic, forthright}{tentative, belligerent}{hesitant, unequivocal}
+
+\begin{notebox}[Passage A: the cable that failed]
+In August 1858 the first telegraph cable across the Atlantic carried a message of greeting from Queen Victoria to President Buchanan. The ninety-eight words took more than sixteen hours to transmit, and within a month the cable had fallen silent for good. The public, which had celebrated with fireworks, began to suspect that the whole affair had been a hoax.
+\par\smallskip
+The failure was partly a matter of physics that nobody had yet mastered. A long submarine cable behaves less like a pipe than like a leaky, elastic tube: its conductor and the surrounding sea form an enormous capacitor, so each pulse is smeared out in time, and the smearing grows with the square of the cable's length. William Thomson (later Lord Kelvin) had predicted this and argued for a thicker conductor and extremely sensitive receiving instruments. The company's electrician, Wildman Whitehouse, preferred brute force. Convinced that stronger signals would travel faster, he applied induction coils producing around two thousand volts, and the cable's insulation, already damaged, broke down.
+\par\smallskip
+The lessons were absorbed slowly but thoroughly. The cable laid in 1866 by the steamship \emph{Great Eastern} used a heavier conductor and better insulation, and it was worked at low voltage with Thomson's mirror galvanometer, which could detect currents too weak to move an ordinary needle. It carried traffic for years, and the price of a transatlantic message fell steadily as more cables followed. The episode is still told to engineering students, not as a story of failure, but as one in which theory, once it was listened to, proved cheaper than force.
+\end{notebox}
+
+\mcqlong{\tagpractice}{(Passage A) According to the passage, the smearing of each pulse on a long submarine cable:}{was eliminated by raising the signalling voltage}{grows in direct proportion to the cable's length}{grows with the square of the cable's length}{was first noticed only after the 1866 cable was laid}
+\mcqlong{\tagpractice}{(Passage A) Which of the following statements is \textbf{FALSE} according to the passage?}{Thomson favoured a thicker conductor and very sensitive receiving instruments.}{Whitehouse believed that stronger signals would travel faster.}{The 1866 cable was worked at low voltage.}{The 1858 cable carried messages reliably for several years before failing.}
+
+\begin{notebox}[Passage B: the accurate test that misleads]
+Imagine a screening test for a disease that affects one person in a thousand. The test is good: it detects 99 per cent of people who have the disease (its sensitivity), and it correctly clears 95 per cent of those who do not (its specificity). A patient tests positive. How worried should she be?
+\par\smallskip
+Most people, including many doctors in published surveys, answer that she is about 95 per cent likely to be ill. The correct figure is close to 2 per cent. The easiest way to see why is to count people rather than juggle percentages. Among 10{,}000 people screened, about 10 have the disease, and nearly all of them test positive. Of the 9{,}990 who are healthy, 5 per cent, roughly 500, also test positive. So out of about 510 positive results, only about 10 belong to people who are actually ill.
+\par\smallskip
+The error has a name, base-rate neglect: the striking accuracy of the test crowds out the dull fact that the disease is rare. It matters for policy. Screening an entire low-risk population can flood clinics with anxious, healthy people who need follow-up tests, some of which carry risks of their own. None of this makes screening useless. The same test applied to patients who already show symptoms, among whom the disease is far more common, gives a positive result that means much more. What changes is not the test, but the population to which it is applied.
+\end{notebox}
+
+\mcqlong{\tagpractice}{(Passage B) The primary purpose of the passage is to:}{explain why a positive result from an accurate test can still be weak evidence of a rare disease}{argue that population screening programmes should be abolished}{show that doctors are poorly trained in statistics}{describe how the sensitivity and specificity of a test are measured}
+\mcqlong{\tagpractice}{(Passage B) Using the passage's counting method, if the same test is applied to patients among whom 1 in 10 has the disease, the probability that a patient who tests positive is actually ill is closest to:}{2 per cent, because the test has not changed}{69 per cent}{95 per cent}{99 per cent}
+
+\mcqlong{\tagpractice}{Identify the segment that contains an error (choose (d) if there is none):\\ \emph{The number of applicants / have increased sharply / since the fee was reduced.}}{The number of applicants}{have increased sharply}{since the fee was reduced.}{No error}
+\mcqlong{\tagpractice}{Identify the segment that contains an error (choose (d) if there is none):\\ \emph{Neither of the two prototypes / was able to withstand / the full load test.}}{Neither of the two prototypes}{was able to withstand}{the full load test.}{No error}
+\mcq{\tagpractice}{Select the pair with the same relationship. \quad \textsc{insulator : current} ::}{wire : electricity}{levee : flood}{pipe : water}{battery : charge}
+\mcq{\tagpractice}{Select the pair with the same relationship. \quad \textsc{prologue : novel} ::}{chapter : book}{epilogue : play}{preamble : constitution}{index : textbook}
+
+\subsection*{Section A: Mathematics (Q11--50)}
+
+\paragraph*{Basic mathematics}\mbox{}\par
+\mcq{\tagpractice}{The domain of $f(x)=\dfrac{\sqrt{x-1}}{\ln(3-x)}$ is}{$[1,3)$}{$(1,3)$}{$[1,2)\cup(2,3)$}{$(1,2)\cup(2,3)$}
+\mcq{\tagpractice}{The line $y=2x+c$ touches the hyperbola $\dfrac{x^2}{16}-\dfrac{y^2}{9}=1$. Then $c=$}{$\pm\sqrt{73}$}{$\pm\sqrt{23}$}{$\pm 5$}{$\pm\sqrt{55}$}
+\mcq{\tagpractice}{The distance between the planes $2x-y+2z=3$ and $4x-2y+4z=-6$ is}{$1$}{$2$}{$3$}{$3/2$}
+
+\paragraph*{Algebra}\mbox{}\par
+\mcqlong{\tagpractice}{If $\alpha,\beta,\gamma$ are the roots of $x^3-2x^2+3x-4=0$, then $\alpha^2+\beta^2+\gamma^2=$}{$-2$}{$10$}{$4$}{not defined, because a sum of squares cannot be negative}
+\mcq{\tagpractice}{The number of complex numbers $z$ satisfying $z^2+|z|=0$ is}{$1$}{$2$}{$3$}{$4$}
+\mcq{\tagpractice}{The number of arrangements of the letters of ENGINEER in which the three E's are \emph{not} all together is}{$3360$}{$360$}{$2640$}{$3000$}
+\mcq{\tagpractice}{The number of real solutions of $|x-1|+|x-3|=2$ is}{exactly 2}{infinitely many}{none}{exactly 1}
+\mcq{\tagpractice}{$A$ is a $3\times 3$ matrix with $\det A=2$. Then $\det\big(\operatorname{adj}(\operatorname{adj}A)\big)=$}{$16$}{$4$}{$8$}{$64$}
+\mcqlong{\tagpractice}{For $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, which statement is \textbf{FALSE}?}{Both eigenvalues of $A$ equal 1.}{$A$ is invertible.}{$A$ is diagonalizable.}{$\operatorname{tr}A=2$ and $\det A=1$.}
+\mcq{\tagpractice}{$\displaystyle\sum_{n=1}^{\infty}\frac{1}{n(n+1)(n+2)}=$}{$1/2$}{$1/6$}{$1/3$}{$1/4$}
+\mcqlong{\tagpractice}{Maximise $Z=x+y$ subject to $x+y\le 4$, $x+3y\le 6$, $x,y\ge 0$. The optimum is}{attained only at $(4,0)$}{attained at every point of the segment joining $(3,1)$ and $(4,0)$}{attained only at $(3,1)$}{unbounded}
+
+\paragraph*{Vector analysis}\mbox{}\par
+\mcq{\tagpractice}{For $\vec a=\hat i+\hat j$, $\vec b=\hat j+\hat k$, $\vec c=\hat k+\hat i$, the value of $[\vec a\times\vec b\;\;\vec b\times\vec c\;\;\vec c\times\vec a]$ is}{$4$}{$2$}{$8$}{$0$}
+\mcq{\tagpractice}{If $\vec a',\vec b',\vec c'$ form the reciprocal system of $\vec a,\vec b,\vec c$ and $[\vec a\;\vec b\;\vec c]=2$, then $[\vec a'\;\vec b'\;\vec c']=$}{$2$}{$4$}{$1/2$}{$1/4$}
+\mcq{\tagpractice}{The directional derivative of $\phi=x^2y+yz^3$ at $(1,-1,1)$ in the direction of $2\hat i-\hat j+2\hat k$ is}{$-4$}{$4$}{$-12$}{$-4/3$}
+\mcq{\tagpractice}{With $\vec r=x\hat i+y\hat j+z\hat k$ and $r=|\vec r|$, the field $r^n\vec r$ is solenoidal (for $r\neq 0$) when $n=$}{$-1$}{$-2$}{$3$}{$-3$}
+\mcq{\tagpractice}{$\oint_C (y\,dx-x\,dy)$, taken anticlockwise round the ellipse $\dfrac{x^2}{9}+\dfrac{y^2}{4}=1$, equals}{$12\pi$}{$-12\pi$}{$6\pi$}{$-6\pi$}
+\mcq{\tagpractice}{The outward flux of $\vec F=x^3\hat i+y^3\hat j+z^3\hat k$ through the unit sphere $x^2+y^2+z^2=1$ is}{$4\pi$}{$4\pi/5$}{$12\pi/5$}{$12\pi$}
+
+\paragraph*{Calculus}\mbox{}\par
+\mcq{\tagpractice}{$\displaystyle\lim_{x\to 0}\frac{\sin x-x}{x^3}=$}{$-1/6$}{$1/6$}{$0$}{$-1/3$}
+\mcqlong{\tagpractice}{Let $f(x)=x\sin(1/x)$ for $x\neq 0$ and $f(0)=0$. At $x=0$, $f$ is}{continuous and differentiable}{continuous but not differentiable}{neither continuous nor differentiable}{differentiable but not continuous}
+\mcq{\tagpractice}{$\displaystyle\lim_{x\to\infty}\Big(1+\frac{2}{x}\Big)^{3x}=$}{$e^{2/3}$}{$e^{5}$}{$1$}{$e^{6}$}
+\mcq{\tagpractice}{If $u=\ln\dfrac{x^4+y^4}{x+y}$, then $x\,u_x+y\,u_y=$}{$3$}{$4$}{$3u$}{$1$}
+\mcq{\tagpractice}{For $x=a\cos^3 t$, $y=a\sin^3 t$, $\dfrac{dy}{dx}=$}{$\tan t$}{$-\cot t$}{$-\tan t$}{$-\tan^2 t$}
+\mcqlong{\tagpractice}{For $f(x)=x^3-3x$ on the closed interval $[-2,3]$, the absolute maximum and absolute minimum values are}{max $2$, min $-2$}{max $18$, min $-2$}{max $18$, min $-18$}{max $2$, min $-18$}
+\mcq{\tagpractice}{$\displaystyle\int\frac{dx}{x(x^n+1)}=$}{$\ln\Big|\dfrac{x^n}{x^n+1}\Big|+C$}{$\dfrac1n\ln\Big|\dfrac{x^n+1}{x^n}\Big|+C$}{$n\ln\Big|\dfrac{x}{x^n+1}\Big|+C$}{$\dfrac1n\ln\Big|\dfrac{x^n}{x^n+1}\Big|+C$}
+\mcq{\tagpractice}{$\displaystyle\int_{-\pi/2}^{\pi/2}\big(x^3\cos x+\sin^2 x\big)\,dx=$}{$\pi/2$}{$\pi$}{$0$}{$\pi/4$}
+\mcq{\tagpractice}{$\displaystyle\int_{-1}^{1}\frac{dx}{x^2}$}{equals $-2$}{equals $2$}{diverges}{equals $0$}
+\mcq{\tagpractice}{The area bounded by the parabola $y^2=4x$ and its latus rectum is}{$4/3$}{$8/3$}{$16/3$}{$2/3$}
+\mcq{\tagpractice}{If $\dfrac{dy}{dx}+\dfrac{y}{x}=x^2$ and $y(1)=1$, then $y(2)=$}{$2$}{$17/8$}{$9/4$}{$19/8$}
+\mcq{\tagpractice}{A particular solution of $y''-4y'+4y=e^{2x}$ is}{$\tfrac12 xe^{2x}$}{$e^{2x}$}{$\tfrac12 x^2e^{2x}$}{$x^2e^{2x}$}
+
+\paragraph*{Statistics and probability}\mbox{}\par
+\mcq{\tagpractice}{The two regression lines of a bivariate distribution are $3x+2y=26$ and $6x+y=31$. The correlation coefficient is}{$-0.5$}{$0.5$}{$-0.25$}{$0.25$}
+\mcq{\tagpractice}{$X$ is Poisson with $P(X=1)=P(X=2)$. Then $P(X=0)=$}{$e^{-1}$}{$e^{-2}$}{$2e^{-2}$}{$e^{-1/2}$}
+\mcq{\tagpractice}{$X$ and $Y$ are independent with $\operatorname{Var}X=1$ and $\operatorname{Var}Y=2$. Then $\operatorname{Var}(2X-3Y+4)=$}{$-14$}{$26$}{$13$}{$22$}
+
+\paragraph*{Trigonometry and logarithm}\mbox{}\par
+\mcq{\tagpractice}{The number of solutions of $\sin 2x=\cos x$ in $[0,2\pi]$ is}{$2$}{$3$}{$4$}{$6$}
+\mcq{\tagpractice}{$\tan^{-1}\!\big(\tan\tfrac{3\pi}{4}\big)=$}{$-\pi/4$}{$3\pi/4$}{$\pi/4$}{$-3\pi/4$}
+\mcq{\tagpractice}{If $\log_2\!\big(\log_3(\log_4 x)\big)=0$, then $x=$}{$12$}{$64$}{$81$}{$16$}
+\mcq{\tagpractice}{In $\triangle ABC$, $A=30^\circ$, $a=1$ and $b=\sqrt3$. The number of triangles satisfying these data is}{$0$}{$1$}{$2$}{infinitely many}
+
+\paragraph*{Transforms}\mbox{}\par
+\mcq{\tagpractice}{In the Fourier series of $f(x)=x^2$ on $(-\pi,\pi)$, the coefficient $a_n$ ($n\ge 1$) is}{$\dfrac{4(-1)^n}{n^2}$}{$\dfrac{2(-1)^n}{n^2}$}{$-\dfrac{4}{n^2}$}{$\dfrac{4}{n^2}$}
+\mcq{\tagpractice}{$\Lap^{-1}\Big\{\dfrac{e^{-2s}}{s^2}\Big\}=$}{$t\,u(t-2)$}{$t-2$}{$t\,e^{-2t}$}{$(t-2)\,u(t-2)$}
+\mcq{\tagpractice}{$f(x)=x$ on $(-\pi,\pi)$ is extended periodically with period $2\pi$. Its Fourier series at $x=\pi$ converges to}{$\pi$}{$0$}{$-\pi$}{$\pi/2$}
+\mcqlong{\tagpractice}{If $\Lap\{f(t)\}=F(s)=\dfrac{1}{s(s-1)}$, then $\displaystyle\lim_{t\to\infty}f(t)$}{equals $-1$}{equals $0$}{equals $1$}{does not exist, since $f(t)$ grows without bound}
+
+\subsection*{Section B: Electronics and Computer Engineering (Q51--100)}
+
+\paragraph*{Electrical circuits}\mbox{}\par
+\mcqlong{\tagpractice}{A 12\,V ideal source in series with $4\,\Omega$ feeds terminals $a$--$b$; a $12\,\Omega$ resistor is connected across $a$--$b$. The maximum power that a variable load across $a$--$b$ can draw is}{$9$\,W}{$12$\,W}{$6.75$\,W}{$27$\,W}
+\mcq{\tagpractice}{A balanced star-connected load of $(6+j8)\,\Omega$ per phase is fed from a 400\,V (line) three-phase supply. The total active power is}{$9.6$\,kW}{$16$\,kW}{$28.8$\,kW}{$5.54$\,kW}
+\mcq{\tagpractice}{A series RLC circuit has $R=10\,\Omega$, $L=0.1$\,H and $C=10\,\mu$F. Its half-power bandwidth is about}{$100$\,Hz}{$15.9$\,Hz}{$159$\,Hz}{$1.59$\,Hz}
+\mcqlong{\tagpractice}{A $1\,\mu$F capacitor, initially charged to 2\,V, is connected at $t=0$ through $1\,\mathrm{k}\Omega$ to a 10\,V dc source (same polarity). The capacitor voltage at $t=1$\,ms is about}{$6.32$\,V}{$2.94$\,V}{$8.0$\,V}{$7.06$\,V}
+\mcqlong{\tagpractice}{For a \emph{reciprocal} two-port network, which statement is \textbf{FALSE}?}{$z_{12}=z_{21}$}{$y_{12}=y_{21}$}{$h_{12}=h_{21}$}{$AD-BC=1$}
+
+\paragraph*{Electronic circuits}\mbox{}\par
+\mcqlong{\tagpractice}{A non-inverting amplifier uses $R_f=90\,\mathrm{k}\Omega$, $R_1=10\,\mathrm{k}\Omega$ and $\pm12$\,V rails (assume the output can swing to the rails). For a dc input of $+1.5$\,V the output is}{about $+12$\,V, because the output saturates}{$+15$\,V}{$+13.5$\,V}{$-15$\,V}
+\mcqlong{\tagpractice}{An enhancement NMOSFET has $k_n'(W/L)=2\,\mathrm{mA/V^2}$ and $V_t=1$\,V, and in saturation $i_D=\tfrac12 k_n'(W/L)(V_{GS}-V_t)^2$. At $V_{GS}=3$\,V and $V_{DS}=1.5$\,V, $I_D=$}{$4.0$\,mA}{$3.75$\,mA}{$8.0$\,mA}{$3.0$\,mA}
+\mcqlong{\tagpractice}{A difference amplifier has differential gain 1000 and CMRR $=80$\,dB. With $v_1=1.005$\,V and $v_2=0.995$\,V, the output is about}{$10.0$\,V}{$11.0$\,V}{$9.9$\,V}{$10.1$\,V}
+\mcqlong{\tagpractice}{A 5.1\,V Zener regulator is fed from 12\,V through $R_s=100\,\Omega$. If the load resistance is $50\,\Omega$, the load voltage is}{$5.1$\,V}{$4.0$\,V}{$6.9$\,V}{$12$\,V}
+\mcq{\tagpractice}{A full-wave rectifier with a $1000\,\mu$F capacitor filter supplies 100\,mA from 50\,Hz mains. The peak-to-peak ripple is about}{$1$\,V}{$2$\,V}{$0.5$\,V}{$0.1$\,V}
+\mcq{\tagpractice}{In a Wien-bridge oscillator using a non-inverting op-amp stage, sustained oscillation requires $R_f/R_1$ of at least}{$3$}{$29$}{$2$}{$1/3$}
+\mcqlong{\tagpractice}{An 8-bit DAC gives $V_o=V_{\mathrm{ref}}\,D/256$ with $V_{\mathrm{ref}}=5.12$\,V. For input $10110100_2$ the output is}{$3.61$\,V}{$0.90$\,V}{$2.56$\,V}{$3.60$\,V}
+\mcqlong{\tagpractice}{A three-op-amp instrumentation amplifier has input-stage resistors $R=10\,\mathrm{k}\Omega$ each, gain resistor $R_G=1\,\mathrm{k}\Omega$, and a difference stage of gain 2. Its overall differential gain is}{$42$}{$21$}{$22$}{$40$}
+\mcq{\tagpractice}{An ideal boost converter with input 12\,V operates at duty ratio $D=0.4$ (continuous conduction). The output is}{$4.8$\,V}{$30$\,V}{$20$\,V}{$-8$\,V}
+\mcqlong{\tagpractice}{Two identical, non-interacting single-tuned amplifier stages each have a 3\,dB bandwidth of 200\,kHz. The overall 3\,dB bandwidth of the cascade is about}{$100$\,kHz}{$128.7$\,kHz}{$141.4$\,kHz}{$200$\,kHz}
+
+\paragraph*{Computer architecture and digital logic}\mbox{}\par
+\mcqlong{\tagpractice}{In 8-bit two's complement, $01100100 + 00111100$ gives}{$10100000$, read as $+160$, no overflow}{$10100000$, read as $-96$, no overflow}{$00100000$ with carry out, no overflow}{$10100000$ with the overflow flag set (the signed result is wrong)}
+\mcq{\tagpractice}{$F(A,B,C,D)=\sum m(0,2,5,7,8,10,13,15)$ simplifies to}{$\bar B\bar D+BD$}{$\bar BD+B\bar D$}{$\bar A\bar B\bar D+BD$}{$BD$}
+\mcq{\tagpractice}{The minimum number of 2-input NAND gates needed to realise a 2-input XOR is}{$3$}{$4$}{$5$}{$6$}
+\mcqlong{\tagpractice}{A 4-to-1 MUX has select lines $S_1S_0=AB$ and data inputs $I_0=C$, $I_1=\bar C$, $I_2=0$, $I_3=1$. Its output is $F(A,B,C)=$}{$\sum m(1,2,4,5)$}{$\sum m(0,3,6,7)$}{$\sum m(1,2,6,7)$}{$\sum m(1,2,4,7)$}
+\mcqlong{\tagpractice}{A 4-bit asynchronous up-counter ($Q_3$ = MSB) has its flip-flops cleared asynchronously by a NAND gate whose inputs are $Q_3$ and $Q_1$. The counter's modulus is}{$10$}{$11$}{$9$}{$12$}
+\mcqlong{\tagpractice}{A $16\mathrm{K}\times 16$ memory is built from $2\mathrm{K}\times 8$ chips. The number of chips and the decoder needed for chip selection are}{8 chips, 3-to-8 decoder}{16 chips, 4-to-16 decoder}{32 chips, 3-to-8 decoder}{16 chips, 3-to-8 decoder}
+\mcq{\tagpractice}{A 32\,KB direct-mapped cache with 64-byte blocks serves 32-bit byte addresses. The tag field has}{$15$ bits}{$17$ bits}{$18$ bits}{$23$ bits}
+\mcqlong{\tagpractice}{A 5-stage pipeline (one cycle per stage, no stalls) executes 100 instructions. Compared with a non-pipelined machine taking 5 cycles per instruction at the same clock, the speed-up is about}{$5$}{$4.95$}{$4.81$}{$1.04$}
+\mcqlong{\tagpractice}{A system has 32-bit logical addresses, 4\,KB pages and 4-byte page-table entries. A single-level page table for one process occupies}{$4$\,MB}{$1$\,MB}{$4$\,KB}{$2$\,MB}
+\mcqlong{\tagpractice}{40\% of a program's execution time is spent in code that is made 10 times faster. The overall speed-up is about}{$4.0$}{$10$}{$1.4$}{$1.56$}
+
+\paragraph*{Computer networks}\mbox{}\par
+\mcq{\tagpractice}{The broadcast address of the subnet containing host $192.168.10.77/26$ is}{$192.168.10.255$}{$192.168.10.127$}{$192.168.10.95$}{$192.168.10.63$}
+\mcqlong{\tagpractice}{The networks $10.1.4.0/24$, $10.1.5.0/24$, $10.1.6.0/24$ and $10.1.7.0/24$ are to be advertised as one route that covers exactly these four. The summary route is}{$10.1.4.0/22$}{$10.1.0.0/21$}{$10.1.4.0/23$}{$10.1.4.0/21$}
+\mcq{\tagpractice}{Data $101101$ is sent with CRC generator $1101$ ($x^3+x^2+1$). The transmitted frame is}{$101101001$}{$101101101$}{$101101010$}{$101101011$}
+\mcqlong{\tagpractice}{A 1\,Mbps link has one-way propagation delay 10\,ms and 1000-bit frames. For Go-Back-N to keep the link fully busy, the minimum number of bits in the sequence-number field is}{$4$}{$5$}{$6$}{$7$}
+\mcqlong{\tagpractice}{TCP Tahoe starts with cwnd $=1$ MSS and ssthresh $=16$ MSS (slow start doubles cwnd per RTT up to ssthresh; after that cwnd grows by 1 MSS per RTT). Rounds are numbered from 1, and a timeout occurs during round 7. The cwnd used in round 12 is}{$16$}{$8$}{$10$}{$9$}
+
+\paragraph*{Communication systems}\mbox{}\par
+\mcq{\tagpractice}{For single-tone AM with modulation index 0.6, the transmission (power) efficiency is about}{$15.3\%$}{$18\%$}{$30\%$}{$36\%$}
+\mcq{\tagpractice}{FM with peak deviation 75\,kHz and modulating frequency 15\,kHz has Carson bandwidth}{$150$\,kHz}{$90$\,kHz}{$180$\,kHz}{$30$\,kHz}
+\mcqlong{\tagpractice}{A 5\,kHz signal is sampled at 1.2 times the Nyquist rate and quantised into 128 levels. The PCM bit rate is}{$70$\,kbps}{$96$\,kbps}{$42$\,kbps}{$84$\,kbps}
+\mcq{\tagpractice}{The Shannon capacity of a 3\,kHz channel with SNR $=30$\,dB is about}{$14.9$\,kbps}{$29.9$\,kbps}{$90$\,kbps}{$60$\,kbps}
+
+\paragraph*{Object-oriented programming in C++}\mbox{}\par
+\emph{Assume \code{\#include <iostream>} (and other needed headers) and \code{using namespace std;} in every program.}\par\smallskip
+\begin{mcqx}{\tagpractice}
+Output of the program?
+\begin{lstlisting}
+struct B { virtual void f(){ cout<<"B"; } void g(){ cout<<"b"; } };
+struct D : B { void f(){ cout<<"D"; } void g(){ cout<<"d"; } };
+int main(){ B* p = new D; p->f(); p->g(); delete p; }
+\end{lstlisting}
+\options{\code{Db}}{\code{Dd}}{\code{Bb}}{\code{Bd}}
+\end{mcqx}
+\begin{mcqx}{\tagpractice}
+Output of the program?
+\begin{lstlisting}
+struct M { M(){ cout<<"M"; } ~M(){ cout<<"m"; } };
+struct A { A(){ cout<<"A"; } ~A(){ cout<<"a"; } };
+struct C : A { M m; C(){ cout<<"C"; } ~C(){ cout<<"c"; } };
+int main(){ C x; }
+\end{lstlisting}
+\options{\code{MACcam}}{\code{AMCacm}}{\code{AMCcma}}{\code{ACMmca}}
+\end{mcqx}
+\begin{mcqx}{\tagpractice}
+Output of the program?
+\begin{lstlisting}
+struct B { B(){ f(); } virtual void f(){ cout<<"B"; } };
+struct D : B { D(){ f(); } void f() override { cout<<"D"; } };
+int main(){ D d; }
+\end{lstlisting}
+\options{\code{DD}}{\code{BB}}{\code{DB}}{\code{BD}}
+\end{mcqx}
+\begin{mcqx}{\tagpractice}
+Output of the program?
+\begin{lstlisting}
+struct C { int v; C(int x):v(x){}
+  C& operator++(){ ++v; return *this; }
+  C operator++(int){ C t=*this; v+=10; return t; } };
+int main(){ C a(1); C b = a++; ++a; cout<<a.v<<" "<<b.v; }
+\end{lstlisting}
+\options{\code{12 11}}{\code{12 1}}{\code{3 1}}{\code{12 12}}
+\end{mcqx}
+\begin{mcqx}{\tagpractice}
+Output of the program?
+\begin{lstlisting}
+struct S { static int n; S(){ ++n; } ~S(){ --n; } };
+int S::n = 0;
+int main(){ S a; { S b, c; cout<<S::n; } S* p = new S; cout<<S::n; }
+\end{lstlisting}
+\options{\code{32}}{\code{33}}{\code{31}}{\code{22}}
+\end{mcqx}
+\begin{mcqx}{\tagpractice}
+Output of the program?
+\begin{lstlisting}
+template<class T> void f(T){ cout<<"T"; }
+void f(int){ cout<<"I"; }
+int main(){ f(1); f(1.0); f('a'); f<>(1); }
+\end{lstlisting}
+\options{\code{IIIT}}{\code{ITIT}}{\code{ITTT}}{\code{TTTT}}
+\end{mcqx}
+\begin{mcqx}{\tagpractice}
+Given the classes below, which members of \code{A} can be used (i) inside \code{B::g()} and (ii) through an object \code{B b;} in \code{main()}?
+\begin{lstlisting}
+class A { int x; protected: int y; public: int z; };
+class B : protected A { public: void g(); };
+\end{lstlisting}
+\options{(i) \code{x}, \code{y}, \code{z};\enspace (ii) none}{(i) \code{y}, \code{z};\enspace (ii) \code{z}}{(i) \code{z} only;\enspace (ii) \code{z}}{(i) \code{y}, \code{z};\enspace (ii) none}
+\end{mcqx}
+\begin{mcqx}{\tagpractice}
+Output of the program (assume \code{<fstream>} and \code{<string>} are included and the file can be created)?
+\begin{lstlisting}
+int main(){
+  { ofstream f("t.txt"); f<<"AB"; }
+  { ofstream f("t.txt", ios::app); f<<"CD"; }
+  { ofstream f("t.txt"); f<<"E"; }
+  ifstream in("t.txt"); string s; in>>s; cout<<s; }
+\end{lstlisting}
+\options{\code{ABCDE}}{\code{E}}{\code{EBCD}}{\code{ABCD}}
+\end{mcqx}
+
+\paragraph*{Discrete structure}\mbox{}\par
+\mcq{\tagpractice}{Which of the following is a tautology?}{$(p\to q)\wedge(q\to p)$}{$(p\vee q)\to(p\wedge q)$}{$(p\to q)\vee(q\to p)$}{$p\to(p\wedge q)$}
+\mcq{\tagpractice}{The negation of $\forall x\,\exists y\;P(x,y)$ is}{$\exists x\,\forall y\;\neg P(x,y)$}{$\forall x\,\exists y\;\neg P(x,y)$}{$\exists x\,\exists y\;\neg P(x,y)$}{$\forall x\,\forall y\;\neg P(x,y)$}
+\mcqlong{\tagpractice}{The least number of students that guarantees that at least three of them were born in the same calendar month is}{$24$}{$36$}{$37$}{$25$}
+\mcq{\tagpractice}{The number of relations on a 4-element set that are both reflexive and symmetric is}{$4096$}{$64$}{$15$}{$1024$}
+\mcqlong{\tagpractice}{The minimal DFA over $\{a,b\}$ accepting exactly the strings whose third symbol from the right end is $a$ has}{$3$ states}{$4$ states}{$6$ states}{$8$ states}
+\mcq{\tagpractice}{If $a_n=5a_{n-1}-6a_{n-2}$ with $a_0=1$, $a_1=4$, then $a_4=$}{$146$}{$130$}{$162$}{$65$}
+\mcq{\tagpractice}{Which of the following graphs has an Euler circuit?}{$K_4$}{$K_{3,3}$}{$K_5$}{$K_{2,3}$}
+\mcqlong{\tagpractice}{A weighted graph on vertices $A$--$E$ has edges $AB{=}4$, $AC{=}1$, $BC{=}2$, $BD{=}5$, $CD{=}8$, $CE{=}10$, $DE{=}2$, $BE{=}6$. The weight of its minimum spanning tree is}{$9$}{$10$}{$12$}{$14$}
+\end{mcqs}
+
+\section{Answer Key}
+\begin{answerkey}
+\ans{1}{b}
+\ans{2}{a}
+\ans{3}{c}
+\ans{4}{d}
+\ans{5}{a}
+\ans{6}{b}
+\ans{7}{b}
+\ans{8}{d}
+\ans{9}{b}
+\ans{10}{c}
+\ans{11}{c}
+\ans{12}{d}
+\ans{13}{b}
+\ans{14}{a}
+\ans{15}{c}
+\ans{16}{d}
+\ans{17}{b}
+\ans{18}{a}
+\ans{19}{c}
+\ans{20}{d}
+\ans{21}{b}
+\ans{22}{a}
+\ans{23}{c}
+\ans{24}{a}
+\ans{25}{d}
+\ans{26}{b}
+\ans{27}{c}
+\ans{28}{a}
+\ans{29}{b}
+\ans{30}{d}
+\ans{31}{a}
+\ans{32}{c}
+\ans{33}{b}
+\ans{34}{d}
+\ans{35}{a}
+\ans{36}{c}
+\ans{37}{b}
+\ans{38}{d}
+\ans{39}{c}
+\ans{40}{a}
+\ans{41}{b}
+\ans{42}{d}
+\ans{43}{c}
+\ans{44}{a}
+\ans{45}{b}
+\ans{46}{c}
+\ans{47}{a}
+\ans{48}{d}
+\ans{49}{b}
+\ans{50}{d}
+\ans{51}{c}
+\ans{52}{a}
+\ans{53}{b}
+\ans{54}{d}
+\ans{55}{c}
+\ans{56}{a}
+\ans{57}{b}
+\ans{58}{d}
+\ans{59}{b}
+\ans{60}{a}
+\ans{61}{c}
+\ans{62}{d}
+\ans{63}{a}
+\ans{64}{c}
+\ans{65}{b}
+\ans{66}{d}
+\ans{67}{a}
+\ans{68}{b}
+\ans{69}{c}
+\ans{70}{a}
+\ans{71}{d}
+\ans{72}{b}
+\ans{73}{c}
+\ans{74}{a}
+\ans{75}{d}
+\ans{76}{b}
+\ans{77}{a}
+\ans{78}{c}
+\ans{79}{b}
+\ans{80}{d}
+\ans{81}{a}
+\ans{82}{c}
+\ans{83}{d}
+\ans{84}{b}
+\ans{85}{a}
+\ans{86}{c}
+\ans{87}{d}
+\ans{88}{b}
+\ans{89}{a}
+\ans{90}{c}
+\ans{91}{d}
+\ans{92}{b}
+\ans{93}{c}
+\ans{94}{a}
+\ans{95}{d}
+\ans{96}{b}
+\ans{97}{d}
+\ans{98}{a}
+\ans{99}{c}
+\ans{100}{b}
+\end{answerkey}
+
+\section{Score Sheet}
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Section & Questions & Correct ($C$) & Wrong ($W$) & Blank & Net $=C-0.1W$\\
+\midrule
+English & 10 & & & & \\
+Mathematics & 40 & & & & \\
+Electronics \& Computer Engg. & 50 & & & & \\
+\midrule
+\textbf{Total} & \textbf{100} & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph*{Error tally by topic.} Count your wrong and blank answers in each row, then revise the chapters with the highest counts first.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llccl@{}}
+\toprule
+Topic & Questions & Wrong & Blank & Chapter to revise\\
+\midrule
+Text completion / sentence equivalence & 1--2 & & & Ch.~\ref{ch:eng1}\\
+Reading comprehension & 3--6 & & & Ch.~\ref{ch:eng1}\\
+Error spotting & 7--8 & & & Ch.~\ref{ch:eng2}\\
+Analogies & 9--10 & & & Ch.~\ref{ch:eng2}\\
+Sets, functions, coordinate geometry & 11--13 & & & Ch.~\ref{ch:mathbasic}\\
+Algebra & 14--21 & & & Ch.~\ref{ch:algebra}\\
+Vector analysis & 22--27 & & & Ch.~\ref{ch:vector}\\
+Calculus & 28--39 & & & Ch.~\ref{ch:calculus}\\
+Statistics and probability & 40--42 & & & Ch.~\ref{ch:stats}\\
+Trigonometry and logarithm & 43--46 & & & Ch.~\ref{ch:trig}\\
+Laplace transform and Fourier series & 47--50 & & & Ch.~\ref{ch:transforms}\\
+Electrical circuits & 51--55 & & & Ch.~\ref{ch:circuits}\\
+Electronic circuits & 56--65 & & & Ch.~\ref{ch:electronics}\\
+Computer architecture and digital logic & 66--75 & & & Ch.~\ref{ch:comparch}\\
+Computer networks & 76--80 & & & Ch.~\ref{ch:networks}\\
+Communication systems & 81--84 & & & Ch.~\ref{ch:comm}\\
+OOP in C++ & 85--92 & & & Ch.~\ref{ch:oop}\\
+Discrete structure & 93--100 & & & Ch.~\ref{ch:discrete}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph*{Band guide (net score).} Because this mock is harder than the real paper, a given score here suggests a somewhat higher score in the exam.
+\begin{itemize}[itemsep=1pt]
+\item \textbf{75 and above:} excellent; keep polishing speed and avoid careless negatives.
+\item \textbf{60--75:} good; fix the two or three topics with the most errors.
+\item \textbf{45--60:} needs work; redo the practice sets of your weakest chapters before the next mock.
+\item \textbf{Below 45:} rebuild the basics; work through the theory and worked examples chapter by chapter.
+\end{itemize}
+
+\section{Solutions}
+\begin{solutions}
+\sol{1}{(b) ``Anything but X'' means the opposite of X, and the second blank must describe a heavily hedged report. Categorical (definite) \ldots{} equivocal (non-committal) fits. (c) reverses the logic; (d) ``incisive'' is not what hedging produces.}
+\sol{2}{(a) ``As if he feared committing himself'' calls for hesitant words: \emph{diffident} and \emph{tentative} both fit and give the same meaning. The other pairs contain a word of opposite sense (emphatic, belligerent, unequivocal).}
+\sol{3}{(c) The passage states that ``the smearing grows with the square of the cable's length''. (b) is the tempting linear misreading; raising the voltage destroyed the cable, it did not remove the smearing.}
+\sol{4}{(d) The 1858 cable fell silent ``within a month''; it was the 1866 cable that carried traffic for years. (a), (b), (c) are all stated in the passage.}
+\sol{5}{(a) The whole passage builds the base-rate argument and ends by saying screening is not useless, so (b) overstates it. (c) and (d) are side details.}
+\sol{6}{(b) Count 10{,}000 patients: 1000 ill, 990 test positive; 9000 healthy, 5\% $=450$ false positives. $990/(990+450)\approx 0.69$. (a) is exactly the trap the passage warns about: the population changed, so the meaning of a positive changed.}
+\sol{7}{(b) The subject is ``the number'' (singular), so ``has increased''. ``A number of applicants have\ldots'' would be correct, but ``the number of'' takes a singular verb.}
+\sol{8}{(d) ``Neither of the two'' is singular and takes ``was'', so the sentence is correct. Changing it to ``were'' is the trap.}
+\sol{9}{(b) An insulator blocks the flow of current; a levee blocks (holds back) a flood. A wire and a pipe \emph{carry} what flows; a battery stores charge.}
+\sol{10}{(c) A prologue is the introductory part that comes before the main text of a novel; a preamble does the same for a constitution. (a) is plain part--whole; (b) and (d) come at the end.}
+\sol{11}{(c) Need $x\ge 1$, $3-x>0$ and $\ln(3-x)\ne 0$, i.e.\ $x\ne 2$. At $x=1$ the value is $0/\ln 2=0$, so $1$ is included: $[1,2)\cup(2,3)$. (d) wrongly drops $x=1$; (a) forgets $x\neq 2$.}
+\sol{12}{(d) For $y=mx+c$ to touch $x^2/a^2-y^2/b^2=1$: $c^2=a^2m^2-b^2=16\cdot 4-9=55$. (a) uses the ellipse condition $a^2m^2+b^2$; (b) forgets to square $m$.}
+\sol{13}{(b) Rewrite the second plane as $2x-y+2z=-3$. Distance $=|3-(-3)|/\sqrt{4+1+4}=6/3=2$. (c) comes from using $-6$ without dividing the equation by 2; (d) from dividing by $\sqrt{36}$ but not rescaling the constant.}
+\sol{14}{(a) $\sum\alpha^2=(\sum\alpha)^2-2\sum\alpha\beta=4-6=-2$. A negative answer is fine because two of the roots are complex conjugates; (d) is the trap. (b) is a sign slip.}
+\sol{15}{(c) Write $z=x+iy$: $2xy=0$ and $x^2-y^2+|z|=0$. With $y=0$: $x^2+|x|=0\Rightarrow x=0$. With $x=0$: $|y|=y^2\Rightarrow y=0,\pm1$. So $z=0,\,i,\,-i$. Forgetting $z=0$ gives (b).}
+\sol{16}{(d) Total $=8!/(3!\,2!)=3360$. Treat EEE as one block: $6!/2!=360$. Not together: $3360-360=3000$. (a) ignores the restriction; (b) is the complement.}
+\sol{17}{(b) By the triangle inequality $|x-1|+|3-x|\ge 2$, with equality for every $x\in[1,3]$. Case-splitting carelessly gives only the endpoints, i.e.\ (a).}
+\sol{18}{(a) $\det(\operatorname{adj}A)=|A|^{n-1}$, so $\det(\operatorname{adj}\operatorname{adj}A)=|A|^{(n-1)^2}=2^4=16$. (b) stops after one adjoint.}
+\sol{19}{(c) is FALSE: $A-I=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ has rank 1, so the repeated eigenvalue 1 has only one independent eigenvector and $A$ cannot be diagonalized. (a), (b), (d) are true ($\det A=1\ne 0$).}
+\sol{20}{(d) $\dfrac{1}{n(n+1)(n+2)}=\dfrac12\Big[\dfrac{1}{n(n+1)}-\dfrac{1}{(n+1)(n+2)}\Big]$ telescopes to $\tfrac12\cdot\tfrac12=\tfrac14$. (b) is just the first term.}
+\sol{21}{(b) The corners are $(0,0),(4,0),(3,1),(0,2)$ with $Z=0,4,4,2$. The objective is parallel to the binding constraint $x+y=4$, so every point of the edge from $(3,1)$ to $(4,0)$ is optimal. Answers (a) and (c) each name only one corner.}
+\sol{22}{(a) $[\vec a\,\vec b\,\vec c]=\det\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}=2$, and $[\vec a\times\vec b\;\vec b\times\vec c\;\vec c\times\vec a]=[\vec a\,\vec b\,\vec c]^2=4$. (b) forgets the square.}
+\sol{23}{(c) $[\vec a'\,\vec b'\,\vec c']=1/[\vec a\,\vec b\,\vec c]=1/2$.}
+\sol{24}{(a) $\nabla\phi=(2xy,\;x^2+z^3,\;3yz^2)=(-2,2,-3)$ at the point. With the unit vector $(2,-1,2)/3$: $(-4-2-6)/3=-4$. (c) forgets to normalise the direction.}
+\sol{25}{(d) $\nabla\cdot(r^n\vec r)=(n+3)r^n$, which is zero when $n=-3$ (the inverse-square field). (b) is the common slip of thinking of $1/r^2$ rather than $\vec r/r^3$.}
+\sol{26}{(b) Green: $\oint(P\,dx+Q\,dy)=\iint(Q_x-P_y)\,dA=\iint(-1-1)\,dA=-2\pi ab=-12\pi$. (a) is the usual $\oint(x\,dy-y\,dx)$; here the order is reversed.}
+\sol{27}{(c) $\nabla\cdot\vec F=3r^2$. Flux $=\int_0^1 3r^2\cdot 4\pi r^2\,dr=12\pi/5$. (a) treats $\nabla\cdot\vec F$ as 3 everywhere.}
+\sol{28}{(a) $\sin x=x-x^3/6+\cdots$, so the ratio tends to $-1/6$.}
+\sol{29}{(b) $|x\sin(1/x)|\le |x|\to 0$, so $f$ is continuous; but $\frac{f(h)-f(0)}{h}=\sin(1/h)$ has no limit. (a) is the trap; $x^2\sin(1/x)$ would be differentiable.}
+\sol{30}{(d) $\lim(1+a/x)^{bx}=e^{ab}=e^{6}$.}
+\sol{31}{(a) $e^u=(x^4+y^4)/(x+y)$ is homogeneous of degree 3, so $x u_x+y u_y=\dfrac{x\,w_x+y\,w_y}{w}=3$, where $w=e^u$. (b) takes the degree of the numerator only; (c) applies Euler's theorem to $u$, which is not homogeneous.}
+\sol{32}{(c) $\dfrac{dy}{dx}=\dfrac{3a\sin^2t\cos t}{-3a\cos^2t\sin t}=-\tan t$.}
+\sol{33}{(b) Critical values $f(\pm1)=\mp 2$, endpoint values $f(-2)=-2$ and $f(3)=18$. Absolute max is at the endpoint: 18; min $-2$. (a) lists only the local extrema.}
+\sol{34}{(d) Write $\dfrac{1}{x(x^n+1)}=\dfrac{x^{n-1}}{x^n(x^n+1)}$, put $t=x^n$: $\dfrac1n\int\Big(\dfrac1t-\dfrac1{t+1}\Big)dt=\dfrac1n\ln\dfrac{x^n}{x^n+1}$. (a) misses the $1/n$; (b) has the wrong sign.}
+\sol{35}{(a) $x^3\cos x$ is odd and integrates to 0; $\int_{-\pi/2}^{\pi/2}\sin^2x\,dx=\pi/2$.}
+\sol{36}{(c) $1/x^2$ is unbounded at $x=0$ and $\int_0^1 x^{-2}dx$ diverges, so the integral diverges. Applying the antiderivative $-1/x$ across the singularity gives the absurd (a): a negative value for a positive integrand.}
+\sol{37}{(b) The latus rectum is $x=1$: area $=2\int_0^1 2\sqrt x\,dx=8/3$. (a) is half of it (only the upper branch).}
+\sol{38}{(d) Integrating factor $x$: $(xy)'=x^3\Rightarrow xy=x^4/4+C$; $y(1)=1\Rightarrow C=3/4$. $y(2)=(4+3/4)/2=19/8$.}
+\sol{39}{(c) 2 is a double root of $m^2-4m+4$, so try $Ax^2e^{2x}$: substitution gives $2A=1$, $A=1/2$. (a) is the form for a simple root; (d) misses the $1/2$.}
+\sol{40}{(a) Taking $3x+2y=26$ as $y$ on $x$: $b_{yx}=-3/2$; $6x+y=31$ as $x$ on $y$: $b_{xy}=-1/6$. $r^2=1/4$ and $r$ has the sign of the slopes: $-0.5$. (The other assignment gives $r^2=4>1$, impossible.) (b) ignores the sign.}
+\sol{41}{(b) $\lambda e^{-\lambda}=\lambda^2e^{-\lambda}/2\Rightarrow\lambda=2$, so $P(X=0)=e^{-2}$.}
+\sol{42}{(d) $\operatorname{Var}(aX+bY+c)=a^2\operatorname{Var}X+b^2\operatorname{Var}Y=4+18=22$. Variances add even with a minus sign; (a) subtracts them.}
+\sol{43}{(c) $\cos x(2\sin x-1)=0$: $x=\pi/2,3\pi/2$ and $x=\pi/6,5\pi/6$; four solutions. Dividing by $\cos x$ loses two of them, which gives (a).}
+\sol{44}{(a) The principal value of $\tan^{-1}$ lies in $(-\pi/2,\pi/2)$; $\tan(3\pi/4)=-1$, so the answer is $-\pi/4$, not (b).}
+\sol{45}{(b) $\log_3(\log_4x)=1\Rightarrow\log_4x=3\Rightarrow x=64$.}
+\sol{46}{(c) $\sin B=b\sin A/a=\sqrt3/2$, so $B=60^\circ$ or $120^\circ$. Both work because $A+B<180^\circ$ (the ambiguous case, $b\sin A<a<b$), so there are two triangles.}
+\sol{47}{(a) $a_n=\frac{2}{\pi}\int_0^\pi x^2\cos nx\,dx=\frac{4(-1)^n}{n^2}$. (b) drops the factor 2 from the even-function shortcut.}
+\sol{48}{(d) Second shifting theorem: $e^{-as}F(s)\leftrightarrow f(t-a)u(t-a)$ with $f(t)=t$. (a) shifts the step but not $t$.}
+\sol{49}{(b) At a jump the series converges to the average of the one-sided limits: $\tfrac12[\pi+(-\pi)]=0$. (a) and (c) are the two one-sided values.}
+\sol{50}{(d) $F(s)=\frac{1}{s-1}-\frac1s\Rightarrow f(t)=e^t-1\to\infty$. The final value theorem would give $\lim sF(s)=-1$, i.e.\ (a), but it applies only when the poles of $sF(s)$ lie in the left half-plane; here there is a pole at $s=1$.}
+\sol{51}{(c) Thevenin: $V_{th}=12\cdot\frac{12}{16}=9$\,V, $R_{th}=4\parallel 12=3\,\Omega$; $P_{\max}=V_{th}^2/(4R_{th})=81/12=6.75$\,W. (d) forgets the factor 4; (b) uses the 12\,V source directly.}
+\sol{52}{(a) $V_{ph}=400/\sqrt3=230.9$\,V, $|Z|=10\,\Omega$, $I=23.09$\,A, $P=3I^2R=3(23.09)^2(6)=9.6$\,kW. (b) is the apparent power; (c) wrongly applies 400\,V across each phase (delta).}
+\sol{53}{(b) $\mathrm{BW}=R/(2\pi L)=10/(0.628)=15.9$\,Hz (equivalently $f_0/Q=159/10$). (a) is $R/L=100$ in rad/s, mislabelled as hertz.}
+\sol{54}{(d) $\tau=RC=1$\,ms; $v(t)=10-(10-2)e^{-t/\tau}$, so $v(1\,\text{ms})=10-8/e=7.06$\,V. (a) ignores the initial 2\,V ($10(1-e^{-1})$).}
+\sol{55}{(c) is FALSE: reciprocity gives $z_{12}=z_{21}$, $y_{12}=y_{21}$, $AD-BC=1$, but $h_{12}=-h_{21}$.}
+\sol{56}{(a) Ideal gain $1+90/10=10$ would demand 15\,V, beyond the 12\,V rail, so the output saturates at about $+12$\,V. (c) uses $R_f/R_1$ wrongly as $9\times1.5$; (b) ignores the supply limit.}
+\sol{57}{(b) $V_{DS}=1.5<V_{GS}-V_t=2$, so the device is in the triode region: $I_D=k'(W/L)[(V_{GS}-V_t)V_{DS}-V_{DS}^2/2]=2[3-1.125]=3.75$\,mA. (a) blindly uses the saturation formula.}
+\sol{58}{(d) $A_{cm}=A_d/10^{80/20}=1000/10^4=0.1$. $v_d=0.01$\,V, $v_{cm}=1$\,V; $v_o=1000(0.01)+0.1(1)=10.1$\,V. Using $10^{80/10}$ for the dB conversion makes the common-mode term negligible, giving (a).}
+\sol{59}{(b) Remove the Zener: $V_L=12\cdot 50/150=4$\,V $<5.1$\,V, so the Zener never conducts and the circuit is just a divider: 4\,V. (a) assumes regulation without checking.}
+\sol{60}{(a) Full-wave: $V_{r(pp)}\approx I/(2fC)=0.1/(2\cdot 50\cdot 10^{-3})=1$\,V. (b) is the half-wave value $I/(fC)$.}
+\sol{61}{(c) The Wien network attenuates by 3 at $f_0$, so the amplifier needs $1+R_f/R_1=3$, i.e.\ $R_f/R_1=2$. (a) confuses gain with the resistor ratio; 29 belongs to the RC phase-shift oscillator.}
+\sol{62}{(d) $10110100_2=180$; $V_o=5.12\times180/256=3.60$\,V. (a) divides by 255.}
+\sol{63}{(a) $A=(1+2R/R_G)(R_3/R_2)=(1+20)(2)=42$. (b) forgets the second stage.}
+\sol{64}{(c) Boost: $V_o=V_i/(1-D)=12/0.6=20$\,V. (a) is the buck formula $DV_i$; (d) a buck-boost-type value.}
+\sol{65}{(b) $\mathrm{BW}_n=\mathrm{BW}_1\sqrt{2^{1/n}-1}=200\sqrt{\sqrt2-1}=128.7$\,kHz. (c) wrongly divides by $\sqrt2$.}
+\sol{66}{(d) $100+60=160>127$; the sum $10100000$ has MSB 1 although both operands are positive, so the overflow flag is set and the signed result ($-96$) is wrong. (b) reports $-96$ as if it were valid.}
+\sol{67}{(a) The minterms are exactly those with $B=D$ (bits $B$ and $D$ equal, $A$ and $C$ free), so $F=\bar B\bar D+BD=B\odot D$. (b) is the XOR, the complement.}
+\sol{68}{(b) Classic 4-NAND XOR: $n_1=\overline{AB}$, then $\overline{A n_1}$, $\overline{B n_1}$, and a final NAND.}
+\sol{69}{(c) $AB=00$: $F=C$ (m1); $AB=01$: $F=\bar C$ (m2); $AB=10$: 0; $AB=11$: 1 (m6, m7). So $\sum m(1,2,6,7)$.}
+\sol{70}{(a) The NAND output goes low the instant the count reaches $1010$ (10), clearing the counter at once; that state is transient, so the stable states are 0--9: mod-10. (b) counts 1010 as a valid state.}
+\sol{71}{(d) $(16\mathrm{K}/2\mathrm{K})\times(16/8)=8\times 2=16$ chips in 8 rows of 2; selecting 1 of 8 rows needs a 3-to-8 decoder. (b) decodes chips rather than rows.}
+\sol{72}{(b) Offset $=\log_2 64=6$; lines $=32\mathrm{K}/64=512$, index $=9$; tag $=32-9-6=17$. (d) forgets the index field.}
+\sol{73}{(c) Pipelined cycles $=5+(100-1)=104$; non-pipelined $=500$; speed-up $=500/104\approx 4.81$. (a) is the ideal limit for an infinitely long program.}
+\sol{74}{(a) Entries $=2^{32}/2^{12}=2^{20}$; size $=2^{20}\times4$\,B $=4$\,MB. (b) forgets the 4-byte entry size.}
+\sol{75}{(d) Amdahl: $S=1/(0.6+0.4/10)=1/0.64\approx1.56$. (b) applies the 10$\times$ to the whole program.}
+\sol{76}{(b) /26 blocks have size 64: $.0,.64,.128,\ldots$; host .77 lies in $.64$--$.127$, so the broadcast is $192.168.10.127$.}
+\sol{77}{(a) Third octets 4--7 are $000001\underline{00}$ to $000001\underline{11}$: 22 common bits, network $10.1.4.0/22$. (d) /21 would also cover 0--7, i.e.\ more than these four.}
+\sol{78}{(c) Append three zeros: $101101000\div1101$ (mod 2) leaves remainder $010$; frame $=101101\,010$. (b) appends the generator's low bits instead of the remainder.}
+\sol{79}{(b) $T_t=1$\,ms, $a=T_p/T_t=10$; window $\ge1+2a=21$. Go-Back-N needs $W\le 2^k-1$, so $2^k\ge 22$, $k=5$. (c) is the Selective-Repeat answer ($W\le 2^{k-1}$).}
+\sol{80}{(d) cwnd in rounds 1--7: 1, 2, 4, 8, 16, 17, 18. Timeout: ssthresh $=18/2=9$, cwnd $=1$. Rounds 8--12: 1, 2, 4, 8, then 9 (capped at ssthresh, then linear growth). (a) keeps the original ssthresh; (b) is round 11.}
+\sol{81}{(a) $\eta=\dfrac{m^2}{2+m^2}=\dfrac{0.36}{2.36}=15.3\%$. (b) is $m^2/2$, the sideband-to-carrier ratio, not the fraction of total power.}
+\sol{82}{(c) $B=2(\Delta f+f_m)=2(75+15)=180$\,kHz. (a) is $2\Delta f$ alone.}
+\sol{83}{(d) Nyquist rate $=10$\,kHz; $f_s=12$\,kHz; $\log_2128=7$ bits; $12\times7=84$\,kbps. (a) uses the Nyquist rate without the 1.2 factor.}
+\sol{84}{(b) $30$\,dB $=1000$; $C=3000\log_2 1001\approx 29.9$\,kbps. (a) plugs 30 in as a ratio.}
+\sol{85}{(a) \code{f} is virtual, so the call goes to \code{D::f} (D); \code{g} is non-virtual and is bound by the pointer's static type \code{B*} (b). Output \code{Db}.}
+\sol{86}{(c) Construction: base \code{A}, then member \code{M}, then the body of \code{C}; destruction exactly reverses this: \code{c}, \code{m}, \code{a}. (a) builds the member before the base.}
+\sol{87}{(d) While \code{B}'s constructor runs, the object is still a \code{B}, so the virtual call resolves to \code{B::f}; inside \code{D}'s constructor it resolves to \code{D::f}. Output \code{BD}; (a) is the trap.}
+\sol{88}{(b) \code{a++} calls the postfix operator, which returns the old copy (\code{b.v}=1) and adds 10 (\code{a.v}=11); \code{++a} makes it 12. Output \code{12 1}. (c) assumes the built-in meaning of \code{++}.}
+\sol{89}{(a) \code{a}, \code{b}, \code{c} exist: prints 3. Leaving the block destroys \code{b}, \code{c} (\code{n}=1); \code{new S} makes it 2 (the heap object is never deleted). Output \code{32}. (b) forgets that destructors decrement \code{n}.}
+\sol{90}{(c) \code{f(1)}: exact match for both, the non-template wins (I). \code{f(1.0)}: template with \code{T=double} is exact (T). \code{f('a')}: template with \code{T=char} is an exact match and beats the promotion to \code{int} (T). \code{f<>(1)} forces the template (T). Output \code{ITTT}; (b) assumes \code{char} goes to \code{f(int)}.}
+\sol{91}{(d) Protected inheritance makes \code{A}'s public and protected members protected in \code{B}: usable inside \code{B::g()}, but not through an object in \code{main()}. Private \code{x} is never accessible in \code{B}. (b) would be right only for public inheritance.}
+\sol{92}{(b) The third \code{ofstream} opens with the default mode \code{ios::out}, which truncates the file, so it holds just \code{E}. (c) imagines overwriting without truncation; (a) treats every open as an append.}
+\sol{93}{(c) $(p\to q)\vee(q\to p)$ is false only if both implications fail, which needs $p\wedge\neg q$ and $q\wedge\neg p$ together: impossible. (a) is the biconditional, false when $p\ne q$.}
+\sol{94}{(a) Negation flips each quantifier and negates the predicate: $\exists x\,\forall y\,\neg P(x,y)$. (b) flips nothing but the predicate.}
+\sol{95}{(d) Generalised pigeonhole: with 12 months, $2\times12=24$ students can avoid any month having three; the 25th forces it. (b)/(c) use $3\times12$.}
+\sol{96}{(b) Reflexive fixes the 4 diagonal pairs; symmetric means the 6 unordered off-diagonal pairs are chosen in or out together: $2^6=64$. (a) $=2^{12}$ treats ordered pairs independently; (c) is the number of equivalence relations.}
+\sol{97}{(d) The DFA must remember the last three symbols: all $2^3=8$ suffix classes are distinguishable (Myhill--Nerode), so 8 states are needed and suffice.}
+\sol{98}{(a) Roots 2 and 3: $a_n=A2^n+B3^n$, $A+B=1$, $2A+3B=4\Rightarrow A=-1$, $B=2$. $a_4=-16+162=146$. Or iterate: $1,4,14,46,146$.}
+\sol{99}{(c) An Euler circuit needs a connected graph with all degrees even. $K_5$ is 4-regular. $K_4$ and $K_{3,3}$ are 3-regular; $K_{2,3}$ has vertices of degree 3 (only an Euler path).}
+\sol{100}{(b) Kruskal: $AC(1)$, $BC(2)$, $DE(2)$; skip $AB(4)$ (cycle); $BD(5)$ joins the two parts. Total $1+2+2+5=10$. (a) wrongly adds $AB$, which closes the cycle $A$--$B$--$C$.}
+\end{solutions}

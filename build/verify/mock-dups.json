@@ -1,0 +1,435 @@
+{
+ "mocks/mock1.tex": [
+  {
+   "stem": "If $\\alpha,\\beta,\\gamma$ are the roots of $x^3-6x^2+11x-6=0$, then $\\alpha^2+\\beta^2+\\gamma^2$ equals",
+   "dup_of": "chapters/04-algebra.tex",
+   "other": "If $\\alpha,\\beta,\\gamma$ are the roots of $x^3-6x^2+11x-6=0$, then $\\alpha^2+\\beta^2+\\gamma^2=$"
+  },
+  {
+   "stem": "The number of distinct arrangements of the letters of the word ENGINEER is",
+   "dup_of": "chapters/04-algebra.tex",
+   "other": "The number of distinct arrangements of the letters of the word LETTER is"
+  },
+  {
+   "stem": "The solution set of $|2x-3|<5$ is",
+   "dup_of": "chapters/04-algebra.tex",
+   "other": "The solution set of $|2x-3|<5$ is"
+  },
+  {
+   "stem": "The scalar projection of $\\vec a=2\\hat i+3\\hat j-\\hat k$ on $\\vec b=\\hat i-2\\hat j+2\\hat k$ is",
+   "dup_of": "chapters/05-vector.tex",
+   "other": "The scalar projection of $\\vec a=2\\hat i+3\\hat j-\\hat k$ on $\\vec b=\\hat i+2\\hat j+2\\hat k$ is"
+  },
+  {
+   "stem": "The volume of the parallelepiped with coterminous edges $\\hat i+\\hat j$, $\\hat j+\\hat k$ and $\\hat k+\\hat i$ is",
+   "dup_of": "chapters/05-vector.tex",
+   "other": "The volume of the parallelepiped with coterminous edges $\\hat i+\\hat j$, $\\hat j+\\hat k$ and $\\hat k+\\hat i$ is"
+  },
+  {
+   "stem": "$\\displaystyle\\lim_{x\\to0}\\frac{1-\\cos4x}{x^2}$ equals",
+   "dup_of": "chapters/06-calculus.tex",
+   "other": "$\\displaystyle\\lim_{x\\to0}\\frac{1-\\cos2x}{x^2}=$"
+  },
+  {
+   "stem": "If $y=x^x$, then $\\dfrac{dy}{dx}$ at $x=e$ is",
+   "dup_of": "chapters/06-calculus.tex",
+   "other": "If $y=x^x$, then $\\dfrac{dy}{dx}$ at $x=e$ is"
+  },
+  {
+   "stem": "The value of $c$ given by Lagrange's mean value theorem for $f(x)=x^3$ on $[0,3]$ is",
+   "dup_of": "chapters/06-calculus.tex",
+   "other": "The value of $c$ given by Lagrange's mean value theorem for $f(x)=x^3$ on $[0,3]$ is"
+  },
+  {
+   "stem": "$\\displaystyle\\int\\frac{dx}{x^2+4x+13}$ equals",
+   "dup_of": "chapters/06-calculus.tex",
+   "other": "$\\displaystyle\\int\\frac{dx}{x^2+4x+13}=$"
+  },
+  {
+   "stem": "For a Poisson variable $X$, $P(X=1)=P(X=2)$. Then $P(X=0)$ equals",
+   "dup_of": "chapters/07-stats-prob.tex",
+   "other": "For a Poisson variable $X$, $P(X=1)=P(X=2)$. Then $P(X=0)=$"
+  },
+  {
+   "stem": "In a triangle with sides $a=3$, $b=5$, $c=7$, the largest angle is",
+   "dup_of": "chapters/08-trig-log.tex",
+   "other": "In a triangle with sides $a=7$, $b=5$, $c=3$, the largest angle is"
+  },
+  {
+   "stem": "$\\Lap^{-1}\\left\\{\\dfrac{1}{s(s+1)}\\right\\}$ equals",
+   "dup_of": "chapters/09-transforms.tex",
+   "other": "$\\Lap^{-1}\\left\\{\\dfrac{1}{s(s+2)}\\right\\}=$"
+  },
+  {
+   "stem": "The number of symmetric relations on a set with $4$ elements is",
+   "dup_of": "chapters/16-discrete.tex",
+   "other": "The number of symmetric relations on a set with 3 elements is"
+  }
+ ],
+ "mocks/mock2.tex": [
+  {
+   "stem": "If $\\alpha,\\beta,\\gamma$ are the roots of $x^3-6x^2+11x-6=0$, then $\\alpha^2+\\beta^2+\\gamma^2=$",
+   "dup_of": "chapters/04-algebra.tex",
+   "other": "If $\\alpha,\\beta,\\gamma$ are the roots of $x^3-6x^2+11x-6=0$, then $\\alpha^2+\\beta^2+\\gamma^2=$"
+  },
+  {
+   "stem": "Maximise $Z=3x+2y$ subject to $x+y\\le4$, $x+3y\\le6$, $x,y\\ge0$. The maximum of $Z$ is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "Maximise $Z=3x+2y$ subject to $x+y\\le4$, $x+3y\\le6$, $x,y\\ge0$. The maximum value of $Z$ is"
+  },
+  {
+   "stem": "The scalar projection of $\\vec a=2\\hat i+3\\hat j-\\hat k$ on $\\vec b=\\hat i-2\\hat j+2\\hat k$ is",
+   "dup_of": "chapters/05-vector.tex",
+   "other": "The scalar projection of $\\vec a=2\\hat i+3\\hat j-\\hat k$ on $\\vec b=\\hat i+2\\hat j+2\\hat k$ is"
+  },
+  {
+   "stem": "The volume of the parallelepiped with coterminous edges $\\hat i+\\hat j$, $\\hat j+\\hat k$ and $\\hat k+\\hat i$ is",
+   "dup_of": "chapters/05-vector.tex",
+   "other": "The volume of the parallelepiped with coterminous edges $\\hat i+\\hat j$, $\\hat j+\\hat k$ and $\\hat k+\\hat i$ is"
+  },
+  {
+   "stem": "The directional derivative of $\\phi=x^2y+yz^2$ at $(1,2,1)$ in the direction of $2\\hat i-\\hat j+2\\hat k$ is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "The directional derivative of $\\phi=x^2y+2yz$ at $(1,2,1)$ in the direction of $2\\hat i-\\hat j+2\\hat k$ is"
+  },
+  {
+   "stem": "If $y=x^x$, then $\\dfrac{dy}{dx}$ at $x=e$ is",
+   "dup_of": "chapters/06-calculus.tex",
+   "other": "If $y=x^x$, then $\\dfrac{dy}{dx}$ at $x=e$ is"
+  },
+  {
+   "stem": "If $u=\\sin^{-1}\\!\\left(\\dfrac{x^2+y^2}{x+y}\\right)$, then $x\\dfrac{\\partial u}{\\partial x}+y\\dfrac{\\partial u}{\\partial y}=$",
+   "dup_of": "mocks/mock1.tex",
+   "other": "If $u=\\sin^{-1}\\!\\left(\\dfrac{x^2+y^2}{x+y}\\right)$, then $x\\dfrac{\\partial u}{\\partial x}+y\\dfrac{\\partial u}{\\partial y}$ equals"
+  },
+  {
+   "stem": "$\\displaystyle\\int\\frac{dx}{x^2+4x+13}=$",
+   "dup_of": "chapters/06-calculus.tex",
+   "other": "$\\displaystyle\\int\\frac{dx}{x^2+4x+13}=$"
+  },
+  {
+   "stem": "$\\displaystyle\\int_0^{\\pi/2}\\sin^4x\\,dx=$",
+   "dup_of": "chapters/06-calculus.tex",
+   "other": "$\\displaystyle\\int_0^{\\pi/2}\\sin^5x\\,dx=$"
+  },
+  {
+   "stem": "The area enclosed between $y=x^2$ and $y=2x$ is",
+   "dup_of": "chapters/06-calculus.tex",
+   "other": "The area enclosed between $y=x^2$ and $y=x$ is"
+  },
+  {
+   "stem": "If $\\log_2x+\\log_4x+\\log_{16}x=7$, then $x=$",
+   "dup_of": "mocks/mock1.tex",
+   "other": "If $\\log_2x+\\log_4x+\\log_{16}x=\\dfrac{21}{4}$, then $x$ equals"
+  },
+  {
+   "stem": "In the Fourier series of $f(x)=x^2$ on $(-\\pi,\\pi)$, the coefficient $a_n$ $(n\\ge1)$ is",
+   "dup_of": "chapters/09-transforms.tex",
+   "other": "In the Fourier series of $f(x)=x^2$ on $(-\\pi,\\pi)$, the coefficient $a_n$ ($n\\ge1$) is"
+  },
+  {
+   "stem": "A 24 V source in series with $6\\ \\Omega$ feeds a $3\\ \\Omega$ resistor connected across the output terminals. The maximum power that can be delivered to a load connected across these terminals is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "A $12$\\,V ideal source in series with $4\\,\\Omega$ feeds a $12\\,\\Omega$ resistor connected across the output terminals. The maximum power that can be delivered to a load connected across these terminals is"
+  },
+  {
+   "stem": "A series RLC circuit has $R=10\\ \\Omega$, $L=10$ mH and $C=1\\ \\mu$F. Its half-power bandwidth is about",
+   "dup_of": "chapters/10-circuits.tex",
+   "other": "A series RLC circuit has $R=10\\,\\Omega$, $L=10$ mH and $C=1\\,\\mu$F. Its bandwidth is about"
+  },
+  {
+   "stem": "A 12 V Zener regulator is fed from 20 V through a $200\\ \\Omega$ series resistor and supplies a 1 k$\\Omega$ load. The Zener current is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "A $12$\\,V Zener regulator is fed from $20$\\,V through a $200\\,\\Omega$ series resistor and supplies a $600\\,\\Omega$ load. The Zener current is"
+  },
+  {
+   "stem": "In a transistor log amplifier at room temperature ($V_T\\approx26$ mV), a tenfold increase in input voltage changes the output by about",
+   "dup_of": "chapters/11-electronics.tex",
+   "other": "In a transistor log amplifier at room temperature ($V_T=26$\\,mV), a tenfold increase of the input voltage changes the output by about"
+  },
+  {
+   "stem": "The number of comparators in a 6-bit flash ADC is",
+   "dup_of": "chapters/11-electronics.tex",
+   "other": "The number of comparators in a 4-bit flash ADC is"
+  },
+  {
+   "stem": "The 8-bit two's-complement representation of $-45$ is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "The 8-bit two's-complement representation of $-45$ is"
+  },
+  {
+   "stem": "The IEEE 754 single-precision word \\code{0xC1480000} represents",
+   "dup_of": "chapters/12-comp-arch.tex",
+   "other": "The IEEE-754 single-precision word \\code{0x41200000} represents"
+  },
+  {
+   "stem": "The minimal sum-of-products form of $F(A,B,C)=\\sum m(0,2,3,4,6)$ is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "The minimal sum-of-products form of $F(A,B,C)=\\sum m(0,2,4,5,6)$ is"
+  },
+  {
+   "stem": "The minimum number of 2-input NAND gates needed to realise a 2-input XOR gate is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "The minimum number of 2-input NAND gates needed to realise a 2-input XOR gate is"
+  },
+  {
+   "stem": "An AM transmitter radiates 10 kW of carrier power. With modulation index 0.6, the total radiated power is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "An AM transmitter radiates $10$\\,kW of carrier power. At modulation index $0.5$, the total radiated power is"
+  },
+  {
+   "stem": "Which of the following is a tautology?",
+   "dup_of": "mocks/mock1.tex",
+   "other": "Which of the following is a tautology?"
+  },
+  {
+   "stem": "The negation of $\\forall x\\,\\exists y\\,P(x,y)$ is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "The negation of $\\forall x\\,\\exists y\\;P(x,y)$ is"
+  },
+  {
+   "stem": "The minimum number of states in a DFA that accepts binary strings (read MSB first) whose value is divisible by 5 is",
+   "dup_of": "chapters/16-discrete.tex",
+   "other": "The minimum number of states in a DFA accepting binary strings (MSB first) whose value is divisible by 5 is"
+  }
+ ],
+ "mocks/mock3.tex": [
+  {
+   "stem": "If $\\alpha,\\beta,\\gamma$ are the roots of $x^3-2x^2+3x-4=0$, then $\\alpha^2+\\beta^2+\\gamma^2=$",
+   "dup_of": "chapters/04-algebra.tex",
+   "other": "If $\\alpha,\\beta,\\gamma$ are the roots of $x^3-6x^2+11x-6=0$, then $\\alpha^2+\\beta^2+\\gamma^2=$"
+  },
+  {
+   "stem": "The directional derivative of $\\phi=x^2y+yz^3$ at $(1,-1,1)$ in the direction of $2\\hat i-\\hat j+2\\hat k$ is",
+   "dup_of": "chapters/05-vector.tex",
+   "other": "The directional derivative of $\\phi=xy^2+yz^3$ at $(2,-1,1)$ in the direction of $\\hat i+2\\hat j+2\\hat k$ is"
+  },
+  {
+   "stem": "If $u=\\ln\\dfrac{x^4+y^4}{x+y}$, then $x\\,u_x+y\\,u_y=$",
+   "dup_of": "chapters/06-calculus.tex",
+   "other": "If $u=\\ln\\dfrac{x^2+y^2}{x+y}$, then $xu_x+yu_y=$"
+  },
+  {
+   "stem": "The number of solutions of $\\sin 2x=\\cos x$ in $[0,2\\pi]$ is",
+   "dup_of": "chapters/08-trig-log.tex",
+   "other": "The number of solutions of $\\sin2x=\\cos x$ in $[0,2\\pi]$ is"
+  },
+  {
+   "stem": "In the Fourier series of $f(x)=x^2$ on $(-\\pi,\\pi)$, the coefficient $a_n$ ($n\\ge 1$) is",
+   "dup_of": "chapters/09-transforms.tex",
+   "other": "In the Fourier series of $f(x)=x^2$ on $(-\\pi,\\pi)$, the coefficient $a_n$ ($n\\ge1$) is"
+  },
+  {
+   "stem": "$f(x)=x$ on $(-\\pi,\\pi)$ is extended periodically with period $2\\pi$. Its Fourier series at $x=\\pi$ converges to",
+   "dup_of": "chapters/09-transforms.tex",
+   "other": "$f(x)=x$ on $(-\\pi,\\pi)$ is extended periodically with period $2\\pi$. Its Fourier series at $x=\\pi$ converges to"
+  },
+  {
+   "stem": "A series RLC circuit has $R=10\\,\\Omega$, $L=0.1$\\,H and $C=10\\,\\mu$F. Its half-power bandwidth is about",
+   "dup_of": "mocks/mock2.tex",
+   "other": "A series RLC circuit has $R=10\\ \\Omega$, $L=10$ mH and $C=1\\ \\mu$F. Its half-power bandwidth is about"
+  },
+  {
+   "stem": "A full-wave rectifier with a $1000\\,\\mu$F capacitor filter supplies 100\\,mA from 50\\,Hz mains. The peak-to-peak ripple is about",
+   "dup_of": "chapters/11-electronics.tex",
+   "other": "A half-wave rectifier with a 500\\,$\\mu$F capacitor filter supplies 50\\,mA from 50\\,Hz mains. The peak-to-peak ripple is about"
+  },
+  {
+   "stem": "In 8-bit two's complement, $01100100 + 00111100$ gives",
+   "dup_of": "chapters/12-comp-arch.tex",
+   "other": "In 8-bit 2's complement, $01100100+00111100$ gives"
+  },
+  {
+   "stem": "The minimum number of 2-input NAND gates needed to realise a 2-input XOR is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "The minimum number of 2-input NAND gates needed to realise a 2-input XOR gate is"
+  },
+  {
+   "stem": "The broadcast address of the subnet containing host $192.168.10.77/26$ is",
+   "dup_of": "mocks/mock2.tex",
+   "other": "The broadcast address of the subnet containing host 192.168.10.75/26 is"
+  },
+  {
+   "stem": "The Shannon capacity of a 3\\,kHz channel with SNR $=30$\\,dB is about",
+   "dup_of": "mocks/mock1.tex",
+   "other": "The Shannon capacity of a $3$\\,kHz channel with an SNR of $30$\\,dB is about"
+  },
+  {
+   "stem": "Which of the following is a tautology?",
+   "dup_of": "mocks/mock1.tex",
+   "other": "Which of the following is a tautology?"
+  },
+  {
+   "stem": "The negation of $\\forall x\\,\\exists y\\;P(x,y)$ is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "The negation of $\\forall x\\,\\exists y\\;P(x,y)$ is"
+  },
+  {
+   "stem": "If $a_n=5a_{n-1}-6a_{n-2}$ with $a_0=1$, $a_1=4$, then $a_4=$",
+   "dup_of": "mocks/mock2.tex",
+   "other": "If $a_n=5a_{n-1}-6a_{n-2}$ with $a_0=1$, $a_1=4$, then $a_4=$"
+  },
+  {
+   "stem": "Which of the following graphs has an Euler circuit?",
+   "dup_of": "chapters/16-discrete.tex",
+   "other": "Which of the following graphs has an Eulerian circuit?"
+  },
+  {
+   "stem": "A weighted graph on vertices $A$--$E$ has edges $AB{=}4$, $AC{=}1$, $BC{=}2$, $BD{=}5$, $CD{=}8$, $CE{=}10$, $DE{=}2$, $BE{=}6$. The weight of its minimum spanning tree is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "A weighted graph on vertices $A,B,C,D,E$ has edges $AB{=}4$, $AC{=}1$, $BC{=}2$, $BD{=}5$, $CD{=}8$, $CE{=}10$, $DE{=}2$, $BE{=}6$. The weight of its minimum spanning tree is"
+  }
+ ],
+ "mocks/mock4.tex": [
+  {
+   "stem": "If $\\alpha,\\beta,\\gamma$ are the roots of $x^3-3x^2+5x-7=0$, then $\\alpha^2+\\beta^2+\\gamma^2$ equals",
+   "dup_of": "chapters/04-algebra.tex",
+   "other": "If $\\alpha,\\beta,\\gamma$ are the roots of $x^3-6x^2+11x-6=0$, then $\\alpha^2+\\beta^2+\\gamma^2=$"
+  },
+  {
+   "stem": "Maximise $z=2x+5y$ subject to $x+y\\le 4$, $x+3y\\le 6$, $x,y\\ge 0$. The maximum value of $z$ is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "Maximise $Z=3x+2y$ subject to $x+y\\le4$, $x+3y\\le6$, $x,y\\ge0$. The maximum value of $Z$ is"
+  },
+  {
+   "stem": "The directional derivative of $\\phi=x^2y+yz^3$ at $(1,1,1)$ in the direction of $2\\hat i-\\hat j+2\\hat k$ is",
+   "dup_of": "chapters/05-vector.tex",
+   "other": "The directional derivative of $\\phi=xy^2+yz^3$ at $(2,-1,1)$ in the direction of $\\hat i+2\\hat j+2\\hat k$ is"
+  },
+  {
+   "stem": "The outward flux of $\\vec F=x^3\\hat i+y^3\\hat j+z^3\\hat k$ through the sphere $x^2+y^2+z^2=R^2$ is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "The outward flux of $\\vec F=x\\hat i+y\\hat j+z\\hat k$ through the sphere $x^2+y^2+z^2=4$ is"
+  },
+  {
+   "stem": "The value of $\\oint_C (y\\,dx-x\\,dy)$, where $C$ is the circle $x^2+y^2=4$ traversed anticlockwise, is",
+   "dup_of": "mocks/mock2.tex",
+   "other": "The value of $\\oint_C(-y\\,dx+x\\,dy)$, where $C$ is the circle $x^2+y^2=4$ traversed anticlockwise, is"
+  },
+  {
+   "stem": "If $|\\vec a|=3$, $|\\vec b|=4$ and $\\vec a\\cdot\\vec b=6$, then $|\\vec a\\times\\vec b|$ equals",
+   "dup_of": "chapters/05-vector.tex",
+   "other": "If $|\\vec a|=2$, $|\\vec b|=5$ and $\\vec a\\cdot\\vec b=8$, then $|\\vec a\\times\\vec b|$ is"
+  },
+  {
+   "stem": "$\\displaystyle\\lim_{x\\to 0}(\\cos x)^{1/x^2}$ equals",
+   "dup_of": "chapters/06-calculus.tex",
+   "other": "$\\displaystyle\\lim_{x\\to0}(\\cos x)^{1/x^2}=$"
+  },
+  {
+   "stem": "If $y=x^x$, then $\\dfrac{dy}{dx}$ at $x=e$ is",
+   "dup_of": "chapters/06-calculus.tex",
+   "other": "If $y=x^x$, then $\\dfrac{dy}{dx}$ at $x=e$ is"
+  },
+  {
+   "stem": "If $u=\\sin^{-1}\\!\\left(\\dfrac{x^2+y^2}{x+y}\\right)$, then $x\\,u_x+y\\,u_y$ equals",
+   "dup_of": "chapters/06-calculus.tex",
+   "other": "If $u=\\sin^{-1}\\!\\left(\\dfrac{x^2+y^2}{x+y}\\right)$, then $xu_x+yu_y=$"
+  },
+  {
+   "stem": "$\\displaystyle\\int\\frac{dx}{x^2+4x+13}$ equals",
+   "dup_of": "chapters/06-calculus.tex",
+   "other": "$\\displaystyle\\int\\frac{dx}{x^2+4x+13}=$"
+  },
+  {
+   "stem": "$\\displaystyle\\int_0^{\\pi/2}\\sin^6x\\,dx$ equals",
+   "dup_of": "chapters/06-calculus.tex",
+   "other": "$\\displaystyle\\int_0^{\\pi/2}\\sin^5x\\,dx=$"
+  },
+  {
+   "stem": "$\\displaystyle\\int_0^{\\pi}\\frac{x\\sin x}{1+\\cos^2x}\\,dx$ equals",
+   "dup_of": "chapters/06-calculus.tex",
+   "other": "$\\displaystyle\\int_0^{\\pi}\\frac{x\\sin x}{1+\\cos^2x}\\,dx=$"
+  },
+  {
+   "stem": "The area enclosed between the parabolas $y^2=4x$ and $x^2=4y$ is",
+   "dup_of": "chapters/06-calculus.tex",
+   "other": "The area enclosed between the parabolas $y^2=4x$ and $x^2=4y$ is"
+  },
+  {
+   "stem": "The number of solutions of $\\sin2x=\\cos x$ in $[0,2\\pi]$ is",
+   "dup_of": "chapters/08-trig-log.tex",
+   "other": "The number of solutions of $\\sin2x=\\cos x$ in $[0,2\\pi]$ is"
+  },
+  {
+   "stem": "$\\tan^{-1}1+\\tan^{-1}2+\\tan^{-1}3$ equals",
+   "dup_of": "chapters/08-trig-log.tex",
+   "other": "$\\tan^{-1}1+\\tan^{-1}2+\\tan^{-1}3=$"
+  },
+  {
+   "stem": "If $\\log_2x+\\log_4x+\\log_{16}x=\\dfrac{21}{4}$, then $x$ equals",
+   "dup_of": "mocks/mock1.tex",
+   "other": "If $\\log_2x+\\log_4x+\\log_{16}x=\\dfrac{21}{4}$, then $x$ equals"
+  },
+  {
+   "stem": "A series RLC circuit has $R=10\\,\\Omega$, $L=10$\\,mH and $C=1\\,\\mu$F. Its half-power bandwidth is about",
+   "dup_of": "chapters/10-circuits.tex",
+   "other": "A series RLC circuit has $R=10\\,\\Omega$, $L=10$ mH and $C=1\\,\\mu$F. Its bandwidth is about"
+  },
+  {
+   "stem": "An op-amp has slew rate $0.5\\,\\text{V}/\\mu$s. The highest frequency at which it can deliver an undistorted sine wave of 10\\,V peak is about",
+   "dup_of": "mocks/mock1.tex",
+   "other": "An op-amp has slew rate $0.5$\\,V/$\\mu$s. The highest frequency at which it can deliver an undistorted sinusoid of $10$\\,V peak is about"
+  },
+  {
+   "stem": "A 12\\,V Zener regulator is fed from 20\\,V through a $200\\,\\Omega$ series resistor and supplies a $600\\,\\Omega$ load. The Zener current is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "A $12$\\,V Zener regulator is fed from $20$\\,V through a $200\\,\\Omega$ series resistor and supplies a $600\\,\\Omega$ load. The Zener current is"
+  },
+  {
+   "stem": "The 8-bit two's-complement representation of $-45$ is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "The 8-bit two's-complement representation of $-45$ is"
+  },
+  {
+   "stem": "The minimal SOP of $F(A,B,C,D)=\\sum m(0,2,5,7,8,10,13,15)$ is",
+   "dup_of": "chapters/12-comp-arch.tex",
+   "other": "The minimal SOP of $F(A,B,C,D)=\\sum m(0,2,5,7,8,10,13,15)$ is"
+  },
+  {
+   "stem": "A system has 32-bit virtual addresses, 4\\,KB pages and 4-byte page-table entries. The size of a single-level page table per process is",
+   "dup_of": "mocks/mock2.tex",
+   "other": "A system has 32-bit virtual addresses, 4 KB pages and 4-byte page-table entries. The size of a single-level page table per process is"
+  },
+  {
+   "stem": "An AM transmitter radiates 10\\,kW of carrier power. With modulation index 0.6, the total transmitted power is",
+   "dup_of": "mocks/mock2.tex",
+   "other": "An AM transmitter radiates 10 kW of carrier power. With modulation index 0.6, the total radiated power is"
+  },
+  {
+   "stem": "An FM signal has peak frequency deviation 75\\,kHz and maximum modulating frequency 15\\,kHz. Its bandwidth by Carson's rule is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "An FM signal has peak frequency deviation $75$\\,kHz and maximum modulating frequency $15$\\,kHz. Its bandwidth by Carson's rule is"
+  },
+  {
+   "stem": "A 3\\,kHz telephone channel has a signal-to-noise ratio of 30\\,dB. Its Shannon capacity is about",
+   "dup_of": "mocks/mock2.tex",
+   "other": "A 3 kHz channel has a signal-to-noise ratio of 30 dB. Its Shannon capacity is about"
+  },
+  {
+   "stem": "Which of the following is a tautology?",
+   "dup_of": "mocks/mock1.tex",
+   "other": "Which of the following is a tautology?"
+  },
+  {
+   "stem": "The negation of $\\forall x\\,\\exists y\\;P(x,y)$ is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "The negation of $\\forall x\\,\\exists y\\;P(x,y)$ is"
+  },
+  {
+   "stem": "The number of relations on a 4-element set that are both reflexive and symmetric is",
+   "dup_of": "mocks/mock3.tex",
+   "other": "The number of relations on a 4-element set that are both reflexive and symmetric is"
+  },
+  {
+   "stem": "If $a_n=5a_{n-1}-6a_{n-2}$ with $a_0=1$ and $a_1=4$, then $a_4$ equals",
+   "dup_of": "mocks/mock2.tex",
+   "other": "If $a_n=5a_{n-1}-6a_{n-2}$ with $a_0=1$, $a_1=4$, then $a_4=$"
+  },
+  {
+   "stem": "A weighted graph on vertices $A,B,C,D,E$ has edges $AB=4$, $AC=3$, $BC=2$, $BD=5$, $CD=7$, $CE=8$, $DE=6$, $BE=9$. The weight of its minimum spanning tree is",
+   "dup_of": "mocks/mock1.tex",
+   "other": "A weighted graph on vertices $A,B,C,D,E$ has edges $AB{=}4$, $AC{=}1$, $BC{=}2$, $BD{=}5$, $CD{=}8$, $CE{=}10$, $DE{=}2$, $BE{=}6$. The weight of its minimum spanning tree is"
+  }
+ ]
+}

@@ -1,0 +1,1665 @@
+% ================================================================
+%  Appendix: Formula Sheets (quick-revision distillation of the
+%  formulabox / tipbox / trapbox content of Chapters 1--16)
+% ================================================================
+\providecommand{\fsh}[1]{\par\vspace{3pt}\noindent{\sffamily\bfseries\color{ioeblue}#1}\par\nopagebreak\vspace{1pt}}
+\providecommand{\fstip}{\textcolor{ioegreen}{\sffamily\bfseries Tip:}~}
+\providecommand{\fstrap}{\textcolor{ioered}{\sffamily\bfseries Trap:}~}
+\providecommand{\fsbad}[1]{\textcolor{ioered}{\textit{#1}}}
+\providecommand{\fsgood}[1]{\textcolor{ioegreen!70!black}{\textbf{#1}}}
+\providecommand{\fssee}[1]{\noindent\textit{See Chapter~\ref{#1} for derivations, worked examples and practice questions.}\par}
+\providecommand{\oiint}{\mathop{\mathchoice{\ooalign{$\displaystyle\iint$\cr\hidewidth$\displaystyle\bigcirc$\hidewidth\cr}}{\ooalign{$\textstyle\iint$\cr\hidewidth$\scriptstyle\bigcirc$\hidewidth\cr}}{\ooalign{$\scriptstyle\iint$\cr\hidewidth$\scriptscriptstyle\bigcirc$\hidewidth\cr}}{\ooalign{$\scriptscriptstyle\iint$\cr\hidewidth$\scriptscriptstyle\circ$\hidewidth\cr}}}\nolimits}
+% two-column dense sheet
+\newenvironment{fsmc}{\par\small\setlength{\parindent}{0pt}\setlength{\columnsep}{6mm}\setlength{\columnseprule}{0.2pt}%
+  \renewcommand{\arraystretch}{1.15}\raggedcolumns\begin{multicols}{2}}{\end{multicols}}
+% full-width dense block
+\newenvironment{fsfull}{\par\small\setlength{\parindent}{0pt}\renewcommand{\arraystretch}{1.15}}{\par}
+% compact bullet list
+\newenvironment{fsl}{\begin{itemize}[nosep,leftmargin=1.1em,label={\color{ioeblue}\textbullet}]}{\end{itemize}}
+
+\chapter{Formula Sheets}\label{app:formulas}
+These sheets compress the \emph{Key Formulas}, \emph{Shortcut} and \emph{Common Trap} boxes of
+Chapters~1--16 into a few pages per chapter, roughly in proportion to the marks each chapter
+carries. Use them in the last week and on the morning of the exam. \fstip lines are exam shortcuts;
+\fstrap lines flag the commonest wrong options. Nothing here is new: every line comes from the
+chapter named at the start of its section, where the derivation and worked examples are.
+
+% ================================================================
+\section{Critical Reasoning: TC, SE and Reading}\label{app:formulas:eng1}
+\fssee{ch:eng1}
+
+\begin{fsfull}
+\fsh{Signal words (text completion)}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.3\linewidth}@{}}
+\toprule
+\textbf{Signal type} & \textbf{Typical words} & \textbf{Effect on the blank}\\
+\midrule
+Contrast / concession & although, though, while, whereas, but, yet, however, despite, in spite of, nevertheless, rather than, far from, instead of & \emph{opposite} in charge to the clue\\
+Continuation / support & and, also, moreover, furthermore, likewise, similarly, indeed, not only \ldots{} but also & \emph{agrees} with the clue (often stronger)\\
+Cause and effect & because, since, as, so, thus, therefore, hence, consequently, so \ldots{} that & the cause or result implied by the clue\\
+Restatement / definition & colon, semicolon, dash, that is, in other words, namely, i.e. & \emph{restates} the clue\\
+Unexpected outcome & surprisingly, paradoxically, ironically, even, actually, still, only & goes against what a reader would expect\\
+Time contrast & once, formerly, initially, at first, until recently, no longer & contrasts the past with the present\\
+\bottomrule
+\end{tabularx}
+\end{fsfull}
+
+\begin{fsmc}
+\fsh{Negative marking: always answer}
+With 10\% negative marking an item worth $m$ gains $m$ if right, loses $0.1m$ if wrong. Guessing among
+$k$ options: $E=\frac{m}{k}-0.1m\left(1-\frac1k\right)$. For $m=2$: $k=4$: $+0.35$; $k=3$: $+0.53$;
+$k=2$: $+0.9$. Positive even for a blind guess: never leave an English item blank.
+
+\fsh{Universal four-step method}
+(1) Read the question stem first. (2) \textbf{Predict} the answer in your own words before looking at
+options. (3) \textbf{Eliminate} off-charge, out-of-scope, too-extreme, half-right options.
+(4) \textbf{Re-read} the full sentence with your choice in place.
+
+\fsh{Text completion}
+\begin{fsl}
+\item \textbf{Charge marking}: mark each option $+$, $-$ or $0$; if the blank needs a negative word cross out all
+$+$ and $0$. $+$: magnanimous, laudable, cogent, lucid, meticulous. $-$: pedantic, soporific, derivative,
+perfunctory, profligate. Neutral: equivocal, tacit, nascent.
+\item \textbf{Reversers}: \emph{Far from X, it is Y} (X opposite of Y); \emph{hardly X} (not X);
+\emph{not un-X} (mildly X); \emph{rather than X, Y} (opposite directions); \emph{even, actually} (result is the
+reverse of the expected). Rewrite in plain positive form before predicting.
+\item \textbf{Roots}: bene- good; mal- bad; loqu-/locu- speak; cred- believe; chron- time; ambi- both; -path- feeling;
+magn- great; a-/an- without; ob- against; -phile/-phobe lover/hater; equi- equal; sopor- sleep.
+\item \fstrap topic-word option (about the topic but wrong direction); right charge, wrong degree
+(disliked vs abhorred); look-alikes (venal/venial, ingenious/ingenuous, prodigal/prodigious,
+credulous/credible); secondary meanings (\emph{qualified} = limited; \emph{sanction} = approve and penalise;
+\emph{temper} = moderate); picking the ``sophisticated'' word with no clue to support it.
+\end{fsl}
+
+\fsh{Sentence equivalence: two filters}
+Correct pair $=$ \textbf{fit} (each word completes the sentence) AND \textbf{match} (the two sentences mean
+nearly the same). Wrong pairs: synonyms that do not fit (commonest trap); two fitting non-synonyms; one good
+word plus a stray. \fstip Predict, then list the words among the six that match the prediction.
+\fstrap Do the \emph{fit} filter first, the \emph{match} filter second.
+
+\fsh{Reading: explicit vs implied}
+\textbf{Explicit}: the passage says it. \textbf{Implied}: must be true if the passage is true (one short step).
+\textbf{Unsupported}: ``could be true'' --- always wrong. \textbf{Contradicted}: always wrong.
+
+\fsh{Six families of wrong answers}
+(1) too broad / too narrow; (2) extreme language (\emph{always, never, only, must, proves, all}); correct
+answers are hedged (\emph{may, often, some, largely}); (3) out of scope; (4) half right, half wrong;
+(5) distortion / reversal (cause and effect swapped; concession taken as thesis); (6) true but irrelevant.
+
+\fsh{Tone words}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+Positive & laudatory, approving, admiring, enthusiastic, reverent, optimistic\\
+Mildly positive & qualified approval, measured, cautious optimism, balanced, judicious\\
+Neutral & objective, detached, analytical, expository, impartial\\
+Mildly negative & sceptical, wary, ambivalent, concerned, reserved\\
+Negative & critical, disparaging, scornful, sardonic, polemical, indignant, dismissive\\
+\end{tabularx}
+\fstrap Using outside knowledge; taking a reported view (``some planners argue'') for the author's;
+choosing a word's first dictionary meaning in vocabulary-in-context questions.
+
+\fsh{Critical reasoning: question families}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+Assumption & what the argument \emph{needs}; test by \textbf{negation} (negated option destroys the argument)\\
+Weaken & attacks the premise--conclusion link (alternative cause, reverse causation, bad sample)\\
+Strengthen & supports the link, often by ruling out an alternative\\
+Inference & follows from the statements alone; from ``all A are B'' infer ``not B $\Rightarrow$ not A'', never ``B $\Rightarrow$ A''\\
+Flaw & names the reasoning error in abstract terms\\
+Paradox & explains how two clashing facts are both true\\
+Evaluate & information that would weaken one way and strengthen the other\\
+\end{tabularx}
+
+\fsh{Classic flaws}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+Correlation $\Rightarrow$ causation & ignores a third factor\\
+Reverse causation & B may cause A\\
+Unrepresentative sample & test group differs from target population\\
+Percent vs number & a \% change says nothing about absolute counts\\
+Regression / coincidence & change would have happened anyway\\
+False dichotomy & only two options considered\\
+Hasty generalisation & broad conclusion from a few cases\\
+Ad hominem & attacks the person, not the argument\\
+Circular reasoning & conclusion assumed in a premise\\
+Equivocation & key word shifts meaning\\
+\end{tabularx}
+\fstip Causal claim ``X causes Y'': ask (1) something else causes Y? (2) Y causes X? (3) coincidence?
+(4) representative sample? \fstrap Out-of-scope options (cost, ethics); too-strong assumptions (an assumption
+need only be \emph{necessary}); strengtheners offered in a weaken question.
+\end{fsmc}
+
+% ================================================================
+\clearpage
+\section{Error Analysis and Analogies}\label{app:formulas:eng2}
+\fssee{ch:eng2}
+
+\begin{fsmc}
+\fsh{Grammar checklist: the 10-point scan (verb first)}
+\begin{enumerate}[nosep,leftmargin=1.4em]
+\item \textbf{Verb form}: do/does/did + base; have/has/had + past participle; modal + base.
+\item \textbf{Agreement}: find the head noun; ignore \emph{of}-phrases, \emph{along with}, \emph{as well as}.
+\item \textbf{Tense}: \emph{since/for} take the perfect; no \emph{will} in \emph{if/when/unless} clauses; reported speech backshifts.
+\item \textbf{Pronoun}: case (I/me, who/whom), agreement (each \ldots\ his/her), clear antecedent.
+\item \textbf{Preposition}: fixed pairs (\emph{superior to}; \emph{comprises} without \emph{of}; \emph{discuss} without \emph{about}).
+\item \textbf{Article}: a/an by \emph{sound}; none with general abstract or uncountable nouns.
+\item \textbf{Noun number}: uncountables (information, equipment, software); \emph{one of the} + plural.
+\item \textbf{Comparison}: no double comparatives; \emph{than} vs \emph{to}; absolute adjectives.
+\item \textbf{Structure}: parallelism, dangling modifier, correlative pairs, inversion.
+\item \textbf{Word choice}: confusables (affect/effect), redundancy (\emph{return back}).
+\end{enumerate}
+
+\fsh{Subject--verb agreement}
+\begin{fsl}
+\item each/every/either/neither/everyone/anybody + singular verb.
+\item \emph{along with, as well as, together with, in addition to} do not make a plural.
+\item \emph{either\ldots or, neither\ldots nor, not only\ldots but also}: verb agrees with the \emph{nearer} subject.
+\item \emph{A number of} + plural; \emph{the number of} + singular.
+\item Amounts, distances, periods as one quantity: singular (\emph{Ten years is a long time}).
+\item \emph{Many a} + singular noun + singular verb. Collective noun as a unit: singular.
+\item \emph{The data are} (formal); \emph{news, physics, electronics, mathematics} singular.
+\item \emph{one of those engineers who \fsgood{work}} (antecedent \emph{engineers}); \emph{There is/are} agrees with the noun after it.
+\end{fsl}
+
+\fsh{Verb forms and tense}
+\begin{fsl}
+\item After an auxiliary: did not \fsbad{told}$\to$\fsgood{tell}; can \fsbad{went}$\to$\fsgood{go}; has \fsbad{went}$\to$\fsgood{gone}.
+\item Since/for $\Rightarrow$ present perfect (continuous): I \fsgood{have been working} here since 2019.
+\item Conditionals: Type 1 \emph{If + present, will + base}; Type 2 \emph{If + past, would + base} (\emph{If I were you});
+Type 3 \emph{If + had + V3, would have + V3} (\fsbad{If he would have studied}).
+\item Time clauses (when, as soon as, before, after, until, unless): no \emph{will}.
+\item Reported speech backshifts; a universal truth keeps the present.
+\item Definite past time takes simple past (\fsbad{I have submitted it yesterday}).
+\item Past perfect for the earlier of two past actions.
+\item Stative verbs (know, believe, understand, belong, contain, consist, seem): no continuous.
+\item demand/suggest/recommend/insist \emph{that} + base (\emph{that he \fsgood{submit}}).
+\item \emph{It is high time} + past; \emph{lest} + (should) + base (never \emph{lest\ldots will/not}).
+\end{fsl}
+
+\fsh{Gerund vs infinitive}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
++ \emph{-ing} only & avoid, enjoy, finish, mind, consider, suggest, deny, risk, postpone, practise, can't help\\
+\emph{to} + \emph{-ing} & look forward to, object to, be used to, be accustomed to, with a view to, contribute to, devoted to\\
++ \emph{to}-inf. & decide, hope, plan, agree, refuse, manage, fail, afford, intend, wish\\
+obj.\ + base & let, make, help (optional), see, hear\\
+\end{tabularx}
+
+\fsh{Articles}
+a/an by \emph{sound}: \fsgood{a} university, \fsgood{a} one-way street, \fsgood{an} hour, \fsgood{an} MSc,
+\fsgood{an} FPGA, \fsgood{an} LED (letters F, H, L, M, N, R, S, X read as letters take \emph{an}).
+\emph{The}: unique things, superlatives, ordinals, rivers/oceans/ranges, things already mentioned.
+No article: general abstract/uncountable nouns, languages, most names of people, cities, countries (but
+\emph{the USA, the UK}).
+
+\fsh{Prepositions and fixed pairs}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\fsbad{comprises of}; \fsbad{is comprised by} & comprises X; consists of X\\
+\fsbad{discuss about}, \fsbad{emphasise on}, \fsbad{stress on} & discuss X, emphasise X, stress X\\
+superior, senior, prior, prefer \fsbad{than} & superior \fsgood{to}; prefer X \fsgood{to} Y\\
+\fsbad{different than}, \fsbad{independent from} & different \fsgood{from}, independent \fsgood{of}\\
+\fsbad{married with}, \fsbad{congratulate for}, \fsbad{accuse for} & married \fsgood{to}, congratulate \fsgood{on}, accuse \fsgood{of}\\
+\fsbad{comply to}, \fsbad{consistent to} & comply \fsgood{with}, consistent \fsgood{with}\\
+\fsbad{capable to}, \fsbad{good in}, \fsbad{angry on} & capable \fsgood{of}, good \fsgood{at}, angry \fsgood{with} (person)\\
+\fsbad{entered into the room}, \fsbad{reached at} & entered the room, reached Kathmandu\\
+\fsbad{according to me}, \fsbad{in regards to} & in my opinion; with regard to\\
+\end{tabularx}
+
+\fsh{Pronouns}
+Object form after prepositions (\emph{between you and \fsgood{me}}); after \emph{than/as} use the form the full
+clause needs (\emph{taller than \fsgood{I} (am)}). \emph{Whom} = object (test with him). \emph{Each student
+\ldots\ his or her}. Reflexives are not subjects (\fsbad{Myself and Ram}). Order: \emph{you, he and I}
+(admitting fault: \emph{I, you and he}).
+
+\fsh{Modifiers, parallelism, correlatives}
+\begin{fsl}
+\item Dangling modifier: the opening phrase must describe the subject that follows.
+\item Parallelism: same form in lists and comparisons (\emph{fast, reliable and \fsgood{cheap}}).
+\item Pairs: not only\ldots\fsgood{but also}; either\ldots\fsgood{or}; neither\ldots\fsgood{nor};
+both\ldots\fsgood{and} (\fsbad{as well as}); no sooner\ldots\fsgood{than}; hardly/scarcely\ldots\fsgood{when};
+such\ldots\fsgood{as}; so\ldots\fsgood{that}; the reason is \fsgood{that} (\fsbad{because}).
+\item Inversion after negative openers: \emph{Hardly \fsgood{had he}\ldots; Never \fsgood{have I}\ldots; Seldom \fsgood{does}\ldots}
+\item \emph{Unless/until} are already negative: \fsbad{Unless you do not submit}.
+\end{fsl}
+
+\fsh{Nouns, comparisons, redundancy}
+\begin{fsl}
+\item Uncountable (no plural, no \emph{a}): information, equipment, software, hardware, research, advice,
+feedback, furniture, luggage, machinery, evidence, knowledge, progress, traffic, scenery.
+\item Always plural: scissors, trousers, spectacles, premises, proceeds, thanks, surroundings, belongings.
+\item No -s in compounds: \emph{a ten-page report, a five-year plan, three dozen, two hundred}.
+\item \fsbad{more better}, \fsbad{most unique}, \fsbad{more superior}; \emph{one of the best \fsgood{students}};
+compare like with like (\emph{greater than \fsgood{that of} B}). \fsgood{fewer} errors, \fsgood{less} noise.
+\item Redundant: return back, revert back, repeat again, past history, free gift, basic fundamentals, end result,
+cooperate together, ATM machine, PIN number, the reason is because, and etc., each and every, new innovation,
+true facts.
+\end{fsl}
+\fstip Strip \emph{of}-phrases, \emph{along with} phrases and parentheticals to expose subject + verb. Read
+the auxiliary pair aloud (``did\ldots told''). Trigger words: since/for (tense); each/every/neither
+(agreement); than (comparison); hardly/no sooner/not only (inversion); if/unless/lest (verb form).
+\fstrap The faulty word may sit in a different segment from its trigger. Proximity agreement (\emph{The
+quality of the components \fsbad{are}}). Correct-but-odd: \emph{Were I you}, \emph{the data are}, \emph{if I were}.
+British vs American spelling is never the error.
+
+\fsh{Academic usage}
+\begin{fsl}
+\item Concise: in order to $\to$ to; due to the fact that $\to$ because; at this point in time $\to$ now; has the
+ability to $\to$ can; in the event that $\to$ if; for the purpose of $\to$ for; in spite of the fact that $\to$ although.
+\item Formal: get $\to$ obtain; find out $\to$ determine; look into $\to$ investigate; go up $\to$ increase; a lot of
+$\to$ considerable; figure out $\to$ ascertain; set up $\to$ establish; show $\to$ demonstrate. No contractions.
+\item Hedging: results \emph{suggest, indicate, support}; they do not \fsbad{prove} (only mathematics proves).
+\item Plurals: datum/data, criterion/criteria, phenomenon/phenomena, hypothesis/hypotheses, analysis/analyses,
+appendix/appendices, matrix/matrices, vertex/vertices, medium/media, axis/axes, basis/bases, stimulus/stimuli.
+\item i.e.\ = that is; e.g.\ = for example; et al.\ = and others; viz.\ = namely; cf.\ = compare;
+ibid.\ = same source; never \fsbad{and etc.}
+\item Abstract: self-contained 150--300-word summary (problem, method, result, conclusion), written last.
+Results: findings without interpretation. Discussion: interpretation, limitations. Conclusion: no new data.
+References = cited; bibliography also includes works consulted.
+\item Limitations (outside your control) vs delimitations (boundaries you choose); validity (measures what it
+claims) vs reliability (consistent on repetition); accuracy (near true value) vs precision (repeatability).
+\end{fsl}
+\fstip affect = verb, effect = noun (``the \_\_\_'' fits $\Rightarrow$ effect); comprise = ``include all of'';
+station\textbf{a}ry = st\textbf{a}nding, station\textbf{e}ry = \textbf{e}nvelope; princi\textbf{pal} is your pal,
+princip\textbf{le} is a ru\textbf{le}. \fstrap \fsbad{researches, equipments, softwares, feedbacks} are always wrong.
+
+\fsh{Confusable pairs (selection)}
+\raggedright
+complement/compliment; discrete (separate)/discreet (tactful); imply (speaker)/infer (listener);
+ensure/insure/assure; precede/proceed; elicit/illicit; eminent/imminent; adverse/averse;
+continual (with breaks)/continuous (unbroken); economic/economical; historic/historical;
+advice (n)/advise (v); farther (distance)/further (degree); alternate/alternative;
+disinterested (impartial)/uninterested (bored); beside/besides; rise (intr.)/raise (tr.);
+personal/personnel; prescribe/proscribe; respectfully/respectively; flaunt/flout;
+militate/mitigate; efficacy/efficiency; eligible/illegible; tortuous/torturous.
+\end{fsmc}
+
+\begin{fsfull}
+\fsh{Analogies: relation catalogue}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Relation} & \textbf{Bridge} & \textbf{Examples}\\
+\midrule
+Synonym & A means the same as B & candid : frank; lucid : clear\\
+Antonym & A is the opposite of B & ephemeral : permanent; verbose : laconic\\
+Degree / intensity & B is an extreme A & warm : hot; drizzle : downpour; like : adore; tired : exhausted\\
+Part : whole & A is a part of B & chapter : book; transistor : circuit; byte : file\\
+Member : group & A is one unit of group B & soldier : army; fish : school; star : galaxy; wolf : pack\\
+Type : category & A is a kind of B & resistor : component; sonnet : poem; TCP : protocol\\
+Tool : function & A is used to B & oscilloscope : display; scalpel : incise; compiler : translate\\
+Tool : user & A is used by B & stethoscope : doctor; chisel : sculptor; debugger : programmer\\
+Worker : product & A creates B & architect : blueprint; poet : poem; author : novel\\
+Worker : place & A works in B & surgeon : theatre; chef : kitchen; pilot : cockpit\\
+Cause : effect & A causes B & virus : infection; overload : tripping; friction : heat\\
+Defining quality & A is by definition B & miser : stingy; glacier : cold; insulator : non-conducting\\
+Lack & A by definition lacks B & amnesiac : memory; pauper : money; vacuum : matter\\
+Action : manner & A moves by B & mouse : scamper; duck : waddle; snake : slither; horse : gallop\\
+Animal : young / home / sound & B is A's young / home / cry & lion : cub, den, roar; bee : larva, hive, buzz\\
+Unit : quantity & A is a unit of B & ohm : resistance; hertz : frequency; joule : energy; byte : information\\
+Instrument : quantity & A measures B & ammeter : current; barometer : pressure; odometer : distance\\
+Raw material : product & B is made from A & silicon : chip; grape : wine; cotton : cloth\\
+Sequence / stage & A comes before B & larva : butterfly; design : implementation; compile : link\\
+Symbol : idea & A represents B & dove : peace; red cross : medical aid\\
+Grammatical form & B is a form of A & mouse : mice (plural); go : went (past)\\
+Expert : field & A specialises in B & cardiologist : heart; ornithologist : birds; seismologist : earthquakes\\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\textbf{Bridge method.} (1) Make a short, \emph{specific} sentence linking A to B. (2) Plug each option into it.
+(3) Several fit: narrow the bridge (degree, purpose, necessity). (4) None fits: widen it or look for a second
+meaning (\emph{flag} = banner / to tire). (5) Check direction: \textsc{whole : part} $\neq$ \textsc{part : whole}.
+\fstip Classify the stem by part of speech first; a reversed pair (\textsc{army : soldier} for
+\textsc{soldier : army}) is a deliberate distractor; the option that fits \emph{necessarily} beats one that fits
+only sometimes. \fstrap Same topic, different relation; loose bridges (``is related to''); wrong degree
+(\textsc{warm : hot} matches \textsc{cool : cold}); wrong animal--gait pairing.
+\end{fsfull}
+
+% ================================================================
+\clearpage
+\section{Sets, Functions and Coordinate Geometry}\label{app:formulas:mathbasic}
+\fssee{ch:mathbasic}
+
+\begin{fsmc}
+\fsh{Set algebra}
+De Morgan $(A\cup B)'=A'\cap B'$, $(A\cap B)'=A'\cup B'$. Absorption $A\cup(A\cap B)=A$.
+$A-B=A\cap B'$; $A-(B\cup C)=(A-B)\cap(A-C)$; $A-(B\cap C)=(A-B)\cup(A-C)$.
+$A\triangle B=(A\cup B)-(A\cap B)$. $A\times(B\cap C)=(A\times B)\cap(A\times C)$; $|A\times B|=|A||B|$.
+
+\fsh{Cardinality}
+\begin{fsl}
+\item $n(A\cup B)=n(A)+n(B)-n(A\cap B)$; $n(A\triangle B)=n(A)+n(B)-2n(A\cap B)$ (= exactly one).
+\item $n(A\cup B\cup C)=\sum n(A)-\sum n(A\cap B)+n(A\cap B\cap C)$.
+\item $|A|=n$: $2^n$ subsets, $2^n-1$ proper, $\binom nr$ of size $r$; $|\mathcal P(\mathcal P(A))|=2^{2^n}$.
+\item Relations on $A$: $2^{n^2}$; reflexive $2^{n^2-n}$; symmetric $2^{n(n+1)/2}$.
+\item $\max(n(A),n(B))\le n(A\cup B)\le\min(n(U),n(A)+n(B))$; $n(A)+n(B)-n(U)\le n(A\cap B)\le\min(n(A),n(B))$.
+\end{fsl}
+\fstrap $\{\varnothing\}$ has one element; ``non-empty proper subsets'' $=2^n-2$; factor 2 in ``exactly one''.
+
+\fsh{Functions}
+\begin{fsl}
+\item $|A|=m$, $|B|=n$: functions $n^m$; one-one $\frac{n!}{(n-m)!}$; bijections $n!$;
+onto $\sum_{k=0}^{n}(-1)^k\binom nk(n-k)^m$ ($m=4,n=3$: 36).
+\item $f(x)=\frac{ax+b}{cx+d}\Rightarrow f^{-1}(x)=\frac{-dx+b}{cx-a}$; $\frac{ax+b}{cx-a}$, $k-x$, $k/x$ are self-inverse.
+\item $(f\circ g)(x)=f(g(x))$ (apply $g$ first); $(f\circ g)^{-1}=g^{-1}\circ f^{-1}$; $f^{-1}(x)\neq 1/f(x)$.
+\item Domains: $\sqrt u$: $u\ge0$; $1/u$: $u\ne0$; $\log u$: $u>0$; $\sin^{-1}u$, $\cos^{-1}u$: $|u|\le1$.
+\item Ranges: $ax^2+bx+c$ ($a>0$): $[c-b^2/4a,\infty)$; $\frac{ax+b}{cx+d}$: $\R\setminus\{a/c\}$;
+$a\sin x+b\cos x\in[-\sqrt{a^2+b^2},\sqrt{a^2+b^2}]$.
+\item Periods: $\sin,\cos$: $2\pi$; $\tan$, $|\sin x|$, $\sin^2x$: $\pi$; $\sin kx$: $2\pi/|k|$; $|\sin x|+|\cos x|$: $\pi/2$; $\{x\}$: 1.
+\item $f=\frac12[f(x)+f(-x)]+\frac12[f(x)-f(-x)]$ (even + odd).
+\end{fsl}
+\fstrap One-one depends on the domain ($x^2$ on $[0,\infty)$); onto depends on the codomain ($e^x:\R\to\R$ is not onto).
+
+\fsh{Points and lines}
+\begin{fsl}
+\item Section $m:n$ internal $\left(\frac{mx_2+nx_1}{m+n},\frac{my_2+ny_1}{m+n}\right)$; external: $n\to-n$. Incentre $\frac{ax_1+bx_2+cx_3}{a+b+c}$.
+\item Area $=\frac12|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)|$ (0 iff collinear).
+\item $ax+by+c=0$: slope $-a/b$, intercepts $-c/a$, $-c/b$. Normal form $x\cos\alpha+y\sin\alpha=p$.
+\item $\tan\theta=\left|\frac{m_1-m_2}{1+m_1m_2}\right|$; perpendicular $m_1m_2=-1$ ($a_1a_2+b_1b_2=0$).
+\item Point to line $\frac{|ax_1+by_1+c|}{\sqrt{a^2+b^2}}$; parallel lines $\frac{|c_1-c_2|}{\sqrt{a^2+b^2}}$ (equalise $a,b$ first).
+\item Foot: $\frac{x-x_1}a=\frac{y-y_1}b=-\frac{ax_1+by_1+c}{a^2+b^2}$; image: same with factor 2.
+\item Concurrency: $\det[a_i\ b_i\ c_i]=0$. Bisectors: $\frac{a_1x+b_1y+c_1}{\sqrt{a_1^2+b_1^2}}=\pm\frac{a_2x+b_2y+c_2}{\sqrt{a_2^2+b_2^2}}$.
+\item Triangle cut by $\frac xa+\frac yb=1$: area $\frac12|ab|$. Parallel through $(x_1,y_1)$: $ax+by=ax_1+by_1$; perpendicular: $bx-ay=bx_1-ay_1$.
+\end{fsl}
+
+\fsh{Circle}
+\begin{fsl}
+\item $x^2+y^2+2gx+2fy+c=0$: centre $(-g,-f)$, $r=\sqrt{g^2+f^2-c}$ (divide by the $x^2$ coefficient first).
+\item Diameter form $(x-x_1)(x-x_2)+(y-y_1)(y-y_2)=0$. $S_1<0,=0,>0$: inside/on/outside; tangent length $\sqrt{S_1}$.
+\item Tangent at $(x_1,y_1)$: $xx_1+yy_1+g(x+x_1)+f(y+y_1)+c=0$. $y=mx+c$ touches $x^2+y^2=a^2$ iff $c^2=a^2(1+m^2)$.
+\item Chord $=2\sqrt{r^2-d^2}$. Touch externally $d=r_1+r_2$, internally $d=|r_1-r_2|$; orthogonal $2g_1g_2+2f_1f_2=c_1+c_2$; radical axis $S_1-S_2=0$.
+\item Common tangents: 4 (separate), 3 (touch ext.), 2 (intersect), 1 (touch int.), 0 (inside).
+\end{fsl}
+\end{fsmc}
+
+\begin{fsfull}
+\fsh{Standard conics}
+\begin{tabularx}{\linewidth}{@{}lXXX@{}}
+\toprule
+ & Parabola $y^2=4ax$ & Ellipse $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ ($a>b$) & Hyperbola $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$\\
+\midrule
+Eccentricity & $e=1$ & $b^2=a^2(1-e^2)$ & $b^2=a^2(e^2-1)$\\
+Foci; directrices & $(a,0)$; $x=-a$ & $(\pm ae,0)$; $x=\pm a/e$ & $(\pm ae,0)$; $x=\pm a/e$\\
+Latus rectum & $4a$ & $2b^2/a$ & $2b^2/a$\\
+Parametric point & $(at^2,2at)$ & $(a\cos\theta,b\sin\theta)$ & $(a\sec\theta,b\tan\theta)$\\
+Tangent at $(x_1,y_1)$ & $yy_1=2a(x+x_1)$ & $\frac{xx_1}{a^2}+\frac{yy_1}{b^2}=1$ & $\frac{xx_1}{a^2}-\frac{yy_1}{b^2}=1$\\
+$y=mx+c$ tangent iff & $c=a/m$ & $c^2=a^2m^2+b^2$ & $c^2=a^2m^2-b^2$\\
+Focal property & --- & $PS+PS'=2a$ & $|PS-PS'|=2a$\\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\fstip Ellipse $e=\sqrt{1-\frac{\text{smaller denom}}{\text{larger denom}}}$; hyperbola
+$e=\sqrt{1+\frac{\text{denom of negative term}}{\text{denom of positive term}}}$ (normalise RHS to 1 first).
+$y^2=kx$: focus $(k/4,0)$. \fstrap $a$ is the square root of the denominator; ellipse $c^2=a^2-b^2$, hyperbola
+$c^2=a^2+b^2$ ($c=ae$); the hyperbola's positive term fixes the transverse axis.
+\end{fsfull}
+
+\begin{fsmc}
+\fsh{3-D: direction cosines}
+\begin{fsl}
+\item $l^2+m^2+n^2=1$ ($\sin^2\alpha+\sin^2\beta+\sin^2\gamma=2$; $\sum\cos2\alpha=-1$). D.r.\ $a:b:c\Rightarrow l=\frac{a}{\pm\sqrt{a^2+b^2+c^2}}$.
+\item $\cos\theta=\frac{|a_1a_2+b_1b_2+c_1c_2|}{\sqrt{\sum a_1^2}\sqrt{\sum a_2^2}}$; perpendicular: $\sum a_1a_2=0$; parallel: ratios equal.
+\item Projection of $P_1P_2$ on d.c.\ $(l,m,n)$: $|l(x_2-x_1)+m(y_2-y_1)+n(z_2-z_1)|$. Distance from $x$-axis $\sqrt{y^2+z^2}$.
+\item Cube: two body diagonals $\cos^{-1}\frac13$; diagonal--edge $\cos^{-1}\frac1{\sqrt3}$; diagonal--face diagonal $\cos^{-1}\sqrt{2/3}$; angles with four diagonals $\sum\cos^2=\frac43$.
+\end{fsl}
+\fsh{Planes and lines}
+\begin{fsl}
+\item $ax+by+cz+d=0$ (normal d.r.\ $a,b,c$); intercept $\frac xp+\frac yq+\frac zr=1$; normal form $lx+my+nz=p$.
+\item Point to plane $\frac{|ax_1+by_1+cz_1+d|}{\sqrt{a^2+b^2+c^2}}$; parallel planes $\frac{|d_1-d_2|}{\sqrt{a^2+b^2+c^2}}$. Through intersection $P_1+\lambda P_2=0$.
+\item Angle between planes: $\cos$ of normals; line and plane: $\sin\phi=\frac{|aa'+bb'+cc'|}{\sqrt{\sum a^2}\sqrt{\sum a'^2}}$.
+\item Line $\frac{x-x_1}a=\frac{y-y_1}b=\frac{z-z_1}c$; from two planes: direction $\vec n_1\times\vec n_2$.
+\item Skew lines $SD=\frac{|(\vec a_2-\vec a_1)\cdot(\vec b_1\times\vec b_2)|}{|\vec b_1\times\vec b_2|}$; parallel $\frac{|(\vec a_2-\vec a_1)\times\vec b|}{|\vec b|}$; coplanar iff $[\vec a_2-\vec a_1,\vec b_1,\vec b_2]=0$.
+\end{fsl}
+\fsh{Sphere, cone, cylinder}
+\begin{fsl}
+\item $x^2+y^2+z^2+2ux+2vy+2wz+d=0$: centre $(-u,-v,-w)$, $R=\sqrt{u^2+v^2+w^2-d}$.
+\item Plane at distance $p<R$ cuts a circle of radius $\sqrt{R^2-p^2}$; touches iff $p=R$. Orthogonal spheres $2u_1u_2+2v_1v_2+2w_1w_2=d_1+d_2$.
+\item Right circular cone (vertex $O$, unit axis $(l,m,n)$, semi-angle $\alpha$): $(lx+my+nz)^2=(x^2+y^2+z^2)\cos^2\alpha$. Cylinder about $z$-axis: $x^2+y^2=r^2$.
+\end{fsl}
+\fstrap Line--plane angle uses $\sin$; d.r.\ $(1,2,2)$ are not d.c.\ $(\frac13,\frac23,\frac23)$; ``$30^\circ$ with all axes'' is impossible ($3\cdot\frac34\ne1$).
+\end{fsmc}
+
+% ================================================================
+\clearpage
+\section{Algebra}\label{app:formulas:algebra}
+\fssee{ch:algebra}
+
+\begin{fsmc}
+\fsh{Polynomials (Vieta)}
+\begin{fsl}
+\item $ax^2+bx+c$: $\alpha+\beta=-\frac ba$, $\alpha\beta=\frac ca$, $\Delta=b^2-4ac$, $|\alpha-\beta|=\sqrt\Delta/|a|$.
+\item Cubic: $\sum\alpha=-\frac ba$, $\sum\alpha\beta=\frac ca$, $\alpha\beta\gamma=-\frac da$.
+\item $\alpha^2+\beta^2=(\alpha+\beta)^2-2\alpha\beta$; $\alpha^3+\beta^3=(\alpha+\beta)^3-3\alpha\beta(\alpha+\beta)$.
+\item New roots: $k\alpha$: $x\to x/k$; $1/\alpha$: reverse coefficients; $\alpha+h$: $x\to x-h$.
+\item $x^n\bmod(x^2-1)$: remainder 1 ($n$ even), $x$ ($n$ odd).
+\end{fsl}
+
+\fsh{Inequalities}
+\begin{fsl}
+\item $|x-a|<b\iff a-b<x<a+b$; $|x-a|>b\iff x<a-b$ or $x>a+b$.
+\item $|a+b|\le|a|+|b|$ (equality iff $ab\ge0$); $\big||a|-|b|\big|\le|a-b|$.
+\item AM $\ge$ GM $\ge$ HM ($a,b>0$), $G^2=AH$. Min of $px+q/x$ is $2\sqrt{pq}$ at $x=\sqrt{q/p}$.
+\item Nested $\big||x-a|-b\big|\le c$: $b-c\le|x-a|\le b+c$.
+\end{fsl}
+\fstrap $x^2>4\Rightarrow x>2$ \emph{or} $x<-2$; never cancel a factor of unknown sign; AM--GM needs positive terms.
+
+\fsh{Complex numbers}
+\begin{fsl}
+\item $z\bar z=|z|^2$; $|z_1z_2|=|z_1||z_2|$; $\arg(z_1z_2)=\arg z_1+\arg z_2$ (mod $2\pi$).
+\item $i^{4k}=1,\ i^{4k+1}=i,\ i^{4k+2}=-1,\ i^{4k+3}=-i$; four consecutive powers sum to 0.
+\item De Moivre $(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$.
+\item $(1\pm i)^2=\pm2i$; $\frac{1+i}{1-i}=i$; $(1+i)^8=16$.
+\item $\sqrt{a+ib}=\pm\left(\sqrt{\frac{|z|+a}2}+i\,\mathrm{sgn}(b)\sqrt{\frac{|z|-a}2}\right)$.
+\item $n$th roots of 1: $e^{2\pi ik/n}$; sum 0, product $(-1)^{n-1}$.
+\item $\omega=\frac{-1+i\sqrt3}2$: $1+\omega+\omega^2=0$, $\omega^3=1$, $\bar\omega=\omega^2$; $1+\omega=-\omega^2$; $\omega^n=\omega^{n\bmod3}$.
+\item $a^3+b^3+c^3-3abc=(a+b+c)(a+b\omega+c\omega^2)(a+b\omega^2+c\omega)$.
+\end{fsl}
+\fstrap $\arg(-1-i\sqrt3)=-2\pi/3$, not $\pi/3$; $\sqrt{-1}\sqrt{-1}=-1$.
+
+\fsh{Sequences and series}
+\begin{fsl}
+\item AP: $t_n=a+(n-1)d$, $S_n=\frac n2[2a+(n-1)d]=\frac n2(a+l)$.
+\item GP: $t_n=ar^{n-1}$, $S_n=a\frac{r^n-1}{r-1}$, $S_\infty=\frac a{1-r}$ ($|r|<1$). HP: convert to AP.
+\item AGP: $S_\infty=\frac a{1-r}+\frac{dr}{(1-r)^2}$; $\sum_{k\ge0}(k+1)x^k=\frac1{(1-x)^2}$.
+\item $\sum k=\frac{n(n+1)}2$, $\sum k^2=\frac{n(n+1)(2n+1)}6$, $\sum k^3=\left(\frac{n(n+1)}2\right)^2$.
+\item $\ln(1+x)=x-\frac{x^2}2+\cdots$ ($-1<x\le1$), so $1-\frac12+\frac13-\cdots=\ln2$; $\sum\frac1{n^2}=\frac{\pi^2}6$; $\sum\frac1n$ diverges.
+\item Telescoping $\sum\frac1{t_kt_{k+1}}$ (AP, $t_k\to\infty$) $=\frac1{d\,t_1}$.
+\end{fsl}
+\fstip Check closed forms at $n=1,2$. \fstrap $S_\infty$ needs $|r|<1$; off-by-one in $t_n$; the $\frac1d$ in telescoping.
+
+\fsh{Permutations and combinations}
+\begin{fsl}
+\item $^nP_r=\frac{n!}{(n-r)!}$, $^nC_r=\frac{n!}{r!(n-r)!}$, $^nC_r+{}^nC_{r-1}={}^{n+1}C_r$; $^nC_a={}^nC_b\Rightarrow a=b$ or $a+b=n$.
+\item Repetition: $n^r$. Identical objects: $\frac{n!}{p!q!r!\cdots}$.
+\item Circular $(n-1)!$; necklace $\frac{(n-1)!}2$; $n$ men, $n$ women alternate at a round table $(n-1)!\,n!$.
+\item $n$ identical into $r$ boxes $\binom{n+r-1}{r-1}$; none empty $\binom{n-1}{r-1}$.
+\item Lines $\binom n2$, triangles $\binom n3$, diagonals $\frac{n(n-3)}2$; $m$ collinear: subtract $\binom m3$ triangles.
+\item Derangements $D_n=n!\sum\frac{(-1)^k}{k!}$: $D_1..D_5=0,1,2,9,44$.
+\end{fsl}
+\fstrap $n!$ for a round table; dividing chairs by 2 (only necklaces flip); double-counting ``at least one''; forgetting $\times2!$ for a glued block.
+
+\fsh{Determinants ($n\times n$)}
+\begin{fsl}
+\item $\det(kA)=k^n\det A$; $\det(AB)=\det A\det B$; $\det A^{-1}=1/\det A$.
+\item $A\,\mathrm{adj}A=(\det A)I$; $\det(\mathrm{adj}A)=(\det A)^{n-1}$; $\mathrm{adj}(\mathrm{adj}A)=(\det A)^{n-2}A$.
+\item Row swap: sign flips; scale a row by $k$: $\times k$; add multiple of a row: unchanged.
+\item $\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$.
+\item Vandermonde $|1\ 1\ 1;\ a\ b\ c;\ a^2\ b^2\ c^2|=(a-b)(b-c)(c-a)$.
+\item Circulant $|a\ b\ c;\ b\ c\ a;\ c\ a\ b|=-(a^3+b^3+c^3-3abc)$.
+\item Rank-1 ($uv^T$) matrices are singular for $n\ge2$. Cyclic system $px+qy+rz=0$: non-trivial iff $p+q+r=0$ or $p=q=r$.
+\end{fsl}
+\fstrap $\det(2A)\ne2\det A$; $\det(A+B)\ne\det A+\det B$; $\Delta=0$ in a non-homogeneous system may mean \emph{no} solution.
+
+\fsh{Eigenvalues}
+\begin{fsl}
+\item $\sum\lambda=\mathrm{tr}A$, $\prod\lambda=\det A$ (singular iff $0$ is an eigenvalue). Triangular: diagonal entries.
+\item $A^k\to\lambda^k$, $A^{-1}\to1/\lambda$, $kA\to k\lambda$, $A+cI\to\lambda+c$, $p(A)\to p(\lambda)$ (same eigenvectors).
+\item $A^T$, $P^{-1}AP$: same eigenvalues. Real $A$: complex eigenvalues in conjugate pairs.
+\item Constant row sum $c$: eigenvalue $c$, eigenvector $(1,\dots,1)^T$. $uv^T$: $v^Tu$ and $0$ ($n-1$ times). $J_n-I$: $n-1$ and $-1$ ($n-1$ times).
+\item Geometric multiplicity $\le$ algebraic.
+\end{fsl}
+\fstip Eliminate options with trace and determinant; verify an eigenvector by $Av\propto v$.
+\fstrap Never row-reduce before finding eigenvalues; eigenvalues of $A+B$ are not sums.
+
+\fsh{Linear programming}
+Optimum (if any) at a vertex of the feasible region: evaluate $Z$ at every vertex (including the interior
+intersection of two constraint lines). Bounded region: max and min exist. Objective parallel to a binding edge:
+multiple optima. Slack $+s$ for $\le$; surplus $-s$ plus artificial for $\ge$ (Big-M / two-phase).
+Dual of a max with $m$ constraints and $n$ variables is a min with $n$ constraints and $m$ variables; optimal
+values are equal. \fstip With options, test feasibility first, then compare $Z$.
+\end{fsmc}
+
+% ================================================================
+\clearpage
+\section{Vector Analysis}\label{app:formulas:vector}
+\fssee{ch:vector}
+
+\begin{fsmc}
+\fsh{Two vectors}
+\begin{fsl}
+\item $\cos\theta=\frac{\vec a\cdot\vec b}{|\vec a||\vec b|}$; scalar projection $\frac{\vec a\cdot\vec b}{|\vec b|}$; vector projection $\frac{\vec a\cdot\vec b}{|\vec b|^2}\vec b$.
+\item $|\vec a\pm\vec b|^2=|\vec a|^2+|\vec b|^2\pm2\vec a\cdot\vec b$. Lagrange: $|\vec a\times\vec b|^2+(\vec a\cdot\vec b)^2=|\vec a|^2|\vec b|^2$.
+\item Triangle area $\frac12|\vec{AB}\times\vec{AC}|$; parallelogram with diagonals $\vec d_1,\vec d_2$: $\frac12|\vec d_1\times\vec d_2|$.
+\item Unit normal to $\vec a,\vec b$: $\pm\frac{\vec a\times\vec b}{|\vec a\times\vec b|}$. Bisectors along $\hat a\pm\hat b$.
+\item Work $\vec F\cdot\vec d$; moment $\vec{OP}\times\vec F$.
+\item $\vec a+\vec b+\vec c=\vec0\Rightarrow|\vec c|^2=|\vec a|^2+|\vec b|^2+2\vec a\cdot\vec b$, and $\vec a\times\vec b=\vec b\times\vec c=\vec c\times\vec a$.
+\item Unit vectors at angle $\theta$: $|\hat a+\hat b|=2\cos\frac\theta2$, $|\hat a-\hat b|=2\sin\frac\theta2$.
+\end{fsl}
+\fstrap Projection denominators $|\vec b|$ vs $|\vec b|^2$; triangle has $\frac12$; $\hat i\times\hat k=-\hat j$.
+
+\fsh{Three and four vectors}
+\begin{fsl}
+\item Parallelepiped $|[\vec a\,\vec b\,\vec c]|$; tetrahedron $\frac16|[\vec a\,\vec b\,\vec c]|$ (edges from one vertex).
+\item $\vec a\times(\vec b\times\vec c)=(\vec a\cdot\vec c)\vec b-(\vec a\cdot\vec b)\vec c$ (BAC$-$CAB; middle vector gets $+$).
+\item $[\vec a+\vec b,\vec b+\vec c,\vec c+\vec a]=2[\vec a\,\vec b\,\vec c]$; $[\vec a-\vec b,\vec b-\vec c,\vec c-\vec a]=0$;
+$[\vec a\times\vec b,\vec b\times\vec c,\vec c\times\vec a]=[\vec a\,\vec b\,\vec c]^2$; $[\vec a\ \vec b\ \vec a\times\vec b]=|\vec a\times\vec b|^2$.
+\item Linear combinations: box product $=\det(\text{coefficients})\times[\vec a\,\vec b\,\vec c]$.
+\item $\sum_{\hat e=\hat i,\hat j,\hat k}\hat e\times(\vec a\times\hat e)=2\vec a$. Jacobi: $\sum_{\text{cyc}}\vec a\times(\vec b\times\vec c)=\vec0$.
+\item $(\vec a\times\vec b)\cdot(\vec c\times\vec d)=(\vec a\cdot\vec c)(\vec b\cdot\vec d)-(\vec a\cdot\vec d)(\vec b\cdot\vec c)$.
+\item $(\vec a\times\vec b)\times(\vec c\times\vec d)=[\vec a\,\vec b\,\vec d]\vec c-[\vec a\,\vec b\,\vec c]\vec d=[\vec a\,\vec c\,\vec d]\vec b-[\vec b\,\vec c\,\vec d]\vec a$.
+\item Reciprocal: $\vec a'=\frac{\vec b\times\vec c}{[\vec a\,\vec b\,\vec c]}$, $\vec b'=\frac{\vec c\times\vec a}{[\ ]}$, $\vec c'=\frac{\vec a\times\vec b}{[\ ]}$;
+$\vec a\cdot\vec a'=1$, mixed products 0; $[\vec a'\,\vec b'\,\vec c']=1/[\vec a\,\vec b\,\vec c]$; $\sum\vec a\times\vec a'=\vec0$;
+$\vec r=(\vec r\cdot\vec a')\vec a+(\vec r\cdot\vec b')\vec b+(\vec r\cdot\vec c')\vec c$.
+\end{fsl}
+\fstrap The reversed BAC$-$CAB sign is the standard distractor; $\vec b'$ uses $\vec c\times\vec a$ (cyclic).
+
+\fsh{Gradient}
+\begin{fsl}
+\item $D_{\hat a}\phi=\nabla\phi\cdot\hat a$ (normalise $\vec a$!); max $|\nabla\phi|$ along $\nabla\phi$.
+\item Unit normal to $\phi=c$: $\nabla\phi/|\nabla\phi|$; angle between surfaces via $\nabla\phi_1\cdot\nabla\phi_2$; tangent plane $\nabla\phi(P)\cdot(\vec r-\vec r_P)=0$.
+\item $\nabla r=\hat r$, $\nabla r^n=nr^{n-2}\vec r$, $\nabla\frac1r=-\frac{\vec r}{r^3}$, $\nabla f(r)=f'(r)\hat r$, $\nabla(\vec a\cdot\vec r)=\vec a$.
+\end{fsl}
+\fstrap Surface $z=f(x,y)$: use $\phi=f-z$ ($z$-component $-1$); $\nabla r^n\ne nr^{n-1}\vec r$.
+
+\fsh{Divergence and curl}
+\begin{fsl}
+\item curl grad $=\vec0$; div curl $=0$; $\nabla\cdot\nabla\phi=\nabla^2\phi$.
+\item $\nabla\times(\nabla\times\vec F)=\nabla(\nabla\cdot\vec F)-\nabla^2\vec F$.
+\item $\nabla\cdot(\phi\vec F)=\nabla\phi\cdot\vec F+\phi\nabla\cdot\vec F$; $\nabla\times(\phi\vec F)=\nabla\phi\times\vec F+\phi\nabla\times\vec F$.
+\item $\nabla\cdot(\vec A\times\vec B)=\vec B\cdot(\nabla\times\vec A)-\vec A\cdot(\nabla\times\vec B)$.
+\item $\nabla\cdot\vec r=3$ (2 in the plane), $\nabla\times\vec r=\vec0$, $\nabla\cdot(r^n\vec r)=(n+3)r^n$, $\nabla^2r^n=n(n+1)r^{n-2}$,
+$\nabla^2\frac1r=0$, $\nabla\cdot\frac{\vec r}{r^3}=0$, $\nabla\times(\vec\omega\times\vec r)=2\vec\omega$, $\nabla\cdot\hat r=\frac2r$.
+\item Radial $|\vec A|=Kr^n$: $\nabla\cdot\vec A=K(n+2)r^{n-1}$ (solenoidal only for $n=-2$).
+\end{fsl}
+\fstip Solenoidal: only $\partial_xF_1,\partial_yF_2,\partial_zF_3$ matter. Irrotational: only off-diagonal
+pairs. \fstrap Middle curl component is $\partial_zF_1-\partial_xF_3$.
+
+\fsh{Line, surface and volume integrals}
+\begin{fsl}
+\item Conservative $\iff\vec F=\nabla\phi\iff\nabla\times\vec F=\vec0$ (simply connected) $\iff\oint=0$; then $\int_A^B=\phi(B)-\phi(A)$.
+\item Green: $\oint_C(M\,dx+N\,dy)=\iint_R(N_x-M_y)\,dx\,dy$ (anticlockwise).
+\item Stokes: $\oint_C\vec F\cdot d\vec r=\iint_S(\nabla\times\vec F)\cdot\hat n\,dS$. Gauss: $\oiint_S\vec F\cdot\hat n\,dS=\iiint_V\nabla\cdot\vec F\,dV$ (outward $\hat n$).
+\item Area $=\frac12\oint(x\,dy-y\,dx)=\oint x\,dy=-\oint y\,dx$; ellipse $\pi ab$; astroid $\frac38\pi a^2$.
+\item $\oiint\vec r\cdot\hat n\,dS=3V$ (sphere: $4\pi a^3$); $\oiint\frac{\vec r\cdot\hat n}{r^3}dS=4\pi$ (origin inside) or 0.
+\item $\iiint_{\text{sphere}}r^2dV=\frac45\pi a^5$. Flux of a constant field through a closed surface: 0.
+\end{fsl}
+\fstip Constant divergence: flux $=\nabla\cdot\vec F\times V$. Constant curl: circulation $=(\nabla\times\vec F)\cdot\hat n\times$area.
+\fstrap Gauss needs a \emph{closed} surface; $\frac{-y\hat i+x\hat j}{x^2+y^2}$ has zero curl but $\oint=2\pi$ around the origin.
+\end{fsmc}
+
+% ================================================================
+\clearpage
+\section{Calculus}\label{app:formulas:calculus}
+\fssee{ch:calculus}
+
+\begin{fsmc}
+\fsh{Standard limits}
+\begin{fsl}
+\item $\lim_{x\to0}\frac{\sin x}x=\lim\frac{\tan x}x=\lim\frac{\sin^{-1}x}x=\lim\frac{\tan^{-1}x}x=1$; $\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12$.
+\item $\lim_{x\to0}\frac{e^x-1}x=1$, $\frac{a^x-1}x\to\ln a$, $\frac{a^x-b^x}x\to\ln\frac ab$, $\frac{\ln(1+x)}x\to1$, $\frac{\sin ax}{\sin bx}\to\frac ab$.
+\item $\lim_{x\to a}\frac{x^n-a^n}{x-a}=na^{n-1}$; $\lim_{x\to0}\frac{(1+x)^n-1}x=n$.
+\item $\lim_{x\to\infty}(1+\frac kx)^x=e^k$; $\lim_{x\to0}(1+kx)^{1/x}=e^k$; $1^\infty$ form: $e^{\lim g(f-1)}$.
+\item $\frac{x^n}{e^x}\to0$, $\frac{\ln x}{x^n}\to0$ ($x\to\infty$); $x^x\to1$ ($x\to0^+$); $x\sin\frac1x\to0$.
+\item Rational at $\infty$, equal degrees: ratio of leading coefficients.
+\end{fsl}
+\fstrap L'H\^opital differentiates top and bottom separately, only for $\frac00$ or $\frac\infty\infty$;
+$\frac{\sin x}x\to0$ as $x\to\infty$; $\frac{|x|}x$ has no limit at 0; radians, not degrees;
+$\sqrt{x^2}=|x|$ for $x\to-\infty$.
+
+\fsh{Maclaurin series}
+$e^x=1+x+\frac{x^2}2+\frac{x^3}6+\frac{x^4}{24}+\cdots$;\
+$\sin x=x-\frac{x^3}6+\frac{x^5}{120}-\cdots$;\
+$\cos x=1-\frac{x^2}2+\frac{x^4}{24}-\cdots$;\
+$\tan x=x+\frac{x^3}3+\frac{2x^5}{15}+\cdots$;\
+$\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\cdots$;\
+$(1+x)^n=1+nx+\frac{n(n-1)}2x^2+\cdots$;\
+$\sin^{-1}x=x+\frac{x^3}6+\cdots$;\
+$\tan^{-1}x=x-\frac{x^3}3+\frac{x^5}5-\cdots$.
+\fstip For $\frac00$ with trig/exp pieces, replace each by two series terms and read the lowest power.
+
+\fsh{Mean-value theorems}
+\begin{fsl}
+\item IVT: continuous $f$ takes every value between $f(a)$, $f(b)$; $f(a)f(b)<0\Rightarrow$ root in $(a,b)$.
+\item Rolle: continuous on $[a,b]$, differentiable on $(a,b)$, $f(a)=f(b)\Rightarrow f'(c)=0$.
+\item LMVT: $f'(c)=\frac{f(b)-f(a)}{b-a}$; for a quadratic $c=\frac{a+b}2$. Cauchy: $\frac{f'(c)}{g'(c)}=\frac{f(b)-f(a)}{g(b)-g(a)}$.
+\end{fsl}
+\fstrap Continuity does not imply differentiability ($|x|$ at 0).
+
+\fsh{Derivatives}
+\begin{fsl}
+\item $(a^x)'=a^x\ln a$; $(\log_ax)'=\frac1{x\ln a}$; $(\tan x)'=\sec^2x$; $(\cot x)'=-\csc^2x$; $(\sec x)'=\sec x\tan x$; $(\csc x)'=-\csc x\cot x$.
+\item $(\sin^{-1}x)'=\frac1{\sqrt{1-x^2}}=-(\cos^{-1}x)'$; $(\tan^{-1}x)'=\frac1{1+x^2}=-(\cot^{-1}x)'$; $(\sec^{-1}x)'=\frac1{|x|\sqrt{x^2-1}}$.
+\item $(f^g)'=f^g\left(g'\ln f+g\frac{f'}f\right)$; $(x^x)'=x^x(1+\ln x)$; $\frac d{dx}|x|=\frac x{|x|}$; $\frac d{dx}\ln|x|=\frac1x$.
+\end{fsl}
+\fsh{$n$th derivatives and Leibniz}
+\begin{fsl}
+\item $D^ne^{ax}=a^ne^{ax}$; $D^n(ax+b)^m=\frac{m!}{(m-n)!}a^n(ax+b)^{m-n}$.
+\item $D^n\frac1{ax+b}=\frac{(-1)^nn!\,a^n}{(ax+b)^{n+1}}$; $D^n\ln(ax+b)=\frac{(-1)^{n-1}(n-1)!\,a^n}{(ax+b)^n}$.
+\item $D^n\sin(ax+b)=a^n\sin(ax+b+\frac{n\pi}2)$; same for $\cos$.
+\item $(uv)_n=\sum_{r=0}^n\binom nr u_{n-r}v_r=u_nv+nu_{n-1}v_1+\binom n2u_{n-2}v_2+\cdots+uv_n$.
+\end{fsl}
+\fstrap $\frac d{dx}\log_{10}x=\frac1{x\ln10}$; parametric $y''$: divide by $\frac{dx}{dt}$ once more; inner derivative.
+
+\fsh{Partial derivatives}
+\begin{fsl}
+\item $du=u_xdx+u_ydy$; $\frac{du}{dt}=u_x\dot x+u_y\dot y$; $u_r=u_xx_r+u_yy_r$.
+\item Implicit $F(x,y)=0$: $\frac{dy}{dx}=-\frac{F_x}{F_y}$.
+\item Harmonic ($u_{xx}+u_{yy}=0$): $\ln(x^2+y^2)$, $e^x\cos y$, $x^2-y^2$, $\tan^{-1}\frac yx$.
+\item \textbf{Euler} ($u$ homogeneous of degree $n$): $xu_x+yu_y=nu$; $x^2u_{xx}+2xyu_{xy}+y^2u_{yy}=n(n-1)u$.
+\item If $f(u)$ is homogeneous of degree $n$: $xu_x+yu_y=n\frac{f(u)}{f'(u)}=g(u)$; second order $g(u)[g'(u)-1]$.
+\item $\sin^{-1}(H_n)$: $n\tan u$; $\tan^{-1}(H_n)$: $\frac n2\sin2u$; $\cos^{-1}(H_n)$: $-n\cot u$; $\ln(H_n)$: $n$; $e^{H_n}$: $nu\ln u$.
+\item $f(\frac yx)$: degree 0; $f(x-y,y-z,z-x)$: $u_x+u_y+u_z=0$; $f(\frac xy,\frac yz,\frac zx)$: $xu_x+yu_y+zu_z=0$.
+\item Jacobians: polar $r$; spherical $r^2\sin\theta$.
+\end{fsl}
+\fstrap Euler needs the multipliers $x,y$; second order is $n(n-1)u$, not $n^2u$.
+
+\fsh{Applications of derivatives}
+\begin{fsl}
+\item Normal slope $-1/m$. Tangent $\parallel x$-axis: $f'=0$; $\perp x$-axis: $\frac{dx}{dy}=0$.
+\item Sphere $\dot V=4\pi r^2\dot r$, $\dot S=8\pi r\dot r$. Errors: $\delta y\approx f'\delta x$; \% error of $x^n$ $=n\times$ that of $x$.
+\item Cubic $ax^3+bx^2+cx+d$ has a local max and min iff $b^2>3ac$.
+\item Fixed perimeter: square has max area. $x+\frac1x\ge2$; $xy$ with $x+y=k$ max at $x=y=\frac k2$.
+\item $f(x,y)$: $r=f_{xx}$, $s=f_{xy}$, $t=f_{yy}$; check $rt-s^2$ first (sign of $r$ only if $rt-s^2>0$).
+\item Taylor coefficient of $(x-a)^2$ is $f''(a)/2$.
+\item $\rho=\frac{(1+y_1^2)^{3/2}}{|y_2|}$; parametric $\rho=\frac{(\dot x^2+\dot y^2)^{3/2}}{|\dot x\ddot y-\dot y\ddot x|}$; Newton at origin $\rho=\lim\frac{x^2}{2y}$. $y=x^2$ vertex: $\frac12$; $y^2=4ax$ vertex: $2a$.
+\item Oblique asymptote $y=mx+c$: $m=\lim\frac{f}{x}$, $c=\lim(f-mx)$.
+\end{fsl}
+\fstrap $f'(c)=0$ need not be an extremum ($x^3$); $f''(c)=0$ need not be an inflection ($x^4$); on $[a,b]$ check endpoints.
+\end{fsmc}
+
+\begin{fsfull}
+\fsh{Integral table}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+$\int a^xdx=\frac{a^x}{\ln a}=a^x\log_ae$;\ $\int\frac{dx}x=\ln|x|$ & $\int\tan x\,dx=\ln|\sec x|$,\ $\int\cot x\,dx=\ln|\sin x|$\\
+$\int\sec x\,dx=\ln|\sec x+\tan x|$ & $\int\csc x\,dx=\ln|\csc x-\cot x|=\ln|\tan\frac x2|$\\
+$\int\frac{dx}{a^2+x^2}=\frac1a\tan^{-1}\frac xa$ & $\int\frac{dx}{\sqrt{a^2-x^2}}=\sin^{-1}\frac xa$\\
+$\int\frac{dx}{x^2-a^2}=\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|$ & $\int\frac{dx}{a^2-x^2}=\frac1{2a}\ln\left|\frac{a+x}{a-x}\right|$\\
+$\int\frac{dx}{\sqrt{x^2\pm a^2}}=\ln|x+\sqrt{x^2\pm a^2}|$ & $\int\frac{dx}{x\sqrt{x^2-a^2}}=\frac1a\sec^{-1}\frac xa$\\
+$\int\sqrt{a^2-x^2}\,dx=\frac x2\sqrt{a^2-x^2}+\frac{a^2}2\sin^{-1}\frac xa$ & $\int\sqrt{x^2\pm a^2}\,dx=\frac x2\sqrt{x^2\pm a^2}\pm\frac{a^2}2\ln|x+\sqrt{x^2\pm a^2}|$\\
+$\int e^{ax}\sin bx\,dx=\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}$ & $\int e^{ax}\cos bx\,dx=\frac{e^{ax}(a\cos bx+b\sin bx)}{a^2+b^2}$\\
+$\int e^x[f+f']\,dx=e^xf$ & $\int\frac{f'}f\,dx=\ln|f|$,\ $\int\frac{f'}{\sqrt f}\,dx=2\sqrt f$\\
+\end{tabularx}
+\fstip Differentiate the options instead of integrating. \fstrap $\int\frac{dx}{ax+b}=\frac1a\ln|ax+b|$;
+$\int\frac{dx}{\sqrt{a^2-x^2}}$ has no $\frac1a$ but $\int\frac{dx}{a^2+x^2}$ does.
+\end{fsfull}
+
+\begin{fsmc}
+\fsh{Definite integrals}
+\begin{fsl}
+\item $\int_a^bf(x)\,dx=\int_a^bf(a+b-x)\,dx$ (King); $\int_0^af(x)\,dx=\int_0^af(a-x)\,dx$.
+\item $\int_{-a}^af=2\int_0^af$ (even), $0$ (odd). $\int_0^{2a}f=2\int_0^af$ if $f(2a-x)=f(x)$, $0$ if $f(2a-x)=-f(x)$.
+\item Period $T$: $\int_0^{nT}f=n\int_0^Tf$; $\int_a^{a+T}f=\int_0^Tf$.
+\item $\int_0^{\pi/2}\frac{\sin^nx}{\sin^nx+\cos^nx}dx=\frac\pi4$; $\int_0^a\frac{f(x)}{f(x)+f(a-x)}dx=\frac a2$.
+\item Leibniz: $\frac d{dx}\int_{a(x)}^{b(x)}f(t)\,dt=f(b)b'-f(a)a'$.
+\item $m\le f\le M\Rightarrow m(b-a)\le\int_a^bf\le M(b-a)$.
+\item $\int_0^{n\pi}|\sin x|\,dx=2n$; $\int_0^\pi xf(\sin x)\,dx=\frac\pi2\int_0^\pi f(\sin x)\,dx$.
+\end{fsl}
+\fsh{Wallis, Gamma, Beta}
+\begin{fsl}
+\item $\int_0^{\pi/2}\sin^nx\,dx=\frac{(n-1)(n-3)\cdots}{n(n-2)\cdots}\times k$, $k=\frac\pi2$ ($n$ even) or 1 ($n$ odd); $\sin^5$: $\frac8{15}$.
+\item $\int_0^{\pi/2}\sin^m\cos^n=\frac{[(m-1)(m-3)\cdots][(n-1)(n-3)\cdots]}{(m+n)(m+n-2)\cdots}\times(\frac\pi2$ only if both even); $\sin^4\cos^4$: $\frac{3\pi}{256}$; $\sin^4\cos^3$: $\frac2{35}$.
+\item $\Gamma(n)=\int_0^\infty e^{-x}x^{n-1}dx$, $\Gamma(n+1)=n\Gamma(n)=n!$, $\Gamma(\frac12)=\sqrt\pi$, $\Gamma(\frac32)=\frac{\sqrt\pi}2$, $\Gamma(\frac52)=\frac{3\sqrt\pi}4$, $\Gamma(\frac72)=\frac{15\sqrt\pi}8$.
+\item $B(m,n)=\int_0^1x^{m-1}(1-x)^{n-1}dx=\frac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}$; $\int_0^{\pi/2}\sin^p\cos^q=\frac12B(\frac{p+1}2,\frac{q+1}2)$.
+\item $\int_0^\infty x^ne^{-ax}dx=\frac{n!}{a^{n+1}}$; $\int_0^\infty e^{-x^2}dx=\frac{\sqrt\pi}2$; $\Gamma(n)\Gamma(1-n)=\frac\pi{\sin n\pi}$.
+\end{fsl}
+\fstrap $\Gamma(n)=(n-1)!$; $\int|f|\ne|\int f|$; $\int_{-1}^1\frac{dx}{x^2}$ diverges (not $-2$).
+
+\fsh{Area, volume, length}
+\begin{fsl}
+\item Area $\int|y_1-y_2|\,dx$; polar $\frac12\int r^2d\theta$.
+\item Volume about $x$-axis $\pi\int y^2dx$ (washer $\pi\int(y_1^2-y_2^2)$); about $y$-axis $\pi\int x^2dy$ or shells $2\pi\int xy\,dx$.
+\item Arc $\int\sqrt{1+y'^2}\,dx$; parametric $\int\sqrt{\dot x^2+\dot y^2}\,dt$; polar $\int\sqrt{r^2+r'^2}\,d\theta$.
+\item Surface $2\pi\int y\sqrt{1+y'^2}\,dx$. Mean $\frac1{b-a}\int f$; RMS $\sqrt{\frac1{b-a}\int f^2}$.
+\item Ready: $y=x^2$ and $y=x$: $\frac16$; $y^2=4ax$, $x^2=4ay$: $\frac{16a^2}3$; arch of $\sin x$: 2; cardioid $r=a(1+\cos\theta)$: area $\frac32\pi a^2$, length $8a$; $r=2a\cos\theta$: $\pi a^2$; paraboloid $2\pi ah^2$.
+\end{fsl}
+\fstrap Area needs $|\cdot|$ ($\int_0^{2\pi}\sin x=0$ but area 4); disc squares $y$; polar has $\frac12$.
+
+\fsh{First-order ODEs}
+\begin{fsl}
+\item Separable: $f(x)dx=g(y)dy$; $y'=f(ax+by+c)$: put $v=ax+by+c$.
+\item Homogeneous $y'=F(y/x)$: $y=vx$. $\frac{a_1x+b_1y+c_1}{a_2x+b_2y+c_2}$: shift origin (or $v=a_1x+b_1y$ if parallel).
+\item Exact ($M_y=N_x$): $\int M\,dx$ ($y$ const) $+\int(\text{terms of $N$ free of $x$})\,dy=c$.
+\item IF: $\frac{M_y-N_x}N=f(x)\Rightarrow e^{\int f\,dx}$; $\frac{N_x-M_y}M=g(y)\Rightarrow e^{\int g\,dy}$; homogeneous $\frac1{Mx+Ny}$; $yf(xy)dx+xg(xy)dy=0$: $\frac1{Mx-Ny}$.
+\item Linear $y'+Py=Q$: IF $=e^{\int P\,dx}$, $y\cdot\mathrm{IF}=\int Q\cdot\mathrm{IF}\,dx+c$.
+\item Bernoulli $y'+Py=Qy^n$: $z=y^{1-n}$, $z'+(1-n)Pz=(1-n)Q$.
+\item Clairaut $y=px+f(p)$: general $y=cx+f(c)$; singular: eliminate $p$ using $x+f'(p)=0$.
+\end{fsl}
+\fsh{Linear ODEs with constant coefficients}
+\begin{fsl}
+\item CF: distinct real $c_1e^{m_1x}+c_2e^{m_2x}$; repeated $(c_1+c_2x)e^{mx}$; $\alpha\pm i\beta$: $e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$; repeated complex pair: $e^{\alpha x}[(c_1+c_2x)\cos\beta x+(c_3+c_4x)\sin\beta x]$.
+\item PI $e^{ax}$: $\frac{e^{ax}}{f(a)}$; if $f(a)=0$: $\frac{xe^{ax}}{f'(a)}$; if also $f'(a)=0$: $\frac{x^2e^{ax}}{f''(a)}$.
+\item $\sin ax,\cos ax$: $D^2\to-a^2$; failure: $\frac1{D^2+a^2}\sin ax=-\frac x{2a}\cos ax$, $\frac1{D^2+a^2}\cos ax=\frac x{2a}\sin ax$.
+\item $x^m$: expand $[f(D)]^{-1}$ to $D^m$. $e^{ax}V$: $e^{ax}\frac1{f(D+a)}V$. $xV$: $x\frac1{f(D)}V-\frac{f'(D)}{[f(D)]^2}V$.
+\end{fsl}
+\fstip Number of constants = order; divide by the coefficient of $y'$ before finding the IF; roots real distinct /
+repeated / complex = over- / critically / under-damped. \fstrap Remove radicals before reading the degree;
+roots $\pm3$ give $e^{\pm3x}$, roots $\pm3i$ give $\cos3x,\sin3x$.
+\end{fsmc}
+
+% ================================================================
+\clearpage
+\section{Statistics and Probability}\label{app:formulas:stats}
+\fssee{ch:stats}
+
+\begin{fsmc}
+\fsh{Averages and spread}
+\begin{fsl}
+\item $\bar x=\frac{\sum f_ix_i}{\sum f_i}=A+\frac{\sum f_id_i}Nh$; combined $\bar x_{12}=\frac{n_1\bar x_1+n_2\bar x_2}{n_1+n_2}$.
+\item Median $L+\frac{N/2-c_f}fh$; mode $L+\frac{f_1-f_0}{2f_1-f_0-f_2}h$; Mode $\approx3$Median$-2$Mean.
+\item $G=(x_1\cdots x_n)^{1/n}$, $H=\frac n{\sum1/x_i}$; AM $\ge$ GM $\ge$ HM; two numbers $G^2=AH$.
+\item Range coeff.\ $\frac{x_{\max}-x_{\min}}{x_{\max}+x_{\min}}$; QD $=\frac{Q_3-Q_1}2$, coeff.\ $\frac{Q_3-Q_1}{Q_3+Q_1}$; MD $=\frac1n\sum|x_i-A|$.
+\item $\sigma^2=\frac{\sum(x_i-\bar x)^2}n=\frac{\sum x_i^2}n-\bar x^2$; sample $s^2$ uses $n-1$ only if ``sample''/``unbiased''.
+\item CV $=\frac\sigma{\bar x}\times100\%$ (smaller = more consistent). First $n$ naturals: mean $\frac{n+1}2$, variance $\frac{n^2-1}{12}$.
+\item $y=ax+b\Rightarrow\bar y=a\bar x+b$, $\sigma_y=|a|\sigma_x$.
+\end{fsl}
+\fstip Correct a wrong entry via $\sum x$ and $\sum x^2=n(\sigma^2+\bar x^2)$. Positive skew: mean $>$ median $>$ mode;
+negative: reversed. \fstrap $\sigma_{ax+b}\ne a\sigma_x+b$.
+
+\fsh{Correlation and regression}
+\begin{fsl}
+\item $\mathrm{Cov}=\frac1n\sum(x_i-\bar x)(y_i-\bar y)=\frac{\sum x_iy_i}n-\bar x\bar y$; $r=\frac{\mathrm{Cov}}{\sigma_x\sigma_y}\in[-1,1]$.
+\item Spearman $\rho=1-\frac{6\sum d_i^2}{n(n^2-1)}$.
+\item $y$ on $x$: $b_{yx}=r\frac{\sigma_y}{\sigma_x}=\frac{\mathrm{Cov}}{\sigma_x^2}$; $x$ on $y$: $b_{xy}=r\frac{\sigma_x}{\sigma_y}=\frac{\mathrm{Cov}}{\sigma_y^2}$.
+\item $r^2=b_{yx}b_{xy}$, all three same sign; $\frac12(b_{yx}+b_{xy})\ge|r|$.
+\item $\tan\theta=\frac{1-r^2}{|r|}\cdot\frac{\sigma_x\sigma_y}{\sigma_x^2+\sigma_y^2}$.
+\end{fsl}
+\fstip Two lines given: if $b_{yx}b_{xy}>1$, swap roles. \fstrap Report $r$, not $r^2$; predict $y$ with $b_{yx}$.
+
+\fsh{Probability}
+\begin{fsl}
+\item $P(A\cup B)=P(A)+P(B)-P(A\cap B)$; $P(A'\cap B')=1-P(A\cup B)$.
+\item $P(A|B)=\frac{P(A\cap B)}{P(B)}$; independent: $P(A\cap B)=P(A)P(B)$ (complements independent too).
+\item At least one $=1-\prod(1-p_i)$. Total $P(B)=\sum P(A_i)P(B|A_i)$.
+\item Bayes $P(A_i|B)=\frac{P(A_i)P(B|A_i)}{\sum_jP(A_j)P(B|A_j)}$ (table of joint probabilities).
+\end{fsl}
+\fstrap Mutually exclusive (with $P>0$) $\Rightarrow$ \emph{dependent}; king or heart $=16$ cards;
+$P(\text{both boys}\mid\text{at least one})=\frac13$.
+
+\fsh{Random variables}
+\begin{fsl}
+\item $E[X]=\sum xp$ or $\int xf$; $\mathrm{Var}X=E[X^2]-\mu^2$; $E[(X+c)^2]=\mathrm{Var}X+(\mu+c)^2$.
+\item $E[aX+b]=aE[X]+b$; $\mathrm{Var}(aX+b)=a^2\mathrm{Var}X$.
+\item Independent: $\mathrm{Var}(X\pm Y)=\mathrm{Var}X+\mathrm{Var}Y$; $E[XY]=E[X]E[Y]$.
+\item Fair die: $E=\frac72$, $E[X^2]=\frac{91}6$, $\mathrm{Var}=\frac{35}{12}$.
+\item Wait for first success: $\frac1p$ trials; two consecutive: $\frac1p+\frac1{p^2}$.
+\end{fsl}
+\fstrap A density may exceed 1; only its integral is 1.
+\end{fsmc}
+
+\begin{fsfull}
+\fsh{Distribution table}
+\begin{tabularx}{\linewidth}{@{}lXll@{}}
+\toprule
+Distribution & PMF / PDF & Mean & Variance\\
+\midrule
+Binomial $B(n,p)$ & $\binom nrp^rq^{n-r}$, $r=0..n$ & $np$ & $npq$\\
+Poisson$(\lambda)$ & $\frac{e^{-\lambda}\lambda^r}{r!}$, $r=0,1,\dots$ & $\lambda$ & $\lambda$\\
+Geometric (trial of 1st success) & $q^{r-1}p$, $r=1,2,\dots$ & $\frac1p$ & $\frac q{p^2}$\\
+Uniform $U(a,b)$ & $\frac1{b-a}$, $a<x<b$ & $\frac{a+b}2$ & $\frac{(b-a)^2}{12}$\\
+Exponential$(\lambda)$ & $\lambda e^{-\lambda x}$, $x>0$ & $\frac1\lambda$ & $\frac1{\lambda^2}$\\
+Normal $N(\mu,\sigma^2)$ & $\frac1{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}$ & $\mu$ & $\sigma^2$\\
+\bottomrule
+\end{tabularx}
+\fstip Binomial with mean $<$ variance is impossible. $P(X\le a)=P(Y\ge b)$ for normals:
+$\frac{a-\mu_X}{\sigma_X}=-\frac{b-\mu_Y}{\sigma_Y}$. \fstrap SD is $\sqrt{npq}$; rescale $\lambda$ to the time
+window; upper tail is $1-\Phi(z)$.
+\end{fsfull}
+
+% ================================================================
+\clearpage
+\section{Trigonometry and Logarithms}\label{app:formulas:trig}
+\fssee{ch:trig}
+
+\begin{fsmc}
+\fsh{Values, signs, allied angles}
+\begin{tabular}{@{}c|ccccc@{}}
+$\theta$ & $0$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$\\
+\hline
+$\sin$ & $0$ & $\frac12$ & $\frac1{\sqrt2}$ & $\frac{\sqrt3}2$ & $1$\\
+$\cos$ & $1$ & $\frac{\sqrt3}2$ & $\frac1{\sqrt2}$ & $\frac12$ & $0$\\
+$\tan$ & $0$ & $\frac1{\sqrt3}$ & $1$ & $\sqrt3$ & ---\\
+\end{tabular}
+
+$\sin15^\circ=\frac{\sqrt6-\sqrt2}4$, $\cos15^\circ=\frac{\sqrt6+\sqrt2}4$, $\tan15^\circ=2-\sqrt3$,
+$\sin18^\circ=\frac{\sqrt5-1}4$, $\cos36^\circ=\frac{\sqrt5+1}4$. ASTC signs. Allied $\frac{n\pi}2\pm\theta$:
+$n$ odd $\Rightarrow$ co-function; sign from the quadrant. $\cos$, $\sec$ even; others odd.
+
+\fsh{Identities}
+\begin{fsl}
+\item $\sec^2-\tan^2=1$, $\csc^2-\cot^2=1$.
+\item $\sin(A\pm B)=\sin A\cos B\pm\cos A\sin B$; $\cos(A\pm B)=\cos A\cos B\mp\sin A\sin B$; $\tan(A\pm B)=\frac{\tan A\pm\tan B}{1\mp\tan A\tan B}$.
+\item $\sin(A+B)\sin(A-B)=\sin^2A-\sin^2B$.
+\item $\sin2A=2\sin A\cos A=\frac{2\tan A}{1+\tan^2A}$; $\cos2A=2\cos^2A-1=1-2\sin^2A=\frac{1-\tan^2A}{1+\tan^2A}$; $\tan2A=\frac{2\tan A}{1-\tan^2A}$.
+\item $\sin3A=3\sin A-4\sin^3A$; $\cos3A=4\cos^3A-3\cos A$; $\tan3A=\frac{3\tan A-\tan^3A}{1-3\tan^2A}$.
+\item $\tan\frac A2=\frac{\sin A}{1+\cos A}=\frac{1-\cos A}{\sin A}$; $\sin^2A=\frac{1-\cos2A}2$, $\cos^2A=\frac{1+\cos2A}2$.
+\item $\sin C+\sin D=2\sin\frac{C+D}2\cos\frac{C-D}2$; $\sin C-\sin D=2\cos\frac{C+D}2\sin\frac{C-D}2$; $\cos C+\cos D=2\cos\frac{C+D}2\cos\frac{C-D}2$; $\cos C-\cos D=-2\sin\frac{C+D}2\sin\frac{C-D}2$.
+\item $2\sin A\cos B=\sin(A+B)+\sin(A-B)$; $2\cos A\cos B=\cos(A+B)+\cos(A-B)$; $2\sin A\sin B=\cos(A-B)-\cos(A+B)$.
+\item $\cos A\cos2A\cdots\cos2^{n-1}A=\frac{\sin2^nA}{2^n\sin A}$.
+\item $\sin\theta\sin(60^\circ-\theta)\sin(60^\circ+\theta)=\frac14\sin3\theta$ (cos: $\frac14\cos3\theta$; tan: $\tan3\theta$); $\sin20^\circ\sin40^\circ\sin80^\circ=\frac{\sqrt3}8$, $\cos20^\circ\cos40^\circ\cos80^\circ=\frac18$.
+\end{fsl}
+\fstip Plug $\theta=\frac\pi6$ or $\frac\pi4$ (not 0) into the options. \fstrap $\sin(\pi+\theta)=-\sin\theta$ but $\sin(\pi-\theta)=+\sin\theta$.
+
+\fsh{General solutions ($n\in\Z$)}
+$\sin\theta=0$: $n\pi$; $\cos\theta=0$: $(2n+1)\frac\pi2$; $\sin\theta=\sin\alpha$: $n\pi+(-1)^n\alpha$;
+$\cos\theta=\cos\alpha$: $2n\pi\pm\alpha$; $\tan\theta=\tan\alpha$: $n\pi+\alpha$; squared forms: $n\pi\pm\alpha$.
+$a\cos\theta+b\sin\theta=c$: $\cos(\theta-\phi)=\frac c{\sqrt{a^2+b^2}}$, $\tan\phi=\frac ba$; solvable iff $|c|\le\sqrt{a^2+b^2}$.
+\fstrap Cancelling $\sin\theta$ loses roots; squaring adds roots; $\cos\theta=\cos\alpha$ needs $2n\pi$.
+
+\fsh{Inverse trigonometric functions}
+\begin{fsl}
+\item $\sin^{-1}x+\cos^{-1}x=\tan^{-1}x+\cot^{-1}x=\sec^{-1}x+\csc^{-1}x=\frac\pi2$.
+\item $\sin^{-1}(-x)=-\sin^{-1}x$, $\tan^{-1}(-x)=-\tan^{-1}x$; $\cos^{-1}(-x)=\pi-\cos^{-1}x$, $\cot^{-1}(-x)=\pi-\cot^{-1}x$.
+\item $\tan^{-1}x+\tan^{-1}y=\tan^{-1}\frac{x+y}{1-xy}$ ($xy<1$); $+\pi$ if $x,y>0$, $xy>1$. Difference: $\tan^{-1}\frac{x-y}{1+xy}$ ($xy>-1$).
+\item $2\tan^{-1}x=\sin^{-1}\frac{2x}{1+x^2}$ ($|x|\le1$) $=\cos^{-1}\frac{1-x^2}{1+x^2}$ ($x\ge0$) $=\tan^{-1}\frac{2x}{1-x^2}$ ($|x|<1$).
+\item $\sin^{-1}(\sin x)=x$ only on $[-\frac\pi2,\frac\pi2]$: $\sin^{-1}(\sin\frac{2\pi}3)=\frac\pi3$; $\cos^{-1}(\cos\frac{7\pi}6)=\frac{5\pi}6$; $\tan^{-1}(\tan\frac{3\pi}4)=-\frac\pi4$.
+\end{fsl}
+\fstip Substitute $x=\tan\theta$ / $\sin\theta$; draw a 3--4--5 triangle. $\tan^{-1}2+\tan^{-1}3=\frac{3\pi}4$.
+
+\fsh{Triangles}
+\begin{fsl}
+\item $\frac a{\sin A}=\frac b{\sin B}=\frac c{\sin C}=2R$; $\cos A=\frac{b^2+c^2-a^2}{2bc}$; $a=b\cos C+c\cos B$.
+\item Napier $\tan\frac{B-C}2=\frac{b-c}{b+c}\cot\frac A2$.
+\item $\Delta=\frac12bc\sin A=\sqrt{s(s-a)(s-b)(s-c)}$; $R=\frac{abc}{4\Delta}$; $r=\frac\Delta s=4R\sin\frac A2\sin\frac B2\sin\frac C2$; $r_1=\frac\Delta{s-a}$.
+\item $\sin\frac A2=\sqrt{\frac{(s-b)(s-c)}{bc}}$, $\cos\frac A2=\sqrt{\frac{s(s-a)}{bc}}$, $\tan\frac A2=\frac r{s-a}$.
+\item Equilateral: $\Delta=\frac{\sqrt3}4a^2$, $R=\frac a{\sqrt3}=2r$. Right triangle: $R=\frac c2$, $r=\frac{a+b-c}2$. Angles $1:2:3$ $\Rightarrow$ sides $1:\sqrt3:2$.
+\end{fsl}
+\fstrap Sine rule gives $2R$; Heron uses $s$; $\sin B$ allows $B$ and $\pi-B$.
+
+\fsh{Logarithms}
+\begin{fsl}
+\item $\log_a(mn)=\log_am+\log_an$; $\log_am^k=k\log_am$; $\log_{a^p}m^q=\frac qp\log_am$.
+\item $\log_ab=\frac{\log_cb}{\log_ca}=\frac1{\log_ba}$; $\log_ab\cdot\log_bc=\log_ac$; $a^{\log_bc}=c^{\log_ba}$; $a^{\log_ax}=x$.
+\item $\log_{10}2\approx0.3010$, $\log_{10}3\approx0.4771$, $\log_{10}e\approx0.4343$, $\ln10\approx2.3026$.
+\item $\sum\frac1{\log_a(abc)}=1$ (over $a,b,c$). Digits of $2^{100}$: $\lfloor30.10\rfloor+1=31$.
+\end{fsl}
+\fstrap $\log(m+n)\ne\log m+\log n$; $\log x^2=2\log|x|$; check the domain of every root.
+\end{fsmc}
+
+% ================================================================
+\clearpage
+\section{Laplace Transform and Fourier Series}\label{app:formulas:transforms}
+\fssee{ch:transforms}
+
+\begin{fsfull}
+\fsh{Laplace pairs}
+\begin{tabularx}{\linewidth}{@{}>{$}l<{$}>{$}X<{$}>{$}l<{$}>{$}X<{$}>{$}l<{$}>{$}X<{$}@{}}
+\toprule
+f(t) & F(s) & f(t) & F(s) & f(t) & F(s)\\
+\midrule
+1 & \frac1s & \delta(t) & 1 & t^n & \frac{n!}{s^{n+1}}\\
+t^\nu\ (\nu>-1) & \frac{\Gamma(\nu+1)}{s^{\nu+1}} & t^{-1/2} & \sqrt{\frac\pi s} & t^{1/2} & \frac{\sqrt\pi}{2s^{3/2}}\\
+e^{at} & \frac1{s-a} & t^ne^{at} & \frac{n!}{(s-a)^{n+1}} & u(t-a) & \frac{e^{-as}}s\\
+\sin bt & \frac b{s^2+b^2} & \cos bt & \frac s{s^2+b^2} & \delta(t-a) & e^{-as}\\
+\sinh bt & \frac b{s^2-b^2} & \cosh bt & \frac s{s^2-b^2} & \sin^2bt & \frac{2b^2}{s(s^2+4b^2)}\\
+e^{at}\sin bt & \frac b{(s-a)^2+b^2} & e^{at}\cos bt & \frac{s-a}{(s-a)^2+b^2} & & \\
+t\sin bt & \frac{2bs}{(s^2+b^2)^2} & t\cos bt & \frac{s^2-b^2}{(s^2+b^2)^2} & & \\
+\bottomrule
+\end{tabularx}
+\end{fsfull}
+
+\begin{fsmc}
+\fsh{Laplace theorems}
+\begin{fsl}
+\item $\Lap\{e^{at}f\}=F(s-a)$; $\Lap\{f(t-a)u(t-a)\}=e^{-as}F(s)$; $\Lap\{g(t)u(t-a)\}=e^{-as}\Lap\{g(t+a)\}$.
+\item $\Lap\{f(at)\}=\frac1aF(\frac sa)$; $\Lap\{t^nf\}=(-1)^n\frac{d^nF}{ds^n}$; $\Lap\{\frac ft\}=\int_s^\infty F(u)\,du$.
+\item $\Lap\{f'\}=sF-f(0)$; $\Lap\{f''\}=s^2F-sf(0)-f'(0)$; $\Lap\{\int_0^tf\}=\frac Fs$.
+\item Convolution $\Lap\{f*g\}=FG$, $(f*g)(t)=\int_0^tf(\tau)g(t-\tau)\,d\tau$.
+\item Periodic: $\frac1{1-e^{-sT}}\int_0^Te^{-st}f\,dt$.
+\item IVT $f(0^+)=\lim_{s\to\infty}sF$; FVT $f(\infty)=\lim_{s\to0}sF$ only if all poles of $sF$ have $\mathrm{Re}<0$.
+\item $\int_0^\infty\frac{f}{t}dt=\int_0^\infty F(s)\,ds$; $\int_0^\infty e^{-at}f\,dt=F(a)$.
+\end{fsl}
+\fsh{Inverse Laplace}
+Cover-up: $A=\left[\frac{P(s)}{(s-b)\cdots}\right]_{s=a}$; Heaviside $\Lap^{-1}\frac PQ=\sum\frac{P(a_k)}{Q'(a_k)}e^{a_kt}$.
+Real pole $a\to e^{at}$; pair $\alpha\pm j\beta\to e^{\alpha t}(\cdots\cos\beta t+\cdots\sin\beta t)$; double pole $\to te^{at}$.
+\fstip Check options at $t=0$ (IVT). \fstrap $\Lap^{-1}\frac1{(s+2)^3}=\frac{t^2}2e^{-2t}$;
+$\Lap^{-1}\frac1{s^2+4}=\frac12\sin2t$; make the numerator $s+3$ before reading $e^{-3t}\cos t$;
+$\Lap\{f(t)u(t-a)\}\ne e^{-as}F$; $\Lap\{fg\}\ne FG$; FVT on $\frac1{s(s-2)}$ is invalid.
+
+\fsh{Fourier series}
+\begin{fsl}
+\item Period $2l$: $a_0=\frac1l\int_{-l}^lf$, $a_n=\frac1l\int_{-l}^lf\cos\frac{n\pi x}l$, $b_n=\frac1l\int_{-l}^lf\sin\frac{n\pi x}l$ ($l=\pi$: the usual $\frac1\pi$ form). Constant term $\frac{a_0}2$ = mean value.
+\item Even $f$: $b_n=0$, $a_n=\frac2l\int_0^lf\cos\frac{n\pi x}l$. Odd: $a_0=a_n=0$, $b_n=\frac2l\int_0^lf\sin\frac{n\pi x}l$.
+\item Half-wave symmetry $f(x+\pi)=-f(x)$: odd harmonics only.
+\item At a jump the series converges to the midpoint.
+\item Jumps: coefficients $\sim\frac1n$; corners only: $\sim\frac1{n^2}$.
+\item Parseval: $\frac1l\int_{-l}^lf^2=\frac{a_0^2}2+\sum(a_n^2+b_n^2)$. Half-range: $\frac2l\int_0^lf^2=\frac{a_0^2}2+\sum a_n^2$ (or $\sum b_n^2$).
+\end{fsl}
+\fsh{Standard series on $(-\pi,\pi)$}
+\begin{fsl}
+\item $x=2\sum\frac{(-1)^{n+1}}n\sin nx$; $x^2=\frac{\pi^2}3+4\sum\frac{(-1)^n}{n^2}\cos nx$.
+\item $|x|=\frac\pi2-\frac4\pi\sum_{n\text{ odd}}\frac{\cos nx}{n^2}$; $\mathrm{sgn}\,x=\frac4\pi\sum_{n\text{ odd}}\frac{\sin nx}n$.
+\item $x$ on $(0,2\pi)$: $\pi-2\sum\frac{\sin nx}n$.
+\item $\sum\frac1{n^2}=\frac{\pi^2}6$; $\sum\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}$; $\sum_{\text{odd}}\frac1{n^2}=\frac{\pi^2}8$; $1-\frac13+\frac15-\cdots=\frac\pi4$; $\sum\frac1{n^4}=\frac{\pi^4}{90}$; $\sum_{\text{odd}}\frac1{n^4}=\frac{\pi^4}{96}$.
+\end{fsl}
+\fsh{Half-range results on $(0,l)$}
+\begin{fsl}
+\item $f=1$, sine: $b_n=\frac{2(1-(-1)^n)}{n\pi}$ ($\frac4{n\pi}$, $n$ odd).
+\item $f=x$, sine: $b_n=\frac{2l(-1)^{n+1}}{n\pi}$; cosine: $a_0=l$, $a_n=\frac{2l((-1)^n-1)}{n^2\pi^2}$.
+\item $f=x^2$, cosine: $a_0=\frac{2l^2}3$, $a_n=\frac{4l^2(-1)^n}{n^2\pi^2}$; sine: $b_n=\frac{2l^2(-1)^{n+1}}{n\pi}+\frac{4l^2((-1)^n-1)}{n^3\pi^3}$.
+\item $\sin x$ on $(0,\pi)$, cosine: $a_0=\frac4\pi$, $a_1=0$, $a_n=-\frac{2(1+(-1)^n)}{\pi(n^2-1)}$.
+\item $\cos x$ on $(0,\pi)$, sine: $b_1=0$, $b_n=\frac{2n(1+(-1)^n)}{\pi(n^2-1)}$.
+\end{fsl}
+\fstrap Constant term is $\frac{a_0}2$; half-range uses $\frac2l$; half-range sine series is 0 at $x=0,l$; $x$ on
+$(-\pi,\pi)$ sums to 0 at $x=\pi$.
+\end{fsmc}
+
+% ================================================================
+\clearpage
+\section{Electrical Circuits and Systems}\label{app:formulas:circuits}
+\fssee{ch:circuits}
+
+\begin{fsmc}
+\fsh{Basic laws and reduction}
+\begin{fsl}
+\item $R_s=\sum R_i$; $\frac1{R_p}=\sum\frac1{R_i}$; two in parallel $\frac{R_1R_2}{R_1+R_2}$; $n$ equal in parallel $R/n$.
+\item Divider $V_1=V\frac{R_1}{R_1+R_2}$; current divider $I_1=I\frac{R_2}{R_1+R_2}$ (the \emph{other} resistor on top).
+\item $\Delta\to Y$: $R_a=\frac{R_{ab}R_{ca}}{R_{ab}+R_{bc}+R_{ca}}$; $Y\to\Delta$: $R_{ab}=R_a+R_b+\frac{R_aR_b}{R_c}$; balanced $R_Y=R_\Delta/3$.
+\item $P=VI=I^2R=V^2/R$; $v=L\frac{di}{dt}$, $W_L=\frac12Li^2$; $i=C\frac{dv}{dt}$, $W_C=\frac12Cv^2$.
+\item $L$ combine like resistors; $C$ like conductances ($C_s=\frac{C_1C_2}{C_1+C_2}$).
+\item Three equal $R$ in a triangle: $\frac23R$ between corners. Balanced bridge: delete the galvanometer arm.
+\end{fsl}
+\fstrap $\Delta\to Y$ divides by 3 (3\,$\Omega\to1$\,$\Omega$); nodal uses KCL, mesh uses KVL.
+
+\fsh{Maximum power transfer}
+\begin{fsl}
+\item DC: $R_L=R_{th}$, $P_{max}=\frac{V_{th}^2}{4R_{th}}$, $\eta=50\%$; load voltage $V_{th}/2$.
+\item AC, $Z_L$ free: $Z_L=Z_{th}^*$, $P_{max}=\frac{|V_{th}|^2}{4R_{th}}$ (rms). $Z_L=R_L$ only: $R_L=|Z_{th}|$. $|Z_L|$ fixed: $|Z_L|=|Z_{th}|$.
+\item $\eta=\frac{R_L}{R_L+R_{th}}$. Source $R+j\omega L$: match with $R$ in series with $C=\frac1{\omega^2L}$.
+\end{fsl}
+\fstrap MPT maximises load power, not efficiency; 50\% is relative to the Thevenin source.
+
+\fsh{AC power (single phase)}
+\begin{fsl}
+\item $S=VI^*=P+jQ$; $P=VI\cos\phi=I^2R$ (W); $Q=VI\sin\phi=I^2X$ (VAR, $+$ lagging, $-$ leading); $|S|=\sqrt{P^2+Q^2}$ (VA).
+\item pf $=\cos\phi=P/|S|=R/|Z|$. Correction $Q_C=P(\tan\phi_1-\tan\phi_2)$, $C=\frac{Q_C}{\omega V^2}$.
+\item Pure L or C: zero average power. $3+j4\to$ pf 0.6; $8+j6\to$ pf 0.8.
+\end{fsl}
+\fstrap 10 kVA at 0.8 pf $=8$ kW $+6$ kVAR; 10 kW at 0.8 pf $=10$ kW $+7.5$ kVAR.
+
+\fsh{Three phase (balanced)}
+\begin{fsl}
+\item Star: $V_L=\sqrt3V_{ph}$ (leads by $30^\circ$), $I_L=I_{ph}$. Delta: $V_L=V_{ph}$, $I_L=\sqrt3I_{ph}$ (lags by $30^\circ$).
+\item $P=\sqrt3V_LI_L\cos\phi=3V_{ph}I_{ph}\cos\phi$ ($\phi$ = phase-impedance angle); $Q=\sqrt3V_LI_L\sin\phi$.
+\item Same $Z_{ph}$, same supply: $P_\Delta=3P_Y$. Equivalent delta $Z_\Delta=3Z_Y$ draws the same power.
+\item Two wattmeters: $P=W_1+W_2$, $\tan\phi=\sqrt3\frac{W_1-W_2}{W_1+W_2}$, $W_{1,2}=V_LI_L\cos(30^\circ\mp\phi)$; pf 1: equal; pf 0.5: one reads 0; pf $<0.5$: one negative.
+\end{fsl}
+
+\fsh{Resonance}
+\begin{fsl}
+\item $f_0=\frac1{2\pi\sqrt{LC}}$ (series and ideal parallel); $R$ does not change $f_0$.
+\item Series: $Q=\frac{\omega_0L}R=\frac1{\omega_0CR}=\frac1R\sqrt{\frac LC}$; $BW=\frac{f_0}Q=\frac R{2\pi L}$ Hz; $\omega_0=\sqrt{\omega_1\omega_2}$; $V_L=V_C=QV$.
+\item Ideal parallel: $Q=\frac R{\omega_0L}=\omega_0CR$, $BW=\frac1{2\pi RC}$, current magnification $Q$.
+\item Practical tank: $\omega_0=\sqrt{\frac1{LC}-\frac{r^2}{L^2}}$, $Z_{dyn}=\frac L{Cr}$.
+\end{fsl}
+\fstrap Series impedance is \emph{minimum} at resonance, parallel \emph{maximum}; $R/L$ is in rad/s.
+
+\fsh{Transients}
+\begin{fsl}
+\item $\tau_{RC}=RC$, $\tau_{RL}=L/R$ ($R$ seen by C or L \emph{after} switching).
+\item $x(t)=x(\infty)+[x(0^+)-x(\infty)]e^{-t/\tau}$; $1\tau$: 63.2\%; $2\tau$: 86.5\%; $3\tau$: 95\%; $5\tau$: 99.3\%.
+\item Series RLC: $\alpha=\frac R{2L}$, $\omega_0=\frac1{\sqrt{LC}}$, $\zeta=\frac R2\sqrt{\frac CL}$, $R_{crit}=2\sqrt{L/C}$.
+\item Parallel RLC: $\alpha=\frac1{2RC}$, $\zeta=\frac1{2R}\sqrt{\frac LC}$ (larger $R$ = less damping).
+\item $s_{1,2}=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}$; $\zeta>1$ over-, $=1$ critically, $<1$ under-damped, $\omega_d=\sqrt{\omega_0^2-\alpha^2}$.
+\end{fsl}
+
+\fsh{Network functions}
+\begin{fsl}
+\item $s$-domain: $R$, $sL$ (source $Li(0)$), $\frac1{sC}$ (source $v(0)/s$).
+\item $H(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2}$, poles $-\zeta\omega_n\pm j\omega_n\sqrt{1-\zeta^2}$.
+\item Input $A\cos\omega t\Rightarrow A|H(j\omega)|\cos(\omega t+\angle H(j\omega))$. DC gain $H(0)$.
+\item Hurwitz: $s^2+bs+c$ iff $b,c>0$; $s^3+a_2s^2+a_1s+a_0$ iff all $a_i>0$ and $a_2a_1>a_0$.
+\end{fsl}
+\fstrap Stability depends on poles only (RHP zeros allowed); cancel common factors first; FVT fails with $j\omega$-axis poles.
+\end{fsmc}
+
+\begin{fsfull}
+\fsh{Two-port parameters}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
+\toprule
+Set & Equations & Measured with\\
+\midrule
+$z$ & $V_1=z_{11}I_1+z_{12}I_2$, $V_2=z_{21}I_1+z_{22}I_2$ & open circuits ($I=0$)\\
+$y$ & $I_1=y_{11}V_1+y_{12}V_2$, $I_2=y_{21}V_1+y_{22}V_2$, $[y]=[z]^{-1}$ & short circuits ($V=0$)\\
+$h$ & $V_1=h_{11}I_1+h_{12}V_2$, $I_2=h_{21}I_1+h_{22}V_2$ & $h_{11}$ ($\Omega$), $h_{21}$: port 2 shorted; $h_{12}$, $h_{22}$ (S): port 1 open\\
+$ABCD$ & $V_1=AV_2-BI_2$, $I_1=CV_2-DI_2$ & $A,C$: port 2 open; $B$ ($\Omega$), $D$: port 2 shorted\\
+\bottomrule
+\end{tabularx}
+\end{fsfull}
+
+\begin{fsmc}
+\fsh{Conversions and connections}
+\begin{fsl}
+\item $z$ from $ABCD$: $z_{11}=\frac AC$, $z_{12}=\frac{\Delta_T}C$, $z_{21}=\frac1C$, $z_{22}=\frac DC$ ($\Delta_T=AD-BC$).
+\item $ABCD$ from $z$: $A=\frac{z_{11}}{z_{21}}$, $B=\frac{\Delta_z}{z_{21}}$, $C=\frac1{z_{21}}$, $D=\frac{z_{22}}{z_{21}}$.
+\item $y$ from $ABCD$: $y_{11}=\frac DB$, $y_{12}=-\frac{\Delta_T}B$, $y_{21}=-\frac1B$, $y_{22}=\frac AB$.
+\item $h$ from $z$: $h_{11}=\frac{\Delta_z}{z_{22}}$, $h_{12}=\frac{z_{12}}{z_{22}}$, $h_{21}=-\frac{z_{21}}{z_{22}}$, $h_{22}=\frac1{z_{22}}$.
+\item Series $Z$: $\begin{pmatrix}1&Z\\0&1\end{pmatrix}$ (no $z$-matrix); shunt $Y$: $\begin{pmatrix}1&0\\Y&1\end{pmatrix}$ (no $y$-matrix).
+\item T ($Z_a$, $Z_b$ series, $Z_c$ shunt): $z_{11}=Z_a+Z_c$, $z_{12}=z_{21}=Z_c$, $z_{22}=Z_b+Z_c$. $\pi$: $y_{11}=Y_a+Y_c$, $y_{12}=-Y_c$, $y_{22}=Y_b+Y_c$.
+\end{fsl}
+\begin{fsl}
+\item Series--series add $z$; parallel--parallel add $y$; series--parallel add $h$; parallel--series add $g$; \textbf{cascade multiplies $ABCD$}.
+\item $Z_{in}=\frac{AZ_L+B}{CZ_L+D}$; symmetric image impedance $Z_0=\sqrt{B/C}=\sqrt{Z_{oc}Z_{sc}}$.
+\item Reciprocal: $z_{12}=z_{21}$, $y_{12}=y_{21}$, $AD-BC=1$, $h_{12}=-h_{21}$. Symmetric: $z_{11}=z_{22}$, $A=D$.
+\end{fsl}
+\fstip Units: $h_{11}$, $B$ in ohms; $h_{22}$, $C$ in siemens; $h_{12}$, $h_{21}$, $A$, $D$ dimensionless.
+\fstrap $ABCD$ uses $-I_2$ (current flowing out).
+\end{fsmc}
+
+% ================================================================
+\clearpage
+\section{Electronics Circuits and Systems}\label{app:formulas:electronics}
+\fssee{ch:electronics}
+
+\begin{fsmc}
+\fsh{Devices}
+\begin{fsl}
+\item $I_E=I_C+I_B$; $I_C=\beta I_B+(1+\beta)I_{CBO}\approx\beta I_B$.
+\item $\alpha=\frac{\beta}{1+\beta}$, $\beta=\frac\alpha{1-\alpha}$, $1+\beta=\frac1{1-\alpha}$; $\beta=100\Rightarrow\alpha=0.990$; $\alpha=0.98\Rightarrow\beta=49$.
+\item $r_e=\frac{V_T}{I_E}\approx\frac{26\text{ mV}}{I_E}$, $r_\pi=\beta r_e=\frac\beta{g_m}$, $g_m=\frac{I_C}{V_T}$.
+\item JFET: $I_D=I_{DSS}(1-\frac{V_{GS}}{V_P})^2$, $g_m=\frac{2I_{DSS}}{|V_P|}(1-\frac{V_{GS}}{V_P})$.
+\item E-MOSFET (n): on if $V_{GS}>V_{th}$; saturation ($V_{DS}\ge V_{GS}-V_{th}$): $I_D=k(V_{GS}-V_{th})^2$; $g_m=2k(V_{GS}-V_{th})=2\sqrt{kI_D}$.
+\end{fsl}
+\fstrap MOSFET ``saturation'' = BJT active region; BJT saturation = MOSFET ohmic. Turn-on depends on $V_{GS}$, not $V_{DS}$.
+
+\fsh{Amplifiers}
+\begin{fsl}
+\item CE gain $A_v=-\frac{R_C\parallel R_L}{r_e}$ ($=-\beta R_C/r_\pi$, never $-\beta R_C/r_e$).
+\item Feedback $A_f=\frac A{1+A\beta}$, $f_{Hf}=f_H(1+A\beta)$. Miller $C_{in}=C_f(1-A_v)$.
+\item $n$ stages: $f_H^{(n)}=f_H\sqrt{2^{1/n}-1}$, $f_L^{(n)}=\frac{f_L}{\sqrt{2^{1/n}-1}}$ (shrink 0.644 for 2, 0.51 for 3).
+\item $\eta_{max}$: class A series-fed 25\%, transformer-coupled 50\%; class B $\frac{\pi V_p}{4V_{CC}}\le78.5\%$; class C highest.
+\item Darlington $\beta_D\approx\beta_1\beta_2$, $V_{BE}\approx1.4$ V.
+\end{fsl}
+\fstrap Removing the emitter bypass capacitor reduces gain.
+
+\fsh{Tuned circuits and oscillators}
+\begin{fsl}
+\item $f_0=\frac1{2\pi\sqrt{LC}}$, $BW=\frac{f_0}Q$, $R_D=\frac L{Cr}=Q\omega_0L$.
+\item Barkhausen $|A\beta|=1$, $\angle A\beta=0^\circ$ (start-up needs $>1$); positive feedback.
+\item RC phase shift: $f=\frac1{2\pi RC\sqrt6}$, $A\ge29$ (3 sections $\times60^\circ$ + inverting amp).
+\item Wien: $f=\frac1{2\pi RC}$, $A\ge3$, non-inverting. Crystal: $f_p=f_s\sqrt{1+C_m/C_0}$ ($f_p>f_s$).
+\item Hartley = tapped inductor; Colpitts = tapped capacitor.
+\end{fsl}
+
+\fsh{Op-amp circuits}
+\begin{fsl}
+\item $A_{inv}=-\frac{R_f}{R_1}$; $A_{non}=1+\frac{R_f}{R_1}$; summer $-R_f\sum\frac{v_k}{R_k}$; difference $\frac{R_f}{R_1}(v_2-v_1)$.
+\item Integrator $v_o=-\frac1{RC}\int v_i\,dt$ (corner with $R_f$: $\frac1{2\pi R_fC}$); differentiator $v_o=-RC\frac{dv_i}{dt}$; first-order filter $f_c=\frac1{2\pi RC}$.
+\item $f_{CL}=\frac{GBW}{1+R_f/R_1}$; $f_{max}=\frac{SR}{2\pi V_p}$; $t_r\approx\frac{0.35}{f_{-3dB}}$.
+\item CMRR$_{dB}=20\log|A_d/A_{cm}|$; $V_{o,off}=(1+\frac{R_f}{R_1})V_{io}+R_fI_B$; $R_{comp}=R_1\parallel R_f$.
+\item Schmitt $V_{UT,LT}=\pm\beta V_{sat}$, $V_H=2\beta V_{sat}$, $\beta=\frac{R_2}{R_1+R_2}$; astable $T=2RC\ln\frac{1+\beta}{1-\beta}$.
+\item 3-op-amp IA $A=(1+\frac{2R}{R_G})\frac{R_3}{R_2}$; log $v_o=-V_T\ln\frac{v_i}{RI_s}$; antilog $v_o=-RI_se^{v_i/V_T}$.
+\end{fsl}
+\fstrap Virtual short needs negative feedback; ideal $R_i=\infty$, $R_o=0$; use $V_p$ (not $V_{pp}$) in $f_{max}$;
+IA (common ground, high CMRR) $\ne$ isolation amplifier (no ohmic path).
+
+\fsh{Power supplies}
+\begin{fsl}
+\item HW: $V_{dc}=\frac{V_m}\pi$, $\gamma=1.21$, $\eta=40.6\%$. FW: $V_{dc}=\frac{2V_m}\pi$, $\gamma=0.482$, $\eta=81.2\%$; $\gamma=\sqrt{F^2-1}$.
+\item C filter $V_{r(pp)}=\frac{I_{dc}}{f_rC}$; FW $\gamma=\frac1{4\sqrt3fCR_L}$. FW ripple at $2f$.
+\item PIV: centre-tap $2V_m$; bridge $V_m$. 12 V rms $\Rightarrow V_m=16.97$ V.
+\item Zener $R_s=\frac{V_{in}-V_Z}{I_Z+I_L}$; LM317 $V_o=1.25(1+\frac{R_2}{R_1})$.
+\end{fsl}
+
+\fsh{SMPS and power electronics}
+\begin{fsl}
+\item Buck $V_o=DV_{in}$; boost $\frac{V_{in}}{1-D}$; buck--boost $-\frac{DV_{in}}{1-D}$; $D=\frac{t_{on}}{T_s}$.
+\item SCR: $I_L>I_H$; off only when anode current $<I_H$. Half-wave $V_{dc}=\frac{V_m}{2\pi}(1+\cos\alpha)$; full converter (inductive) $\frac{2V_m}\pi\cos\alpha$.
+\item GTO/IGBT/MOSFET turn off by gate; TRIAC + DIAC for ac dimmers; buck--boost and \'Cuk invert; flyback = isolated buck--boost.
+\end{fsl}
+
+\fsh{DAC and ADC}
+\begin{fsl}
+\item LSB $=\frac{V_{ref}}{2^n}$ (or $\frac{V_{FS}}{2^n-1}$); \%res $=\frac{100}{2^n-1}$; R--2R $V_o=-V_{ref}\frac D{2^n}$.
+\item Flash $2^n-1$ comparators (1 step); SAR $nT_{clk}$ (input-independent); counter up to $(2^n-1)T_{clk}$; dual slope $V_{in}=V_{ref}\frac{T_2}{T_1}$.
+\item SQNR $=6.02n+1.76$ dB (full-scale sine). S/H buffer is a voltage follower.
+\end{fsl}
+
+\fsh{Communication circuits}
+$f_{LO}=f_s+f_{IF}$, image $f_s+2f_{IF}$; envelope detector $\frac1{f_c}\ll RC\ll\frac1{f_m}$;
+$F_{dB}=10\log F$, $T_e=(F-1)290$ K; Friis $F=F_1+\frac{F_2-1}{G_1}+\cdots$; PLL synthesizer $f_o=Nf_{ref}$
+(loop filter is low-pass). Ideal amplifier: $F=1$ (0 dB).
+\end{fsmc}
+
+\begin{fsfull}
+\fsh{Diodes and bias}
+Shockley $I=I_s(e^{V/\eta V_T}-1)$, $V_T=kT/q\approx26$ mV at 300 K, $r_d=\eta V_T/I_D$; cut-in Si $\approx0.7$ V,
+Ge $\approx0.3$ V, Schottky $\approx0.3$ V (fast, no storage); $I_s$ roughly doubles every 10\,$^\circ$C. Negative
+resistance: tunnel diode, UJT, DIAC. Stability factor $S=\partial I_C/\partial I_{CBO}$: fixed bias $1+\beta$ (worst);
+voltage-divider bias $\approx1+R_{Th}/R_E$ (best). Divider: $V_B=V_{CC}\frac{R_2}{R_1+R_2}$, $V_E=V_B-0.7$, $I_E=V_E/R_E$,
+$V_{CE}\approx V_{CC}-I_C(R_C+R_E)$. Unbypassed $R_E$: $A_v\approx-R_C/(r_e+R_E)$.
+
+\medskip
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & CE & CB & CC (emitter follower)\\
+\midrule
+Voltage gain & $-R_C/r_e$ (large, inverted) & $+R_C/r_e$ (large) & $\approx1$\\
+Current gain & $\beta$ & $\alpha<1$ & $1+\beta$\\
+$Z_{in}$ / $Z_{out}$ & medium ($\beta r_e$) / medium--high & low ($r_e$) / high & high ($\beta R_E$) / very low\\
+Phase; use & $180^\circ$; general amplification & $0^\circ$; high frequency, cascode & $0^\circ$; buffer\\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X l l@{}}
+\toprule
+Feedback topology (sample--mix) & Amplifier stabilised & $Z_{in}$ & $Z_{out}$\\
+\midrule
+Voltage--series (series--shunt) & voltage amplifier & $\times D$ & $\div D$\\
+Current--series (series--series) & transconductance & $\times D$ & $\times D$\\
+Voltage--shunt (shunt--shunt) & transresistance & $\div D$ & $\div D$\\
+Current--shunt (shunt--series) & current amplifier & $\div D$ & $\times D$\\
+\bottomrule
+\end{tabularx}
+Series mixing raises $Z_{in}$, shunt lowers it; voltage sampling lowers $Z_{out}$, current sampling raises it ($D=1+A\beta$).
+
+\medskip
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X l l@{}}
+\toprule
+Oscillator & Frequency & Gain condition & Use\\
+\midrule
+RC phase shift & $\frac1{2\pi RC\sqrt6}$ & $|A|\ge29$ & audio, fixed\\
+Wien bridge & $\frac1{2\pi RC}$ & $A\ge3$ ($R_f=2R_1$) & audio, variable\\
+Hartley & $\frac1{2\pi\sqrt{(L_1+L_2+2M)C}}$ & $h_{fe}\ge$ $L$-tap ratio & RF\\
+Colpitts & $\frac1{2\pi\sqrt{LC_{eq}}}$, $C_{eq}=\frac{C_1C_2}{C_1+C_2}$ & $h_{fe}\ge C_2/C_1$ & RF, VHF\\
+Crystal & $f_s$, or between $f_s$ and $f_p$ & -- & highest stability\\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{Amplifier classes}: A $360^\circ$ (25\%/50\%), B $180^\circ$ ($\pi/4=78.5\%$, crossover distortion),
+AB $180^\circ$--$360^\circ$, C $<180^\circ$ (up to 90\%+, RF), D switching ($>90\%$).
+\textbf{Op-amp 741 vs ideal}: $A_{OL}$ $2\times10^5$ (106 dB) vs $\infty$; $R_i$ 2 M$\Omega$ vs $\infty$; $R_o$
+75 $\Omega$ vs 0; GBW 1 MHz; slew rate 0.5 V/$\mu$s; CMRR 90 dB; $V_{io}$ 1--2 mV; $I_B$ 80 nA; $I_{io}$ 20 nA.
+Other circuits: V-to-I $i_L=v_i/R$; I-to-V $v_o=-i_iR_f$; difference amplifier needs $R_f/R_1=R_4/R_3$.
+\end{fsfull}
+
+% ================================================================
+\clearpage
+\section{Computer Architecture and Digital Logic}\label{app:formulas:comparch}
+\fssee{ch:comparch}
+
+\begin{fsmc}
+\fsh{Performance}
+\begin{fsl}
+\item CPU time $=IC\times CPI\times T_{clk}=\frac{IC\times CPI}f$; MIPS $=\frac f{CPI\times10^6}$; CPI $=\sum(\text{fraction}_i\times CPI_i)$.
+\item Amdahl $S=\frac1{(1-f)+f/s}\to\frac1{1-f}$ (20\% serial caps speed-up at 5).
+\item Memory size $=2^{\text{address lines}}\times$ word size.
+\end{fsl}
+\fstrap MIPS uses the \emph{weighted} CPI; higher MIPS is not faster if IC rises.
+
+\fsh{Number representation}
+\begin{fsl}
+\item $r$'s complement $r^n-N$; $(r-1)$'s complement $r^n-1-N$.
+\item 2's complement: copy up to and including the first 1 from the LSB, invert the rest. Value $-b_{n-1}2^{n-1}+\sum_{i<n-1}b_i2^i$; range $-2^{n-1}$ to $2^{n-1}-1$.
+\item 2's-complement add: discard carry; overflow iff $C_n\oplus C_{n-1}=1$. 1's complement: end-around carry.
+\item Sign-extend by copying the MSB; arithmetic right shift keeps the sign.
+\item Hex of a negative number in $k$ digits: $16^k-|N|$ ($-539$ in 12 bits $=DE5_{16}$).
+\item IEEE-754: single 1/8/23, bias 127; double 1/11/52, bias 1023; value $(-1)^s(1.f)2^{e-\text{bias}}$; $e=0,f=0$: $\pm0$; $e=0,f\ne0$: denormal; $e=\max,f=0$: $\pm\infty$; else NaN.
+\end{fsl}
+
+\fsh{Boolean algebra}
+\begin{fsl}
+\item $A+AB=A$, $A(A+B)=A$, $A+\bar AB=A+B$, $A(\bar A+B)=AB$; $A+BC=(A+B)(A+C)$.
+\item De Morgan $\overline{A+B}=\bar A\bar B$, $\overline{AB}=\bar A+\bar B$; consensus $AB+\bar AC+BC=AB+\bar AC$.
+\item $A\oplus B=A\bar B+\bar AB$, $A\oplus1=\bar A$, $A\oplus B\oplus B=A$; $n$-input XOR = 1 for an \emph{odd} number of 1s.
+\item NAND likes SOP; NOR likes POS. Bubbled-input OR = NAND; bubbled-input AND = NOR.
+\end{fsl}
+
+\fsh{Combinational counting}
+\begin{fsl}
+\item $n$-variable function: one $2^n{:}1$ MUX, or a $2^{n-1}{:}1$ MUX + inverter.
+\item $2^m{:}1$ from $2^k{:}1$ MUXes: $\frac{2^m-1}{2^k-1}$ (16:1 from 4:1 = 5; 8:1 from 2:1 = 7). 6-to-64 from 3-to-8 decoders: 9.
+\item ROM for $k$ inputs, $m$ outputs: $2^k\times m$ bits; $p\times p$ multiplier: $2^{2p}\times2p$.
+\item PLA: programmable AND and OR; PAL: programmable AND, fixed OR; PROM: fixed AND, programmable OR.
+\item Encoder is OR-based, decoder AND-based. Full adder = two half adders + OR.
+\end{fsl}
+
+\fsh{Sequential logic}
+\begin{fsl}
+\item Mod-$N$: $\lceil\log_2N\rceil$ FFs (mod-258 needs 9); unused states $2^n-N$; $n$ toggle FFs divide by $2^n$.
+\item Ripple $f_{max}=\frac1{nt_{pd}}$; synchronous $f_{max}=\frac1{t_{pd,FF}+t_{comb}+t_{setup}}$.
+\item Ring: $n$ states; Johnson: $2n$ states. SISO: $n$ clocks to load $n$ bits.
+\item $T_{min}=t_{clk\to Q}+t_{logic}+t_{setup}$; hold: $t_{clk\to Q}+t_{logic,min}\ge t_{hold}$.
+\item Decade ripple reset: NAND of $Q_3$, $Q_1$ ($1010_2$). NAND latch forbidden input is $00$.
+\item SR $Q^+=S+\bar RQ$ ($SR=0$); JK $Q^+=J\bar Q+\bar KQ$; D $Q^+=D$; T $Q^+=T\oplus Q$.
+\item JK excitation: $0\to0$: $0x$; $0\to1$: $1x$; $1\to0$: $x1$; $1\to1$: $x0$. Race-around (level-triggered JK, $J=K=1$) cured by edge triggering or master--slave.
+\end{fsl}
+
+\fsh{Converters}
+Step $=V_{ref}/2^n$ (or $V_{FS}/(2^n-1)$); max output $(2^n-1)\times$step; \%res $=\frac1{2^n-1}\times100\%$;
+quantisation error $\pm\frac12$ LSB; flash $2^n-1$ comparators; SAR $n$ clocks; dual slope $T_2=T_1V_{in}/V_{ref}$.
+Weighted DAC: $R,2R,\dots,2^{n-1}R$; $V_o=-V_{ref}\frac{R_f}R\sum_i\frac{b_i}{2^{n-1-i}}$. Smallest $n$ with $V/2^n\le x$
+(10 V, 10 mV: $n=10$).
+
+\fsh{Memory and cache}
+\begin{fsl}
+\item $2^k\times m$ chip: $k$ address, $m$ data lines. Chips $=\frac{\text{words}\times\text{width}}{\text{chip words}\times\text{chip width}}$ (1M$\times$8 from 256K$\times$1: 32).
+\item Hierarchical $T=t_c+(1-h)t_m$; simultaneous $T=ht_c+(1-h)t_m$; AMAT $=t_{L1}+m_1(t_{L2}+m_2t_M)$.
+\item TLB, $L$-level table: EAT $=h(t_{TLB}+t_m)+(1-h)(t_{TLB}+(L+1)t_m)$; page faults: $(1-p)t_m+pt_{fault}$.
+\item Pages $=2^{VA}/P$, frames $=2^{PA}/P$; page table $=$ pages $\times$ PTE size.
+\item Disk: rotational latency $\frac12\cdot\frac{60}{\text{rpm}}$ s; capacity $=$ surfaces $\times$ tracks $\times$ sectors $\times$ bytes.
+\item Cache split (powers of 2): offset $=\log_2$ block; index $=\log_2(\text{lines}/\text{ways})$; tag = rest.
+\end{fsl}
+\fstrap Belady's anomaly: FIFO only.
+
+\fsh{Pipelining and I/O}
+\begin{fsl}
+\item $T_{pipe}=(k+n-1)\tau$, $\tau=\max(\text{stage})+\text{latch}$; non-pipelined $n\sum(\text{stages})$.
+\item $S=\frac{nk}{k+n-1}\to k$; efficiency $S/k$; throughput $n/T_{pipe}$; CPI $=1+bp$, $S=\frac k{1+bp}$.
+\item Large $n$: $S=k$ (balanced) or $\sum\text{stages}/\max\text{stage}$.
+\end{fsl}
+\fstrap An ISR starts after the current instruction; DMA moves data I/O$\leftrightarrow$memory, bypassing the CPU; forwarding cannot remove load-use stalls.
+
+\fsh{OS and system software}
+\begin{fsl}
+\item Turnaround $=$ completion $-$ arrival; waiting $=$ turnaround $-$ burst; response $=$ first run $-$ arrival.
+\item FCFS non-preemptive (convoy); SJF optimal average wait; SRTF preemptive; RR (large $q\to$ FCFS); priority starvation cured by aging.
+\item \code{fork()} three times: 7 children, 8 processes.
+\item Cross tool: runs here, makes code for there; linker resolves symbols; loader places in memory; interpreter makes no object file.
+\end{fsl}
+\end{fsmc}
+
+% ================================================================
+\clearpage
+\section{Computer Networks}\label{app:formulas:networks}
+\fssee{ch:networks}
+
+\begin{fsfull}
+\fsh{OSI layers}
+\begin{tabularx}{\linewidth}{@{}l l X l@{}}
+\toprule
+Layer & PDU & Job / protocols & Device\\
+\midrule
+7 Application & message & HTTP, FTP, SMTP, DNS, Telnet, SSH, SNMP & gateway\\
+6 Presentation & message & syntax, encoding, compression, encryption & --\\
+5 Session & message & dialogue control, synchronisation & --\\
+4 Transport & segment / datagram & process-to-process (end-to-end), ports: TCP, UDP & --\\
+3 Network & packet & host-to-host, IP addressing, routing: IP, ICMP, OSPF, RIP & router\\
+2 Data link & frame & hop-to-hop, MAC, error/flow control: Ethernet, PPP, HDLC & switch, bridge\\
+1 Physical & bit & signals, encoding, media & hub, repeater\\
+\bottomrule
+\end{tabularx}
+\end{fsfull}
+
+\begin{fsmc}
+\fsh{Delays}
+\begin{fsl}
+\item $T_t=L/R$; $T_p=d/v$ ($v\approx2\times10^8$ m/s); bandwidth--delay $R\cdot T_p$; bit length $v/R$.
+\item Store-and-forward, $n$ packets, $h$ links: $(n+h-1)T_t+hT_p$. Nodal $d=d_{proc}+d_{queue}+T_t+T_p$.
+\item Manchester baud $=2\times$ bit rate.
+\end{fsl}
+
+\fsh{Error control}
+\begin{fsl}
+\item Detect $s$: $d_{min}\ge s+1$; correct $t$: $d_{min}\ge2t+1$ ($d_{min}=4$ detects 3, corrects 1).
+\item Hamming: smallest $r$ with $2^r\ge m+r+1$; parity at positions $1,2,4,8,\dots$; $m=1$: 2; 2--4: 3; 5--11: 4; 12--26: 5; 27--57: 6.
+\item CRC, generator degree $r$: append $r$ zeros, divide mod 2, append the $r$-bit remainder ($x^3+1$ appends 3 bits).
+\end{fsl}
+
+\fsh{Flow control ($a=T_p/T_t$)}
+\begin{fsl}
+\item Stop-and-wait $\eta=\frac{T_t}{T_t+2T_p}=\frac1{1+2a}$; window $W$: $\eta=\min(1,\frac W{1+2a})$; $W_{opt}=1+2a$.
+\item GBN: $W_s\le2^n-1$, $W_r=1$; SR: $W_s=W_r\le2^{n-1}$; S\&W: 1-bit sequence.
+\item Frame error probability $p$: $\frac1{1-p}$ transmissions per frame.
+\end{fsl}
+\fstrap Use $2T_p$ (RTT), not $T_p$.
+
+\fsh{MAC}
+\begin{fsl}
+\item Pure ALOHA $S=Ge^{-2G}$, max $\frac1{2e}\approx0.184$ at $G=0.5$; slotted $S=Ge^{-G}$, max $\frac1e\approx0.368$ at $G=1$.
+\item Exactly one of $n$: $np(1-p)^{n-1}$, max at $p=1/n$.
+\item CSMA/CD $L_{min}=2T_pR$; $\eta\approx\frac1{1+6.44a}$; backoff $K\in\{0..2^k-1\}$, $k=\min(\text{collisions},10)$, abort after 16.
+\end{fsl}
+\fstrap A switch does not split broadcast domains (router or VLAN does).
+
+\fsh{IPv4}
+\begin{tabularx}{\linewidth}{@{}l l l X@{}}
+Class & 1st octet & mask & networks / hosts\\
+\hline
+A (0) & 1--126 & /8 & 126 / $2^{24}-2$\\
+B (10) & 128--191 & /16 & $2^{14}$ / 65534\\
+C (110) & 192--223 & /24 & $2^{21}$ / 254\\
+D (1110) & 224--239 & -- & multicast\\
+E (1111) & 240--255 & -- & reserved\\
+\end{tabularx}
+Private 10/8, 172.16/12, 192.168/16; loopback 127/8; APIPA 169.254/16.
+\begin{fsl}
+\item Hosts $2^h-2$; subnets $2^s$ (classful $2^s-2$); block $=256-$ mask octet.
+\item Network $=$ IP AND mask; broadcast $=$ next block $-1$; prefix for $H$ hosts: smallest $h$ with $2^h-2\ge H$.
+\item Masks 128, 192, 224, 240, 248, 252 $\leftrightarrow$ /25--/30 (a /27 has block 32, 30 hosts).
+\item Fragment offset counts 8-byte units (1480 bytes $\to$ offset 185).
+\end{fsl}
+
+\fsh{Routing and transport}
+\begin{fsl}
+\item RIP metric: hop count; count-to-infinity is a distance-vector problem.
+\item Slow start: cwnd doubles per RTT to ssthresh; then $+1$ MSS per RTT.
+\item Timeout: ssthresh $=$ cwnd/2, cwnd $=1$. 3 dup ACKs (Reno): ssthresh $=$ cwnd/2, cwnd $=$ ssthresh.
+\item Sender window $\min(\text{cwnd},\text{rwnd})$; token bucket burst $S=\frac C{M-\rho}$; leaky bucket = constant rate.
+\item Ports 16-bit: well-known 0--1023.
+\end{fsl}
+\fstrap rwnd protects the receiver, cwnd the network; UDP has a checksum.
+
+\fsh{Application ports}
+FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53 (UDP), DHCP 67/68 (UDP), TFTP 69 (UDP), HTTP 80, POP3 110,
+NTP 123 (UDP), IMAP 143, SNMP 161/162 (UDP), BGP 179, HTTPS 443. SMTP sends mail; POP3/IMAP retrieve it.
+
+\fsh{Security}
+RSA: $n=pq$, $\phi=(p-1)(q-1)$, $e$ coprime to $\phi$, $d=e^{-1}\bmod\phi$; $C=M^e\bmod n$, $M=C^d\bmod n$.
+\fstrap Sign with your own private key; encrypt with the receiver's public key.
+\end{fsmc}
+
+% ================================================================
+\clearpage
+\section{Communication Systems}\label{app:formulas:comm}
+\fssee{ch:comm}
+
+\begin{fsmc}
+\fsh{Propagation and lines}
+$\lambda=c/f$; LOS $d\approx4.12(\sqrt{h_t}+\sqrt{h_r})$ km ($h$ in m); $\Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}$,
+VSWR $=\frac{1+|\Gamma|}{1-|\Gamma|}$; quarter-wave $Z_0'=\sqrt{Z_{in}Z_L}$. Ground wave MF/LF; sky wave HF;
+space wave VHF and above.
+
+\fsh{AM}
+\begin{fsl}
+\item $m=\frac{V_{max}-V_{min}}{V_{max}+V_{min}}=\frac{A_m}{A_c}$; multi-tone $m_t=\sqrt{m_1^2+m_2^2+\cdots}$.
+\item $P_t=P_c(1+\frac{m^2}2)$, each sideband $\frac{m^2}4P_c$; $I_t=I_c\sqrt{1+m^2/2}$.
+\item $\eta=\frac{m^2}{2+m^2}$ (33.3\% at $m=1$); at $m=1$, $P_c=\frac23P_t$.
+\item BW: DSB $2f_m$; SSB $f_m$; VSB $f_m+f_v$.
+\item Envelope detector $\frac1{f_c}\ll RC\ll\frac1W$; no diagonal clipping if $RC\le\frac{\sqrt{1-m^2}}{m\omega_m}$.
+\end{fsl}
+\fstrap Halve a peak-to-peak message first; DSB-SC power saving is $P_c/P_t$ (66.7\% at $m=1$).
+
+\fsh{FM / PM}
+\begin{fsl}
+\item $\beta=\frac{\Delta f}{f_m}$; Carson $B\approx2(\Delta f+f_m)=2(\beta+1)f_m$; NBFM $B\approx2f_m$.
+\item Lines at $f_c\pm nf_m$, amplitude $A_cJ_n(\beta)$; carrier vanishes at $\beta=2.405$.
+\item $D=\Delta f_{max}/W$ (broadcast $75/15=5$, $B=180$ kHz). Multiplier $\times n$: $f_c$, $\Delta f$, $\beta$ $\times n$; mixer: $f_c$ only.
+\item Doubling $f_m$: FM $\Delta f$ unchanged, PM $\Delta f$ doubles. Total FM power independent of $\beta$.
+\end{fsl}
+
+\fsh{Superheterodyne}
+High-side $f_{LO}=f_s+f_{IF}$, image $f_s+2f_{IF}$; low-side $f_{LO}=f_s-f_{IF}$, image $f_s-2f_{IF}$.
+Rejection $\alpha=\sqrt{1+Q^2\rho^2}$, $\rho=\frac{f_{si}}{f_s}-\frac{f_s}{f_{si}}$. IF: AM 455 kHz, FM 10.7 MHz.
+No images in $[f_1,f_2]$: $f_{IF}>(f_2-f_1)/2$. \fstrap Image rejection happens \emph{before} the mixer.
+
+\fsh{Noise}
+\begin{fsl}
+\item $P_n=kTB$, $V_n=\sqrt{4kTBR}$, $k=1.38\times10^{-23}$ J/K; floor $-174$ dBm/Hz $+10\log B$.
+\item $F=\frac{(S/N)_{in}}{(S/N)_{out}}\ge1$; NF $=10\log F$; $T_e=(F-1)T_0$, $T_0=290$ K; lossy line $F=L$.
+\item Friis $F=F_1+\frac{F_2-1}{G_1}+\frac{F_3-1}{G_1G_2}+\cdots$; $T_e=T_1+\frac{T_2}{G_1}+\cdots$ (ratios, not dB).
+\end{fsl}
+
+\fsh{Sampling and PCM}
+\begin{fsl}
+\item $L=2^n$; $\Delta=\frac{2V_m}L$; $N_q=\frac{\Delta^2}{12}$; error $\pm\Delta/2$.
+\item SQNR sine $6.02n+1.76$ dB; uniform signal $L^2$ ($6.02n$ dB).
+\item $R_b=nf_s$ ($N$ TDM channels: $Nnf_s$ + framing); PCM BW min $R_b/2$; $R=f_s\log_2L$.
+\item DM: no slope overload if $\Delta f_s\ge2\pi f_mA_m$.
+\item Nyquist rate $2f_{max}$ ($f_s>2f_m$ for a pure tone); product of tones contains $f_1+f_2$.
+\end{fsl}
+\fstrap $n\to n+1$ adds 6 dB; $n\to2n$ adds $6n$ dB.
+
+\fsh{Digital modulation}
+\begin{fsl}
+\item $R_s=R_b/\log_2M$; Nyquist $R_s\le2B$ baseband, min passband $B=R_s$.
+\item Raised cosine $B=\frac{R_s}2(1+\alpha)$ baseband, $R_s(1+\alpha)$ passband.
+\item ASK, BPSK $2R_b$ null-to-null; BFSK $|f_1-f_2|+2R_b$; $M$-PSK/QAM $2R_b/\log_2M$ (QPSK $R_b$).
+\item BER: BPSK = QPSK $Q(\sqrt{2E_b/N_0})$; coherent BFSK, ASK $Q(\sqrt{E_b/N_0})$; DPSK $\frac12e^{-E_b/N_0}$; non-coherent BFSK $\frac12e^{-E_b/2N_0}$.
+\end{fsl}
+\fstrap 9600 bps 16-QAM $=2400$ baud.
+
+\fsh{Information theory}
+\begin{fsl}
+\item $I=\log_2\frac1p$; $H=\sum p_i\log_2\frac1{p_i}$, $H_{max}=\log_2M$; $R=rH$; $\eta=H/\bar L$.
+\item $C=B\log_2(1+S/N)$ (ratio); $C_\infty=1.44S/N_0$; Shannon limit $E_b/N_0=-1.6$ dB; noiseless $C=2B\log_2M$.
+\item $C\approx B\times\text{SNR}_{dB}/3$ for large SNR. Code rate $k/n$; $d_{min}$ detects $d_{min}-1$, corrects $\lfloor\frac{d_{min}-1}2\rfloor$.
+\item Spread spectrum $G_p=\frac{B_{ss}}{R_b}=\frac{R_c}{R_b}$ ($10\log$); $M_J=G_p-L_{sys}-(E_b/N_0)_{req}$ (dB).
+\end{fsl}
+\end{fsmc}
+
+\begin{fsfull}
+\fsh{Line codes}
+\begin{tabularx}{\linewidth}{@{}l c c c X@{}}
+\toprule
+Code & DC & BW (null) & Clock & Notes\\
+\midrule
+Unipolar NRZ & yes & $R_b$ & poor & simplest\\
+Polar NRZ & on runs & $R_b$ & poor & best noise performance of NRZ family\\
+Unipolar/Polar RZ & yes/no & $2R_b$ & better & half-width pulses double the bandwidth\\
+Bipolar AMI & no & $R_b$ & weak (0s) & violations detect single errors; T1\\
+HDB3, B8ZS & no & $R_b$ & good & AMI + violations replacing 4 (8) zeros; E1 uses HDB3\\
+Manchester & no & $2R_b$ & self-clocking & 10 Mbps Ethernet\\
+Diff.\ Manchester & no & $2R_b$ & self-clocking & polarity-insensitive; Token Ring\\
+\bottomrule
+\end{tabularx}
+\end{fsfull}
+
+% ================================================================
+\clearpage
+\section{Object Oriented Programming in C++}\label{app:formulas:oop}
+\fssee{ch:oop}
+
+\begin{fsmc}
+\fsh{Pillar keywords}
+reusability, is-a $\Rightarrow$ \textbf{inheritance}; data hiding, wrapping, access specifiers $\Rightarrow$
+\textbf{encapsulation}; essential features only $\Rightarrow$ \textbf{abstraction} (design idea);
+many forms, base pointer to derived object $\Rightarrow$ \textbf{polymorphism}.
+Essential to OO: abstraction, encapsulation, polymorphism with inheritance (not strict typing).
+
+\fsh{Objects and lifetime}
+\begin{fsl}
+\item \code{X b = a;}, \code{X b(a);}, pass/return by value: copy constructor. \code{b = a;} (both exist): \code{operator=}.
+\item Construction: virtual bases $\to$ direct bases (declaration order) $\to$ members (declaration order) $\to$ body. Destruction: reverse.
+\item Member object: \code{B M D \textasciitilde D \textasciitilde M \textasciitilde B}. Diamond: normal \textbf{A B A C D}; virtual \textbf{A B C D}.
+\item Initialiser list runs in \emph{declaration} order. Return value is copied before locals die.
+\item Static counter $++$ in ctor, $--$ in dtor: live objects.
+\end{fsl}
+\fstrap Default class access is private (\code{Point p;} with a private ctor: compile error); static data member
+needs an out-of-class definition (else linker error); non-\code{const} member on a \code{const} object: compile error.
+
+\fsh{Operator overloading}
+\begin{fsl}
+\item Parameters: member unary 0, binary 1; friend unary 1, binary 2. Postfix takes dummy \code{int}.
+\item Cannot overload: \code{::} \code{.} \code{.*} \code{?:} \code{sizeof} \code{typeid}, casts.
+\item Must be members: \code{=} \code{[]} \code{()} \code{->} and conversions. Non-member: stream \code{<<} \code{>>}, \code{3 + n}.
+\item No new operators; precedence, associativity, arity fixed.
+\item \code{operator int() const}: no return type, no parameters; one-argument constructor converts basic $\to$ class.
+\item Prefix returns updated object by reference; postfix returns old value: \code{a(5); b=a++; c=++a;} gives $a=7,b=5,c=7$.
+\end{fsl}
+\fstrap Compiler supplies \code{=} but not \code{==}; class \code{operator new} runs before the constructor.
+\end{fsmc}
+
+\begin{fsfull}
+\fsh{Inheritance visibility and dispatch}
+\begin{tabularx}{\linewidth}{@{}l c c c X@{}}
+\toprule
+Base member & public inh. & protected inh. & private inh. & \code{Base* p = new Der; p->f();}\\
+\midrule
+\code{public} & public & protected & private & \code{f} not virtual: \code{Base::f}; virtual + overridden: \code{Der::f}\\
+\code{protected} & protected & protected & private & virtual, not overridden: \code{Base::f}; sliced \code{Base b=d;}: \code{Base::f}\\
+\code{private} & not accessible & not accessible & not accessible & called inside Base constructor: \code{Base::f}\\
+\bottomrule
+\end{tabularx}
+\end{fsfull}
+
+\begin{fsmc}
+\fsh{Polymorphism and templates}
+\begin{fsl}
+\item Upcasting is implicit and safe; through a base pointer only base-declared members are callable.
+\item Pure virtual must be overridden for a concrete class; \code{Base b;} of an abstract class is an error, \code{Base* bp;} is fine.
+\item \code{void virtual f();} legal; \code{void f() virtual;} not.
+\item Template parameter list first: \code{template<class T> class Name}. \code{F<N>::v = N*F<N-1>::v}, \code{F<0>::v=1} gives $F<5>::v=120$. \code{half(7)} with \code{int} gives 3.
+\end{fsl}
+\fstrap ``Derived constructor runs first'' is wrong; \code{Derived} cannot touch \code{Base}'s private members.
+
+\fsh{Files}
+\code{ios::in} read; \code{ios::out} write (truncates for \code{ofstream}); \code{ios::app} every write at end;
+\code{ios::ate} seek to end once; \code{ios::trunc}; \code{ios::binary}. \code{nocreate}/\code{noreplace}: pre-standard only.
+\fstrap \code{while(!f.eof())} counts one extra item (use \code{while(f >> x)}); \code{>>} into a string stops at
+whitespace (use \code{getline}); \code{seekg(3)} is the fourth character.
+\end{fsmc}
+
+% ================================================================
+\clearpage
+\section{Discrete Structures}\label{app:formulas:discrete}
+\fssee{ch:discrete}
+
+\begin{fsmc}
+\fsh{Logic}
+\begin{fsl}
+\item $p\to q\equiv\neg p\vee q\equiv\neg q\to\neg p$; $\neg(p\to q)\equiv p\wedge\neg q$; converse $\equiv$ inverse (not $\equiv p\to q$).
+\item $p\leftrightarrow q\equiv(p\wedge q)\vee(\neg p\wedge\neg q)$. Exportation $(p\wedge q)\to r\equiv p\to(q\to r)$.
+\item $(p\vee q)\to r\equiv(p\to r)\wedge(q\to r)$; $(p\to r)\vee(q\to r)\equiv(p\wedge q)\to r$; $p\to(q\wedge r)\equiv(p\to q)\wedge(p\to r)$.
+\item ``$p$ unless $q$'' $\equiv\neg q\to p\equiv p\vee q$.
+\item $\neg\forall xP\equiv\exists x\neg P$; $\forall$ distributes over $\wedge$, $\exists$ over $\vee$; $\exists y\forall x\Rightarrow\forall x\exists y$ only.
+\item ``All A are B'' $\forall x(A\to B)$; ``some A are B'' $\exists x(A\wedge B)$.
+\end{fsl}
+\fstip Tautology test: find one falsifying row ($X$ true, $Y$ false for $X\to Y$).
+
+\fsh{Proof and counting}
+\begin{fsl}
+\item Induction: base $P(n_0)$; assume $P(k)$, prove $P(k+1)$. Contrapositive: assume $\neg q$, derive $\neg p$.
+\item Pigeonhole: some box $\ge\lceil N/k\rceil$; $k(r-1)+1$ objects force $r$ in a box.
+\item $\sum(2i-1)=n^2$; $\sum_{i=0}^n2^i=2^{n+1}-1$.
+\end{fsl}
+
+\fsh{Relations and functions ($|A|=n$, $|B|=m$)}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+Relations on $A$ & $2^{n^2}$ (reflexive or irreflexive $2^{n^2-n}$)\\
+Symmetric & $2^{n(n+1)/2}$; reflexive \& symmetric $2^{n(n-1)/2}$\\
+Antisymmetric & $2^n3^{n(n-1)/2}$; asymmetric $3^{n(n-1)/2}$\\
+Equivalence & Bell $B_n$: 1, 2, 5, 15, 52\\
+Functions & $m^n$; one-one $\frac{m!}{(m-n)!}$; bijections $n!$\\
+Onto & $\sum_{k=0}^m(-1)^k\binom mk(m-k)^n$; onto 2-set $2^n-2$\\
+\end{tabularx}
+\fstrap Antisymmetric $\ne$ not symmetric (identity is both); smallest equivalence relation is $\Delta$.
+
+\fsh{Automata}
+\begin{fsl}
+\item DFA/NFA 5-tuple; Moore/Mealy 6-tuple (output on state / transition); PDA, TM 7-tuples.
+\item Chomsky: type 3 regular (FA), 2 CFL (PDA), 1 CSL (LBA), 0 r.e.\ (TM).
+\item Minimal DFA: divisible by odd $k$: $k$; $|w|\bmod k$: $k$; contains/ends with length-$m$ string: $m+1$; starts with: $m+2$; $|w|=m$: $m+2$; complement: same.
+\item Moore output length $n+1$, Mealy $n$.
+\end{fsl}
+\fstrap Pumping lemma only refutes regularity; NFA = DFA in power.
+
+\fsh{Recurrences}
+\begin{fsl}
+\item $a_n=5a_{n-1}-6a_{n-2}\Rightarrow r^2-5r+6=0$; distinct roots $\sum\alpha_ir_i^n$; root of multiplicity $m$: $(\alpha_0+\cdots+\alpha_{m-1}n^{m-1})r^n$.
+\item $F(n)=Cs^n$: try $As^n$ ($An^ms^n$ if $s$ is a root of multiplicity $m$).
+\item Master $T=aT(n/b)+f$: compare $f$ with $n^{\log_ba}$: smaller $\Rightarrow\Theta(n^{\log_ba})$; equal $\Rightarrow\Theta(n^{\log_ba}\log n)$; larger (+ regularity) $\Rightarrow\Theta(f)$.
+\end{fsl}
+
+\fsh{Graphs}
+\begin{fsl}
+\item $\sum\deg=2|E|$ (odd-degree vertices even); $K_n$: $\binom n2$ edges, $\frac{(n-1)!}2$ Ham.\ cycles; $K_{m,n}$: $mn$; $Q_n$: $2^n$ vertices, $n2^{n-1}$ edges.
+\item Bipartite $\le\lfloor n^2/4\rfloor$ edges; labelled simple graphs $2^{\binom n2}$; disconnected $\le\binom{n-1}2$; $k$-regular $nk/2$.
+\item Euler circuit: connected, all degrees even; Euler path: exactly two odd vertices. Hamilton: Dirac $\deg\ge n/2$; Ore $\deg u+\deg v\ge n$; $K_{m,n}$ iff $m=n\ge2$.
+\item Planar: $v-e+f=2$ ($k+1$ for $k$ components); $e\le3v-6$; triangle-free $e\le2v-4$; Kuratowski $K_5$, $K_{3,3}$ (homeomorphic).
+\item $\chi=2$ iff bipartite; $\chi(C_n)=2$/3 (even/odd); wheel $W_n$ 3/4; planar $\le4$; $\chi\le\Delta+1$. Chromatic polynomial: $K_n$ $k(k-1)\cdots(k-n+1)$; tree $k(k-1)^{n-1}$.
+\item Tree $e=n-1$; forest $n-k$; full $m$-ary: $n=mi+1$, $l=(m-1)i+1$; binary height $h$: $\le2^{h+1}-1$ nodes; Cayley $n^{n-2}$.
+\end{fsl}
+\fsh{Algorithms}
+BFS, DFS $O(V+E)$; Dijkstra $O(V^2)$ / $O(E\log V)$ (non-negative weights); Bellman--Ford $O(VE)$;
+Floyd--Warshall, Warshall $O(V^3)$; Prim $O(E\log V)$; Kruskal $O(E\log E)$. Distinct weights $\Rightarrow$ unique MST;
+heaviest edge of a cycle never in the MST. \fstrap Dijkstra fails with negative edges; shortest-path tree $\ne$ MST.
+\end{fsmc}
+
+% ================================================================
+\clearpage
+\section{Constants, Units and Number Facts}\label{app:formulas:constants}
+\noindent\textit{Reference values used across the EC and mathematics chapters. The Laplace pairs are in
+Section~\ref{app:formulas:transforms}; the standard trigonometric values in Section~\ref{app:formulas:trig}.}\par
+
+\begin{fsmc}
+\fsh{Powers of 2}
+\begin{tabular}{@{}rr@{\quad}rr@{}}
+$2^0$ & 1 & $2^{9}$ & 512\\
+$2^1$ & 2 & $2^{10}$ & 1024 (1 Ki)\\
+$2^2$ & 4 & $2^{11}$ & 2048\\
+$2^3$ & 8 & $2^{12}$ & 4096\\
+$2^4$ & 16 & $2^{13}$ & 8192\\
+$2^5$ & 32 & $2^{14}$ & 16\,384\\
+$2^6$ & 64 & $2^{15}$ & 32\,768\\
+$2^7$ & 128 & $2^{16}$ & 65\,536 (64 Ki)\\
+$2^8$ & 256 & $2^{20}$ & 1\,048\,576 (1 Mi)\\
+$2^{24}$ & 16\,777\,216 & $2^{30}$ & 1\,073\,741\,824 (1 Gi)\\
+$2^{32}$ & 4\,294\,967\,296 & & (4 Gi)\\
+\end{tabular}
+
+$2^{10}\approx10^3$, so an $n$-bit number has about $0.3n$ decimal digits. Memory sizes use binary
+multiples (1 KB $=2^{10}$ B in exam questions); a byte is 8 bits; one hex digit is 4 bits.
+Signed $n$-bit range $-2^{n-1}\ldots2^{n-1}-1$ (8 bits: $-128\ldots127$); unsigned $0\ldots2^n-1$.
+
+\fsh{SI prefixes}
+\begin{tabular}{@{}lll@{\qquad}lll@{}}
+exa & E & $10^{18}$ & milli & m & $10^{-3}$\\
+peta & P & $10^{15}$ & micro & $\mu$ & $10^{-6}$\\
+tera & T & $10^{12}$ & nano & n & $10^{-9}$\\
+giga & G & $10^{9}$ & pico & p & $10^{-12}$\\
+mega & M & $10^{6}$ & femto & f & $10^{-15}$\\
+kilo & k & $10^{3}$ & atto & a & $10^{-18}$\\
+\end{tabular}
+
+\fsh{Decibels}
+Power ratio: $10\log_{10}(P_2/P_1)$; voltage or current ratio: $20\log_{10}(V_2/V_1)$; dBm is relative to 1 mW.
+
+\begin{tabular}{@{}rll@{}}
+dB & power ratio & voltage ratio\\
+\hline
+$0$ & 1 & 1\\
+$-3$ & 0.5 & $0.707=1/\sqrt2$\\
+$3$ & $\approx2$ & $\approx\sqrt2=1.414$\\
+$6$ & $\approx4$ & $\approx2$\\
+$10$ & 10 & $\approx3.16$\\
+$20$ & 100 & 10\\
+$30$ & 1000 & $\approx31.6$\\
+$40$ & $10^4$ & 100\\
+$60$ & $10^6$ & 1000\\
+\end{tabular}
+
+0 dBm $=1$ mW; 30 dBm $=1$ W; $-30$ dBm $=1\,\mu$W. Gains in dB add along a cascade; ratios multiply.
+Every extra ADC/PCM bit adds about 6 dB of SQNR.
+
+\fsh{Physical constants}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+Speed of light & $c=3\times10^8$ m/s; in cable and fibre $v\approx2\times10^8$ m/s\\
+Boltzmann & $k=1.38\times10^{-23}$ J/K\\
+Electron charge & $q=1.6\times10^{-19}$ C\\
+Thermal voltage & $V_T=kT/q\approx26$ mV at room temperature\\
+Reference temperature & $T_0=290$ K; $kT_0\to-174$ dBm/Hz\\
+AC ratings & nameplate values (230 V, 5 A) are rms; peak $=\sqrt2\times$ rms\\
+\end{tabularx}
+
+\fsh{Mathematical constants}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+$\pi\approx3.1416$ & $e\approx2.7183$\\
+$\sqrt2\approx1.414$ & $\sqrt3\approx1.732$\\
+$1/(2\pi)\approx0.159$ & $1/e\approx0.368$\\
+$\ln2\approx0.693$ & $\ln10\approx2.3026$\\
+$\log_{10}2\approx0.3010$ & $\log_{10}3\approx0.4771$\\
+$\log_{10}e\approx0.4343$ & $1/\ln2=\log_2e\approx1.443$\\
+$\frac1{2e}\approx0.184$ & $\frac{\pi^2}6\approx1.645$\\
+\end{tabularx}
+
+\fsh{Factorials and counting numbers}
+\begin{tabular}{@{}l*{6}{r}@{}}
+$n$ & 0 & 1 & 2 & 3 & 4 & 5\\
+\hline
+$n!$ & 1 & 1 & 2 & 6 & 24 & 120\\
+$D_n$ & 1 & 0 & 1 & 2 & 9 & 44\\
+Bell $B_n$ & 1 & 1 & 2 & 5 & 15 & 52\\
+\end{tabular}
+
+$6!=720$, $7!=5040$, $8!=40\,320$, $9!=362\,880$, $10!=3\,628\,800$.
+
+\fsh{Electrical units}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+Resistance, reactance, impedance & ohm ($\Omega$); conductance, admittance: siemens (S)\\
+Inductance / capacitance & henry (H) / farad (F)\\
+Power & real W, reactive VAR, apparent VA\\
+Energy / charge & joule (J) / coulomb (C)\\
+Angular frequency & $\omega=2\pi f$ rad/s; period $T=1/f$\\
+\end{tabularx}
+
+\fsh{Number-system quick table}
+{\setlength{\tabcolsep}{2.5pt}\begin{tabular}{@{}*{8}{c}@{}}
+0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+0000 & 0001 & 0010 & 0011 & 0100 & 0101 & 0110 & 0111\\
+\hline
+8 & 9 & A & B & C & D & E & F\\
+1000 & 1001 & 1010 & 1011 & 1100 & 1101 & 1110 & 1111\\
+\end{tabular}}
+
+Group binary in 3s for octal, 4s for hex. A fraction has a finite binary form only if its denominator is a
+power of 2.
+\end{fsmc}
+
