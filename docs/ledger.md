@@ -10,3 +10,6 @@ Ruling: Mocks = 100 Q (Eng 10 / Math 40 / EC 50), per the user's correction.
 Task 1: complete (commit a3b153c) — checker FAIL on broken sample, PASS on good; sample + book build 0 errors.
 Task 3: complete (front matter built, 18pp)
 Task 2: 5/6 research blocks complete; ec-circuits-electronics-comm interrupted, re-dispatched
+Batch 1 dispatched (deleg_1dbf57ab): research ec1 + ch 1,2,4,5,6,12,13,15,16
+Batch 1 interrupted ~20:50 (parent hit token limit); partial work in build/parts/NN + chapters/15 theory. Re-dispatched in RESUME mode (deleg_33ec4542). Next: batch 2 = ch 3,7,8,9,10,11,14 (10/11/14 need ec1 research .bib first).
+Batch 1 complete: ch 1,2,4,5,6,12,13,15,16 PASS (848 Q); full book build 0 errors. ec1 research done (14 bib).

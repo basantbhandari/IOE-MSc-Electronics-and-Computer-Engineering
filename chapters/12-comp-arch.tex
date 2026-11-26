@@ -1,0 +1,1419 @@
+% ================================================================
+%  Chapter 12: Computer Architecture and Digital Logic
+% ================================================================
+\chapter[Computer Architecture and Digital Logic]{Computer Architecture and Digital Logic\quad{\normalsize\color{gray}[10 marks]}}\label{ch:comparch}
+
+This block carries about 10 of the 50 Section-B marks, so expect roughly ten one-mark
+questions. Most are short definitional items in the style of the NEC licence model sets
+(control unit, DMA, cache policy, flip-flop types, universal gates), plus two to four quick
+numericals: 2's complement or base conversion, cache tag/index bits or AMAT, pipeline
+speed-up, counter flip-flop count, ADC resolution, page faults or a scheduling average.
+Priority order: number systems $\to$ gates/combinational $\to$ memory/cache $\to$
+pipelining/I-O $\to$ sequential $\to$ OS $\to$ ADC/DAC $\to$ applications.
+
+% ----------------------------------------------------------------
+\section{Fundamentals of Computer Architecture and Organization}
+\label{ch:comparch:fund}
+
+\textbf{Architecture} is what the programmer sees: the instruction set, data types,
+registers, addressing modes and I/O mechanism. \textbf{Organization} is how that
+architecture is implemented: control signals, bus widths, memory technology, pipelining.
+Two machines with the same architecture (e.g.\ every x86 processor) can have very different
+organizations.
+
+\begin{itemize}[nosep]
+  \item \textbf{Von Neumann (Princeton) model:} one memory for both program and data,
+        stored-program concept, sequential fetch--decode--execute. The single path between
+        CPU and memory is the \emph{von Neumann bottleneck}.
+  \item \textbf{Harvard model:} separate instruction and data memories (and buses), so an
+        instruction fetch and a data access can overlap. DSPs and microcontrollers use it;
+        modern CPUs use split L1 I/D caches (a ``modified Harvard'' design).
+  \item \textbf{CPU} = ALU (arithmetic and logic) + control unit (interprets instructions,
+        generates timing and control signals, directs data flow) + registers.
+  \item \textbf{Key registers:} PC (address of the next instruction), IR (current
+        instruction), MAR (address sent to memory), MDR/MBR (data to/from memory), accumulator,
+        flag/status register (Z, S, C, P, AC, overflow), stack pointer.
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Bus & Direction & Carries \\
+\midrule
+Address bus & unidirectional (CPU $\to$ memory/I-O) & location to read/write; width $n$ $\Rightarrow$ $2^n$ locations \\
+Data bus & bidirectional & the data word itself \\
+Control bus & control lines, mostly from CPU & RD, WR, IO/$\overline{\text{M}}$, ALE, INTR, HOLD, READY, clock \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Instruction cycle.} Fetch (MAR $\leftarrow$ PC; MDR $\leftarrow$ M[MAR];
+IR $\leftarrow$ MDR; PC $\leftarrow$ PC+1) $\to$ decode $\to$ operand fetch (effective
+address) $\to$ execute $\to$ interrupt check. An interrupt is therefore recognised only
+\emph{after} the current instruction completes.
+
+\paragraph{Control unit design.} \textbf{Hardwired} control uses fixed combinational logic
+(fast, hard to modify; typical of RISC). \textbf{Microprogrammed} control stores
+micro-instructions in a control memory (control store/ROM) and steps through them with a
+micro-PC (slower, easy to modify and extend; typical of CISC). Horizontal microcode: one bit
+per control signal, wide words, high parallelism. Vertical microcode: encoded fields, narrow
+words, needs decoders.
+
+\paragraph{Microprocessor ``bandwidth'' and word length.} Word length is the number of bits
+the CPU processes at once (in textbook MCQs, ``bandwidth of a microprocessor'' means the
+number of bits processed per instruction). The 8085 is an 8-bit processor (8-bit data bus,
+16-bit address bus: 64 KB); the 8086 is a 16-bit processor with a 20-bit address bus
+(1 MB) and segment:offset addressing (physical $=16\times$segment$+$offset).
+
+\begin{formulabox}[Performance]
+\begin{itemize}[nosep,leftmargin=*]
+  \item CPU time $= IC\times CPI\times T_{clk} = \dfrac{IC\times CPI}{f}$.
+  \item MIPS $=\dfrac{f}{CPI\times 10^{6}}$; \quad average CPI $=\sum_i (\text{fraction}_i\times CPI_i)$.
+  \item Speed-up $=\dfrac{T_{old}}{T_{new}}$; \quad Amdahl: $S=\dfrac{1}{(1-f)+f/s}$, limit $\dfrac{1}{1-f}$ as $s\to\infty$.
+  \item Memory size $=2^{\text{address lines}}\times$ word size.
+\end{itemize}
+\end{formulabox}
+
+\begin{tipbox}
+Amdahl in one line: whatever fraction you \emph{cannot} speed up caps the gain. If 20\% is
+serial, the speed-up can never exceed 5 however many processors you add.
+\end{tipbox}
+
+\begin{trapbox}
+MIPS uses \emph{average} CPI weighted by instruction frequency, not the simple mean of the CPI
+values. And a higher MIPS rating does not mean a faster program if the instruction count
+also rises (classic RISC vs CISC comparison).
+\end{trapbox}
+
+\begin{examplebox}
+A 2 GHz CPU runs a mix of 50\% ALU (CPI 1), 30\% load/store (CPI 2) and 20\% branch (CPI 3).
+Average CPI $=0.5+0.6+0.6=1.7$; MIPS $=2000/1.7\approx1176$.
+\end{examplebox}
+
+\begin{examplebox}
+Enhancing 40\% of a program by a factor of 4 gives $S=1/(0.6+0.1)=1.43$.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Number Systems and Codes}
+\label{ch:comparch:num}
+
+\begin{itemize}[nosep]
+  \item Base conversion: integer part by repeated division, fraction by repeated
+        multiplication. Binary to/from octal: groups of 3 bits; to/from hex:
+        groups of 4 bits, starting from the binary point.
+  \item A fraction has a finite binary form only if its denominator is a power of 2
+        ($0.25=0.01_2$, but $0.1_{10}=0.0\overline{0011}_2$).
+  \item An $n$-bit number has about $0.3n$ decimal digits; $2^{10}\approx10^3$.
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Signed form ($n$ bits) & Range & Zeros & Negation \\
+\midrule
+Sign--magnitude & $-(2^{n-1}-1)\dots+(2^{n-1}-1)$ & two & flip MSB \\
+1's complement & $-(2^{n-1}-1)\dots+(2^{n-1}-1)$ & two & invert all bits \\
+2's complement & $-2^{n-1}\dots+(2^{n-1}-1)$ & one & invert all, add 1 \\
+Unsigned & $0\dots 2^{n}-1$ & one & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{formulabox}[Complements and arithmetic]
+\begin{itemize}[nosep,leftmargin=*]
+  \item $r$'s complement of $N$ ($n$ digits) $=r^n-N$; $(r-1)$'s complement $=r^n-1-N$.
+  \item 2's complement shortcut: copy from the LSB up to and including the first 1, invert the rest.
+  \item Value of a 2's-complement word $b_{n-1}\dots b_0$: $-b_{n-1}2^{n-1}+\sum_{i<n-1} b_i2^i$.
+  \item 2's-complement addition: discard the final carry. Overflow iff $C_n\oplus C_{n-1}=1$
+        (two same-sign operands give an opposite-sign result).
+  \item 1's-complement addition: add the end-around carry back to the LSB.
+  \item Sign extension: replicate the MSB. Arithmetic right shift keeps the sign bit.
+\end{itemize}
+\end{formulabox}
+
+\paragraph{Codes.}
+\begin{itemize}[nosep]
+  \item \textbf{BCD (8421):} each decimal digit in 4 bits; codes 1010--1111 are invalid.
+        BCD addition: if a digit sum exceeds 9 or produces a carry, add 0110.
+  \item \textbf{Excess-3:} BCD $+0011$; self-complementing (9's complement = invert bits).
+  \item \textbf{Gray code:} successive values differ in one bit. Binary$\to$Gray:
+        $g_{n-1}=b_{n-1}$, $g_i=b_{i+1}\oplus b_i$. Gray$\to$binary: $b_i=b_{i+1}\oplus g_i$
+        (running XOR from the MSB). Used in K-maps and shaft encoders.
+  \item \textbf{ASCII:} 7-bit; `A'$=41_{16}=65$, `a'$=61_{16}=97$, `0'$=30_{16}=48$. Upper and
+        lower case differ only in bit 5 ($0100000_2=20_{16}$): OR with it to make lower case,
+        AND with its complement to make upper case, XOR to toggle.
+  \item \textbf{Parity:} even parity makes the total number of 1s even. A single parity bit
+        detects any odd number of bit errors but corrects none.
+  \item \textbf{Hamming code:} check bits $p$ satisfy $2^p\ge m+p+1$ for $m$ data bits
+        (single-error correction); 4 data bits need 3 check bits, 8 need 4.
+\end{itemize}
+
+\paragraph{IEEE-754 floating point.}
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Format & Sign & Exponent & Mantissa & Bias \\
+\midrule
+Single (32-bit) & 1 & 8 & 23 & 127 \\
+Double (64-bit) & 1 & 11 & 52 & 1023 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Normalised value $=(-1)^s\,(1.f)\times2^{e-\text{bias}}$ for $1\le e\le254$. Special cases
+(single): $e=0,f=0$: $\pm0$; $e=0,f\ne0$: denormal $(0.f)\times2^{-126}$; $e=255,f=0$:
+$\pm\infty$; $e=255,f\ne0$: NaN. So \code{0x00000000} is the special value $+0$ and
+\code{0x80000000} is $-0$.
+
+\begin{tipbox}
+To get the 2's complement of a negative number as hex for a given width, subtract its
+magnitude from $16^k$: $-539$ in 12 bits $=1000_{16}-21B_{16}=DE5_{16}$.
+Check the sign: a negative 2's-complement word must have its MSB $=1$.
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep,leftmargin=*]
+  \item ``2's complement of $-15$'' asks for the bit pattern of $-15$, which needs at least
+        5 bits ($10001$); $1111$ in 4 bits is $-1$.
+  \item In 2's complement there are more negatives than positives ($-128$ to $+127$).
+  \item IEEE all-zero word is $+0$, a \emph{special} value, not the normalised $2^{-127}$.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+Convert $(657)_8$ to hex. $6\,5\,7\to110\,101\,111$; regroup in 4s from the right:
+$1\,1010\,1111=(1AF)_{16}$. Check: $6\cdot64+5\cdot8+7=431=1\cdot256+10\cdot16+15$.
+\end{examplebox}
+
+\begin{examplebox}
+Find bases with $73_x=54_y$. $7x+3=5y+4\Rightarrow 7x-5y=1$. Digits require $x\ge8$, $y\ge6$.
+$x=8$ gives $y=11$; $x=13$ gives $y=18$. Of the usual options only $(8,11)$ works.
+\end{examplebox}
+
+\begin{examplebox}
+IEEE single \code{0xC1480000}: $1100\,0001\,0100\,1000\ldots$; $s=1$, $e=10000010_2=130$,
+$f=.1001_2$; value $=-1.1001_2\times2^{3}=-1100.1_2=-12.5$.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Boolean Algebra and Logic Gates}
+\label{ch:comparch:bool}
+
+\begin{formulabox}[Boolean laws]
+\begin{tabular}{@{}ll@{}}
+Identity / null & $A+0=A,\ A\cdot1=A,\ A+1=1,\ A\cdot0=0$\\
+Idempotent / complement & $A+A=A,\ A\cdot A=A,\ A+\bar A=1,\ A\bar A=0$\\
+Absorption & $A+AB=A,\ A(A+B)=A,\ A+\bar AB=A+B,\ A(\bar A+B)=AB$\\
+Distributive (2nd form) & $A+BC=(A+B)(A+C)$\\
+De Morgan & $\overline{A+B}=\bar A\bar B,\ \overline{AB}=\bar A+\bar B$\\
+Consensus & $AB+\bar AC+BC=AB+\bar AC$\\
+XOR & $A\oplus B=A\bar B+\bar AB$, $A\oplus A=0$, $A\oplus1=\bar A$, $A\oplus B\oplus B=A$\\
+\end{tabular}
+\end{formulabox}
+
+\paragraph{Canonical forms.} A \textbf{minterm} is a product containing every variable once
+(true for exactly one input row); a sum of minterms is the canonical \textbf{SOP}
+$\sum m(\cdot)$. A \textbf{maxterm} is a sum term (false for exactly one row); a product of
+maxterms is the canonical \textbf{POS} $\prod M(\cdot)$. The minterm list and maxterm list of
+a function are complementary: $\sum m(1,3,5)=\prod M(0,2,4,6,7)$ for 3 variables.
+\textbf{Duality}: swap $+\leftrightarrow\cdot$ and $0\leftrightarrow1$ (variables unchanged).
+
+\paragraph{Counting.} $n$ variables give $2^n$ rows and $2^{2^n}$ distinct Boolean functions;
+the number of self-dual functions is $2^{2^{n-1}}$.
+
+\paragraph{Karnaugh maps.} Cells are in Gray order (00, 01, 11, 10) so adjacent cells differ in
+one variable; edges wrap. Group 1s in rectangles of size $2^k$ (each group removes $k$
+variables); make groups as large as possible and as few as possible; use don't-cares only
+when they enlarge a group. A group of 8 in a 4-variable map leaves a single literal.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Gate & NOT & AND & OR & NAND & NOR & XOR & XNOR\\
+\midrule
+NAND gates needed & 1 & 2 & 3 & 1 & 4 & 4 & 5\\
+NOR gates needed  & 1 & 3 & 2 & 4 & 1 & 5 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}[nosep]
+  \item NAND and NOR are \textbf{universal}: each alone builds any function.
+  \item Two-level AND--OR $=$ NAND--NAND; two-level OR--AND $=$ NOR--NOR.
+  \item XOR is the odd-parity (odd-function) gate; XNOR is the equality detector.
+  \item Logic families: TTL (fan-out about 10, $V_{CC}=5$\,V), CMOS (lowest static power,
+        highest noise margin and fan-out), ECL (fastest, non-saturating, highest power).
+        Noise margin $NM_H=V_{OH}-V_{IH}$, $NM_L=V_{IL}-V_{OL}$.
+        Figure of merit $=$ speed--power product (pJ).
+\end{itemize}
+
+\begin{tipbox}
+To count 2-input gates for an expression with one universal gate type, rewrite it into the
+form that gate likes. NOR likes POS: $AB+C=(A+C)(B+C)=\overline{\overline{A+C}+\overline{B+C}}$,
+so three 2-input NORs suffice. NAND likes SOP.
+\end{tipbox}
+
+\begin{trapbox}
+$\overline{AB}\ne\bar A\,\bar B$. Bubbled-input OR is NAND, bubbled-input AND is NOR. And an
+$n$-input XOR outputs 1 for an \emph{odd} number of 1s, not ``exactly one''.
+\end{trapbox}
+
+\begin{examplebox}
+Simplify $F(A,B,C)=\sum m(0,2,4,5,6)$. The K-map gives $\bar C$ (cells 0,2,4,6) $+A\bar B$
+(cells 4,5). So $F=\bar C+A\bar B$.
+\end{examplebox}
+
+\begin{examplebox}
+$F=\overline{(A+B)}\cdot\overline{(\bar A+\bar B)}$. By De Morgan,
+$=\bar A\bar B\cdot AB=0$. The function is identically zero.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Combinational Logic}
+\label{ch:comparch:comb}
+
+The output of a combinational circuit depends only on the present inputs; its building
+block is the logic gate (no memory, no clock).
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.2\linewidth}p{0.72\linewidth}@{}}
+\toprule
+Block & Key facts \\
+\midrule
+Half adder & $S=A\oplus B$, $C=AB$ (1 XOR + 1 AND). \\
+Full adder & $S=A\oplus B\oplus C_{in}$, $C_{out}=AB+C_{in}(A\oplus B)=AB+BC_{in}+AC_{in}$; two half adders + 1 OR. \\
+Half / full subtractor & $D=A\oplus B$, borrow $=\bar AB$; full: $D=A\oplus B\oplus B_{in}$, $B_{out}=\bar AB+\overline{(A\oplus B)}B_{in}$. \\
+Ripple-carry adder & $n$ full adders; carry delay grows linearly, $\approx 2n$ gate delays. \\
+Carry look-ahead & $G_i=A_iB_i$, $P_i=A_i\oplus B_i$, $C_{i+1}=G_i+P_iC_i$; all carries in about 2 gate levels after $G,P$ (constant delay, more hardware). \\
+Adder--subtractor & XOR each $B_i$ with a mode line $M$, feed $M$ as $C_0$: $M=1$ gives $A+\bar B+1=A-B$. \\
+Multiplexer ($2^n{:}1$) & $n$ select lines; $Y=\sum m_i I_i$; universal function generator. \\
+Demultiplexer & 1 input to $2^n$ outputs; a decoder with enable acts as a DEMUX. \\
+Decoder ($n{:}2^n$) & each output is one minterm (AND gates); decoder + OR gates realise any SOP. \\
+Encoder ($2^n{:}n$) & built from OR gates; priority encoder resolves multiple active inputs. \\
+Magnitude comparator & $A=B$: $\prod x_i$ with $x_i=\overline{A_i\oplus B_i}$ (XNORs). \\
+Parity generator & XOR tree. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{formulabox}[Combinational counting rules]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Any $n$-variable function: one $2^n{:}1$ MUX (variables on select lines), or one
+        $2^{n-1}{:}1$ MUX plus an inverter (last variable, its complement, 0, 1 on the data lines).
+  \item Building a $2^m{:}1$ MUX from $2^k{:}1$ MUXes: $\dfrac{2^m-1}{2^k-1}$ units when it
+        divides evenly (e.g.\ 16:1 from 4:1 needs $4+1=5$; 8:1 from 2:1 needs 7).
+  \item Decoder tree: a 6-to-64 decoder from 3-to-8 decoders needs $8+1=9$;
+        a 4-to-16 from 2-to-4 needs $4+1=5$.
+  \item ROM implementing a truth table with $k$ inputs and $m$ outputs: $2^k\times m$ bits.
+        A $p$-bit $\times$ $p$-bit multiplier: $2^{2p}\times 2p$ bits.
+  \item PLA: programmable AND and OR arrays; PAL: programmable AND, fixed OR;
+        PROM: fixed AND (full decoder), programmable OR.
+\end{itemize}
+\end{formulabox}
+
+\paragraph{Hazards.} A static-1 hazard is a momentary 0 glitch when the output should stay 1;
+it appears when two adjacent 1-cells of a K-map are covered by different groups. Adding the
+redundant consensus term removes it.
+
+\begin{tipbox}
+MUX implementation table: list minterms with the last variable in the column; for each pair
+of rows write $0$, $1$, $x$ or $\bar x$ on the data input. This is quicker than algebra.
+\end{tipbox}
+
+\begin{trapbox}
+An encoder is OR-based, a decoder AND-based. A ``4:16 decoder'' has 4 inputs and 16 outputs
+(not 16 select lines). A full adder needs two half adders \emph{and} an OR gate.
+\end{trapbox}
+
+\begin{examplebox}
+Implement $F(A,B,C)=\sum m(1,2,6,7)$ with a 4:1 MUX, select $AB$. For $AB=00$: $m_1$ only
+$\Rightarrow I_0=C$; $AB=01$: $m_2\Rightarrow I_1=\bar C$; $AB=10$: none $\Rightarrow I_2=0$;
+$AB=11$: both $\Rightarrow I_3=1$.
+\end{examplebox}
+
+\begin{examplebox}
+Minimum 2-input NOR gates for $AB+C$: write $(A+C)(B+C)$; NOR1 $=\overline{A+C}$,
+NOR2 $=\overline{B+C}$, NOR3 of these $=(A+C)(B+C)$. Answer 3.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Sequential Logic}
+\label{ch:comparch:seq}
+
+Sequential circuits have memory: output depends on present input \emph{and} past state.
+Synchronous (clock-driven) circuits change state only at clock edges; asynchronous ones
+change whenever inputs change. A latch is level-sensitive; a flip-flop is edge-triggered.
+A latch/flip-flop is a \textbf{bistable multivibrator}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Type & Characteristic equation & Notes \\
+\midrule
+SR & $Q^+=S+\bar RQ$, $SR=0$ & NOR latch: $S=R=1$ invalid; NAND ($\bar S\bar R$) latch: $\bar S=\bar R=0$ invalid \\
+JK & $Q^+=J\bar Q+\bar KQ$ & $J=K=1$ toggles; level-triggered JK suffers race-around \\
+D & $Q^+=D$ & delay/data latch; no invalid state; registers \\
+T & $Q^+=T\oplus Q$ & toggle; JK with $J=K$; counters \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Excitation (JK):} $0\to0$: $0x$; $0\to1$: $1x$; $1\to0$: $x1$; $1\to1$: $x0$.
+\textbf{Race-around} occurs in a level-triggered JK with $J=K=1$ when the clock pulse width
+exceeds the propagation delay: the output toggles repeatedly. Cures: edge triggering, or the
+\textbf{master--slave} arrangement (master enabled while clock is high, slave while it is low,
+so the output changes once, at the falling edge). A level-triggered JK avoids racing only
+if the pulse width is shorter than the propagation delay: $t_p<t_{pd}<T$.
+
+\begin{formulabox}[Timing and counters]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Flip-flops for mod-$N$: $\lceil\log_2 N\rceil$. Unused states $=2^n-N$.
+  \item $n$ toggling flip-flops in cascade divide the clock by $2^n$.
+  \item Ripple (asynchronous) counter: $f_{max}=\dfrac{1}{n\,t_{pd}}$; synchronous:
+        $f_{max}=\dfrac{1}{t_{pd,FF}+t_{comb}+t_{setup}}$.
+  \item Ring counter ($n$ FFs): $n$ states. Johnson (twisted ring): $2n$ states.
+  \item Shift register: $n$ clocks to load $n$ bits serially (SISO delay $n$ clocks).
+  \item Minimum clock period $=t_{clk\to Q}+t_{logic}+t_{setup}$ (hold: $t_{clk\to Q}+t_{logic,min}\ge t_{hold}$).
+\end{itemize}
+\end{formulabox}
+
+\paragraph{State machines.} Moore: outputs depend only on the state (output changes one clock
+later, glitch-free). Mealy: outputs depend on state and input (fewer states, faster response).
+A sequence detector for a pattern of length $L$ needs $L$ states (Mealy) or $L+1$ (Moore).
+
+\begin{tipbox}
+For an asynchronous counter that resets at count $N$, the reset NAND looks at the bits that
+are 1 in $N$. Mod-10 (decade) ripple counter: NAND of $Q_3$ and $Q_1$ ($1010_2$).
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep,leftmargin=*]
+  \item A mod-258 counter needs 9 flip-flops, not 8 ($2^8=256<258$).
+  \item The NAND latch is active-low: its forbidden input is $00$, not $11$.
+  \item Johnson counter: $2n$ states but needs decoding gates; a ring counter wastes
+        $2^n-n$ states.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+A 4-bit ripple counter uses flip-flops with $t_{pd}=25$\,ns. The worst case settles after
+$4\times25=100$\,ns, so $f_{max}=10$\,MHz. A synchronous version with 10\,ns AND-gate delay
+and 5\,ns set-up gives $f_{max}=1/(25+10+5)\,\text{ns}=25$\,MHz.
+\end{examplebox}
+
+\begin{examplebox}
+A JK flip-flop has $J=\bar Q$, $K=1$. Then $Q^+=\bar Q\cdot\bar Q+0\cdot Q=\bar Q$: it toggles
+every clock (a divide-by-2).
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{A/D and D/A Conversion}
+\label{ch:comparch:adc}
+
+\begin{formulabox}[Converter formulas ($n$ bits, full-scale reference $V_{ref}$)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Step size (1 LSB) $=V_{ref}/2^n$ (some texts use $V_{FS}/(2^n-1)$ with $V_{FS}$ the
+        maximum output; read the question).
+  \item DAC output $=\text{(digital value)}\times\text{step}$; maximum output
+        $=(2^n-1)\times$ step.
+  \item \% resolution $=\dfrac{1}{2^n-1}\times100\%$ (approx.\ $100/2^n$).
+  \item Quantisation error $=\pm\tfrac12$ LSB; SQNR $\approx6.02n+1.76$ dB.
+  \item Flash ADC: $2^n-1$ comparators, one step. SAR: $n$ clock cycles. Counter-ramp: up to
+        $2^n-1$ clocks (worst case). Dual-slope: $T_2=T_1\,V_{in}/V_{ref}$.
+  \item Binary-weighted DAC: resistors $R,2R,\dots,2^{n-1}R$. R--2R ladder: only two values.
+  \item Inverting weighted DAC: $V_o=-V_{ref}\dfrac{R_f}{R}\sum_{i} \dfrac{b_i}{2^{\,n-1-i}}$ (MSB through $R$).
+\end{itemize}
+\end{formulabox}
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+ADC & Speed & Hardware & Typical use \\
+\midrule
+Flash (parallel) & fastest (1 clock) & $2^n-1$ comparators & video, oscilloscopes \\
+Successive approximation & medium ($n$ clocks) & 1 comparator, DAC, SAR & data acquisition, MCUs \\
+Counter / tracking & slow ($\le2^n$ clocks) & counter + DAC & simple, cheap \\
+Dual-slope integrating & slowest & integrator, counter & DVMs (rejects mains noise) \\
+Sigma--delta & oversampling & 1-bit modulator + filter & audio, high resolution \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+DAC specifications: resolution, accuracy, settling time, monotonicity, linearity (INL/DNL),
+offset. Sampling must satisfy Nyquist: $f_s\ge2f_{max}$; a sample-and-hold keeps the input
+steady during conversion.
+
+\begin{tipbox}
+Need a resolution better than $x$\,mV on a $V$-volt range? Pick the smallest $n$ with
+$V/2^n\le x$. For 10\,V and 10\,mV: $2^n\ge1000\Rightarrow n=10$.
+\end{tipbox}
+
+\begin{trapbox}
+A flash ADC needs $2^n-1$ comparators (255 for 8 bits), not $2^n$ and not $n$. The SAR takes
+$n$ clocks \emph{independent} of the input; the counter type depends on the input.
+\end{trapbox}
+
+\begin{examplebox}
+An 8-bit DAC has $V_{ref}=5.12$\,V. Step $=5.12/256=20$\,mV; input $10010110_2=150$ gives
+$150\times20=3.0$\,V; full-scale output $=255\times20=5.10$\,V.
+\end{examplebox}
+
+\begin{examplebox}
+A 10-bit SAR ADC clocked at 1\,MHz converts in $10\,\mu$s, so the maximum sampling rate is
+about 100\,kS/s and (Nyquist) the highest signal frequency is 50\,kHz.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Memory}
+\label{ch:comparch:mem}
+
+\paragraph{Hierarchy.} Registers $\to$ L1/L2/L3 cache (SRAM) $\to$ main memory (DRAM) $\to$
+SSD/disk $\to$ tape. Going down: larger, cheaper per bit, slower. It works because of
+\textbf{locality}: temporal (reuse soon) and spatial (neighbours soon).
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.68\linewidth}@{}}
+\toprule
+Type & Facts \\
+\midrule
+SRAM & flip-flop cell (6 transistors), no refresh, fast, costly; used for cache \\
+DRAM & 1 transistor + 1 capacitor, needs periodic refresh, dense; main memory; row/column address multiplexing (RAS/CAS) \\
+Mask ROM & contents fixed at manufacture \\
+PROM & one-time programmable (fuses) \\
+EPROM & erased by UV light through a quartz window, whole chip \\
+EEPROM & electrically erasable byte by byte (Fowler--Nordheim tunnelling) \\
+Flash & electrically erased in blocks; SSDs, pen drives \\
+\bottomrule
+\end{tabular}
+\end{center}
+RAM is volatile; ROM family is non-volatile. Both RAM and ROM are \emph{random access}
+(access time independent of location); tape is sequential access; disk is direct (semi-random).
+
+\begin{formulabox}[Memory organisation]
+\begin{itemize}[nosep,leftmargin=*]
+  \item A $2^k\times m$ chip has $k$ address lines and $m$ data lines.
+  \item Chips needed $=\dfrac{\text{required words}\times\text{required width}}{\text{chip words}\times\text{chip width}}$;
+        e.g.\ $1\text{M}\times8$ from $256\text{K}\times1$: $4\times8=32$ chips.
+  \item Extra address lines for chip select: $\log_2(\text{rows of chips})$ via a decoder.
+  \item DRAM refresh overhead $=\dfrac{\text{rows}\times t_{refresh\,row}}{\text{refresh period}}$.
+\end{itemize}
+\end{formulabox}
+
+\paragraph{Cache mapping.} Byte-addressable memory, address width $A$, cache size $C$, block
+size $B$, associativity $k$:
+\[
+\text{offset}=\log_2B,\qquad \text{sets}=\frac{C}{B\,k},\qquad \text{index}=\log_2(\text{sets}),\qquad
+\text{tag}=A-\text{index}-\text{offset}.
+\]
+Direct mapped: $k=1$ (block $j$ goes to line $j\bmod$ lines; conflict misses). Fully
+associative: one set, index $=0$, tag $=A-\text{offset}$ (needs a comparator per line).
+$k$-way set associative: $k$ comparators. Tag directory $=$ lines $\times$ (tag $+$ valid $+$
+dirty $+$ replacement bits).
+
+\paragraph{Policies.} \emph{Replacement} (which block to evict): LRU, FIFO, random, LFU;
+not needed in direct mapping. \emph{Write hit}: write-through (memory updated every write,
+often with a write buffer) or write-back (memory updated on eviction; needs a dirty bit).
+\emph{Write miss}: write-allocate (usually with write-back) or no-write-allocate (with
+write-through). Misses: compulsory (cold), capacity, conflict (the ``3 Cs'').
+Larger caches raise the hit ratio but increase access time and cost; larger blocks exploit
+spatial locality but raise the miss penalty and, beyond a point, the miss rate.
+
+\begin{formulabox}[Access-time formulas]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Hierarchical (look-through): $T=t_c+(1-h)\,t_m$ \;$=h\,t_c+(1-h)(t_c+t_m)$.
+  \item Simultaneous (look-aside): $T=h\,t_c+(1-h)\,t_m$.
+  \item Two levels: AMAT $=t_{L1}+m_1\,(t_{L2}+m_2\,t_M)$.
+  \item Paging with TLB ($L$-level page table): EAT $=h(t_{TLB}+t_m)+(1-h)(t_{TLB}+(L+1)t_m)$.
+  \item With page faults (rate $p$): EAT $=(1-p)\,t_m+p\,t_{fault}$.
+  \item Virtual memory: pages $=2^{VA}/P$; frames $=2^{PA}/P$; page-table size $=$ pages $\times$ PTE size.
+  \item Disk: average rotational latency $=\tfrac12\cdot\dfrac{60}{\text{rpm}}$\,s; capacity
+        $=$ surfaces $\times$ tracks $\times$ sectors $\times$ bytes/sector.
+\end{itemize}
+\end{formulabox}
+
+\paragraph{Virtual memory.} Logical addresses are translated to physical ones by the MMU
+using page tables; the TLB caches recent translations. A \textbf{page fault} occurs when the
+referenced page is not in main memory; the OS loads it from disk. More RAM $\Rightarrow$ fewer
+page faults. Multilevel page tables save page-table memory (only used parts are allocated) at
+the cost of extra memory references per miss. Paging causes internal fragmentation (last page);
+segmentation causes external fragmentation. \textbf{Thrashing}: the CPU spends most time
+servicing page faults because the working set does not fit.
+
+\begin{tipbox}
+Cache split in 10 seconds: write everything as powers of 2. 256\,KB $=2^{18}$, 32\,B
+$=2^5$, 4-way $=2^2$: index $=18-5-2=11$, offset 5, tag $=32-16=16$.
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep,leftmargin=*]
+  \item Read whether the question uses hierarchical or simultaneous access; the two formulas
+        differ by $(1-h)\,t_c$ only on the miss term, but that is enough to land on a distractor.
+  \item ``Write within'' is not a cache write policy.
+  \item Belady's anomaly (more frames, more faults) affects FIFO only, never LRU/OPT.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+32\,KB direct-mapped cache, 32\,B blocks, 32-bit address: lines $=2^{15}/2^5=2^{10}$,
+so index 10, offset 5, tag $32-15=17$.
+\end{examplebox}
+
+\begin{examplebox}
+Cache 10\,ns, memory 100\,ns, hit ratio 0.9. Hierarchical: $10+0.1\times100=20$\,ns.
+Simultaneous: $0.9\times10+0.1\times100=19$\,ns.
+\end{examplebox}
+
+\begin{examplebox}
+32-bit virtual address, 4\,KB pages, 4-byte PTE: pages $=2^{20}$; one-level page table
+$=2^{20}\times4=4$\,MB per process, which is why multilevel tables are used.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Instruction Set, Pipelining and Input/Output}
+\label{ch:comparch:isa}
+
+An \textbf{instruction set} is the set of machine instructions a processor can execute.
+Instruction categories: data transfer, arithmetic, logical, branch/control, I/O, machine
+control. An instruction has an opcode and 0--3 address fields
+(3-address \code{ADD R1,R2,R3}; 2-address \code{ADD R1,R2}; 1-address accumulator machine;
+0-address stack machine using \code{PUSH}/\code{POP}).
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Addressing mode & Effective address / operand & Typical use \\
+\midrule
+Immediate & operand in instruction & constants \\
+Direct (absolute) & EA $=A$ & global variables \\
+Indirect & EA $=M[A]$ & pointers \\
+Register & operand in $R$ & fastest \\
+Register indirect & EA $=R$ & pointers \\
+Indexed & EA $=A+R_{index}$ & arrays \\
+Base-register & EA $=R_{base}+d$ & relocation \\
+PC-relative & EA $=PC+d$ & branches, relocatable code \\
+Auto-increment/decrement & EA $=R$, then $R\pm$ size & stacks, \code{*p++}, array walks \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Expanding opcodes.} With a $w$-bit instruction, count the free bit patterns level by
+level: if $k$ two-address instructions use opcodes from a $2^{o}$ space, the
+$(2^{o}-k)$ unused patterns each expand by the width of the freed address field.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & RISC & CISC \\
+\midrule
+Instructions & few, simple, fixed length & many, complex, variable length \\
+Memory access & load/store only & most instructions can access memory \\
+Addressing modes & few & many \\
+Registers & many (register windows) & fewer \\
+Control & hardwired & microprogrammed (control store) \\
+CPI & $\approx1$ (pipelined) & several cycles \\
+Examples & ARM, MIPS, RISC-V & x86, VAX, 8085/8086 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Pipelining} (``assembly-line'' processing) overlaps the stages of successive
+instructions (e.g.\ IF, ID, EX, MEM, WB). Ideal CPI $=1$. \textbf{Hazards}:
+\begin{itemize}[nosep]
+  \item \emph{Structural}: two stages need one resource (single memory port).
+  \item \emph{Data}: RAW (true dependence; forwarding helps but a load-use hazard still needs a
+        stall); WAR and WAW (name dependences; removed by \textbf{register renaming}).
+  \item \emph{Control}: branches; reduced by prediction, delayed branch, branch target buffer,
+        but never eliminated completely (mispredictions remain).
+\end{itemize}
+
+\begin{formulabox}[Pipeline formulas ($k$ stages, $n$ instructions)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item $T_{pipe}=(k+n-1)\,\tau$, $\tau=\max(\text{stage delay})+\text{latch delay}$.
+  \item Non-pipelined: $T=n\times\sum(\text{stage delays})$ (or $nk\tau$ when stages are equal).
+  \item Speed-up $S=\dfrac{nk}{k+n-1}\to k$; efficiency $=S/k$; throughput $=n/T_{pipe}$.
+  \item With stalls: CPI $=1+$ stalls per instruction; e.g.\ branch frequency $b$, penalty
+        $p$: CPI $=1+bp$, speed-up $=k/(1+bp)$ for balanced stages.
+\end{itemize}
+\end{formulabox}
+
+\paragraph{I/O transfer.}
+\begin{itemize}[nosep]
+  \item \textbf{Programmed I/O (polling):} the CPU loops checking a status flag; wastes CPU time.
+  \item \textbf{Interrupt-driven:} the device interrupts; the CPU finishes the current
+        instruction, saves PC/flags, runs the ISR, returns. Vectored interrupts supply the ISR
+        address; polled/daisy-chained schemes share one request line among many devices
+        (priority by position). A single INTR/INTA pair supports many devices but not vectoring.
+  \item \textbf{DMA:} the DMA controller takes the buses (HOLD/HLDA) and moves data directly
+        between the I/O device and memory; the CPU is bypassed or held. Modes: burst (block),
+        cycle stealing (one word per stolen cycle), transparent (only when the CPU is not using
+        the bus). CPU blocked fraction (cycle stealing) $=$ memory cycle time $\div$ time per word.
+  \item \textbf{Isolated vs memory-mapped I/O:} isolated I/O uses separate IN/OUT instructions
+        and an IO/$\overline{\text{M}}$ line; memory-mapped I/O uses ordinary load/store, so
+        protection comes from the OS (page permissions), not privileged I/O instructions.
+\end{itemize}
+
+\paragraph{8085 facts.} 8-bit data, 16-bit address (64 KB), 8-bit I/O port address (256 input
++ 256 output ports). Interrupts: 5 hardware (TRAP non-maskable and highest, RST 7.5, 6.5, 5.5,
+INTR) + 8 software (RST 0--7) $=13$. \code{SUB A} and \code{XRA A} clear the accumulator
+(and flags change); \code{MVI A,00H} also clears A without affecting flags.
+
+\begin{tipbox}
+Pipeline speed-up questions: if $n$ is not given or ``large'', answer $k$ (balanced stages) or
+$\sum\text{stages}/\max\text{stage}$ (unbalanced). Always add the latch delay to every stage.
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep,leftmargin=*]
+  \item An ISR starts \emph{after} the current instruction completes, not in the middle.
+  \item In DMA the data path is I/O $\leftrightarrow$ memory, not through the CPU.
+  \item Forwarding cannot remove every RAW hazard (load-use), and prediction cannot remove
+        every control penalty.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+Five stages of 50, 60, 70, 80, 50\,ns with 10\,ns latches. Pipelined clock $=90$\,ns. For
+1000 instructions: $(5+999)\times90=90.36\,\mu$s; non-pipelined: $1000\times310=310\,\mu$s;
+speed-up $\approx3.43$.
+\end{examplebox}
+
+\begin{examplebox}
+A 5-stage pipeline: 20\% of instructions are branches with a 3-cycle penalty. CPI $=1+0.2\times3=1.6$;
+speed-up over the non-pipelined machine $=5/1.6=3.125$.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Operating System and Application Program Concepts}
+\label{ch:comparch:os}
+
+An \textbf{operating system} manages hardware resources (CPU, memory, I/O, files) and provides
+services to application programs through \textbf{system calls}. The kernel runs in privileged
+(supervisor) mode; applications in user mode. Types: batch, multiprogramming (several jobs in
+memory to keep the CPU busy), time-sharing/multitasking (rapid switching for interactive users),
+multiprocessing (several CPUs), real-time (hard/soft deadlines), distributed, embedded.
+
+\paragraph{Processes and threads.} A process is a program in execution (code, data, stack,
+heap, PCB). States: new $\to$ ready $\to$ running $\to$ waiting $\to$ terminated. A context
+switch saves and restores the PCB. Threads of a process share code, data and open files but
+each has its own registers, PC and stack. \code{fork()} called $n$ times in sequence yields
+$2^n$ processes, i.e.\ $2^n-1$ children.
+
+\begin{formulabox}[Scheduling]
+Turnaround $=$ completion $-$ arrival; waiting $=$ turnaround $-$ burst;
+response $=$ first run $-$ arrival.
+\begin{itemize}[nosep,leftmargin=*]
+  \item FCFS: non-preemptive, convoy effect. SJF: optimal average waiting time (non-preemptive);
+        SRTF is its preemptive form. Both can starve long jobs.
+  \item Round robin: preemptive, quantum $q$; large $q\to$ FCFS, small $q\to$ many context switches.
+  \item Priority: starvation, cured by \emph{aging}. Multilevel (feedback) queues: preemptive between queues.
+  \item Throughput is maximised by running shortest jobs first.
+\end{itemize}
+\end{formulabox}
+
+\paragraph{Synchronisation.} A \textbf{race condition} arises when the result depends on the
+interleaving of accesses to shared data; it is prevented by enforcing \textbf{mutual exclusion}
+on the critical section. A correct critical-section solution needs mutual exclusion, progress
+and bounded waiting. Tools: Peterson's algorithm (2 processes), test-and-set, semaphores
+(\code{wait}/P decrements, \code{signal}/V increments; counting and binary), mutexes, monitors.
+
+\paragraph{Deadlock.} Four necessary (Coffman) conditions: mutual exclusion, hold-and-wait,
+no preemption, circular wait. Handling: prevention (break a condition), avoidance (Banker's
+algorithm keeps the system in a safe state), detection and recovery, or ignore (ostrich).
+With $n$ processes each needing at most $m$ units of one resource type, deadlock is impossible
+if $R\ge n(m-1)+1$.
+
+\paragraph{Memory and storage management.} Contiguous allocation (first/best/worst fit;
+external fragmentation, compaction), paging, segmentation. Page replacement: FIFO, OPT
+(replace the page used farthest in future; lowest faults, not implementable), LRU (practical
+approximation of OPT). Disk scheduling: FCFS, SSTF (may starve), SCAN (elevator), C-SCAN,
+LOOK. File allocation: contiguous (fast, external fragmentation), linked (no random access),
+indexed (inode: direct + single, double, triple indirect).
+
+\begin{tipbox}
+For page-replacement counts, write the frame contents in columns and mark only the faults; for
+OPT look ahead, for LRU look back. Count the first $f$ compulsory faults immediately.
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep,leftmargin=*]
+  \item FIFO scheduling is non-preemptive; round robin and multilevel queues are preemptive.
+  \item \code{fork(); fork(); fork();} creates 7 \emph{children} (8 processes in total).
+  \item Missing mutual exclusion causes a \emph{race condition}; deadlock needs mutual
+        exclusion to exist in the first place.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+SRTF with P1(0,5), P2(1,3), P3(2,3), P4(4,1): schedule P1 0--1, P2 1--4, P4 4--5, P3 5--8,
+P1 8--12. Turnarounds $12,3,6,1$; average $22/4=5.5$\,ms.
+\end{examplebox}
+
+\begin{examplebox}
+Reference string 1,2,3,4,1,2,5,1,2,3,4,5 with FIFO: 3 frames give 9 faults, 4 frames give 10
+faults (Belady's anomaly).
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Computer Applications and System Software}
+\label{ch:comparch:app}
+
+\paragraph{Software layers.} \textbf{System software} (OS, device drivers, utilities, language
+translators) manages the machine; \textbf{application software} (word processors, spreadsheets,
+DBMS front ends, browsers, CAD, ERP) solves user problems; \textbf{firmware} (BIOS/UEFI) is
+software stored in ROM/flash.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.27\linewidth}p{0.66\linewidth}@{}}
+\toprule
+Translator / tool & Role \\
+\midrule
+Assembler & assembly $\to$ machine code (two-pass: symbol table in pass 1) \\
+Cross-assembler / cross-compiler & runs on one machine, generates code for another (embedded targets) \\
+Compiler & whole high-level program $\to$ object code; reports all errors after analysis \\
+Interpreter & translates and executes statement by statement (Python, shell) \\
+Linker & combines object modules and libraries, resolves external references \\
+Loader & places the executable in memory, performs relocation, starts it \\
+Bootstrap loader & small ROM program that loads the OS at power-on \\
+Emulator / simulator & imitates another machine's hardware / models a system in software \\
+Macro processor, preprocessor & text expansion before translation \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Compiler phases.} Lexical analysis (tokens) $\to$ syntax analysis (parse tree) $\to$
+semantic analysis $\to$ intermediate code $\to$ optimisation $\to$ code generation; a symbol
+table is shared by all phases.
+
+\paragraph{Classes and applications of computers.} Supercomputers (weather, simulation),
+mainframes (banking, transaction processing), servers, workstations, PCs, embedded systems and
+microcontrollers (appliances, automotive, IoT). Application areas: scientific computing, CAD/CAM,
+business data processing and DBMS, e-governance and banking, healthcare, education, embedded
+control, AI and data analytics, communication. Generations: vacuum tubes $\to$ transistors $\to$
+ICs $\to$ VLSI microprocessors $\to$ AI/parallel/ULSI. Flynn's taxonomy: SISD (uniprocessor),
+SIMD (vector/GPU), MISD (rare), MIMD (multicores, clusters).
+
+\begin{tipbox}
+``Runs here, produces code for there'' $\Rightarrow$ \emph{cross} tool. ``Loads the OS at
+power-on'' $\Rightarrow$ bootstrap loader. ``Resolves external symbols'' $\Rightarrow$ linker;
+``relocates and places in memory'' $\Rightarrow$ loader.
+\end{tipbox}
+
+\begin{trapbox}
+An interpreter does not produce a stand-alone object file; a compiler does. Firmware is not
+application software. GPUs are SIMD-style, not MISD.
+\end{trapbox}
+
+\begin{examplebox}
+A program uses functions from a math library. After compilation, the \emph{linker} resolves the
+references to those functions; the \emph{loader} then relocates addresses and copies the program
+to memory for execution.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Practice Questions}
+\label{ch:comparch:mcq}
+\begin{mcqs}
+
+\subsection*{Fundamentals of Architecture and Organization}
+\mcqlong{\tagext{NEC Licence}{ec2_nec_actemodel}}{Bandwidth of a microprocessor represents:}{Clock speed}{Width of internal bus}{Number of bits processed per instruction}{Number of bits processed per second}
+\mcqlong{\tagext{NEC Licence}{ec2_nec_actemodel}}{What is the purpose of the control unit in a CPU?}{To perform arithmetic and logical operations on data}{To store and retrieve data from memory}{To interpret instructions and control the flow of data within the CPU}{To print data from memory}
+\mcqlong{\tagext{NEC Licence (AExE model)}{ec2_scribd_necec}}{In a microcomputer the control bus}{transmits and receives control signals between processor and other devices}{transmits and receives control signals and sends and receives data}{transmits and receives control signals, sends and receives data and transmits addresses of the devices}{transmits and receives addresses of devices}
+\mcqlong{\tagpractice}{The main feature of the von Neumann architecture is that}{instructions and data use separate memories and buses}{it has no program counter}{instructions execute in data-flow order}{program and data share a single memory}
+\mcq{\tagpractice}{The register that holds the address of the memory location being read or written is the}{MAR}{MDR}{IR}{accumulator}
+\mcq{\tagpractice}{A processor with a 20-line address bus and byte-addressable memory can address}{64 KB}{16 MB}{4 GB}{1 MB}
+\mcq{\tagpractice}{A 1\,GHz processor executes a mix of 40\% instructions with CPI 1, 40\% with CPI 2 and 20\% with CPI 4. Its MIPS rating is}{500}{429}{1000}{250}
+\mcq{\tagpractice}{80\% of a program can be run in parallel. On 4 identical processors the speed-up (Amdahl's law) is}{4}{3.2}{5}{2.5}
+\mcqlong{\tagpractice}{In a microprogrammed control unit the control signals are generated by}{reading microinstructions from a control memory}{the ALU}{the cache controller}{a fixed network of combinational gates}
+\mcq{\tagpractice}{A program executes $5\times10^{8}$ instructions with average CPI 1.6 on an 800\,MHz processor. The CPU time is}{0.5 s}{1.6 s}{0.625 s}{1.0 s}
+\mcq{\tagpractice}{In the 8086, segment register \code{CS}$=2000$H and \code{IP}$=1234$H. The physical address of the next instruction is}{21234H}{3234H}{12340H}{20000H}
+\mcqlong{\tagpractice}{Which statement about hardwired and microprogrammed control is correct?}{Microprogrammed control is faster and harder to modify}{Hardwired control needs a control memory}{RISC processors typically use microprogrammed control}{Hardwired control is faster but harder to modify}
+\mcq{\tagpractice}{A program spends 60\% of its time on floating-point work. The FPU is made 3 times faster. The overall speed-up is about}{1.67}{3.0}{1.8}{2.5}
+
+\subsection*{Number Systems and Codes}
+\mcq{\tagext{NEC Licence}{ec2_nec_actemodel}}{Two's complement of 00011011 is}{11100100}{11100101}{11000101}{11110001}
+\mcq{\tagext{NEC Licence}{ec2_nec_actemodel}}{What is the range of an unsigned 8-bit binary number?}{$-128$ to 127}{0 to 255}{$-255$ to 255}{$-127$ to 128}
+\mcq{\tagext{NEC Licence (AExE model)}{ec2_scribd_necec}}{In 2's complement addition, the carry generated in the last stage is}{added to the LSB}{neglected}{added to the bit next to the MSB}{added to the bit next to the LSB}
+\mcq{\tagext{GATE CS 2001}{ec2_mywbut_dl}}{The 2's complement representation of $(-539)_{10}$ in hexadecimal is}{ABE}{DBC}{DE5}{9E7}
+\mcqlong{\tagext{GATE CS 2002}{ec2_mywbut_dl}}{The decimal value 0.25}{is equivalent to the binary value 0.1}{is equivalent to the binary value 0.01}{is equivalent to the binary value 0.00111\ldots}{cannot be represented precisely in binary}
+\mcq{\tagext{GATE CS 2002}{ec2_mywbut_dl}}{The 2's complement representation of the decimal value $-15$ is}{1111}{11111}{111111}{10001}
+\mcq{\tagext{GATE CS 2004}{ec2_mywbut_dl}}{If $73_x$ (base $x$) equals $54_y$ (base $y$), the possible values of $x$ and $y$ are}{8, 16}{10, 12}{9, 13}{8, 11}
+\mcq{\tagext{GATE CS 2005}{ec2_mywbut_dl}}{The range of integers that can be represented by an $n$-bit 2's complement number system is}{$-2^{n-1}$ to $(2^{n-1}-1)$}{$-(2^{n-1}-1)$ to $(2^{n-1}-1)$}{$-2^{n-1}$ to $2^{n-1}$}{$-(2^{n-1}+1)$ to $(2^{n-1}-1)$}
+\mcq{\tagext{GATE CS 2005}{ec2_mywbut_dl}}{The hexadecimal representation of $(657)_8$ is}{1AF}{D78}{D71}{32F}
+\mcqlong{\tagext{GATE CS 2008}{ec2_mywbut_dl}}{In the IEEE floating-point representation the hexadecimal value \code{0x00000000} corresponds to}{the normalized value $2^{-127}$}{the normalized value $2^{-126}$}{the normalized value $+0$}{the special value $+0$}
+\mcq{\tagext{NEC prep bank}{ec2_gitbook_coa3}}{Even-parity ASCII text is sent asynchronously at 10 characters per second (1 start bit, 7 data bits, 1 parity bit, 2 stop bits). The percentage of received bits that carry data is}{$7/11$}{$700/11$}{$8/11$}{$80/11$}
+\mcq{\tagext{NEC prep bank}{ec2_gitbook_coa3}}{Which of the following binary numbers are \emph{not} divisible by 4? (A) 10101010101010\quad (B) 1110001110001\quad (C) 100101100}{A only}{B only}{C only}{Both A and B}
+\mcq{\tagext{NEC prep bank}{ec2_gitbook_coa3}}{To change an upper-case character to lower case in ASCII, the correct mask and operation are}{0100000 and NOR}{0100000 and NAND}{0100000 and OR}{1011111 and NAND}
+\mcq{\tagpractice}{$(101101.101)_2$ in decimal is}{45.5}{44.625}{45.375}{45.625}
+\mcqlong{\tagpractice}{In 8-bit 2's complement, $01100100+00111100$ gives}{10100000 without overflow}{00100000 with overflow}{10100000 with overflow}{01100000 without overflow}
+\mcq{\tagpractice}{The Gray code of binary 1011 is}{1101}{0110}{1001}{1110}
+\mcq{\tagpractice}{Decimal 59 in 8421 BCD is}{0101 1001}{0011 1011}{1000 1100}{0101 1010}
+\mcq{\tagpractice}{The number of check bits needed for single-error-correcting Hamming code with 16 data bits is}{4}{6}{16}{5}
+\mcq{\tagpractice}{The IEEE-754 single-precision word \code{0x41200000} represents}{5.0}{20.0}{10.0}{2.5}
+\mcq{\tagpractice}{In 8-bit 1's complement, $-1$ is represented as}{10000001}{11111111}{01111111}{11111110}
+\mcq{\tagpractice}{The range of a 6-bit 1's-complement number is}{$-31$ to $+31$}{$-32$ to $+31$}{$-63$ to $+63$}{$-31$ to $+32$}
+\mcqlong{\tagpractice}{Adding the BCD digits 0111 and 0110 (7+6) requires}{adding 0011, giving 0001 0000}{no correction, giving 1101}{subtracting 0110, giving 0111}{adding 0110, giving 0001 0011}
+\mcq{\tagpractice}{$3\text{A}_{16}+2\text{F}_{16}=$}{$59_{16}$}{$6\text{F}_{16}$}{$69_{16}$}{$79_{16}$}
+\mcq{\tagpractice}{The minimum number of bits needed to store integers from $-100$ to $+100$ in 2's complement is}{7}{9}{101}{8}
+\mcq{\tagpractice}{The 8-bit 2's-complement word 10110100 is sign-extended to 16 bits and then shifted right arithmetically by 2. The result in decimal is}{$-76$}{$45$}{$-19$}{$-18$}
+
+\subsection*{Boolean Algebra and Logic Gates}
+\mcq{\tagext{NEC Licence (AExE model)}{ec2_scribd_necec}}{In which function is each term known as a minterm?}{SOP}{POS}{Hybrid}{Both SOP and POS}
+\mcq{\tagext{NEC Licence}{ec2_nec_actemodel}}{How many NOR gates are needed to implement an AND gate?}{1}{2}{3}{4}
+\mcq{\tagext{GATE CS 2007}{ec2_mywbut_dl}}{What is the maximum number of different Boolean functions involving $n$ Boolean variables?}{$n^2$}{$2^n$}{$2^{2^n}$}{$2^{n^2}$}
+\mcq{\tagext{GATE CS 2009}{ec2_mywbut_dl}}{What is the minimum number of gates required to implement the Boolean function $(AB+C)$ using only 2-input NOR gates?}{2}{3}{4}{5}
+\mcq{\tagpractice}{$A+\bar AB$ simplifies to}{$AB$}{$A$}{$B$}{$A+B$}
+\mcq{\tagpractice}{The minimal SOP of $F(A,B,C,D)=\sum m(0,2,5,7,8,10,13,15)$ is}{$BD+\bar B\bar D$}{$\bar A\bar B+AB$}{$B\oplus D$}{$\bar B D+B\bar D$}
+\mcq{\tagpractice}{With don't-cares, which of the following is a minimal SOP of $F(A,B,C,D)=\sum m(1,3,7,11,15)+d(0,2,5)$?}{$CD+\bar A$}{$\bar A\bar B+\bar AD$}{$CD+\bar A\bar BD$}{$CD+\bar A\bar B$}
+\mcq{\tagpractice}{The dual of $A+BC$ is}{$A(B+C)$}{$\bar A(\bar B+\bar C)$}{$A+B+C$}{$\bar A+\bar B\bar C$}
+\mcq{\tagpractice}{For a 3-variable function, $\sum m(1,3,5)$ is equal to}{$\prod M(1,3,5)$}{$\prod M(0,2,4,6)$}{$\prod M(2,4,6,7)$}{$\prod M(0,2,4,6,7)$}
+\mcq{\tagpractice}{The minimum number of 2-input NAND gates needed to realise $A\oplus B$ is}{3}{5}{4}{2}
+\mcq{\tagpractice}{Using the consensus theorem, $AB+\bar AC+BC$ reduces to}{$AB+BC$}{$\bar AC+BC$}{$B+C$}{$AB+\bar AC$}
+\mcqlong{\tagpractice}{A 4-input XOR gate gives output 1 when}{an odd number of inputs are 1}{exactly one input is 1}{all inputs are equal}{an even number of inputs are 1}
+\mcq{\tagpractice}{$(A+B)(A+C)$ equals}{$AB+AC$}{$A+B+C$}{$ABC$}{$A+BC$}
+\mcq{\tagpractice}{A gate family has $V_{OH}=2.7$\,V, $V_{OL}=0.4$\,V, $V_{IH}=2.0$\,V, $V_{IL}=0.8$\,V. Its high and low noise margins are}{0.4\,V and 0.7\,V}{0.7\,V and 0.4\,V}{0.7\,V and 0.8\,V}{2.3\,V and 1.2\,V}
+\mcq{\tagpractice}{Which logic family has the lowest static power dissipation?}{CMOS}{TTL}{ECL}{RTL}
+\mcq{\tagpractice}{$F=\overline{\overline{A}\,\overline{B}}$ (a NAND gate fed by $\bar A$ and $\bar B$) is equivalent to}{$AB$}{$\bar A+\bar B$}{$\overline{A+B}$}{$A+B$}
+
+\subsection*{Combinational Logic}
+\mcq{\tagext{NEC Licence}{ec2_nec_actemodel}}{The elementary building block of a combinational circuit is the}{logic gate}{flip-flop}{logic gate and flip-flop}{memory}
+\mcq{\tagext{NEC Licence 2080 (recall)}{ec2_yashi_scribd}}{A 4-to-16 decoder can be used as a code converter. Its input and output codes are, respectively,}{binary, octal}{octal, binary}{hexadecimal, binary}{binary, hexadecimal}
+\mcq{\tagext{NEC Licence 2080 (recall)}{ec2_yashi_scribd}}{Which logic gate is the building block of an encoder?}{AND}{OR}{NOT}{XOR}
+\mcq{\tagext{GATE CS 2007}{ec2_mywbut_dl}}{Only one multiplexer and one inverter may be used to implement any Boolean function of $n$ variables. The minimum size of multiplexer needed is}{$2^n$ line to 1 line}{$2^{n+1}$ line to 1 line}{$2^{n-1}$ line to 1 line}{$2^{n-2}$ line to 1 line}
+\mcq{\tagext{GATE CS 2012}{ec2_mywbut_cs2012}}{The amount of ROM needed to implement a 4-bit multiplier is}{64 bits}{128 bits}{1 Kbits}{2 Kbits}
+\mcq{\tagpractice}{A full adder has inputs $A=1$, $B=1$, $C_{in}=1$. Its outputs are}{$S=0,\ C_{out}=1$}{$S=1,\ C_{out}=0$}{$S=1,\ C_{out}=1$}{$S=0,\ C_{out}=0$}
+\mcq{\tagpractice}{The number of 4:1 multiplexers needed to build a 16:1 multiplexer is}{5}{4}{8}{3}
+\mcq{\tagpractice}{The number of 3-to-8 decoders (with enable) needed to build a 6-to-64 decoder is}{8}{16}{6}{9}
+\mcqlong{\tagpractice}{$F(A,B,C)=\sum m(1,2,6,7)$ is realised with a 4:1 MUX with $A,B$ on the select lines ($A$ = MSB). The data inputs $I_0,I_1,I_2,I_3$ are}{$\bar C,\ C,\ 0,\ 1$}{$C,\ \bar C,\ 1,\ 0$}{$C,\ \bar C,\ 0,\ 1$}{$0,\ 1,\ C,\ \bar C$}
+\mcq{\tagpractice}{An 8-bit ripple-carry adder uses full adders with a carry propagation delay of 10\,ns each. The worst-case time to obtain the final carry is}{10\,ns}{80\,ns}{40\,ns}{160\,ns}
+\mcqlong{\tagpractice}{In a carry look-ahead adder the carry-generate and carry-propagate terms are}{$G_i=A_iB_i,\ P_i=A_i\oplus B_i$}{$G_i=A_i\oplus B_i,\ P_i=A_iB_i$}{$G_i=A_i+B_i,\ P_i=A_iB_i$}{$G_i=\overline{A_iB_i},\ P_i=A_i\oplus B_i$}
+\mcqlong{\tagpractice}{A PAL device has}{a fixed AND array and a programmable OR array}{programmable AND and OR arrays}{fixed AND and OR arrays}{a programmable AND array and a fixed OR array}
+\mcqlong{\tagpractice}{A half adder is built from}{one XOR gate and one OR gate}{two XOR gates and one OR gate}{one XOR gate and one AND gate}{one XNOR gate and one AND gate}
+\mcq{\tagpractice}{$F=A\bar B+BC$ has a static-1 hazard. The term that removes it is}{$\bar AB$}{$AC$}{$A\bar C$}{$BC$}
+\mcq{\tagpractice}{Equality of two 1-bit numbers $A_i$, $B_i$ in a magnitude comparator is detected by}{an XNOR gate}{an XOR gate}{a NAND gate}{an OR gate}
+
+\subsection*{Sequential Logic}
+\mcq{\tagext{NEC Licence}{ec2_nec_actemodel}}{A synchronous circuit that changes its state at specific clock signals is}{event driven}{clock driven}{pulse driven}{frequency driven}
+\mcqlong{\tagext{NEC Licence (AExE model)}{ec2_scribd_necec}}{In a JK master--slave flip-flop}{the master is clocked when the clock is low}{the slave is clocked when the clock is high}{the master is clocked when the clock is high and the slave when the clock is low}{the master is clocked when the clock is low and the slave when the clock is high}
+\mcqlong{\tagext{NEC Licence 2080 (recall)}{ec2_yashi_scribd}}{Another name for a simple SR flip-flop is}{a monostable multivibrator}{a bistable multivibrator}{an astable multivibrator}{a Schmitt trigger}
+\mcq{\tagext{GATE CS 2011}{ec2_mywbut_dl}}{The minimum number of D flip-flops needed to design a mod-258 counter is}{9}{8}{512}{258}
+\mcq{\tagpractice}{A JK flip-flop with $J=K=1$ on every clock edge}{sets its output to 1}{resets its output to 0}{holds its output}{toggles its output}
+\mcq{\tagpractice}{A 4-bit Johnson (twisted-ring) counter has how many distinct states?}{4}{16}{8}{15}
+\mcq{\tagpractice}{A 4-bit ripple counter uses flip-flops with a propagation delay of 25\,ns each. The maximum clock frequency for reliable counting is about}{40\,MHz}{10\,MHz}{2.5\,MHz}{100\,MHz}
+\mcq{\tagpractice}{An 8\,MHz clock drives three cascaded toggle flip-flops. The output frequency of the last stage is}{1\,MHz}{2.67\,MHz}{2\,MHz}{500\,kHz}
+\mcq{\tagpractice}{A 4-bit asynchronous up-counter is to be made a decade (mod-10) counter by resetting it with a NAND gate. The NAND inputs are}{$Q_3$ and $Q_0$}{$Q_2$ and $Q_1$}{$Q_3$, $Q_1$ and $Q_0$}{$Q_3$ and $Q_1$}
+\mcq{\tagpractice}{To make a D flip-flop from a JK flip-flop, connect}{$J=K=D$}{$J=\bar D$, $K=D$}{$J=D$, $K=\bar D$}{$J=D$, $K=1$}
+\mcq{\tagpractice}{For an SR latch made of cross-coupled NAND gates (inputs $\bar S$, $\bar R$), the forbidden input combination is}{$\bar S=1,\ \bar R=1$}{$\bar S=0,\ \bar R=0$}{$\bar S=0,\ \bar R=1$}{$\bar S=1,\ \bar R=0$}
+\mcq{\tagpractice}{The JK excitation inputs required for the transition $Q:1\to0$ are}{$J=x,\ K=1$}{$J=0,\ K=x$}{$J=1,\ K=x$}{$J=x,\ K=0$}
+\mcq{\tagpractice}{The minimum number of states for a Mealy machine that detects the overlapping sequence 101 is}{4}{2}{5}{3}
+\mcq{\tagpractice}{A 4-bit serial-in serial-out shift register is clocked at 1\,MHz. A bit applied at the input appears at the output after}{1\,$\mu$s}{8\,$\mu$s}{4\,$\mu$s}{0.25\,$\mu$s}
+\mcq{\tagpractice}{In a synchronous circuit, $t_{clk\to Q}=2$\,ns, the worst-case logic delay is 5\,ns and the set-up time is 1\,ns. The maximum clock frequency is}{200\,MHz}{125\,MHz}{143\,MHz}{500\,MHz}
+\mcqlong{\tagpractice}{Race-around in a level-triggered JK flip-flop occurs when}{$J=K=1$ and the clock pulse is wider than the propagation delay}{$J=K=0$ and the clock is high}{$J=1$, $K=0$ and the clock is low}{the clock pulse is narrower than the propagation delay}
+
+\subsection*{A/D and D/A Conversion}
+\mcq{\tagpractice}{The number of comparators in an 8-bit flash ADC is}{256}{8}{128}{255}
+\mcq{\tagpractice}{An 8-bit DAC has a step size of 20\,mV. The output for input $10010110_2$ is}{2.98\,V}{3.02\,V}{3.00\,V}{1.50\,V}
+\mcq{\tagpractice}{The percentage resolution of a 10-bit DAC is about}{0.98\%}{0.098\%}{0.0098\%}{10\%}
+\mcq{\tagpractice}{A 12-bit successive-approximation ADC uses a 1\,MHz clock. Its conversion time is about}{12\,$\mu$s}{4.096\,ms}{1\,$\mu$s}{24\,$\mu$s}
+\mcq{\tagpractice}{An ADC must resolve 10\,mV over a 0--10\,V range. The minimum number of bits is}{9}{11}{8}{10}
+\mcqlong{\tagpractice}{Which ADC is the fastest?}{Successive approximation}{Dual-slope integrating}{Flash (parallel comparator)}{Counter ramp}
+\mcqlong{\tagpractice}{Digital voltmeters usually use a dual-slope ADC mainly because it}{is the fastest type}{rejects noise and mains hum by integration}{needs $2^n-1$ comparators}{needs no clock}
+\mcqlong{\tagpractice}{The main advantage of an R--2R ladder DAC over a binary-weighted resistor DAC is that it}{needs only two resistor values}{needs no reference voltage}{has no settling time}{uses fewer resistors}
+\mcq{\tagpractice}{An 8-bit ADC has a full-scale range of 0--10.24\,V (step $=V_{FS}/2^n$). The maximum quantisation error is}{40\,mV}{10\,mV}{80\,mV}{20\,mV}
+\mcq{\tagpractice}{The ideal signal-to-quantisation-noise ratio of a 12-bit ADC for a full-scale sine input is about}{72\,dB}{60\,dB}{74\,dB}{84\,dB}
+\mcq{\tagpractice}{An 8-bit counter-ramp ADC is clocked at 1\,MHz. The worst-case conversion time is about}{8\,$\mu$s}{255\,$\mu$s}{128\,$\mu$s}{1\,$\mu$s}
+\mcq{\tagpractice}{In a 4-bit binary-weighted resistor DAC the MSB resistor is $R$. The LSB resistor is}{$8R$}{$4R$}{$16R$}{$2R$}
+\mcq{\tagpractice}{A signal band-limited to 20\,kHz is to be digitised. The minimum sampling rate is}{20\,kS/s}{10\,kS/s}{80\,kS/s}{40\,kS/s}
+
+\subsection*{Memory}
+\mcqlong{\tagext{NEC Licence}{ec2_nec_actemodel}}{What is the purpose of the cache replacement policy?}{To determine which data to store in the cache}{To determine which data to evict from the cache when space is needed}{To determine how many levels of cache to use}{To determine which data to store in RAM}
+\mcqlong{\tagext{NEC Licence}{ec2_nec_actemodel}}{Increasing the cache size generally}{always improves performance}{improves the hit ratio but may increase the access time}{reduces both hit ratio and access time}{does not affect system performance}
+\mcq{\tagext{NEC Licence (AExE model)}{ec2_scribd_necec}}{Which of the following is \emph{not} a cache write policy?}{Write through}{Write within}{Write back}{Buffered write}
+\mcqlong{\tagext{NEC Licence}{ec2_nec_actemodel}}{A page fault occurs when}{the CPU is idle}{a page is already in memory}{a process tries to access a page not in memory}{memory is full}
+\mcq{\tagext{GATE CS 2005}{ec2_mywbut_cs2005}}{Increasing the RAM of a computer typically improves performance because}{virtual memory increases}{larger RAMs are faster}{fewer page faults occur}{fewer segmentation faults occur}
+\mcq{\tagext{GATE CS 2005}{ec2_mywbut_cs2005}}{A direct-mapped cache of size 32\,KB has a block size of 32 bytes. The CPU generates 32-bit addresses. The numbers of bits needed for cache indexing and for the tag are, respectively,}{10, 17}{10, 22}{15, 17}{5, 17}
+\mcq{\tagext{GATE CS 2008}{ec2_mywbut_cs2008}}{For inclusion to hold between two cache levels L1 and L2 in a multilevel cache hierarchy, which of the following are necessary? (1) L1 must be write-through; (2) L2 must be write-through; (3) the associativity of L2 must be greater than that of L1; (4) L2 must be at least as large as L1.}{4 only}{1 and 2 only}{1, 2 and 4 only}{1, 2, 3 and 4}
+\mcq{\tagext{GATE CS 2012}{ec2_mywbut_cs2012}}{A computer has a 256\,KB, 4-way set-associative, write-back data cache with 32-byte blocks and 32-bit addresses. The number of bits in the tag field of an address is}{11}{14}{16}{27}
+\mcq{\tagext{GATE CS 2012}{ec2_mywbut_cs2012}}{For the cache of the previous question (256\,KB, 4-way, 32-byte blocks, 32-bit addresses), each tag-directory entry holds the address tag plus 2 valid bits, 1 modified bit and 1 replacement bit. The size of the cache tag directory is}{160 Kbits}{136 Kbits}{40 Kbits}{32 Kbits}
+\mcqlong{\tagext{GATE CS 2003}{ec2_mywbut_os}}{In a system with 32-bit virtual addresses and 1\,KB page size, use of one-level page tables for virtual-to-physical translation is not practical because of}{the large amount of internal fragmentation}{the large amount of external fragmentation}{the large memory overhead in maintaining page tables}{the large computation overhead in the translation process}
+\mcqlong{\tagext{GATE CS 2009}{ec2_mywbut_os}}{A multilevel page table is preferred to a single-level page table because}{it reduces the memory access time to read or write a memory location}{it helps to reduce the size of page table needed to implement the virtual address space of a process}{it is required by the translation lookaside buffer}{it helps to reduce the number of page faults in page replacement algorithms}
+\mcq{\tagext{GATE CS 2011}{ec2_mywbut_os}}{The page-fault service time is 10\,ms and the average memory access time is 20\,ns. If one page fault is generated for every $10^6$ memory accesses, the effective access time is}{21\,ns}{30\,ns}{23\,ns}{35\,ns}
+\mcq{\tagpractice}{How many $256\text{K}\times1$ RAM chips are needed for a $1\text{M}\times8$ memory?}{8}{4}{32}{64}
+\mcq{\tagpractice}{A $64\text{K}\times8$ memory needs how many address lines?}{8}{16}{19}{64}
+\mcq{\tagpractice}{A 64\,KB, 2-way set-associative cache has 64-byte blocks; addresses are 32 bits. The tag field width is}{17 bits}{16 bits}{18 bits}{22 bits}
+\mcq{\tagpractice}{A 16\,KB fully associative cache uses 16-byte blocks with 32-bit addresses. The tag field width is}{18 bits}{20 bits}{14 bits}{28 bits}
+\mcq{\tagpractice}{Cache access 10\,ns, main memory 100\,ns, hit ratio 0.9. On a miss the cache is checked first, then memory (hierarchical access). The average access time is}{19\,ns}{100\,ns}{20\,ns}{11\,ns}
+\mcq{\tagpractice}{L1: 1\,ns, miss rate 10\%; L2: 10\,ns, local miss rate 20\%; memory 100\,ns. The AMAT is}{3\,ns}{4\,ns}{2\,ns}{21\,ns}
+\mcq{\tagpractice}{With a TLB of 10\,ns, a memory access of 100\,ns, a single-level page table and a TLB hit ratio of 0.9, the effective memory access time is}{120\,ns}{110\,ns}{210\,ns}{130\,ns}
+\mcq{\tagpractice}{A disk spins at 6000\,rpm. Its average rotational latency is}{10\,ms}{6\,ms}{2.5\,ms}{5\,ms}
+\mcq{\tagpractice}{A 32-bit virtual address space uses 4\,KB pages and 4-byte page-table entries. The size of a single-level page table is}{1\,MB}{4\,KB}{4\,MB}{16\,MB}
+\mcq{\tagpractice}{Which memory needs periodic refreshing?}{SRAM}{DRAM}{EPROM}{Flash}
+\mcq{\tagpractice}{EPROM contents are erased by}{ultraviolet light}{an electrical pulse, byte by byte}{a magnetic field}{cannot be erased}
+\mcq{\tagpractice}{Cache memory works well mainly because programs exhibit}{high instruction count}{few branches}{sequential I/O}{locality of reference}
+
+\subsection*{Instruction Set, Pipelining and I/O}
+\mcqlong{\tagext{NEC Licence}{ec2_nec_actemodel}}{An instruction set refers to a set of}{rules for writing code in a specific programming language}{instructions that a processor can execute}{input/output operations that a processor can perform}{printing commands}
+\mcq{\tagext{NEC Licence}{ec2_nec_actemodel}}{The CPI (cycles per instruction) in an ideal pipeline is}{0}{1}{$n$}{dependent on clock speed}
+\mcq{\tagext{NEC Licence 2080 (recall)}{ec2_yashi_scribd}}{An alternative name for pipelining is}{assembly-line operation}{parallel processing}{sequential execution}{batch processing}
+\mcq{\tagext{NEC Licence (AExE model)}{ec2_scribd_necec}}{In CISC architecture most of the complex instructions are stored in}{CMOS}{registers}{a microprogram control memory}{diodes}
+\mcq{\tagext{GATE CS 2008}{ec2_mywbut_cs2008}}{Which of the following is/are true of the auto-increment addressing mode? (1) It is useful in creating self-relocating code. (2) If it is included in an ISA, an additional ALU is required for effective-address calculation. (3) The amount of increment depends on the size of the data item accessed.}{1 only}{2 only}{3 only}{2 and 3 only}
+\mcq{\tagext{GATE CS 2008}{ec2_mywbut_cs2008}}{Which of the following are NOT true in a pipelined processor? (1) Bypassing can handle all RAW hazards. (2) Register renaming can eliminate all register-carried WAR hazards. (3) Control-hazard penalties can be eliminated by dynamic branch prediction.}{1 and 2 only}{1 and 3 only}{2 and 3 only}{1, 2 and 3}
+\mcqlong{\tagext{GATE CS 2012}{ec2_mywbut_cs2012}}{Register renaming is done in pipelined processors}{as an alternative to register allocation at compile time}{for efficient access to function parameters and local variables}{to handle certain kinds of hazards}{as part of address translation}
+\mcqlong{\tagext{NEC Licence}{ec2_nec_actemodel}}{An interrupt service routine (ISR) executes}{before execution of the current instruction}{with a pause of the current instruction}{after execution of the current instruction}{with execution of no instruction}
+\mcqlong{\tagext{NEC Licence (AExE model)}{ec2_scribd_necec}}{When several devices interrupt the CPU at the same time and the processor handles them properly, it is said to have}{interrupt handling ability}{interrupt processing ability}{multiple interrupt processing ability}{multiple interrupts executing ability}
+\mcqlong{\tagext{GATE CS 2005}{ec2_mywbut_cs2005}}{Which one of the following is true for a CPU having a single interrupt-request line and a single interrupt-grant line?}{Neither vectored interrupts nor multiple interrupting devices are possible}{Vectored interrupts are not possible but multiple interrupting devices are possible}{Vectored interrupts and multiple interrupting devices are both possible}{Vectored interrupts are possible but multiple interrupting devices are not possible}
+\mcqlong{\tagext{GATE CS 2005}{ec2_mywbut_cs2005}}{A CPU uses memory-mapped I/O, so it has no explicit (privileged) I/O instructions. For such a CPU,}{I/O protection is ensured by operating-system routine(s)}{I/O protection is ensured by a hardware trap}{I/O protection is ensured during system configuration}{I/O protection is not possible}
+\mcq{\tagext{NEC Licence}{ec2_nec_actemodel}}{During a DMA transfer, the CPU is}{completely shut down}{actively involved in data transfer}{bypassed or put on hold}{reset}
+\mcq{\tagext{NEC Licence}{ec2_nec_actemodel}}{In DMA, the data transfer is directly between}{CPU and memory}{CPU and I/O}{I/O device and memory}{cache and registers}
+\mcqlong{\tagext{NEC Licence (AExE model)}{ec2_scribd_necec}}{During DMA transfer, the DMA controller transfers data}{directly between memory and registers}{directly between the I/O module and main memory}{directly from memory to CPU}{directly from CPU to memory}
+\mcq{\tagext{NEC Licence}{ec2_nec_actemodel}}{Which of the following is not a type of DMA transfer mode?}{Burst mode}{Cycle-stealing mode}{Interrupt mode}{Instruction mode}
+\mcqlong{\tagext{NEC Licence (AExE model)}{ec2_scribd_necec}}{The cycle-stealing method is used in}{data transfer based on interrupts}{data transfer based on polling}{bus arbitration only}{DMA-based data transfer}
+\mcq{\tagext{GATE CS 2005}{ec2_mywbut_cs2005}}{A device with a data-transfer rate of 10\,KB/s is connected to a CPU. Data are transferred byte-wise. The interrupt overhead is 4\,$\mu$s and the byte transfer time between the device interface register and CPU or memory is negligible. The minimum performance gain of interrupt mode over program-controlled mode is}{15}{25}{35}{45}
+\mcq{\tagext{GATE CS 2005}{ec2_mywbut_cs2005}}{A disk has 16 surfaces, 512 tracks/surface, 512 sectors/track, 1\,KB/sector and rotates at 3000\,rpm. It works in cycle-stealing mode, sending one 4-byte word to memory per DMA cycle. The memory cycle time is 40\,ns. The maximum percentage of time the CPU is blocked during DMA is about}{10}{25}{40}{50}
+\mcq{\tagext{NEC Licence 2080 (recall)}{ec2_yashi_scribd}}{How many interrupts does the 8085 microprocessor have (hardware and software together)?}{5}{8}{10}{13}
+\mcq{\tagext{NEC prep bank}{ec2_gitbook_coa3}}{The maximum number of I/O devices (ports) that can be addressed by the Intel 8085 is}{65,536}{512}{255}{256}
+\mcq{\tagext{NEC prep bank}{ec2_gitbook_coa3}}{Which 8085 instruction clears the accumulator (A $=00$H) irrespective of its initial value?}{\code{CLR A}}{\code{SUB A}}{\code{ORA A}}{\code{MOV A, 00h}}
+\mcq{\tagpractice}{A 4-stage pipeline with equal stages executes 100 instructions. The speed-up over a non-pipelined processor is about}{4.00}{3.00}{3.88}{2.50}
+\mcq{\tagpractice}{A 5-stage pipeline has stage delays 50, 60, 70, 80 and 50\,ns, and each inter-stage latch adds 10\,ns. The pipeline clock period is}{80\,ns}{90\,ns}{62\,ns}{310\,ns}
+\mcq{\tagpractice}{In a 5-stage pipeline, 20\% of instructions are branches with a 3-cycle penalty. The speed-up over a non-pipelined machine (balanced stages) is}{5}{4.0}{1.6}{3.125}
+\mcq{\tagpractice}{The addressing mode best suited to accessing successive elements of an array is}{immediate}{register}{indexed}{PC-relative}
+\mcq{\tagpractice}{Position-independent (relocatable) code mainly uses}{absolute addressing}{PC-relative addressing}{immediate addressing}{indirect addressing}
+\mcqlong{\tagpractice}{A zero-address instruction format is used by}{a stack-organised CPU}{an accumulator machine}{a load/store RISC machine}{a register--memory CISC machine}
+\mcqlong{\tagpractice}{Which is a characteristic of RISC processors?}{Many complex addressing modes}{Variable-length instructions}{Microprogrammed control unit}{Only load and store instructions access memory}
+\mcq{\tagpractice}{In the sequence \code{ADD R1,R2,R3} (R1$\leftarrow$R2+R3) followed by \code{SUB R4,R1,R5}, the hazard is}{WAR on R1}{WAW on R4}{RAW on R1}{structural}
+\mcq{\tagpractice}{A machine has 16-bit instructions and 6-bit address fields. Two-address instructions use a 4-bit opcode, and 14 of them are defined. The maximum number of one-address instructions possible is}{64}{128}{192}{2}
+\mcq{\tagpractice}{In the 8085, the non-maskable interrupt with the highest priority is}{TRAP}{RST 7.5}{INTR}{RST 5.5}
+\mcqlong{\tagpractice}{Compared with memory-mapped I/O, isolated (I/O-mapped) I/O}{uses ordinary load/store instructions for devices}{reduces the memory address space available}{needs no control signal to distinguish I/O from memory}{uses separate IN/OUT instructions and a separate address space}
+
+\subsection*{Operating System Concepts}
+\mcq{\tagext{NEC Licence}{ec2_nec_actemodel}}{To enforce \underline{\hspace{2cm}}, two functions are provided, enter-critical and exit-critical, each taking as argument the name of the resource that is the subject of competition.}{mutual exclusion}{synchronization}{deadlock}{starvation}
+\mcq{\tagext{NEC Licence}{ec2_nec_actemodel}}{If mutual exclusion is not enforced, what can occur?}{Starvation}{Semaphore overflow}{Deadlock}{Race condition}
+\mcq{\tagext{NEC Licence (AExE model)}{ec2_scribd_necec}}{The concurrent execution of multiple jobs in a single-user system is known as}{multitasking}{multi-scheduling}{multiprogramming}{multiprocessing}
+\mcq{\tagext{GATE CS 2001}{ec2_mywbut_os}}{$n$ tasks with known run times are to be run on a uniprocessor. Which scheduling algorithm gives the maximum throughput?}{Round-Robin}{Shortest-Job-First}{Highest-Response-Ratio-Next}{First-Come-First-Served}
+\mcqlong{\tagext{GATE CS 2002}{ec2_mywbut_os}}{Which of the following scheduling algorithms is non-preemptive?}{Round Robin}{First-In First-Out}{Multilevel Queue Scheduling}{Multilevel Queue Scheduling with Feedback}
+\mcq{\tagext{GATE CS 2004}{ec2_mywbut_os}}{Processes (arrival, burst) in ms: P1 (0,5), P2 (1,3), P3 (2,3), P4 (4,1). The average turnaround time with preemptive shortest-remaining-processing-time-first is}{5.50}{5.75}{6.00}{6.25}
+\mcq{\tagext{GATE CS 2011}{ec2_mywbut_os}}{Processes (arrival, burst) in ms: P0 (0,9), P1 (1,4), P2 (2,9). Pre-emptive SJF is used, scheduling only at arrivals or completions. The average waiting time is}{5.0\,ms}{4.33\,ms}{6.33\,ms}{7.33\,ms}
+\mcq{\tagext{GATE CS 2012}{ec2_mywbut_os}}{A process executes \code{fork(); fork(); fork();}. The total number of child processes created is}{3}{4}{7}{8}
+\mcqlong{\tagext{GATE CS 2001}{ec2_mywbut_os}}{In a virtual-memory system with FIFO page replacement, increasing the number of page frames will, for an arbitrary access pattern,}{always decrease the number of page faults}{always increase the number of page faults}{sometimes increase the number of page faults}{never affect the number of page faults}
+\mcq{\tagext{GATE CS 2007}{ec2_mywbut_os}}{A process has 3 page frames, initially empty, and references the pages 1, 2, 1, 3, 7, 4, 5, 6, 3, 1. How many page faults occur under optimal page replacement?}{7}{8}{9}{10}
+\mcq{\tagext{GATE CS 2007}{ec2_mywbut_os}}{For the same reference string (1, 2, 1, 3, 7, 4, 5, 6, 3, 1; 3 frames), how many \emph{more} page faults occur with LRU than with optimal replacement?}{0}{1}{2}{3}
+\mcq{\tagext{GATE CS 2012}{ec2_mywbut_os}}{The reference string 1, 2, 3, 2, 4, 1, 3, 2, 4, 1 runs with 3 initially empty frames. Let LRU, FIFO and OPTIMAL be the fault counts. Then}{OPTIMAL $<$ LRU $<$ FIFO}{OPTIMAL $<$ FIFO $<$ LRU}{OPTIMAL $=$ LRU}{OPTIMAL $=$ FIFO}
+\mcq{\tagext{GATE CS 2010}{ec2_mywbut_os}}{A system uses FIFO page replacement with 4 initially empty frames. It accesses 100 distinct pages in some order and then the same 100 pages in reverse order. The number of page faults is}{196}{192}{197}{195}
+\mcq{\tagext{GATE CS 2009}{ec2_mywbut_os}}{A disk has 100 cylinders; the head is at cylinder 50. Requests: 4, 34, 10, 7, 19, 73, 2, 15, 6, 20. Moving one cylinder takes 1\,ms. With shortest-seek-time-first, the time to serve all requests is}{95\,ms}{119\,ms}{233\,ms}{276\,ms}
+\mcq{\tagpractice}{Which is \emph{not} one of the four necessary conditions for deadlock?}{Bounded waiting}{Mutual exclusion}{Hold and wait}{Circular wait}
+\mcq{\tagpractice}{Three processes each need at most 4 units of a single resource type. The minimum number of units that guarantees no deadlock is}{9}{10}{12}{4}
+\mcq{\tagpractice}{A counting semaphore starts at 7. Then 20 \code{wait} (P) and 15 \code{signal} (V) operations are performed. The final value is}{12}{$-2$}{2}{42}
+\mcq{\tagpractice}{Processes P1, P2, P3 arrive at time 0 with bursts 5, 3, 1\,ms. Round robin with quantum 2\,ms gives an average waiting time of}{3.67\,ms}{4.33\,ms}{5.00\,ms}{2.33\,ms}
+\mcq{\tagpractice}{Jobs with bursts 24, 3 and 3\,ms arrive together in that order. The average waiting time under FCFS is}{17\,ms}{3\,ms}{10\,ms}{27\,ms}
+\mcq{\tagpractice}{Threads of the same process do \emph{not} share}{the code section}{global data}{open files}{their stack and registers}
+\mcqlong{\tagpractice}{Thrashing occurs when}{the CPU utilisation is 100\% on user work}{the cache hit ratio is very high}{the system spends most of its time servicing page faults}{too few processes are in memory}
+\mcq{\tagpractice}{For the reference string 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2 with 3 frames, LRU replacement causes how many page faults?}{10}{9}{7}{8}
+\mcq{\tagpractice}{A running process moves to the ready state when}{its time quantum expires}{it requests I/O}{it completes}{it is admitted}
+\mcq{\tagpractice}{The Banker's algorithm is used for deadlock}{prevention}{detection}{recovery}{avoidance}
+
+\subsection*{Computer Applications and System Software}
+\mcq{\tagext{NEC prep bank}{ec2_gitbook_coa3}}{An assembler that runs on one machine but produces machine code for another machine is called a}{simulator}{cross-compiler}{emulator}{bootstrap loader}
+\mcq{\tagpractice}{The program that combines object modules and resolves references to library functions is the}{loader}{assembler}{linker}{interpreter}
+\mcq{\tagpractice}{The small program in ROM that loads the operating system at power-on is the}{bootstrap loader}{linker}{device driver}{compiler}
+\mcqlong{\tagpractice}{Compared with a compiler, an interpreter}{produces faster-running object code}{reports all errors only after translating the whole program}{is used only for assembly language}{translates and executes one statement at a time and produces no object file}
+\mcq{\tagpractice}{In Flynn's taxonomy, a GPU or vector processor executing one instruction on many data elements is}{SISD}{MISD}{SIMD}{MIMD}
+\mcq{\tagpractice}{BIOS/UEFI stored in flash memory on the motherboard is an example of}{application software}{firmware}{a compiler}{a utility program}
+\mcq{\tagpractice}{The compiler phase that converts the source text into tokens is}{lexical analysis}{syntax analysis}{semantic analysis}{code generation}
+\mcq{\tagpractice}{Which of the following is system software?}{A spreadsheet}{A web browser}{A word processor}{A device driver}
+\mcqlong{\tagpractice}{Numerical weather prediction is a typical application of}{embedded microcontrollers}{personal digital assistants}{supercomputers}{mainframe transaction terminals}
+\mcqlong{\tagpractice}{The loader is responsible for}{converting assembly to machine code}{placing the executable in memory and relocating addresses}{resolving external symbol references between modules}{translating high-level code statement by statement}
+\end{mcqs}
+
+\section{Answer Key}
+\begin{answerkey}
+\ans{1}{c}
+\ans{2}{c}
+\ans{3}{a}
+\ans{4}{d}
+\ans{5}{a}
+\ans{6}{d}
+\ans{7}{a}
+\ans{8}{d}
+\ans{9}{a}
+\ans{10}{d}
+\ans{11}{a}
+\ans{12}{d}
+\ans{13}{a}
+\ans{14}{b}
+\ans{15}{b}
+\ans{16}{b}
+\ans{17}{c}
+\ans{18}{b}
+\ans{19}{d}
+\ans{20}{d}
+\ans{21}{a}
+\ans{22}{a}
+\ans{23}{d}
+\ans{24}{b}
+\ans{25}{d}
+\ans{26}{c}
+\ans{27}{d}
+\ans{28}{c}
+\ans{29}{d}
+\ans{30}{a}
+\ans{31}{d}
+\ans{32}{c}
+\ans{33}{d}
+\ans{34}{a}
+\ans{35}{d}
+\ans{36}{c}
+\ans{37}{d}
+\ans{38}{c}
+\ans{39}{a}
+\ans{40}{c}
+\ans{41}{c}
+\ans{42}{b}
+\ans{43}{d}
+\ans{44}{a}
+\ans{45}{d}
+\ans{46}{a}
+\ans{47}{d}
+\ans{48}{c}
+\ans{49}{d}
+\ans{50}{a}
+\ans{51}{d}
+\ans{52}{b}
+\ans{53}{a}
+\ans{54}{d}
+\ans{55}{a}
+\ans{56}{d}
+\ans{57}{b}
+\ans{58}{c}
+\ans{59}{d}
+\ans{60}{c}
+\ans{61}{a}
+\ans{62}{d}
+\ans{63}{c}
+\ans{64}{b}
+\ans{65}{a}
+\ans{66}{d}
+\ans{67}{c}
+\ans{68}{b}
+\ans{69}{a}
+\ans{70}{b}
+\ans{71}{c}
+\ans{72}{b}
+\ans{73}{a}
+\ans{74}{d}
+\ans{75}{c}
+\ans{76}{b}
+\ans{77}{a}
+\ans{78}{d}
+\ans{79}{c}
+\ans{80}{b}
+\ans{81}{a}
+\ans{82}{d}
+\ans{83}{c}
+\ans{84}{b}
+\ans{85}{a}
+\ans{86}{d}
+\ans{87}{c}
+\ans{88}{b}
+\ans{89}{a}
+\ans{90}{d}
+\ans{91}{c}
+\ans{92}{b}
+\ans{93}{a}
+\ans{94}{d}
+\ans{95}{c}
+\ans{96}{b}
+\ans{97}{a}
+\ans{98}{d}
+\ans{99}{b}
+\ans{100}{b}
+\ans{101}{b}
+\ans{102}{c}
+\ans{103}{c}
+\ans{104}{a}
+\ans{105}{a}
+\ans{106}{c}
+\ans{107}{a}
+\ans{108}{c}
+\ans{109}{b}
+\ans{110}{b}
+\ans{111}{c}
+\ans{112}{b}
+\ans{113}{a}
+\ans{114}{d}
+\ans{115}{c}
+\ans{116}{b}
+\ans{117}{a}
+\ans{118}{d}
+\ans{119}{c}
+\ans{120}{b}
+\ans{121}{a}
+\ans{122}{d}
+\ans{123}{b}
+\ans{124}{b}
+\ans{125}{a}
+\ans{126}{c}
+\ans{127}{c}
+\ans{128}{b}
+\ans{129}{c}
+\ans{130}{c}
+\ans{131}{c}
+\ans{132}{b}
+\ans{133}{a}
+\ans{134}{c}
+\ans{135}{c}
+\ans{136}{b}
+\ans{137}{d}
+\ans{138}{d}
+\ans{139}{b}
+\ans{140}{b}
+\ans{141}{d}
+\ans{142}{d}
+\ans{143}{b}
+\ans{144}{c}
+\ans{145}{b}
+\ans{146}{d}
+\ans{147}{c}
+\ans{148}{b}
+\ans{149}{a}
+\ans{150}{d}
+\ans{151}{c}
+\ans{152}{b}
+\ans{153}{a}
+\ans{154}{d}
+\ans{155}{a}
+\ans{156}{d}
+\ans{157}{a}
+\ans{158}{b}
+\ans{159}{b}
+\ans{160}{a}
+\ans{161}{a}
+\ans{162}{c}
+\ans{163}{c}
+\ans{164}{a}
+\ans{165}{c}
+\ans{166}{b}
+\ans{167}{a}
+\ans{168}{b}
+\ans{169}{a}
+\ans{170}{b}
+\ans{171}{c}
+\ans{172}{b}
+\ans{173}{a}
+\ans{174}{d}
+\ans{175}{c}
+\ans{176}{b}
+\ans{177}{a}
+\ans{178}{d}
+\ans{179}{b}
+\ans{180}{c}
+\ans{181}{a}
+\ans{182}{d}
+\ans{183}{c}
+\ans{184}{b}
+\ans{185}{a}
+\ans{186}{d}
+\ans{187}{c}
+\ans{188}{b}
+\end{answerkey}
+
+\section{Solutions}
+\begin{solutions}
+\sol{1}{Textbook definition: the bandwidth (word length) of a microprocessor is the number of bits it processes in a single instruction. Clock speed and bits per second describe speed, not bandwidth in this sense. (No official key; our answer.)}
+\sol{2}{The CU decodes instructions and issues timing/control signals; (a) is the ALU's job and (b) is memory's.}
+\sol{3}{Data travel on the data bus and addresses on the address bus; the control bus carries only control signals (RD, WR, IO/$\overline{\text{M}}$, INTR, HOLD, \dots).}
+\sol{4}{Stored-program, single memory for code and data (hence the von Neumann bottleneck). Separate memories describe the Harvard architecture.}
+\sol{5}{MAR holds the address; MDR holds the data transferred; IR holds the current instruction; PC holds the next instruction's address.}
+\sol{6}{$2^{20}$ bytes $=1$\,MB (the 8086 case). 64\,KB is $2^{16}$ (8085).}
+\sol{7}{Average CPI $=0.4(1)+0.4(2)+0.2(4)=2.0$; MIPS $=1000/2=500$. 429 comes from the unweighted mean CPI $7/3$.}
+\sol{8}{$S=1/(0.2+0.8/4)=1/0.4=2.5$. 5 is the limit with infinitely many processors; 3.2 wrongly multiplies $0.8\times4$.}
+\sol{9}{Microprogrammed control steps through microinstructions stored in a control store. Fixed combinational logic is hardwired control.}
+\sol{10}{$T=IC\cdot CPI/f=5\times10^8\times1.6/(8\times10^8)=1.0$\,s. 0.625\,s forgets the CPI.}
+\sol{11}{Physical $=16\times$segment$+$offset $=20000\text{H}+1234\text{H}=21234\text{H}$. Adding without the shift gives 3234H.}
+\sol{12}{Hardwired logic is fast but changing the instruction set means redesigning gates; microcode is flexible but slower. RISC usually uses hardwired control.}
+\sol{13}{$S=1/(0.4+0.6/3)=1/0.6=1.67$. 1.8 is the wrong $0.6\times3$; 3 assumes the whole program is enhanced.}
+\sol{14}{Invert: 11100100; add 1: 11100101. (a) is only the 1's complement. Check: $27\to-27=256-27=229=11100101_2$.}
+\sol{15}{Unsigned $n$ bits: $0$ to $2^n-1=255$. $-128$ to 127 is the signed 2's-complement range.}
+\sol{16}{In 2's complement the end carry is discarded. Adding it back to the LSB (end-around carry) is the 1's-complement rule.}
+\sol{17}{$539=21B_{16}$. In 12 bits: $1000_{16}-21B_{16}=DE5_{16}$.}
+\sol{18}{$0.25=2^{-2}=0.01_2$. $0.1_2$ is 0.5.}
+\sol{19}{$+15=01111$ needs 5 bits including sign; invert and add 1: $10001$. The patterns of all 1s are $-1$ in any width.}
+\sol{20}{$7x+3=5y+4\Rightarrow7x-5y=1$. Only $(8,11)$ satisfies it: $59=59$.}
+\sol{21}{One zero, so one extra negative value: $-2^{n-1}$ to $2^{n-1}-1$. (b) is the 1's-complement/sign-magnitude range.}
+\sol{22}{$110\,101\,111\to1\,1010\,1111=1AF$. Check: $431=256+160+15$.}
+\sol{23}{Exponent field 0 with fraction 0 is reserved: the special value $+0$. Zero cannot be a normalized value (hidden 1).}
+\sol{24}{Frame $=1+7+1+2=11$ bits, 7 of them data: $7/11=63.6\%=\tfrac{700}{11}\%$. (a) is the fraction, not the percentage. The source stem omits the frame details; we added the standard frame it assumes.}
+\sol{25}{A number is divisible by 4 iff its last two bits are 00. A ends in 10 and B ends in 1, so neither is divisible; C ends in 00, so it is. The source's option 4 read ``Both A and C'' and was keyed as the answer, which is wrong; we corrected option (d) to ``Both A and B''.}
+\sol{26}{`A'$=1000001$, `a'$=1100001$: only bit 5 differs, so OR with 0100000 sets it.}
+\sol{27}{$32+8+4+1=45$; $.101=0.5+0.125=0.625$.}
+\sol{28}{$100+60=160>127$. The sum bits are 10100000 ($-96$): two positives gave a negative, so overflow ($C_7\oplus C_8=1\oplus0$).}
+\sol{29}{$g_3=1$, $g_2=1\oplus0=1$, $g_1=0\oplus1=1$, $g_0=1\oplus1=0$: 1110.}
+\sol{30}{Each digit separately: $5=0101$, $9=1001$. 00111011 is pure binary; 10001100 is excess-3.}
+\sol{31}{Need $2^p\ge m+p+1$: $p=4$: $16<21$; $p=5$: $32\ge22$. So 5.}
+\sol{32}{$0\,10000010\,0100\ldots$: $e=130\Rightarrow2^{3}$, mantissa $1.01_2=1.25$; $1.25\times8=10$. Forgetting the hidden 1 or misreading the bias gives the other options.}
+\sol{33}{1's complement of $00000001$ is $11111110$. 10000001 is sign-magnitude; 11111111 is 2's complement ($-1$) and 1's-complement $-0$.}
+\sol{34}{$\pm(2^{5}-1)=\pm31$, with two zeros. $-32$ to 31 is 2's complement.}
+\sol{35}{$1101>9$ is invalid BCD; add 0110: $1101+0110=1\,0011$, i.e.\ BCD 13.}
+\sol{36}{$58+47=105=6\times16+9=69_{16}$. Forgetting the carry from $A+F=25=19_{16}$ gives 59.}
+\sol{37}{7 bits cover $-64$ to 63 only; 8 bits cover $-128$ to 127.}
+\sol{38}{$10110100=-76$. Arithmetic shift right by 2 is division by 4 rounding toward $-\infty$: $-76/4=-19$ exactly. 45 results from a logical shift of the 8-bit word ($180/4$).}
+\sol{39}{A minterm is a product term containing every variable; a canonical sum of products is a sum of minterms. POS terms are maxterms. (No official key; our answer.)}
+\sol{40}{$AB=\overline{\bar A+\bar B}$: two NORs as inverters for $\bar A,\bar B$, one NOR to combine: 3. (2 NORs give an OR.) (No official key; our answer.)}
+\sol{41}{The truth table has $2^n$ rows and each row's output can be 0 or 1 independently: $2^{2^n}$ functions. $2^n$ is only the number of rows.}
+\sol{42}{$AB+C=(A+C)(B+C)=\overline{\overline{A+C}+\overline{B+C}}$: NOR$(A,C)$, NOR$(B,C)$, then NOR of the two outputs. 3 gates.}
+\sol{43}{$A+\bar AB=(A+\bar A)(A+B)=A+B$ (absorption, second form). Answering $A$ confuses it with $A+AB=A$.}
+\sol{44}{Cells 5,7,13,15 form the quad $BD$; corners 0,2,8,10 form the quad $\bar B\bar D$. So $F=BD+\bar B\bar D=\overline{B\oplus D}$ (XNOR, not XOR). Verified with sympy SOPform.}
+\sol{45}{Quad $CD$ covers 3,7,11,15; using don't-cares 0 and 2 gives the quad $\bar A\bar B$ (0,1,2,3), which covers $m_1$: 4 literals (sympy SOPform agrees; $CD+\bar AD$ is an equally small alternative). (b) wrongly covers the 0-cells 4 and 6; (c) misses 11 and 15; (d) is valid but has 5 literals, so it is not minimal.}
+\sol{46}{Duality swaps $+\leftrightarrow\cdot$ and $0\leftrightarrow1$ but does not complement the variables. Complementing them as well gives the complement (De Morgan), option (b).}
+\sol{47}{The maxterm list is the complement of the minterm list in $\{0,\dots,7\}$: $\{0,2,4,6,7\}$. (b) lists the same indices and is the complement function.}
+\sol{48}{Standard 4-NAND XOR: $N_1=\overline{AB}$, $N_2=\overline{AN_1}$, $N_3=\overline{BN_1}$, $Y=\overline{N_2N_3}$. Five NANDs are needed for XNOR (or for the naive SOP form).}
+\sol{49}{$BC$ is the consensus of $AB$ and $\bar AC$ and is redundant: $F=AB+\bar AC$ (verified with sympy).}
+\sol{50}{Multi-input XOR is the odd-parity function. ``Exactly one'' is true only for 2 inputs.}
+\sol{51}{Second distributive law: $(A+B)(A+C)=A+AC+AB+BC=A+BC$.}
+\sol{52}{$NM_H=V_{OH}-V_{IH}=0.7$\,V; $NM_L=V_{IL}-V_{OL}=0.4$\,V. Swapping them gives (b).}
+\sol{53}{A static CMOS gate draws almost no current except while switching. ECL is the fastest but has the highest power.}
+\sol{54}{De Morgan: $\overline{\bar A\bar B}=A+B$. A bubbled-input NAND is an OR.}
+\sol{55}{Combinational circuits have no memory, so they are built only from gates; flip-flops are the building block of sequential circuits. (No official key; our answer.)}
+\sol{56}{A 4:16 decoder takes a 4-bit binary code and activates one of 16 outputs, one per hexadecimal digit: binary in, hexadecimal out. The recall source offered only (a)--(c) and ticked (c), which reverses the direction; a companion compilation gives ``input binary, output hexadecimal''. We added option (d) and key it as correct.}
+\sol{57}{Each encoder output is the OR of the input lines whose index has a 1 in that bit position. A decoder, by contrast, is built from AND gates.}
+\sol{58}{Put $n-1$ variables on the select lines; each data input is then $0$, $1$, $x$ or $\bar x$ of the last variable (the inverter supplies $\bar x$). So $2^{n-1}{:}1$ suffices.}
+\sol{59}{Inputs: $4+4=8$ address bits, so $2^8=256$ words; product width 8 bits. $256\times8=2048$ bits $=2$\,Kbits.}
+\sol{60}{$1+1+1=3=11_2$: $S=1$, $C_{out}=1$. $S=0$ is the half-adder answer for $1+1$.}
+\sol{61}{First level: $16/4=4$ MUXes; second level: one 4:1 to choose among them. Total 5. Forgetting the second level gives 4.}
+\sol{62}{Eight decoders produce the 64 outputs from the low 3 bits; one more decodes the high 3 bits to drive their enables: $8+1=9$.}
+\sol{63}{$AB=00$: only $m_1$ ($C=1$) $\Rightarrow I_0=C$; $AB=01$: $m_2$ ($C=0$) $\Rightarrow\bar C$; $AB=10$: none $\Rightarrow0$; $AB=11$: both $\Rightarrow1$.}
+\sol{64}{The carry ripples through all 8 stages: $8\times10=80$\,ns. A carry look-ahead adder would make this nearly constant.}
+\sol{65}{A stage generates a carry when both bits are 1 and propagates an incoming carry when exactly one is 1; $C_{i+1}=G_i+P_iC_i$. (b) swaps them.}
+\sol{66}{PAL: programmable AND, fixed OR. A PROM has fixed AND (full decoder) and programmable OR; a PLA has both programmable.}
+\sol{67}{$S=A\oplus B$, $C=AB$. Two half adders plus an OR make a full adder, which is where option (c)'s parts come from.}
+\sol{68}{When $A=C=1$ and $B$ switches, the 1 moves from $A\bar B$ to $BC$; the consensus term $AC$ covers this transition and holds the output at 1.}
+\sol{69}{$x_i=\overline{A_i\oplus B_i}=1$ exactly when the bits are equal; $A=B$ is the AND of all $x_i$.}
+\sol{70}{Synchronous sequential circuits are clock driven: state changes only at clock edges or levels. Asynchronous circuits are event driven. (No official key; our answer.)}
+\sol{71}{The master follows the inputs while the clock is high; the slave copies the master when the clock goes low, so the output changes at the falling edge and race-around is avoided. (No official key; our answer.)}
+\sol{72}{It has two stable states and stays in either until triggered: bistable. A monostable has one stable state; an astable has none.}
+\sol{73}{Need $2^n\ge258$: $2^8=256$ is too small, so $n=9$.}
+\sol{74}{$Q^+=J\bar Q+\bar KQ=\bar Q$: toggle. $J=K=0$ is hold.}
+\sol{75}{Johnson counter: $2n=8$ states. A ring counter of 4 flip-flops has 4; a binary counter 16.}
+\sol{76}{Worst-case settling $=4\times25=100$\,ns, so $f_{max}=1/100\,\text{ns}=10$\,MHz. 40\,MHz ignores the rippling.}
+\sol{77}{Each T stage divides by 2: $8/2^3=1$\,MHz. 2.67 wrongly divides by 3.}
+\sol{78}{Reset at the first unwanted count, $10=1010_2$: $Q_3=Q_1=1$. Decoding 9 ($Q_3,Q_0$) would give a mod-9 counter.}
+\sol{79}{Then $Q^+=D\bar Q+DQ=D$. $J=K=D$ gives a T flip-flop.}
+\sol{80}{Both inputs low force $Q=\bar Q=1$. $\bar S=\bar R=1$ is the hold state. The NOR latch forbids $S=R=1$.}
+\sol{81}{From $Q=1$ the output goes to 0 if $K=1$ (reset or toggle), whatever $J$ is: $(x,1)$. $(x,0)$ is the $1\to1$ entry.}
+\sol{82}{States: reset, ``seen 1'', ``seen 10''; output 1 on input 1 from ``seen 10'' (then go to ``seen 1''). A Moore machine needs a fourth state to hold the output.}
+\sol{83}{It needs one clock per stage: $4\times1\,\mu$s.}
+\sol{84}{$T_{min}=2+5+1=8$\,ns $\Rightarrow125$\,MHz. Ignoring set-up gives 143\,MHz; using only the logic delay gives 200\,MHz.}
+\sol{85}{With $J=K=1$ the output keeps toggling while the clock stays high if the pulse lasts longer than $t_{pd}$. Master--slave or edge triggering cures it.}
+\sol{86}{A flash ADC needs $2^n-1=255$ comparators. $n=8$ belongs to the SAR (clock cycles, not comparators).}
+\sol{87}{$10010110_2=150$; $150\times20$\,mV $=3.00$\,V.}
+\sol{88}{$100/(2^{10}-1)=100/1023=0.0978\%$.}
+\sol{89}{SAR takes one clock per bit: $12\times1\,\mu$s. 4.096\,ms ($2^{12}$ clocks) is the counter-ramp worst case.}
+\sol{90}{Need $10/2^n\le0.01\Rightarrow2^n\ge1000\Rightarrow n=10$ ($2^{10}=1024$). 9 bits give 19.5\,mV.}
+\sol{91}{A flash ADC converts in a single comparator step; dual-slope is the slowest.}
+\sol{92}{Integrating over a whole number of mains cycles averages out noise; speed is not needed in a DVM.}
+\sol{93}{The weighted DAC needs a spread $R\dots2^{n-1}R$, hard to make accurately; the ladder uses only $R$ and $2R$ (but more resistors, about $2n$).}
+\sol{94}{LSB $=10.24/256=40$\,mV; maximum error $=\pm\tfrac12$ LSB $=20$\,mV.}
+\sol{95}{$6.02n+1.76=72.24+1.76=74$\,dB. 72\,dB omits the 1.76\,dB term.}
+\sol{96}{The counter may need to count up to $2^n-1=255$ steps, one per clock. 8\,$\mu$s is the SAR value.}
+\sol{97}{Weights $R,2R,4R,8R$ from MSB to LSB: $2^{n-1}R=8R$.}
+\sol{98}{Nyquist: $f_s\ge2f_{max}=40$\,kS/s.}
+\sol{99}{Replacement (LRU, FIFO, random) chooses the victim block on a miss when the set is full. (No official key; our answer.)}
+\sol{100}{A bigger cache holds more of the working set (higher hit ratio) but is slower and costlier to search, so ``always'' is wrong. (No official key; our answer.)}
+\sol{101}{Write-through (optionally buffered) and write-back are real policies; ``write within'' does not exist. The source stem says ``to avoid cache coherence'', which we read as ``to keep the cache coherent''. (No official key; our answer.)}
+\sol{102}{The referenced page is not resident, so the OS must bring it from disk. Memory being full only forces a replacement after a fault. (No official key; our answer.)}
+\sol{103}{More frames hold more of each working set, so fewer page faults. The virtual address space is set by the address width, not by RAM.}
+\sol{104}{Offset $=5$; lines $=2^{15}/2^{5}=2^{10}\Rightarrow$ index 10; tag $=32-10-5=17$.}
+\sol{105}{Inclusion (every L1 block also in L2) only needs L2 to be able to hold everything in L1. Write policy and associativity are not necessary conditions.}
+\sol{106}{Sets $=2^{18}/(2^5\cdot2^2)=2^{11}$; tag $=32-11-5=16$. 11 is the index width.}
+\sol{107}{Lines $=2^{18}/2^5=8192$; entry $=16+2+1+1=20$ bits; $8192\times20=160$\,Kbits. 136 Kbits uses tag 13; 32 Kbits counts only the extra 4 bits.}
+\sol{108}{$2^{32}/2^{10}=2^{22}$ entries per process: with 4-byte entries that is 16\,MB of page table per process.}
+\sol{109}{Only the inner tables actually used are allocated, saving memory. Access time actually rises (more table look-ups on a TLB miss).}
+\sol{110}{EAT $=(1-10^{-6})\times20+10^{-6}\times10^{7}\,\text{ns}\approx20+10=30$\,ns.}
+\sol{111}{$(1\text{M}\times8)/(256\text{K}\times1)=4\times8=32$. 4 counts only the depth, 8 only the width.}
+\sol{112}{$64\text{K}=2^{16}$ words $\Rightarrow16$ address lines; the 8 is the data-bus width.}
+\sol{113}{Sets $=2^{16}/(2^6\cdot2)=2^9$; offset 6, index 9, tag $=32-15=17$. 16 is the direct-mapped value.}
+\sol{114}{Fully associative: no index; tag $=32-\log_2 16=28$.}
+\sol{115}{$t_c+(1-h)t_m=10+0.1\times100=20$\,ns. 19\,ns is the simultaneous-access formula.}
+\sol{116}{AMAT $=1+0.1(10+0.2\times100)=1+3=4$\,ns.}
+\sol{117}{$0.9(10+100)+0.1(10+100+100)=99+21=120$\,ns.}
+\sol{118}{One revolution $=60/6000=10$\,ms; average latency $=$ half $=5$\,ms.}
+\sol{119}{Pages $=2^{32}/2^{12}=2^{20}$; $2^{20}\times4$\,B $=4$\,MB.}
+\sol{120}{DRAM stores charge on a capacitor that leaks. SRAM uses a latch and holds data while powered.}
+\sol{121}{EPROM: UV through the quartz window erases the whole chip. Byte-wise electrical erase is EEPROM.}
+\sol{122}{Temporal and spatial locality mean recently used and nearby data are likely to be used again soon.}
+\sol{123}{The instruction set is the machine-level repertoire of the processor; language rules are syntax. (No official key; our answer.)}
+\sol{124}{Once full, an ideal pipeline completes one instruction per cycle. (No official key; our answer.)}
+\sol{125}{Each stage works on a different instruction like stations on an assembly line. It is overlapped, not fully parallel, execution.}
+\sol{126}{CISC instructions are implemented as microcode sequences held in the control memory (control store). The source's options were CMOS / register / transistors / diodes with no key and no sensible answer; we replaced ``transistors'' with the intended concept.}
+\sol{127}{The register advances by the operand size (1, 2, 4, 8 bytes). Relocatable code comes from PC-relative addressing, and the existing ALU/adder can do the increment.}
+\sol{128}{(1) is false: a load-use RAW hazard still needs a stall. (3) is false: mispredictions still cost cycles. (2) is true: renaming removes all name (WAR/WAW) dependences through registers. So the NOT-true statements are 1 and 3. The source key says (d); the correct answer is (b).}
+\sol{129}{Renaming removes WAR and WAW (name) hazards. Register windows, not renaming, speed up parameter passing.}
+\sol{130}{The CPU checks for interrupts at the end of each instruction cycle, completes the current instruction, saves the PC and then jumps to the ISR. (No official key; our answer.)}
+\sol{131}{Handling simultaneous requests (by priority or nesting) is called multiple interrupt processing. (No official key; our answer.)}
+\sol{132}{Many devices can share the line (wired-OR request, daisy-chained grant) with the CPU polling to identify the source; a single grant path cannot carry a per-device vector in this model. (Key B.)}
+\sol{133}{The OS maps device registers into pages that user processes cannot access; protection comes from OS-managed memory protection.}
+\sol{134}{The DMA controller takes the buses (HOLD/HLDA); the CPU is held off the bus (or continues internal work) but is not reset. (No official key; our answer.)}
+\sol{135}{That is the point of DMA: data bypass the CPU. (No official key; our answer.)}
+\sol{136}{Same principle: I/O module $\leftrightarrow$ main memory, without passing through CPU registers. (No official key; our answer.)}
+\sol{137}{The standard DMA modes are burst (block), cycle stealing and transparent. ``Instruction mode'' is not a DMA mode at all. Note: ``interrupt mode'' is not standard either; the item is ambiguous, but (d) is the intended answer. (No official key.)}
+\sol{138}{In cycle-stealing DMA the controller borrows one bus cycle at a time from the CPU. (No official key; our answer.)}
+\sol{139}{One byte every $1/10^4$\,s $=100\,\mu$s. Programmed I/O keeps the CPU busy for all 100\,$\mu$s; interrupt mode costs 4\,$\mu$s per byte. Gain $=100/4=25$.}
+\sol{140}{One track (512\,KB) passes per revolution of 20\,ms, so one 4-byte word every $20\,\text{ms}/131072\approx153$\,ns. Blocked fraction $=40/153\approx26\%\approx25\%$.}
+\sol{141}{5 hardware (TRAP, RST 7.5, 6.5, 5.5, INTR) + 8 software (RST 0--7) $=13$. 5 counts only hardware.}
+\sol{142}{IN/OUT use an 8-bit port address: $2^8=256$ ports (256 input and 256 output, hence 512 in some texts). 65,536 is the memory space. We keep the source key 256.}
+\sol{143}{$A-A=0$. \code{CLR A} is not an 8085 instruction; \code{ORA A} leaves A unchanged; the move-immediate is \code{MVI}, not \code{MOV}.}
+\sol{144}{$S=nk/(k+n-1)=400/103=3.88$. 4 is the limit for very large $n$.}
+\sol{145}{$\tau=\max(\text{stage})+\text{latch}=80+10=90$\,ns. 62\,ns is the average of the stages plus latch; 310\,ns is the total.}
+\sol{146}{CPI $=1+0.2\times3=1.6$; $S=5/1.6=3.125$. 1.6 is the CPI itself.}
+\sol{147}{$EA=A+R_{index}$: the base address is in the instruction and the index register steps through the array.}
+\sol{148}{Branch targets are offsets from the PC, so moving the whole program does not change them. Absolute addresses would need relocation.}
+\sol{149}{Operands are implicitly on top of the stack (\code{PUSH}, \code{POP}, \code{ADD}). Accumulator machines use one-address instructions.}
+\sol{150}{RISC is a load/store architecture with fixed-length instructions and hardwired control; the other options describe CISC.}
+\sol{151}{SUB reads R1 after ADD writes it: read-after-write (true dependence), solved by forwarding.}
+\sol{152}{Two unused 4-bit opcodes each free a 6-bit field: $2\times2^6=128$. 64 forgets one of the two free patterns.}
+\sol{153}{TRAP is non-maskable and highest priority; INTR is the lowest and is non-vectored.}
+\sol{154}{Isolated I/O has its own port space and an IO/$\overline{\text{M}}$ line. Memory-mapped I/O uses load/store and consumes memory addresses.}
+\sol{155}{Entering/exiting a critical section for a named resource is the classic mutual-exclusion interface. (No official key; our answer.)}
+\sol{156}{Unsynchronised access to shared data gives results that depend on timing: a race condition. Deadlock actually requires mutual exclusion. (No official key; our answer.)}
+\sol{157}{Multitasking is the single-user, interactive case. Multiprogramming (keeping several jobs in memory to keep the CPU busy) is arguable but is usually described for batch/multi-user systems; multiprocessing needs several CPUs. (No official key; our answer.)}
+\sol{158}{Running the shortest jobs first completes the most jobs in any time window (and minimises average waiting time).}
+\sol{159}{FIFO/FCFS runs each job to completion. RR preempts on the quantum; multilevel queues preempt between levels.}
+\sol{160}{P1 0--1, P2 1--4, P4 4--5, P3 5--8, P1 8--12. Turnarounds $12,3,6,1$; mean $22/4=5.50$\,ms (simulated).}
+\sol{161}{P0 0--1, P1 1--5, P0 5--13, P2 13--22. Waiting: P0 $13-9=4$, P1 0, P2 $22-2-9=11$; mean $15/3=5.0$\,ms.}
+\sol{162}{Each fork doubles the processes: $2^3=8$ in total, of which $8-1=7$ are children. 8 counts the parent too.}
+\sol{163}{Belady's anomaly: e.g.\ 1,2,3,4,1,2,5,1,2,3,4,5 gives 9 faults with 3 frames and 10 with 4.}
+\sol{164}{Faults on 1, 2, 3; then 7 replaces 2 (never used again), 4 replaces 7, 5 replaces 4, 6 replaces 5, keeping 1 and 3, which then hit. Total 7 (simulated).}
+\sol{165}{LRU gives 9 faults (only the second reference to 1 hits), OPT gives 7: difference 2 (simulated).}
+\sol{166}{Simulation: OPT 5, FIFO 6, LRU 9. LRU is not always better than FIFO.}
+\sol{167}{First pass: 100 faults. Reverse pass: the first 4 pages (the last four of the first pass) are still resident and hit; the remaining 96 fault. Total 196.}
+\sol{168}{Order 34, 20, 19, 15, 10, 7, 6, 4, 2, 73: $16+14+1+4+5+3+1+2+2+71=119$ cylinders $=119$\,ms.}
+\sol{169}{The Coffman conditions are mutual exclusion, hold-and-wait, no preemption and circular wait. Bounded waiting is a requirement of a critical-section solution.}
+\sol{170}{$R\ge n(m-1)+1=3\times3+1=10$. With 9 each can hold 3 and wait forever.}
+\sol{171}{$7-20+15=2$.}
+\sol{172}{Gantt: P1 0--2, P2 2--4, P3 4--5, P1 5--7, P2 7--8, P1 8--9. Completions 9, 8, 5; waiting $4,5,4$; mean $13/3=4.33$\,ms.}
+\sol{173}{Waiting $0,24,27$; mean 17\,ms (convoy effect). SJF would give 3\,ms.}
+\sol{174}{Each thread has its own PC, registers and stack; code, data, heap and files are shared.}
+\sol{175}{Too many processes for the available frames: working sets do not fit, page faults dominate and CPU utilisation collapses.}
+\sol{176}{Simulation: LRU 9, FIFO 10, OPT 7.}
+\sol{177}{Preemption by the timer returns it to the ready queue. An I/O request sends it to waiting.}
+\sol{178}{It grants a request only if the resulting state is safe: avoidance. Prevention breaks one of the four conditions.}
+\sol{179}{A tool that runs on a host and generates code for a different target is a cross tool; the strictly correct term is cross-assembler, but among the options cross-compiler is intended.}
+\sol{180}{Linker: resolves external symbols and merges modules. Loader: places the executable in memory and relocates it.}
+\sol{181}{The bootstrap (boot) loader in firmware starts the OS loading process.}
+\sol{182}{Interpreters execute line by line (easy debugging, slower execution); compilers produce an object program.}
+\sol{183}{Single instruction stream, multiple data streams. Multicore CPUs are MIMD; MISD is rare.}
+\sol{184}{Software permanently stored in non-volatile memory is firmware.}
+\sol{185}{The scanner (lexical analyser) produces tokens; the parser (syntax analysis) builds the parse tree from them.}
+\sol{186}{Drivers, OS, utilities and translators manage the machine; the others are application software.}
+\sol{187}{Large-scale floating-point simulation needs supercomputers; mainframes are for high-volume transaction processing.}
+\sol{188}{Loading and relocation; (b) is the assembler, (c) the linker, (d) an interpreter.}
+\end{solutions}

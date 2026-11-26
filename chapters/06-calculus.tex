@@ -1,0 +1,1138 @@
+% ================================================================
+%  Chapter 6: Calculus  (12 marks)
+% ================================================================
+\chapter[Calculus]{Calculus\quad{\normalsize\color{gray}[12 marks]}}\label{ch:calculus}
+
+Calculus is the single heaviest unit of Mathematics~B: \textbf{12 of the 40 mathematics questions}
+(about 12\% of the whole paper) come from limits and continuity, ordinary and partial
+differentiation, indefinite and definite integration, applications of derivatives and integrals,
+and ordinary differential equations~\cite{m2_pcampus_brochure2081}. The depth is that of IOE
+Engineering Mathematics~I and~II~\cite{m2_subesh_em1,m2_sjmath_em2pq}. The only MSc-format model
+paper found (BEA 2074) spends 2 questions on limits, 3 on derivatives, 1 on Euler's theorem, 4 on
+integration and 2 on ODEs~\cite{m2_promod_bea2074}. Priorities: standard limits and
+L'H\^opital, Euler's theorem, odd/even and Wallis definite integrals, maxima/minima with
+endpoints, integrating factor and the auxiliary equation. These are fast marks; do not drop them.
+
+% ----------------------------------------------------------------
+\section{Limits and Continuity}\label{ch:calculus:limits}
+
+\subsection{Limits: definition and evaluation order}
+$\lim_{x\to a} f(x)=L$ means $f(x)$ can be made as close to $L$ as we like by taking $x$ close
+to (but not equal to) $a$. The limit exists iff the left-hand limit (LHL) and the right-hand
+limit (RHL) both exist and are equal. The value $f(a)$ itself plays no role.
+
+Work through this checklist in order; stop at the first step that works:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Direct substitution.} If $f(a)$ is a finite number, that is the limit.
+  \item \textbf{Identify the indeterminate form}: $\tfrac00$, $\tfrac{\infty}{\infty}$,
+        $0\cdot\infty$, $\infty-\infty$, $1^\infty$, $0^0$, $\infty^0$.
+  \item \textbf{Algebra}: factorise and cancel, rationalise surds, divide by the highest power of $x$.
+  \item \textbf{Standard limits} (box below) after rearranging.
+  \item \textbf{Series expansion} (Maclaurin) of each piece --- fastest for messy $\tfrac00$.
+  \item \textbf{L'H\^opital's rule} for $\tfrac00$ or $\tfrac\infty\infty$: differentiate
+        numerator and denominator \emph{separately}.
+\end{enumerate}
+
+\begin{formulabox}[Standard Limits]
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+$\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1,\quad \lim_{x\to0}\frac{\tan x}{x}=1$ &
+$\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12$\\
+$\displaystyle\lim_{x\to0}\frac{e^x-1}{x}=1,\quad \lim_{x\to0}\frac{a^x-1}{x}=\ln a$ &
+$\displaystyle\lim_{x\to0}\frac{\ln(1+x)}{x}=1$\\
+$\displaystyle\lim_{x\to a}\frac{x^n-a^n}{x-a}=na^{n-1}$ &
+$\displaystyle\lim_{x\to0}\frac{(1+x)^n-1}{x}=n$\\
+$\displaystyle\lim_{x\to\infty}\Bigl(1+\frac{k}{x}\Bigr)^{x}=e^{k}$ &
+$\displaystyle\lim_{x\to0}(1+kx)^{1/x}=e^{k}$\\
+$\displaystyle\lim_{x\to0}\frac{\sin^{-1}x}{x}=\lim_{x\to0}\frac{\tan^{-1}x}{x}=1$ &
+$\displaystyle\lim_{x\to\infty}\frac{x^n}{e^x}=0,\quad \lim_{x\to\infty}\frac{\ln x}{x^n}=0\ (n>0)$\\
+$\displaystyle\lim_{x\to0^+}x^x=1$ & $\displaystyle\lim_{x\to0}x\sin\tfrac1x=0$ (squeeze)\\
+\end{tabularx}
+\end{formulabox}
+
+\subsection{Indeterminate forms in detail}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{$0\cdot\infty$}: write $fg=\dfrac{f}{1/g}$ to get $\tfrac00$ or $\tfrac\infty\infty$.
+        Example: $(1-x)\tan\frac{\pi x}{2}=\dfrac{1-x}{\cot(\pi x/2)}\to\dfrac{-1}{-\frac\pi2\csc^2(\pi/2)}=\dfrac2\pi$.
+  \item \textbf{$\infty-\infty$}: take an LCM or rationalise:
+        $\sqrt{x^2+x}-x=\dfrac{x}{\sqrt{x^2+x}+x}\to\dfrac12$.
+  \item \textbf{$1^\infty$}: $\lim f^{\,g}=e^{\lim g\,(f-1)}$. This one rule kills almost every
+        $1^\infty$ question in one line.
+  \item \textbf{$0^0$, $\infty^0$}: put $y=f^g$, take $\ln y=g\ln f$, find its limit $L$; the answer is $e^{L}$.
+  \item \textbf{Rational functions at $\infty$}: compare degrees. Equal degree gives the ratio of
+        leading coefficients; numerator lower gives 0; numerator higher gives $\pm\infty$.
+\end{itemize}
+
+\begin{formulabox}[Maclaurin Series to Memorise (to the needed order)]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+$e^x=1+x+\dfrac{x^2}{2}+\dfrac{x^3}{6}+\dfrac{x^4}{24}+\cdots$ &
+$\ln(1+x)=x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\cdots\ (|x|<1)$\\
+$\sin x=x-\dfrac{x^3}{6}+\dfrac{x^5}{120}-\cdots$ &
+$\cos x=1-\dfrac{x^2}{2}+\dfrac{x^4}{24}-\cdots$\\
+$\tan x=x+\dfrac{x^3}{3}+\dfrac{2x^5}{15}+\cdots$ &
+$(1+x)^n=1+nx+\dfrac{n(n-1)}{2}x^2+\cdots$\\
+$\sin^{-1}x=x+\dfrac{x^3}{6}+\cdots$ & $\tan^{-1}x=x-\dfrac{x^3}{3}+\dfrac{x^5}{5}-\cdots$\\
+\end{tabularx}
+\end{formulabox}
+
+\subsection{Continuity}
+$f$ is continuous at $x=a$ iff
+\[
+\lim_{x\to a^-}f(x)=\lim_{x\to a^+}f(x)=f(a)\quad(\text{all three exist and are equal}).
+\]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Removable discontinuity}: the limit exists but differs from $f(a)$ or $f(a)$ is
+        undefined (e.g.\ $\frac{\sin 3x}{x}$ at 0; define $f(0)=3$).
+  \item \textbf{Jump discontinuity}: LHL and RHL exist but differ (e.g.\ $\lfloor x\rfloor$ at integers,
+        $\frac{|x|}{x}$ at 0).
+  \item \textbf{Infinite/oscillatory}: $\frac1x$ at 0; $\sin\frac1x$ at 0 (limit does not exist).
+  \item Polynomials, $e^x$, $\sin x$, $\cos x$ are continuous everywhere; rational functions,
+        $\tan x$ and $\ln x$ are continuous on their domains. Sums, products, quotients (denominator
+        $\neq0$) and compositions of continuous functions are continuous.
+\end{itemize}
+For a piecewise function with unknowns, equate the two one-sided expressions at the joint
+(one equation per joint).
+
+\subsection{Differentiability}
+$f'(a)$ exists iff the left derivative $\displaystyle Lf'(a)=\lim_{h\to0^-}\frac{f(a+h)-f(a)}{h}$ equals the right derivative $Rf'(a)$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Differentiable $\Rightarrow$ continuous. The converse fails: $|x|$ is continuous at 0 but
+        $Lf'(0)=-1\neq Rf'(0)=1$ (a corner).
+  \item $x|x|$ and $x^2\sin\frac1x$ (with $f(0)=0$) \emph{are} differentiable at 0.
+  \item For a piecewise $f$ with two unknowns that must be differentiable at a joint:
+        (i) continuity equation, (ii) equal one-sided derivatives. Two equations, two unknowns.
+\end{itemize}
+
+\subsection{Theorems on continuous and differentiable functions}
+\begin{formulabox}[Rolle, Lagrange (LMVT), Cauchy, IVT]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{IVT}: $f$ continuous on $[a,b]$ takes every value between $f(a)$ and $f(b)$.
+        If $f(a)f(b)<0$ there is a root in $(a,b)$.
+  \item \textbf{Rolle}: $f$ continuous on $[a,b]$, differentiable on $(a,b)$, $f(a)=f(b)$
+        $\Rightarrow$ $\exists\,c\in(a,b)$ with $f'(c)=0$.
+  \item \textbf{LMVT}: same hypotheses without $f(a)=f(b)$ $\Rightarrow$
+        $\displaystyle f'(c)=\frac{f(b)-f(a)}{b-a}$.
+        Bound form: if $m\le f'\le M$ then $f(a)+m(b-a)\le f(b)\le f(a)+M(b-a)$.
+  \item \textbf{Cauchy MVT}: $\dfrac{f'(c)}{g'(c)}=\dfrac{f(b)-f(a)}{g(b)-g(a)}$.
+  \item For a quadratic $px^2+qx+r$ on $[a,b]$, the LMVT point is always the midpoint $c=\frac{a+b}{2}$.
+\end{itemize}
+\end{formulabox}
+
+\begin{tipbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $\tfrac00$ with trig/exp pieces: replace each piece by its first two series terms and read off
+        the lowest power. Usually faster and safer than applying L'H\^opital three times.
+  \item $\displaystyle\lim_{x\to\infty}\frac{a_0x^n+\cdots}{b_0x^n+\cdots}=\frac{a_0}{b_0}$ --- just read the leading coefficients.
+  \item $1^\infty$: answer is $e^{\lim g(f-1)}$. E.g.\ $(1+3x)^{2/x}\to e^{(2/x)(3x)}=e^6$.
+  \item Option elimination: plug a small number ($x=0.001$) into the expression on the calculator
+        and compare with the options. This works for nearly every limit MCQ.
+  \item $\lim_{x\to0}\frac{a^x-b^x}{x}=\ln\frac ab$; $\lim_{x\to0}\frac{\sin ax}{\sin bx}=\frac ab$.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item L'H\^opital is \emph{not} the quotient rule: differentiate top and bottom separately.
+        And it applies only to $\tfrac00$ or $\tfrac\infty\infty$ --- check the form first.
+  \item $\lim_{x\to\infty}\frac{\sin x}{x}=0$, not 1. The standard limit is at $x\to0$.
+  \item $\lim_{x\to0}\frac{|x|}{x}$ does not exist (LHL $=-1$, RHL $=1$); do not answer 1.
+  \item Continuity does not imply differentiability ($|x|$ at 0).
+  \item Trig limits use radians. With the calculator in degree mode $\frac{\sin x}{x}\to\frac{\pi}{180}$.
+  \item $\sqrt{x^2}=|x|$: for $x\to-\infty$, $\frac{\sqrt{x^2+1}}{x}\to-1$, not $+1$.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}[Worked Example 1: series beats L'H\^opital]
+$\displaystyle\lim_{x\to0}\frac{x(e^x-1)+2(\cos x-1)}{x(1-\cos x)}=\ ?$
+
+\emph{Solution.} Numerator: $x(x+\tfrac{x^2}{2}+\tfrac{x^3}{6})+2(-\tfrac{x^2}{2}+\tfrac{x^4}{24})
+=x^2+\tfrac{x^3}{2}+\tfrac{x^4}{6}-x^2+\tfrac{x^4}{12}=\tfrac{x^3}{2}+\cdots$.
+Denominator: $x\cdot\tfrac{x^2}{2}=\tfrac{x^3}{2}$. Ratio $\to 1$.
+(L'H\^opital needs three rounds here.)
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 2: two unknowns, differentiable]
+$f(x)=ax+b$ for $x<1$ and $x^3+x^2+1$ for $x\ge1$ is differentiable everywhere. Find $b$.
+
+\emph{Solution.} Continuity at 1: $a+b=3$. Derivatives: $a=3x^2+2x\big|_{1}=5$. Hence $b=-2$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 3: $1^\infty$ and LMVT bound]
+(i) $\displaystyle\lim_{x\to\infty}\Bigl(\frac{x+2}{x-1}\Bigr)^{x}=e^{\lim x\left(\frac{x+2}{x-1}-1\right)}=e^{\lim\frac{3x}{x-1}}=e^3$.
+
+(ii) If $f'(x)\le2$ on $(-3,3)$ and $f(-3)=7$, then $f(3)\le7+2\cdot6=19$.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Ordinary Differentiation}\label{ch:calculus:diff}
+
+$\displaystyle f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}$ is the slope of the tangent and the
+instantaneous rate of change. Exam questions test the derivative table, the chain rule in all its
+disguises, and a few special techniques.
+
+\begin{formulabox}[Derivative Table]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+$\dfrac{d}{dx}x^n=nx^{n-1}$ & $\dfrac{d}{dx}a^x=a^x\ln a,\quad \dfrac{d}{dx}e^x=e^x$\\
+$\dfrac{d}{dx}\ln x=\dfrac1x,\quad \dfrac{d}{dx}\log_a x=\dfrac{1}{x\ln a}$ & $\dfrac{d}{dx}\sin x=\cos x,\quad\dfrac{d}{dx}\cos x=-\sin x$\\
+$\dfrac{d}{dx}\tan x=\sec^2x,\quad \dfrac{d}{dx}\cot x=-\csc^2x$ & $\dfrac{d}{dx}\sec x=\sec x\tan x,\quad \dfrac{d}{dx}\csc x=-\csc x\cot x$\\
+$\dfrac{d}{dx}\sin^{-1}x=\dfrac{1}{\sqrt{1-x^2}}=-\dfrac{d}{dx}\cos^{-1}x$ & $\dfrac{d}{dx}\tan^{-1}x=\dfrac{1}{1+x^2}=-\dfrac{d}{dx}\cot^{-1}x$\\
+$\dfrac{d}{dx}\sec^{-1}x=\dfrac{1}{|x|\sqrt{x^2-1}}$ & $\dfrac{d}{dx}\sinh x=\cosh x,\quad \dfrac{d}{dx}\cosh x=\sinh x$\\
+\end{tabularx}
+\end{formulabox}
+
+\subsection{Rules and techniques}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Product / quotient}: $(uv)'=u'v+uv'$, $\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}$.
+  \item \textbf{Chain rule}: $\frac{d}{dx}f(g(x))=f'(g(x))\,g'(x)$. Example: $\frac{d}{dx}\ln(\ln x)=\frac{1}{x\ln x}$.
+  \item \textbf{Logarithmic differentiation} for $u^v$ or long products: $y=x^x\Rightarrow\ln y=x\ln x\Rightarrow y'=x^x(1+\ln x)$.
+  \item \textbf{Implicit}: differentiate term by term, treating $y$ as $y(x)$, or use
+        $\dfrac{dy}{dx}=-\dfrac{F_x}{F_y}$ for $F(x,y)=0$.
+  \item \textbf{Parametric}: $\dfrac{dy}{dx}=\dfrac{dy/dt}{dx/dt}$ and
+        $\dfrac{d^2y}{dx^2}=\dfrac{d}{dt}\Bigl(\dfrac{dy}{dx}\Bigr)\Big/\dfrac{dx}{dt}$ (not $\frac{y''(t)}{x''(t)}$).
+  \item \textbf{Inverse-trig substitution}: $\sin^{-1}\frac{2x}{1+x^2}$, $\cos^{-1}\frac{1-x^2}{1+x^2}$,
+        $\tan^{-1}\frac{2x}{1-x^2}$ all equal $2\tan^{-1}x$ on the principal range; put $x=\tan\theta$.
+  \item \textbf{Derivative of a function w.r.t.\ another}: $\dfrac{du}{dv}=\dfrac{du/dx}{dv/dx}$.
+\end{itemize}
+
+\subsection{Higher derivatives and Leibniz's theorem}
+\begin{formulabox}[$n$-th Derivatives]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+$D^n e^{ax}=a^ne^{ax}$ & $D^n (ax+b)^m=\dfrac{m!}{(m-n)!}a^n(ax+b)^{m-n}$\\
+$D^n\dfrac{1}{ax+b}=\dfrac{(-1)^n n!\,a^n}{(ax+b)^{n+1}}$ & $D^n\ln(ax+b)=\dfrac{(-1)^{n-1}(n-1)!\,a^n}{(ax+b)^n}$\\
+$D^n\sin(ax+b)=a^n\sin\!\bigl(ax+b+\tfrac{n\pi}{2}\bigr)$ & $D^n\cos(ax+b)=a^n\cos\!\bigl(ax+b+\tfrac{n\pi}{2}\bigr)$\\
+\multicolumn{2}{@{}l@{}}{\textbf{Leibniz}: $(uv)_n=\displaystyle\sum_{r=0}^{n}\binom nr u_{n-r}v_r
+=u_nv+nu_{n-1}v_1+\binom n2u_{n-2}v_2+\cdots+uv_n$}\\
+\end{tabularx}
+\end{formulabox}
+Choose $v$ = the polynomial factor so that the series stops early: $D^3(x^2e^x)=e^x(x^2+3\cdot2x+3\cdot2)=e^x(x^2+6x+6)$.
+
+A classic: if $y=e^{a\sin^{-1}x}$ then $y_1\sqrt{1-x^2}=ay$; squaring and differentiating again gives
+$(1-x^2)y_2-xy_1=a^2y$. Leibniz on this then yields the recurrence
+$(1-x^2)y_{n+2}-(2n+1)xy_{n+1}-(n^2+a^2)y_n=0$.
+
+\begin{tipbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $y=1+x+\frac{x^2}{2!}+\cdots=e^x$, so $y'=y$. Recognise the series before differentiating.
+  \item Check a derivative MCQ numerically: evaluate $\frac{f(x+h)-f(x-h)}{2h}$ with $h=0.001$ at a
+        convenient $x$ and compare with the options.
+  \item $\frac{d}{dx}|x|=\frac{x}{|x|}$ ($x\neq0$); $\frac{d}{dx}\ln|x|=\frac1x$.
+  \item For $y=f(x)^{g(x)}$: $y'=y\left(g'\ln f+g\frac{f'}{f}\right)$ --- the ``power-rule + exponential-rule'' sum.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $\frac{d}{dx}x^x\neq x\cdot x^{x-1}$ and $\neq x^x\ln x$; it is the \emph{sum} $x^x(1+\ln x)$.
+  \item $\frac{d}{dx}\log_{10}x=\frac{1}{x\ln10}$, not $\frac1x$.
+  \item Parametric second derivative: divide by $\frac{dx}{dt}$ once more.
+  \item Forgetting the inner derivative: $\frac{d}{dx}\sin(x^2)=2x\cos(x^2)$.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}[Worked Example 4: parametric]
+For the astroid $x=a\cos^3t$, $y=a\sin^3t$: $\dfrac{dy}{dx}=\dfrac{3a\sin^2t\cos t}{-3a\cos^2t\sin t}=-\tan t$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 5: implicit]
+$x^2+xy+y^2=7$ at $(1,2)$: $2x+y+xy'+2yy'=0\Rightarrow y'=-\dfrac{2x+y}{x+2y}=-\dfrac{4}{5}$.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Partial Differentiation}\label{ch:calculus:partial}
+
+For $u=f(x,y)$, $u_x=\frac{\partial u}{\partial x}$ is the derivative with $y$ held constant.
+For smooth functions the mixed partials are equal: $u_{xy}=u_{yx}$ (Schwarz/Clairaut).
+
+\subsection{Chain rule and total derivative}
+\begin{formulabox}[Total Derivative and Implicit Functions]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Total differential: $du=u_x\,dx+u_y\,dy$ (use it for small errors: $\frac{\delta u}{u}$).
+  \item $u=f(x,y)$, $x=x(t)$, $y=y(t)$: $\displaystyle\frac{du}{dt}=u_x\frac{dx}{dt}+u_y\frac{dy}{dt}$.
+  \item $u=f(x,y)$, $x=x(r,s)$, $y=y(r,s)$: $u_r=u_xx_r+u_yy_r$, $u_s=u_xx_s+u_yy_s$.
+  \item Implicit $F(x,y)=0$: $\dfrac{dy}{dx}=-\dfrac{F_x}{F_y}$.
+  \item Laplace's equation $u_{xx}+u_{yy}=0$ (harmonic functions): e.g.\ $\ln(x^2+y^2)$, $e^x\cos y$, $x^2-y^2$, $\tan^{-1}\frac yx$.
+\end{itemize}
+\end{formulabox}
+
+\subsection{Homogeneous functions and Euler's theorem}
+$u(x,y)$ is homogeneous of degree $n$ if $u(tx,ty)=t^nu(x,y)$; equivalently $u=x^n\phi(y/x)$.
+Examples: $\frac{x^2+y^2}{x+y}$ (degree 1), $\frac{x^3+y^3}{x-y}$ (degree 2), $\sqrt x+\sqrt y$ (degree $\frac12$),
+$\frac{x}{y}$ (degree 0), $\sin\frac xy$ (degree 0).
+
+\begin{formulabox}[Euler's Theorem --- set every year in IOE B.E. papers]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item $u$ homogeneous of degree $n$: \quad $xu_x+yu_y=nu$.
+  \item Second order: \quad $x^2u_{xx}+2xyu_{xy}+y^2u_{yy}=n(n-1)u$.
+  \item \textbf{Corollary}: if $u$ itself is not homogeneous but $z=f(u)$ is homogeneous of degree $n$, then
+  \[
+  xu_x+yu_y=n\,\frac{f(u)}{f'(u)}=g(u),\qquad
+  x^2u_{xx}+2xyu_{xy}+y^2u_{yy}=g(u)\,[g'(u)-1].
+  \]
+  \item Ready answers ($H_n$ = homogeneous of degree $n$):
+\end{itemize}
+\renewcommand{\arraystretch}{1.4}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$u$ & $f(u)$ & $xu_x+yu_y$\\
+\midrule
+$\sin^{-1}(H_n)$ & $\sin u$ & $n\tan u$\\
+$\tan^{-1}(H_n)$ & $\tan u$ & $n\sin u\cos u=\frac n2\sin2u$\\
+$\cos^{-1}(H_n)$ & $\cos u$ & $-n\cot u$\\
+$\ln(H_n)$ & $e^u$ & $n$\\
+$e^{H_n}$ or $\ln u=H_n$ & $\ln u$ & $nu\ln u$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{formulabox}
+
+\subsection{Jacobians}
+$\displaystyle J=\frac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}u_x&u_y\\v_x&v_y\end{vmatrix}$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Polar: $\frac{\partial(x,y)}{\partial(r,\theta)}=r$; cylindrical: $r$; spherical: $\frac{\partial(x,y,z)}{\partial(r,\theta,\phi)}=r^2\sin\theta$.
+  \item $JJ'=1$ where $J'=\frac{\partial(x,y)}{\partial(u,v)}$; chain rule
+        $\frac{\partial(u,v)}{\partial(r,s)}=\frac{\partial(u,v)}{\partial(x,y)}\cdot\frac{\partial(x,y)}{\partial(r,s)}$.
+  \item $J=0$ identically $\Leftrightarrow$ $u$ and $v$ are functionally dependent
+        (e.g.\ $u=x+y$, $v=(x+y)^2$).
+  \item Change of variables: $dx\,dy=|J|\,du\,dv$.
+\end{itemize}
+
+\begin{tipbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item For $xu_x+yu_y$ questions, \emph{never} differentiate: find the degree and apply Euler.
+        For degree, substitute $x\to tx$, $y\to ty$ and count the power of $t$.
+  \item $u=f(y/x)$, $f\!\left(\frac{x}{y}\right)+g\!\left(\frac{y}{x}\right)$: degree 0, so $xu_x+yu_y=0$.
+  \item $u=f(x-y,\,y-z,\,z-x)$: $u_x+u_y+u_z=0$; $u=f(x/y,\,y/z,\,z/x)$: $xu_x+yu_y+zu_z=0$.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Euler's theorem needs the multipliers $x$ and $y$: it says nothing about $u_x+u_y$.
+  \item For $u=\sin^{-1}(H_n)$ the answer is $n\tan u$, not $nu$: $u$ itself is not homogeneous.
+  \item Second-order Euler gives $n(n-1)u$, not $n^2u$.
+  \item Polar Jacobian is $r$, not $1$ and not $r^2$; spherical is $r^2\sin\theta$.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}[Worked Example 6: Euler corollary]
+$u=\sin^{-1}\dfrac{x^2+y^2}{x+y}$. Then $\sin u=\frac{x^2+y^2}{x+y}$ is homogeneous of degree 1, so
+$xu_x+yu_y=1\cdot\dfrac{\sin u}{\cos u}=\tan u$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 7: second-order Euler]
+$u=x^4+x^2y^2+y^4$ (degree 4): $x^2u_{xx}+2xyu_{xy}+y^2u_{yy}=4\cdot3\,u=12u$.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Applications of Derivatives}\label{ch:calculus:appderiv}
+
+\subsection{Tangents, normals and rates}
+\begin{formulabox}[Tangent, Normal, Rate of Change]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Tangent at $(x_0,y_0)$: $y-y_0=m(x-x_0)$ with $m=f'(x_0)$. Normal: slope $-1/m$.
+  \item ``Tangent parallel to $y=kx+c$'' $\Rightarrow$ solve $f'(x)=k$; ``parallel to the $x$-axis'' $\Rightarrow f'(x)=0$;
+        ``perpendicular to the $x$-axis'' $\Rightarrow \frac{dx}{dy}=0$.
+  \item Angle between curves at an intersection: $\tan\theta=\left|\frac{m_1-m_2}{1+m_1m_2}\right|$; orthogonal if $m_1m_2=-1$.
+  \item Related rates: differentiate the geometric relation w.r.t.\ $t$. Sphere: $\dot V=4\pi r^2\dot r$, $\dot S=8\pi r\dot r$.
+  \item Small errors: $\delta y\approx f'(x)\,\delta x$; percentage error in $x^n$ is $n\times$ that in $x$.
+\end{itemize}
+\end{formulabox}
+
+\subsection{Monotonicity and extrema of $f(x)$}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item $f'>0$ on an interval $\Rightarrow$ increasing; $f'<0$ $\Rightarrow$ decreasing.
+  \item \textbf{Critical points}: $f'(c)=0$ or $f'(c)$ undefined.
+  \item \textbf{First-derivative test}: $f'$ changes $+\to-$ (max), $-\to+$ (min), no change (neither).
+  \item \textbf{Second-derivative test}: $f'(c)=0$ and $f''(c)<0$ max; $f''(c)>0$ min; $f''(c)=0$ inconclusive
+        (go to higher derivatives: first non-zero derivative of even order decides; odd order means inflection).
+  \item \textbf{Absolute (global) extremes on $[a,b]$}: compare $f$ at all critical points \emph{and} at both endpoints.
+  \item \textbf{Inflection point}: $f''$ changes sign (concavity changes).
+  \item \textbf{Convexity}: $f''>0$ everywhere $\Rightarrow$ $f'$ strictly increasing, so at most one critical point,
+        and any critical point is the unique global minimum. A minimum need not exist ($e^x$).
+\end{itemize}
+
+\begin{formulabox}[Cubic and Standard Optimisation Results]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $f=ax^3+bx^2+cx+d$ has one local max and one local min iff $b^2>3ac$ (two real critical points); else it is monotonic.
+  \item Fixed perimeter: the square has maximum area. Fixed area: the square has minimum perimeter.
+  \item $a\sin x+b\cos x$ ranges over $[-\sqrt{a^2+b^2},\,\sqrt{a^2+b^2}]$.
+  \item $x+\frac1x\ge2$ for $x>0$ (AM--GM); $xy$ with $x+y=k$ is largest at $x=y=\frac k2$.
+\end{itemize}
+\end{formulabox}
+
+\subsection{Extrema of $f(x,y)$ and Lagrange multipliers}
+Solve $f_x=f_y=0$. With $r=f_{xx}$, $s=f_{xy}$, $t=f_{yy}$ at that point:
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{ll}
+\toprule
+Condition & Nature\\
+\midrule
+$rt-s^2>0$, $r<0$ & maximum\\
+$rt-s^2>0$, $r>0$ & minimum\\
+$rt-s^2<0$ & saddle point\\
+$rt-s^2=0$ & doubtful (further study)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Constrained extremum} of $f$ subject to $g=0$: solve $\nabla f=\lambda\nabla g$, $g=0$.
+For two variables you can usually substitute the constraint and do a one-variable problem instead.
+
+\subsection{Taylor and Maclaurin series}
+$\displaystyle f(x)=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n$. The coefficient of $(x-a)^k$ is $\dfrac{f^{(k)}(a)}{k!}$.
+Maclaurin is the case $a=0$ (see the series box in Section~\ref{ch:calculus:limits}).
+
+\subsection{Curvature and asymptotes}
+\begin{formulabox}[Curvature and Asymptotes]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Radius of curvature: $\rho=\dfrac{(1+y_1^2)^{3/2}}{|y_2|}$; curvature $\kappa=1/\rho$.
+        Parametric: $\rho=\dfrac{(\dot x^2+\dot y^2)^{3/2}}{|\dot x\ddot y-\dot y\ddot x|}$.
+        At the origin, if the curve is tangent to the $x$-axis: $\rho=\lim\frac{x^2}{2y}$ (Newton).
+  \item Circle of radius $a$: $\rho=a$. Parabola $y=x^2$ at the vertex: $\rho=\frac12$; $y^2=4ax$ at the vertex: $\rho=2a$.
+  \item Vertical asymptote: $x=a$ where $y\to\infty$ (zero of the denominator that does not cancel).
+  \item Horizontal: $y=\lim_{x\to\pm\infty}f(x)$. Oblique $y=mx+c$: $m=\lim\frac{f(x)}{x}$, $c=\lim(f(x)-mx)$
+        (for a rational function, polynomial division).
+\end{itemize}
+\end{formulabox}
+
+\begin{tipbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item ``Maximum on $[a,b]$'': tabulate $f$ at critical points and endpoints --- 30 seconds on a calculator.
+        GATE likes cases where the endpoint wins.
+  \item The coefficient of $(x-a)^2$ in a Taylor series is $f''(a)/2$, not $f''(a)$.
+  \item For the nature of $f(x,y)$ at a point, first check $rt-s^2$; the sign of $r$ is needed only if it is positive.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item A local maximum is not necessarily the global maximum, and a local minimum can exceed a local maximum.
+  \item $f'(c)=0$ does not guarantee an extremum ($x^3$ at 0 is an inflection point).
+  \item $f''(c)=0$ does not mean ``inflection''; $x^4$ has a minimum at 0.
+  \item Slope of the normal is $-1/f'$, not $1/f'$ and not $-f'$.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}[Worked Example 8: endpoint wins]
+Minimum of $f(x)=\tfrac13x(x^2-3)$ on $[-100,100]$. $f'=x^2-1=0\Rightarrow x=\pm1$; $f(1)=-\tfrac23$ (local min).
+But $f(-100)=\tfrac13(-100)(9997)\approx-3.3\times10^5$. The global minimum is at the endpoint $x=-100$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 9: two variables]
+$f=x^3+y^3-3xy$: $f_x=3x^2-3y=0$, $f_y=3y^2-3x=0\Rightarrow(0,0),(1,1)$.
+$r=6x$, $s=-3$, $t=6y$. At $(1,1)$: $rt-s^2=36-9>0$, $r>0$: minimum ($f=-1$).
+At $(0,0)$: $rt-s^2=-9<0$: saddle.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 10: Lagrange]
+Minimise $x^2+y^2$ subject to $x+y=1$. $2x=\lambda$, $2y=\lambda\Rightarrow x=y=\frac12$; minimum value $\frac12$
+(the squared distance from the origin to the line).
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Indefinite Integration}\label{ch:calculus:indef}
+
+$\int f(x)\,dx=F(x)+C$ means $F'=f$. Every indefinite-integral MCQ can be checked by
+\emph{differentiating the options} --- often faster than integrating.
+
+\begin{formulabox}[Integral Table]
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+$\int x^n dx=\dfrac{x^{n+1}}{n+1}\ (n\neq-1)$, $\int\dfrac{dx}{x}=\ln|x|$ & $\int a^x dx=\dfrac{a^x}{\ln a}=a^x\log_a e$\\
+$\int\tan x\,dx=\ln|\sec x|$, $\int\cot x\,dx=\ln|\sin x|$ & $\int\sec x\,dx=\ln|\sec x+\tan x|$\\
+$\int\csc x\,dx=\ln|\csc x-\cot x|=\ln\left|\tan\frac x2\right|$ & $\int\sec^2x\,dx=\tan x$, $\int\sec x\tan x\,dx=\sec x$\\
+$\int\dfrac{dx}{a^2+x^2}=\dfrac1a\tan^{-1}\dfrac xa$ & $\int\dfrac{dx}{\sqrt{a^2-x^2}}=\sin^{-1}\dfrac xa$\\
+$\int\dfrac{dx}{x^2-a^2}=\dfrac1{2a}\ln\left|\dfrac{x-a}{x+a}\right|$ & $\int\dfrac{dx}{a^2-x^2}=\dfrac1{2a}\ln\left|\dfrac{a+x}{a-x}\right|$\\
+$\int\dfrac{dx}{\sqrt{x^2\pm a^2}}=\ln\left|x+\sqrt{x^2\pm a^2}\right|$ & $\int\dfrac{dx}{x\sqrt{x^2-a^2}}=\dfrac1a\sec^{-1}\dfrac xa$\\
+$\int\sqrt{a^2-x^2}\,dx=\dfrac x2\sqrt{a^2-x^2}+\dfrac{a^2}{2}\sin^{-1}\dfrac xa$ & $\int\sqrt{x^2\pm a^2}\,dx=\dfrac x2\sqrt{x^2\pm a^2}\pm\dfrac{a^2}{2}\ln\left|x+\sqrt{x^2\pm a^2}\right|$\\
+$\int e^{ax}\sin bx\,dx=\dfrac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}$ & $\int e^{ax}\cos bx\,dx=\dfrac{e^{ax}(a\cos bx+b\sin bx)}{a^2+b^2}$\\
+$\int e^x[f(x)+f'(x)]\,dx=e^xf(x)$ & $\int\dfrac{f'(x)}{f(x)}dx=\ln|f(x)|$, $\int\dfrac{f'}{\sqrt f}dx=2\sqrt f$\\
+\end{tabularx}
+\end{formulabox}
+
+\subsection{Methods}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Substitution}: look for a function and its derivative.
+        $\int\frac{a^{\sqrt x}}{\sqrt x}dx$: put $t=\sqrt x$, $dt=\frac{dx}{2\sqrt x}$, giving $2\int a^t dt=\frac{2a^{\sqrt x}}{\ln a}$.
+  \item \textbf{By parts}: $\int u\,dv=uv-\int v\,du$. Choose $u$ by \textbf{ILATE}
+        (Inverse trig, Log, Algebraic, Trig, Exponential). $\int\ln x\,dx=x\ln x-x$;
+        $\int xe^x dx=(x-1)e^x$; $\int x\sin x\,dx=\sin x-x\cos x$.
+        Tabular (DI) method for $x^n\times$(exp/trig).
+  \item \textbf{Partial fractions} for rational functions (degree of numerator $<$ degree of denominator; else divide first).
+        Cover-up rule: $\frac{1}{(x-a)(x-b)}=\frac{1}{a-b}\left[\frac{1}{x-a}-\frac{1}{x-b}\right]$.
+  \item \textbf{Quadratic denominators}: complete the square. $\int\frac{dx}{x^2+4x+13}=\int\frac{dx}{(x+2)^2+9}=\frac13\tan^{-1}\frac{x+2}{3}$.
+  \item \textbf{Linear over quadratic}: write numerator $=A\cdot(\text{derivative of denominator})+B$.
+  \item \textbf{Trig powers}: odd power of $\sin$ or $\cos$ --- peel one off and substitute; even powers --- use
+        $\sin^2x=\frac{1-\cos2x}{2}$, $\cos^2x=\frac{1+\cos2x}{2}$.
+  \item \textbf{$\int\frac{dx}{a+b\cos x}$ type}: $t=\tan\frac x2$, $\cos x=\frac{1-t^2}{1+t^2}$, $dx=\frac{2dt}{1+t^2}$.
+  \item \textbf{Trig substitution}: $\sqrt{a^2-x^2}$: $x=a\sin\theta$; $\sqrt{a^2+x^2}$: $x=a\tan\theta$; $\sqrt{x^2-a^2}$: $x=a\sec\theta$.
+\end{itemize}
+
+\begin{tipbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Differentiate each option instead of integrating. If two options differ only by a constant,
+        they are both correct --- so the setter will not do that; look for the sign or factor difference.
+  \item $\frac{1}{\ln a}=\log_ae$: options written with $\log_a e$ are a favourite disguise.
+  \item $\int e^x(\ldots)dx$: split the bracket into $f+f'$; e.g.\ $\frac1x-\frac1{x^2}$ gives $\frac{e^x}{x}$.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $\int\frac{dx}{x^2-a^2}$ has $\frac{1}{2a}$ in front and $\frac{x-a}{x+a}$ inside; swapping gives a sign error.
+  \item $\int\tan x\,dx=-\ln|\cos x|=\ln|\sec x|$, not $\sec^2x$.
+  \item $\int\frac{dx}{ax+b}=\frac1a\ln|ax+b|$ --- do not forget $\frac1a$.
+  \item $\int\frac{dx}{\sqrt{a^2-x^2}}=\sin^{-1}\frac xa$ has no $\frac1a$; $\int\frac{dx}{a^2+x^2}$ does.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}[Worked Example 11: the $\log_a e$ disguise]
+$\displaystyle\int\frac{a^{\sqrt x}}{\sqrt x}dx=\frac{2a^{\sqrt x}}{\ln a}+C=2a^{\sqrt x}\log_a e+C$.
+An option $2a^{\sqrt x}\log_e a$ is the classic wrong choice (it multiplies instead of divides).
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 12: partial fractions]
+$\displaystyle\int\frac{dx}{x(x+1)}=\int\Bigl(\frac1x-\frac1{x+1}\Bigr)dx=\ln\left|\frac{x}{x+1}\right|+C$.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Definite Integration}\label{ch:calculus:def}
+
+$\int_a^b f(x)\,dx=F(b)-F(a)$ (Fundamental Theorem). MCQs are almost always designed to be
+killed by a \emph{property}, not by finding the antiderivative.
+
+\begin{formulabox}[Properties of Definite Integrals]
+\begin{enumerate}[leftmargin=*,itemsep=2pt,label=P\arabic*.]
+  \item $\int_a^b f=-\int_b^a f$;\quad $\int_a^b f=\int_a^c f+\int_c^b f$ (split at kinks, zeros, jumps of $\lfloor x\rfloor$, $|\cdot|$).
+  \item $\int_a^b f(x)\,dx=\int_a^b f(a+b-x)\,dx$;\quad $\int_0^a f(x)\,dx=\int_0^a f(a-x)\,dx$ (King's rule).
+  \item $\int_{-a}^{a}f=2\int_0^a f$ if $f$ is even; $=0$ if $f$ is odd.
+  \item $\int_0^{2a}f=2\int_0^a f$ if $f(2a-x)=f(x)$; $=0$ if $f(2a-x)=-f(x)$.
+  \item Periodic $f$ with period $T$: $\int_0^{nT}f=n\int_0^Tf$; $\int_a^{a+T}f=\int_0^Tf$.
+  \item $\displaystyle\int_0^{\pi/2}\frac{\sin^nx}{\sin^nx+\cos^nx}dx=\frac\pi4$ (any $n$); likewise $\int_0^a\frac{f(x)}{f(x)+f(a-x)}dx=\frac a2$.
+  \item \textbf{Leibniz rule}: $\displaystyle\frac{d}{dx}\int_{a(x)}^{b(x)}f(t)\,dt=f(b(x))\,b'(x)-f(a(x))\,a'(x)$.
+  \item Bounds: if $m\le f\le M$ on $[a,b]$, then $m(b-a)\le\int_a^bf\le M(b-a)$.
+\end{enumerate}
+\end{formulabox}
+
+\subsection{Reduction (Wallis) formulas}
+\begin{formulabox}[Wallis' Formulas]
+\[
+\int_0^{\pi/2}\sin^nx\,dx=\int_0^{\pi/2}\cos^nx\,dx=\frac{(n-1)(n-3)\cdots}{n(n-2)\cdots}\times
+\begin{cases}\frac\pi2 & n\text{ even}\\ 1 & n\text{ odd}\end{cases}
+\]
+\[
+\int_0^{\pi/2}\sin^mx\cos^nx\,dx=\frac{[(m-1)(m-3)\cdots]\,[(n-1)(n-3)\cdots]}{(m+n)(m+n-2)\cdots}\times
+\begin{cases}\frac\pi2 & m,n\text{ both even}\\ 1 & \text{otherwise}\end{cases}
+\]
+Each product runs down to 1 or 2. Examples: $\int_0^{\pi/2}\sin^5=\frac{4\cdot2}{5\cdot3\cdot1}=\frac8{15}$;
+$\int_0^{\pi/2}\sin^4\cos^4=\frac{(3\cdot1)(3\cdot1)}{8\cdot6\cdot4\cdot2}\cdot\frac\pi2=\frac{3\pi}{256}$;
+$\int_0^{\pi/2}\sin^4\cos^3=\frac{(3\cdot1)(2)}{7\cdot5\cdot3\cdot1}=\frac{2}{35}$.
+For $\int_0^{\pi}$ double the $\int_0^{\pi/2}$ value when the integrand is symmetric about $\frac\pi2$ (e.g.\ $\sin^n$).
+\end{formulabox}
+
+\subsection{Gamma and Beta functions}
+\begin{formulabox}[Gamma and Beta]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item $\Gamma(n)=\int_0^\infty e^{-x}x^{n-1}dx$ $(n>0)$; $\Gamma(n+1)=n\Gamma(n)$; $\Gamma(n+1)=n!$; $\Gamma(1)=1$; $\Gamma(\frac12)=\sqrt\pi$.
+  \item $\Gamma(\frac32)=\frac{\sqrt\pi}{2}$, $\Gamma(\frac52)=\frac{3\sqrt\pi}{4}$, $\Gamma(\frac72)=\frac{15\sqrt\pi}{8}$.
+  \item $B(m,n)=\int_0^1x^{m-1}(1-x)^{n-1}dx=\dfrac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}=B(n,m)$.
+  \item $\int_0^{\pi/2}\sin^p\theta\cos^q\theta\,d\theta=\frac12B\!\left(\frac{p+1}{2},\frac{q+1}{2}\right)$.
+  \item $\int_0^\infty x^ne^{-ax}dx=\dfrac{n!}{a^{n+1}}$;\quad $\int_0^\infty e^{-x^2}dx=\dfrac{\sqrt\pi}{2}$;\quad $\Gamma(n)\Gamma(1-n)=\dfrac{\pi}{\sin n\pi}$.
+\end{itemize}
+\end{formulabox}
+
+\subsection{Improper integrals}
+An integral with an infinite limit or an unbounded integrand is defined as a limit; it
+\emph{converges} if the limit is finite.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $\int_1^\infty\frac{dx}{x^p}$ converges iff $p>1$ (value $\frac1{p-1}$).
+  \item $\int_0^1\frac{dx}{x^p}$ converges iff $p<1$ (value $\frac1{1-p}$). So $\int_0^1\frac{dx}{\sqrt{1-x}}=2$ converges.
+  \item $\int_0^\infty e^{-ax}dx=\frac1a$ $(a>0)$; $\int_{-\infty}^\infty\frac{dx}{1+x^2}=\pi$.
+  \item If the integrand has a non-integrable singularity inside $[a,b]$ (e.g.\ $\frac1x$ at 0), the
+        ``odd function gives 0'' rule applies only to the Cauchy principal value.
+\end{itemize}
+
+\subsection{Multiple integrals}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Integrate the inner integral first, treating the outer variable as constant. Constant limits and
+        a product integrand: $\iint f(x)g(y)\,dx\,dy=\int f\,dx\cdot\int g\,dy$.
+  \item Symmetry: an integrand odd in $x$ over a region symmetric in $x$ gives 0.
+  \item \textbf{Change of order}: sketch the region. $\int_0^1\!\int_y^1 f\,dx\,dy=\int_0^1\!\int_0^x f\,dy\,dx$ (triangle below $y=x$).
+  \item \textbf{Polar}: $dx\,dy=r\,dr\,d\theta$. Area $=\iint dA$, volume $=\iiint dV$.
+\end{itemize}
+
+\begin{tipbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Symmetric limits $[-a,a]$: first ask ``is it odd?''. Answer 0 in 5 seconds.
+  \item $\int_0^{n\pi}|\sin x|\,dx=2n$; $\int_0^{2\pi}|x\sin x|dx$: split at $\pi$, $\int_0^\pi x\sin x=\pi$, $\int_\pi^{2\pi}x\sin x=-3\pi$, total $4\pi$.
+  \item $\int_0^{\pi}x\,f(\sin x)\,dx=\frac\pi2\int_0^\pi f(\sin x)\,dx$ (King's rule).
+  \item Many calculators integrate numerically --- use it to eliminate options.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Wallis: the $\frac\pi2$ factor appears only when the power(s) are all even.
+  \item $\Gamma(n)=(n-1)!$, not $n!$.
+  \item $\int_a^b|f|\neq\left|\int_a^b f\right|$ in general; split at the zeros of $f$.
+  \item Leibniz rule: multiply by the derivative of the limit: $\frac{d}{dx}\int_0^{x^2}\sin t\,dt=2x\sin x^2$, not $\sin x^2$.
+  \item Do not apply FTC across a singularity: $\int_{-1}^1\frac{dx}{x^2}$ diverges; it is not $-2$.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}[Worked Example 13: King's rule]
+$I=\displaystyle\int_0^{\pi/2}\frac{\sqrt{\sin x}}{\sqrt{\sin x}+\sqrt{\cos x}}dx$. Replacing $x\to\frac\pi2-x$ swaps $\sin$ and $\cos$;
+adding the two forms gives $2I=\int_0^{\pi/2}1\,dx$, so $I=\frac\pi4$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 14: solve for a limit]
+$\int_1^x t\ln t\,dt=\frac14$. By parts, $\int t\ln t=\frac{t^2}{2}\ln t-\frac{t^2}{4}$, so
+$\frac{x^2}2\ln x-\frac{x^2}{4}+\frac14=\frac14\Rightarrow\ln x=\frac12\Rightarrow x=\sqrt e$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 15: Beta]
+$\int_0^1x^2(1-x)^3dx=B(3,4)=\frac{\Gamma(3)\Gamma(4)}{\Gamma(7)}=\frac{2\cdot6}{720}=\frac1{60}$.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Applications of Integration}\label{ch:calculus:appint}
+
+\begin{formulabox}[Area, Volume, Arc Length, Surface]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Quantity & Formula\\
+\midrule
+Area under $y=f(x)$ & $\int_a^b|y|\,dx$; between curves $\int_a^b|y_1-y_2|\,dx$ (limits = intersection points)\\
+Polar area & $\frac12\int_\alpha^\beta r^2\,d\theta$\\
+Volume about $x$-axis (disc) & $\pi\int_a^b y^2\,dx$; washer $\pi\int(y_1^2-y_2^2)\,dx$\\
+Volume about $y$-axis & $\pi\int x^2\,dy$, or shells $2\pi\int_a^b x\,y\,dx$\\
+Arc length & $\int_a^b\sqrt{1+y'^2}\,dx$; parametric $\int\sqrt{\dot x^2+\dot y^2}\,dt$; polar $\int\sqrt{r^2+r'^2}\,d\theta$\\
+Surface of revolution (about $x$-axis) & $2\pi\int y\,ds=2\pi\int_a^b y\sqrt{1+y'^2}\,dx$\\
+Mean value of $f$ on $[a,b]$ & $\frac{1}{b-a}\int_a^bf\,dx$; RMS $=\sqrt{\frac{1}{b-a}\int f^2}$\\
+\bottomrule
+\end{tabularx}
+\end{formulabox}
+
+\begin{formulabox}[Ready Answers]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Area between $y=x^2$ and $y=x$: $\frac16$. Between $y^2=4ax$ and $x^2=4ay$: $\frac{16a^2}{3}$.
+  \item Area under one arch of $\sin x$: 2. Ellipse $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$: $\pi ab$. Astroid: $\frac38\pi a^2$.
+        Cardioid $r=a(1+\cos\theta)$: $\frac32\pi a^2$; its length $8a$. Circle $r=2a\cos\theta$: $\pi a^2$.
+  \item Cone (line from $(0,0)$ to $(h,r)$ about the $x$-axis): $\frac13\pi r^2h$. Sphere: $\frac43\pi r^3$, surface $4\pi r^2$.
+  \item Paraboloid ($y^2=4ax$, $0\le x\le h$, about the $x$-axis): $2\pi ah^2$ = half the circumscribing cylinder.
+\end{itemize}
+\end{formulabox}
+
+\begin{tipbox}
+For a volume of revolution, check the answer against a known solid: a straight line through the origin
+gives a cone, $\frac13\pi(\text{radius})^2(\text{height})$. The radius is the \emph{$y$-value} at the far end.
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Area must be taken with $|\cdot|$: $\int_0^{2\pi}\sin x\,dx=0$, but the area is 4.
+  \item Disc method squares $y$: $\pi\int y^2$, not $\pi\int y$ and not $2\pi\int y^2$.
+  \item Polar area has the factor $\frac12$.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}[Worked Example 16: arc length]
+Length of $y=\frac23x^{3/2}$ from $x=0$ to $x=3$: $y'=\sqrt x$, $L=\int_0^3\sqrt{1+x}\,dx=\frac23[(1+x)^{3/2}]_0^3=\frac23(8-1)=\frac{14}{3}$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 17: area between curves]
+$y=x^2$ and $y=2x$ meet at $x=0,2$. Area $=\int_0^2(2x-x^2)\,dx=4-\frac83=\frac43$.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Ordinary Differential Equations}\label{ch:calculus:ode}
+
+\subsection{Order, degree, formation}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Order} = order of the highest derivative present.
+  \item \textbf{Degree} = power of that highest derivative \emph{after} the equation is made a polynomial
+        in all derivatives (clear radicals and fractions). Undefined if a derivative sits inside
+        $\sin$, $e^{(\cdot)}$, $\ln$, etc.
+        Example: $\rho=\frac{(1+y'^2)^{3/2}}{y''}$ becomes $\rho^2y''^2=(1+y'^2)^3$: order 2, degree 2.
+  \item \textbf{Linear ODE}: $y$ and its derivatives appear to the first power, not multiplied together; coefficients depend only on $x$.
+  \item \textbf{Formation}: a family with $n$ arbitrary (essential) constants gives an ODE of order $n$; differentiate $n$ times and eliminate.
+        $y=Ae^{2x}+Be^{-2x}\Rightarrow y''=4y$; $y=A\cos x+B\sin x\Rightarrow y''+y=0$; $y=cx^2\Rightarrow xy'=2y$.
+  \item The general solution of an $n$-th order ODE has $n$ arbitrary constants; a particular solution fixes them from initial/boundary conditions.
+\end{itemize}
+
+\subsection{First-order equations}
+\begin{formulabox}[First-Order Types and Their Recipes]
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}X@{}}
+\toprule
+Type & Recognise / solve\\
+\midrule
+Variable separable & $f(x)\,dx=g(y)\,dy$; integrate both sides. $\frac{dy}{dx}=f(ax+by+c)$: put $v=ax+by+c$.\\
+Homogeneous & $\frac{dy}{dx}=F\!\left(\frac yx\right)$ (numerator and denominator of the same degree). Put $y=vx$, $y'=v+xv'$; separates.\\
+Reducible to homogeneous & $\frac{dy}{dx}=\frac{a_1x+b_1y+c_1}{a_2x+b_2y+c_2}$: shift origin to the intersection of the two lines (if $\frac{a_1}{a_2}\neq\frac{b_1}{b_2}$); otherwise put $v=a_1x+b_1y$.\\
+Exact & $M\,dx+N\,dy=0$ with $M_y=N_x$. Solution: $\int M\,dx$ ($y$ const) $+\int(\text{terms of }N\text{ free of }x)\,dy=c$.\\
+Integrating factor for non-exact & $\frac{M_y-N_x}{N}=f(x)\Rightarrow\text{IF}=e^{\int f\,dx}$; $\frac{N_x-M_y}{M}=g(y)\Rightarrow e^{\int g\,dy}$; homogeneous: $\frac1{Mx+Ny}$; $yf(xy)dx+xg(xy)dy=0$: $\frac1{Mx-Ny}$.\\
+Linear & $y'+P(x)y=Q(x)$: $\text{IF}=e^{\int P\,dx}$; $y\cdot\text{IF}=\int Q\cdot\text{IF}\,dx+c$. (Also linear in $x$: $x'+P(y)x=Q(y)$.)\\
+Bernoulli & $y'+Py=Qy^n$: divide by $y^n$, put $z=y^{1-n}$: $z'+(1-n)Pz=(1-n)Q$ (linear).\\
+Clairaut & $y=px+f(p)$, $p=y'$: general solution $y=cx+f(c)$; singular solution by eliminating $p$ from $y=px+f(p)$, $x+f'(p)=0$.\\
+\bottomrule
+\end{tabularx}
+\end{formulabox}
+
+\textbf{Common integrating factors}: $P=\frac1x\Rightarrow\text{IF}=x$; $P=-\frac1x\Rightarrow\frac1x$; $P=\frac nx\Rightarrow x^n$;
+$P=\cot x\Rightarrow\sin x$; $P=\tan x\Rightarrow\sec x$; $P=k\Rightarrow e^{kx}$; $P=\frac{2x}{1+x^2}\Rightarrow1+x^2$.
+
+\textbf{Exact combinations} worth recognising: $x\,dy+y\,dx=d(xy)$, $\frac{x\,dy-y\,dx}{x^2}=d\!\left(\frac yx\right)$,
+$\frac{x\,dy-y\,dx}{x^2+y^2}=d\!\left(\tan^{-1}\frac yx\right)$, $x\,dx+y\,dy=\frac12d(x^2+y^2)$.
+
+\textbf{Geometry of simple equations}: $x\,dx+y\,dy=0\Rightarrow x^2+y^2=c$ (circles);
+$x\,dx-y\,dy=0\Rightarrow x^2-y^2=c$ (rectangular hyperbolas); $x\,dy-y\,dx=0\Rightarrow y=cx$ (lines);
+$\frac{dx}{x}+\frac{dy}{y}=0\Rightarrow xy=c$.
+
+\textbf{Orthogonal trajectories}: form the ODE of the family (eliminate $c$), replace $y'$ by $-\frac1{y'}$, solve.
+For $y=cx^2$: $y'=\frac{2y}x\to-\frac{1}{y'}=\frac{2y}{x}$, giving $x^2+2y^2=k$ (ellipses).
+
+\textbf{Applications}: growth/decay $\frac{dN}{dt}=kN\Rightarrow N=N_0e^{kt}$ (doubling time $\frac{\ln2}{k}$);
+Newton's cooling $\frac{dT}{dt}=-k(T-T_s)$; RC charging $v_C=V(1-e^{-t/RC})$; RL current $i=\frac VR(1-e^{-Rt/L})$.
+
+\subsection{Higher-order linear equations with constant coefficients}
+Write $f(D)y=X$ with $D=\frac{d}{dx}$. General solution $y=\text{CF}+\text{PI}$.
+
+\begin{formulabox}[Complementary Function from the Auxiliary Equation $f(m)=0$]
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Roots & CF\\
+\midrule
+Real, distinct $m_1,m_2$ & $c_1e^{m_1x}+c_2e^{m_2x}$\\
+Real, repeated $m$ (twice) & $(c_1+c_2x)e^{mx}$ (three times: $(c_1+c_2x+c_3x^2)e^{mx}$)\\
+Complex $\alpha\pm i\beta$ & $e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$\\
+Repeated complex pair & $e^{\alpha x}[(c_1+c_2x)\cos\beta x+(c_3+c_4x)\sin\beta x]$\\
+\bottomrule
+\end{tabularx}
+Reverse direction (GATE favourite): from the CF read off the roots and rebuild
+$f(m)=(m-m_1)(m-m_2)$. E.g.\ $(At+B)e^{-2t}\Rightarrow(m+2)^2=m^2+4m+4$.
+\end{formulabox}
+
+\begin{formulabox}[Particular Integral Shortcuts]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+$X$ & PI $=\frac{1}{f(D)}X$\\
+\midrule
+$e^{ax}$ & $\dfrac{e^{ax}}{f(a)}$ if $f(a)\neq0$; if $f(a)=0$: $x\dfrac{e^{ax}}{f'(a)}$; if also $f'(a)=0$: $x^2\dfrac{e^{ax}}{f''(a)}$\\
+$\sin ax,\ \cos ax$ & replace $D^2$ by $-a^2$ (need $f(-a^2)\neq0$). Failure case $(D^2+a^2)$: $\frac{1}{D^2+a^2}\sin ax=-\frac{x}{2a}\cos ax$, $\frac{1}{D^2+a^2}\cos ax=\frac{x}{2a}\sin ax$\\
+$x^m$ & expand $[f(D)]^{-1}$ in ascending powers of $D$ up to $D^m$\\
+$e^{ax}V(x)$ & $e^{ax}\dfrac{1}{f(D+a)}V$ (exponential shift)\\
+$xV$ & $x\frac{1}{f(D)}V-\frac{f'(D)}{[f(D)]^2}V$\\
+\bottomrule
+\end{tabularx}
+\end{formulabox}
+
+\textbf{Cauchy--Euler equation} $x^2y''+a\,xy'+by=X$: put $x=e^z$, $xD=\theta$, $x^2D^2=\theta(\theta-1)$.
+The auxiliary equation becomes $m(m-1)+am+b=0$ and solutions are powers $x^{m}$:
+real distinct roots give $c_1x^{m_1}+c_2x^{m_2}$; a repeated root gives $(c_1+c_2\ln x)x^m$.
+
+\textbf{Wronskian} of $y_1,y_2$: $W=y_1y_2'-y_2y_1'$; $W\neq0$ $\Leftrightarrow$ linearly independent.
+$W(e^{m_1x},e^{m_2x})=(m_2-m_1)e^{(m_1+m_2)x}$.
+
+\textbf{Impulse input}: $\dot x+ax=\delta(t)$, $x(0^-)=0$ gives $x=e^{-at}u(t)$ (the impulse response; the
+$\delta$ makes $x$ jump to 1 at $t=0$).
+
+\begin{tipbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item ``Which is a solution?'' --- substitute each option into the ODE. With exponentials, plug $e^{mx}$ and check $f(m)=0$.
+  \item Before finding the IF, divide by the coefficient of $y'$: $\tan x\,y'+y=\sin x\Rightarrow y'+\cot x\,y=\cos x$, IF $=\sin x$.
+  \item The number of arbitrary constants in a general solution equals the order --- eliminates options fast.
+  \item Damping language (circuits): roots real distinct = overdamped; repeated = critically damped; complex = underdamped.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Degree of $\left(\frac{d^2y}{dx^2}\right)^{1/2}=y'$ is 1 only after squaring --- remove the radical first (degree 1 here, from $y''=y'^2$).
+  \item Repeated root $m$: CF is $(c_1+c_2x)e^{mx}$, not $c_1e^{mx}+c_2e^{mx}$ (that is only one constant).
+  \item Roots $\pm3$ give $e^{\pm3x}$; roots $\pm3i$ give $\cos3x,\sin3x$. Watch the sign of the $y$ term.
+  \item IF is $e^{\int P\,dx}$, not $\int P\,dx$: for $P=\cot x$ the IF is $\sin x$, not $\log\sin x$.
+  \item PI for $\frac{1}{D^2+1}\cos x$ is not $\frac{\cos x}{0}$; use the failure-case formula $\frac x2\sin x$.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}[Worked Example 18: linear first order]
+$y'+\frac yx=x^2$. IF $=e^{\int dx/x}=x$; $xy=\int x^3dx=\frac{x^4}4+c$, so $y=\frac{x^3}{4}+\frac cx$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 19: CF + PI]
+$y''-3y'+2y=e^{x}$. AE $m^2-3m+2=0$, $m=1,2$: CF $=c_1e^x+c_2e^{2x}$.
+$f(1)=0$, so PI $=x\frac{e^x}{f'(1)}=x\frac{e^x}{2-3}=-xe^x$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 20: initial-value problem]
+$y''+4y=0$, $y(0)=1$, $y'(0)=2$. $y=c_1\cos2x+c_2\sin2x$; $c_1=1$; $y'(0)=2c_2=2\Rightarrow c_2=1$.
+So $y=\cos2x+\sin2x$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 21: Cauchy--Euler]
+$x^2y''-2xy'+2y=0$: $m(m-1)-2m+2=m^2-3m+2=0$, $m=1,2$, so $y=c_1x+c_2x^2$.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Practice Questions}\label{ch:calculus:practice}
+Questions follow the order of the sections above. Tagged items come from the BEA 2074 model paper,
+GATE papers and IOE B.E.\ semester papers; untagged items are original practice questions.
+\begin{mcqs}
+% --- Limits and continuity ---
+\mcq{\tagmodel{m2_promod_bea2074}}{$\displaystyle\lim_{x\to1}(1-x)\tan\frac{\pi x}{2}=$}{$\frac{\pi}{2}$}{$\pi$}{$\frac{2}{\pi}$}{$0$}
+\mcq{\tagmodel{m2_promod_bea2074}}{If $f(x)=\begin{cases}5x-4, & 0<x\le1\\ 4x^2+3bx, & 1<x<2\end{cases}$ is continuous at every point of its domain, then $b=$}{$-1$}{$0$}{$1$}{$2$}
+\mcq{\tagext{GATE EC 2014}{m2_goec_2014s2q4}}{The value of $\displaystyle\lim_{x\to\infty}\Bigl(1+\frac1x\Bigr)^{x}$ is}{$\ln 2$}{$1.0$}{$e$}{$\infty$}
+\mcq{\tagext{GATE CS 2022}{m2_go_2022q24}}{$\displaystyle\lim_{x\to0^+}\frac{\sqrt{x}}{1-e^{2\sqrt{x}}}=$}{$0.5$}{$-0.5$}{$-1$}{$0$}
+\mcq{\tagext{GATE EC 1993}{m2_goec_calc}}{$\displaystyle\lim_{x\to0}\frac{x(e^x-1)+2(\cos x-1)}{x(1-\cos x)}$ is}{$0$}{$1$}{$\frac12$}{$2$}
+\mcq{\tagext{GATE CS 2025}{m2_go_2025s1q21}}{$f(x)=ax+b$ for $x<1$ and $f(x)=x^3+x^2+1$ for $x\ge1$. If $f$ is differentiable everywhere, then $b=$}{$5$}{$3$}{$2$}{$-2$}
+\mcq{\tagext{GATE CS 2021}{m2_go_2021s2q25}}{$f$ is continuous on $[-3,3]$ and differentiable on $(-3,3)$ with $f'(x)\le2$ for all $x$. If $f(-3)=7$, then $f(3)$ is at most}{$19$}{$13$}{$12$}{$7$}
+\mcq{\tagpractice}{$\displaystyle\lim_{x\to0}\frac{1-\cos2x}{x^2}=$}{$\frac12$}{$1$}{$4$}{$2$}
+\mcq{\tagpractice}{$\displaystyle\lim_{x\to0}(\cos x)^{1/x^2}=$}{$e^{-1/2}$}{$1$}{$e^{1/2}$}{$e^{-2}$}
+\mcq{\tagpractice}{$\displaystyle\lim_{x\to\infty}\left(\sqrt{x^2+3x}-x\right)=$}{$0$}{$\frac32$}{$3$}{$\infty$}
+\mcq{\tagpractice}{$\displaystyle\lim_{x\to0}\frac{\tan x-\sin x}{x^3}=$}{$0$}{$\frac16$}{$\frac12$}{$\frac13$}
+\mcq{\tagpractice}{$\displaystyle\lim_{x\to-\infty}\frac{\sqrt{x^2+1}}{x}=$}{$1$}{$0$}{does not exist}{$-1$}
+\mcq{\tagpractice}{$f(x)=\dfrac{e^{2x}-1}{\sin x}$ for $x\neq0$ and $f(0)=k$. $f$ is continuous at $x=0$ if $k=$}{$0$}{$1$}{$2$}{$\frac12$}
+\mcq{\tagpractice}{Which function is continuous but \emph{not} differentiable at $x=0$?}{$x|x|$}{$|\sin x|$}{$x^3$}{$\cos x$}
+\mcq{\tagpractice}{The value of $c$ given by Lagrange's mean value theorem for $f(x)=x^3$ on $[0,3]$ is}{$\frac32$}{$1$}{$\sqrt2$}{$\sqrt3$}
+% --- Ordinary differentiation ---
+\mcq{\tagmodel{m2_promod_bea2074}}{If $y=1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots\infty$, then $\dfrac{dy}{dx}=$}{$y$}{$y-1$}{$y+1$}{$1$}
+\mcq{\tagmodel{m2_promod_bea2074}}{If $f(x)=\log_e(\log_e x)$, then $f'(e)=$}{$e$}{$e^{-1}$}{$1$}{$0$}
+\mcq{\tagpractice}{If $y=x^x$, then $\dfrac{dy}{dx}$ at $x=e$ is}{$2e^{e}$}{$e^{e}$}{$e^{e+1}$}{$e^{e}(1+e)$}
+\mcq{\tagpractice}{$\dfrac{d}{dx}\log_{10}x$ at $x=10$ equals}{$\dfrac1{10}$}{$\dfrac{\ln10}{10}$}{$1$}{$\dfrac{1}{10\ln10}$}
+\mcq{\tagpractice}{For $x=t^2$, $y=t^3$, the value of $\dfrac{d^2y}{dx^2}$ is}{$\dfrac32$}{$\dfrac{3t}{2}$}{$\dfrac{3}{4t}$}{$\dfrac{3}{2t}$}
+\mcq{\tagpractice}{For the curve $x^3+y^3=3xy$, the slope $\dfrac{dy}{dx}$ at the point $\left(\frac32,\frac32\right)$ is}{$-1$}{$1$}{$0$}{$\frac12$}
+\mcq{\tagpractice}{For $|x|<1$, $\dfrac{d}{dx}\sin^{-1}\!\left(\dfrac{2x}{1+x^2}\right)=$}{$\dfrac{1}{1+x^2}$}{$-\dfrac{2}{1+x^2}$}{$\dfrac{2}{\sqrt{1-x^2}}$}{$\dfrac{2}{1+x^2}$}
+\mcq{\tagpractice}{If $y=x^2e^x$, then the third derivative $y'''$ at $x=0$ is}{$0$}{$2$}{$6$}{$12$}
+\mcq{\tagpractice}{If $y=e^{a\sin^{-1}x}$, then $(1-x^2)y_2-xy_1=$}{$-a^2y$}{$a^2y$}{$ay$}{$0$}
+\mcq{\tagpractice}{The derivative of $\sin x$ with respect to $\cos x$ is}{$-\cot x$}{$\cot x$}{$-\tan x$}{$\tan x$}
+\mcq{\tagpractice}{The $n$-th derivative of $\dfrac{1}{2x+3}$ is}{$\dfrac{(-1)^n\,n!}{(2x+3)^{n+1}}$}{$\dfrac{(-1)^{n}\,n!\,2^n}{(2x+3)^{n}}$}{$\dfrac{n!\,2^n}{(2x+3)^{n+1}}$}{$\dfrac{(-1)^n\,n!\,2^n}{(2x+3)^{n+1}}$}
+% --- Partial differentiation ---
+\mcq{\tagmodel{m2_promod_bea2074}}{If $u=f(x,y)=\dfrac{x^2+y^2}{x+y}$ $(x\neq-y)$, then $x\dfrac{\partial u}{\partial x}+y\dfrac{\partial u}{\partial y}=$}{$1$}{$0$}{$u$}{$2u$}
+\mcq{\tagext{IOE B.E.\ EM-II 2083}{m2_sjmath_euler}}{If $u=\sin^{-1}\!\left(\dfrac{x^2+y^2}{x+y}\right)$, then $xu_x+yu_y=$}{$u$}{$\tan u$}{$\sin u$}{$2\tan u$}
+\mcq{\tagext{IOE B.E.\ EM-II 2081}{m2_sjmath_em2pq}}{If $u=\tan^{-1}(x^2+2y^2)$, then by Euler's theorem $xu_x+yu_y=$}{$2u$}{$\frac12\sin2u$}{$\sin2u$}{$2\tan u$}
+\mcq{\tagpractice}{If $u=x^3+y^3+3x^2y$, then $x^2u_{xx}+2xyu_{xy}+y^2u_{yy}=$}{$3u$}{$6u$}{$9u$}{$0$}
+\mcq{\tagpractice}{If $u=\ln\dfrac{x^2+y^2}{x+y}$, then $xu_x+yu_y=$}{$1$}{$u$}{$e^u$}{$0$}
+\mcq{\tagpractice}{If $u=x+y$ and $v=x-y$, then the Jacobian $\dfrac{\partial(x,y)}{\partial(u,v)}=$}{$-2$}{$2$}{$\frac12$}{$-\frac12$}
+\mcq{\tagpractice}{If $u=x^2y$ with $x=t^2$ and $y=t^3$, then $\dfrac{du}{dt}$ at $t=1$ is}{$5$}{$7$}{$6$}{$4$}
+\mcq{\tagpractice}{Which function does \emph{not} satisfy Laplace's equation $u_{xx}+u_{yy}=0$?}{$x^2-y^2$}{$e^x\cos y$}{$x^2+y^2$}{$\ln(x^2+y^2)$}
+\mcqlong{\tagpractice}{If $u=e^{xyz}$, then $\dfrac{\partial^3u}{\partial x\,\partial y\,\partial z}=$}{$(1+xyz)e^{xyz}$}{$(1+3xyz)e^{xyz}$}{$xyz\,e^{xyz}$}{$(1+3xyz+x^2y^2z^2)e^{xyz}$}
+\mcq{\tagpractice}{If $u=f\!\left(\dfrac{y}{x}\right)$ for a differentiable $f$, then $xu_x+yu_y=$}{$0$}{$u$}{$1$}{$f'\!\left(\frac yx\right)$}
+% --- Applications of derivatives ---
+\mcq{\tagmodel{m2_promod_bea2074}}{The point on the curve $y=2x^2-x+1$ at which the tangent is parallel to the line $y=3x+9$ is}{$(2,1)$}{$(1,2)$}{$(3,9)$}{$(-2,1)$}
+\mcq{\tagext{GATE CS 1997}{m2_go_1997q41}}{The maximum value of $f(x)=2x^2-2x+6$ on the interval $[0,2]$ is}{$6$}{$10$}{$12$}{$5.5$}
+\mcqlong{\tagext{GATE CS 2023}{m2_go_2023q18}}{For the real function $f(x)=x^3+15x^2-33x-36$, which statement is true?}{$f$ has both a local maximum and a local minimum}{$f$ has neither a local maximum nor a local minimum}{$f$ has a local maximum but no local minimum}{$f$ has a local minimum but no local maximum}
+\mcq{\tagext{GATE EC 2017}{m2_goec_calc}}{The minimum value of $f(x)=\frac13x(x^2-3)$ on $-100\le x\le100$ occurs at $x=$}{$1$}{$-1$}{$100$}{$-100$}
+\mcqlong{\tagext{GATE DA 2025}{m2_go_da2025q41}}{$f:\R\to\R$ is twice differentiable with $f''(x)>0$ for all $x$. Which statement is \emph{not} always true?}{there are no $x\neq y$ with $f'(x)=f'(y)=0$}{$f$ has at most one global minimum}{$f$ has a local minimum}{$f$ has at most one local minimum}
+\mcqlong{\tagext{GATE EC 2016}{m2_goec_calc}}{As $x$ varies from $-1$ to $3$, the function $f(x)=x^3-3x^2+1$}{increases, then decreases, then increases}{increases monotonically}{decreases monotonically}{decreases, then increases}
+\mcq{\tagext{GATE EC 2008}{m2_goec_calc}}{In the Taylor series of $e^x+\sin x$ about $x=\pi$, the coefficient of $(x-\pi)^2$ is}{$e^{\pi}$}{$\dfrac{e^{\pi}}{2}+1$}{$\dfrac{e^{\pi}}{2}$}{$\dfrac{e^{\pi}-1}{2}$}
+\mcq{\tagpractice}{The equation of the normal to $y=x^2$ at $(1,1)$ is}{$2x-y=1$}{$x-2y+1=0$}{$2x+y=3$}{$x+2y=3$}
+\mcq{\tagpractice}{The radius of a sphere increases at $2$\,cm/s. When the radius is $5$\,cm, its volume increases at}{$100\pi$ cm$^3$/s}{$200\pi$ cm$^3$/s}{$400\pi$ cm$^3$/s}{$50\pi$ cm$^3$/s}
+\mcq{\tagpractice}{An error of $1\%$ is made in measuring the radius of a sphere. The approximate percentage error in its volume is}{$3\%$}{$1\%$}{$2\%$}{$4\%$}
+\mcq{\tagpractice}{For $f(x,y)=x^3+y^3-3xy$, the stationary point $(1,1)$ is}{a local maximum}{a saddle point}{a local minimum}{not a stationary point}
+\mcq{\tagpractice}{The minimum value of $x^2+y^2+z^2$ subject to $x+y+z=3$ is}{$1$}{$9$}{$\sqrt3$}{$3$}
+\mcq{\tagpractice}{The radius of curvature of $y=e^x$ at the point $(0,1)$ is}{$2\sqrt2$}{$1$}{$\sqrt2$}{$2$}
+\mcq{\tagpractice}{The oblique asymptote of $y=\dfrac{x^2+1}{x-1}$ is}{$y=x$}{$y=x-1$}{$y=x+2$}{$y=x+1$}
+\mcqlong{\tagpractice}{The function $f(x)=x^3-3x^2+3x+5$}{has a local maximum at $x=1$}{has a local minimum at $x=1$}{is increasing on $\R$ and has no local extremum}{has one local maximum and one local minimum}
+\mcq{\tagpractice}{Equal squares of side $x$ are cut from the corners of a $12\times12$ sheet and the sides are folded up to make an open box. The volume is maximum when $x=$}{$1$}{$3$}{$6$}{$2$}
+% --- Indefinite integration ---
+\mcq{\tagmodel{m2_promod_bea2074}}{$\displaystyle\int\frac{a^{\sqrt x}}{\sqrt x}\,dx=$}{$2a^{\sqrt x}\log_e a+c$}{$2a^{\sqrt x}\log_a e+c$}{$2a^{\sqrt x}\log_{10}a+c$}{$2a^{\sqrt x}\log_a 10+c$}
+\mcq{\tagpractice}{$\displaystyle\int e^x\Bigl(\frac1x-\frac1{x^2}\Bigr)dx=$}{$\dfrac{e^x}{x^2}+C$}{$-\dfrac{e^x}{x}+C$}{$\dfrac{e^x}{x}+C$}{$e^x\ln x+C$}
+\mcq{\tagpractice}{$\displaystyle\int\frac{dx}{x^2+4x+13}=$}{$\dfrac13\tan^{-1}\dfrac{x+2}{3}+C$}{$\tan^{-1}\dfrac{x+2}{3}+C$}{$\dfrac13\tan^{-1}\dfrac{x-2}{3}+C$}{$\dfrac12\tan^{-1}\dfrac{x+2}{2}+C$}
+\mcq{\tagpractice}{$\displaystyle\int\frac{dx}{x^2-9}=$}{$\dfrac16\ln\left|\dfrac{x+3}{x-3}\right|+C$}{$\dfrac16\ln\left|\dfrac{x-3}{x+3}\right|+C$}{$\dfrac13\ln\left|\dfrac{x-3}{x+3}\right|+C$}{$\ln\left|x+\sqrt{x^2-9}\right|+C$}
+\mcq{\tagpractice}{$\displaystyle\int xe^{2x}\,dx=$}{$\dfrac{e^{2x}(x-1)}{2}+C$}{$\dfrac{e^{2x}(2x+1)}{4}+C$}{$\dfrac{xe^{2x}}{2}+C$}{$\dfrac{e^{2x}(2x-1)}{4}+C$}
+\mcq{\tagpractice}{$\displaystyle\int\ln x\,dx=$}{$\dfrac1x+C$}{$x\ln x+x+C$}{$x\ln x-x+C$}{$\dfrac{(\ln x)^2}{2}+C$}
+\mcq{\tagpractice}{$\displaystyle\int\sin^3x\,dx=$}{$-\cos x+\dfrac{\cos^3x}{3}+C$}{$\cos x-\dfrac{\cos^3x}{3}+C$}{$\dfrac{\sin^4x}{4}+C$}{$-\cos x-\dfrac{\cos^3x}{3}+C$}
+\mcq{\tagpractice}{$\displaystyle\int\frac{dx}{1+\cos x}=$}{$\dfrac12\tan\dfrac x2+C$}{$\tan\dfrac x2+C$}{$2\tan\dfrac x2+C$}{$-\cot\dfrac x2+C$}
+\mcq{\tagpractice}{$\displaystyle\int\frac{dx}{x(x^2+1)}=$}{$\ln|x|+\dfrac12\ln(x^2+1)+C$}{$\ln|x|-\ln(x^2+1)+C$}{$\dfrac12\ln|x|-\dfrac12\ln(x^2+1)+C$}{$\ln|x|-\dfrac12\ln(x^2+1)+C$}
+\mcq{\tagpractice}{$\displaystyle\int e^x\sin x\,dx=$}{$\dfrac{e^x(\sin x+\cos x)}{2}+C$}{$\dfrac{e^x(\cos x-\sin x)}{2}+C$}{$\dfrac{e^x(\sin x-\cos x)}{2}+C$}{$e^x\sin x+C$}
+% --- Definite integration ---
+\mcq{\tagmodel{m2_promod_bea2074}}{The value of $\displaystyle\int_{-a}^{a}\frac{dx}{x+x^3}$ (taken as a principal value at $x=0$) is}{$0$}{$2\displaystyle\int_0^a\frac{dx}{x+x^3}$}{$\displaystyle\int_0^a\frac{dx}{1+x^6}$}{$\displaystyle\int_0^a\frac{dx}{1+(a-x)^3}$}
+\mcq{\tagmodel{m2_promod_bea2074}}{$\displaystyle\int_0^{\pi/2}\sin^4\theta\cos^4\theta\,d\theta=$}{$\dfrac{4}{35}$}{$\dfrac{2}{35}$}{$\dfrac{3\pi}{256}$}{$\dfrac{3\pi}{128}$}
+\mcq{\tagext{GATE CS 2025}{m2_go_2025s2q2}}{The value of $x>1$ satisfying $\displaystyle\int_1^x t\ln t\,dt=\frac14$ is}{$\sqrt e$}{$e$}{$e^2$}{$e-1$}
+\mcq{\tagext{GATE CS 2014}{m2_go_2014s3q6}}{If $\displaystyle\int_0^{2\pi}|x\sin x|\,dx=k\pi$, then $k=$}{$1$}{$4$}{$2$}{$3$}
+\mcq{\tagext{GATE CS 2023}{m2_go_2023q21}}{$\displaystyle\int_{-3}^{3}\!\int_{-2}^{2}\!\int_{-1}^{1}\left(4x^2y-z^3\right)dz\,dy\,dx=$}{$48$}{$24$}{$-12$}{$0$}
+\mcq{\tagext{GATE EC 2016}{m2_goec_2016s3q4}}{The improper integral $\displaystyle\int_0^1\frac{dx}{\sqrt{1-x}}$ is}{$1$}{$2$}{$\frac12$}{divergent}
+\mcq{\tagpractice}{$\displaystyle\int_0^{\pi/2}\sin^5x\,dx=$}{$\dfrac{4}{15}$}{$\dfrac{8\pi}{30}$}{$\dfrac{8}{15}$}{$\dfrac{16}{15}$}
+\mcq{\tagpractice}{$\displaystyle\int_0^{3}\frac{\sqrt x}{\sqrt x+\sqrt{3-x}}\,dx=$}{$\dfrac32$}{$3$}{$0$}{$1$}
+\mcq{\tagpractice}{$\Gamma\!\left(\frac52\right)=$}{$\dfrac{3\sqrt\pi}{2}$}{$\dfrac{3\sqrt\pi}{4}$}{$\dfrac{\sqrt\pi}{2}$}{$\dfrac{15\sqrt\pi}{8}$}
+\mcq{\tagpractice}{$\displaystyle\int_0^1x^4(1-x)^2\,dx=$}{$\dfrac{1}{210}$}{$\dfrac{1}{60}$}{$\dfrac{1}{140}$}{$\dfrac{1}{105}$}
+\mcq{\tagpractice}{$\displaystyle\int_0^\infty x^3e^{-2x}\,dx=$}{$\dfrac{3}{16}$}{$6$}{$\dfrac38$}{$\dfrac34$}
+\mcq{\tagpractice}{$\dfrac{d}{dx}\displaystyle\int_0^{x^2}\cos t\,dt=$}{$\cos x^2$}{$2x\sin x^2$}{$\cos x^2-1$}{$2x\cos x^2$}
+\mcq{\tagpractice}{$\displaystyle\int_0^{\pi}\frac{x\sin x}{1+\cos^2x}\,dx=$}{$\dfrac{\pi^2}{4}$}{$\dfrac{\pi}{4}$}{$\dfrac{\pi^2}{2}$}{$\dfrac{\pi^2}{8}$}
+\mcq{\tagpractice}{$\displaystyle\int_0^{3}\lfloor x\rfloor\,dx$, where $\lfloor x\rfloor$ is the greatest integer $\le x$, equals}{$\dfrac92$}{$3$}{$6$}{$0$}
+\mcq{\tagpractice}{Which improper integral converges?}{$\displaystyle\int_1^\infty\frac{dx}{x^{3/2}}$}{$\displaystyle\int_1^\infty\frac{dx}{x}$}{$\displaystyle\int_0^1\frac{dx}{x^2}$}{$\displaystyle\int_0^1\frac{dx}{x}$}
+\mcq{\tagpractice}{$\displaystyle\int_0^1\!\int_0^x xy\,dy\,dx=$}{$\dfrac14$}{$\dfrac18$}{$\dfrac16$}{$\dfrac1{12}$}
+\mcq{\tagpractice}{By changing the order of integration, $\displaystyle\int_0^1\!\int_y^1 e^{x^2}\,dx\,dy=$}{$e-1$}{$\dfrac{e+1}{2}$}{$\dfrac e2$}{$\dfrac{e-1}{2}$}
+\mcq{\tagpractice}{Over the disc $x^2+y^2\le1$, $\displaystyle\iint(x^2+y^2)\,dx\,dy=$}{$\pi$}{$\dfrac\pi4$}{$\dfrac{\pi}{2}$}{$2\pi$}
+% --- Applications of integration ---
+\mcq{\tagmodel{m2_promod_bea2074}}{The line joining $(0,0)$ and $(b,a)$ is revolved about the $x$-axis. The volume of the solid generated is}{$\frac13\pi ab^2$}{$\frac13\pi a^2b$}{$\frac43\pi ab^2$}{$\frac13\pi ab$}
+\mcq{\tagpractice}{The area enclosed between $y=x^2$ and $y=x$ is}{$\dfrac13$}{$\dfrac12$}{$\dfrac16$}{$\dfrac1{12}$}
+\mcq{\tagpractice}{The area of the ellipse $\dfrac{x^2}{9}+\dfrac{y^2}{4}=1$ is}{$12\pi$}{$3\pi$}{$36\pi$}{$6\pi$}
+\mcq{\tagpractice}{The length of the curve $y=\frac23x^{3/2}$ from $x=0$ to $x=8$ is}{$\dfrac{52}{3}$}{$\dfrac{26}{3}$}{$18$}{$\dfrac{56}{3}$}
+\mcq{\tagpractice}{The region under $y=\sqrt x$, $0\le x\le4$, is revolved about the $x$-axis. The volume is}{$16\pi$}{$4\pi$}{$8\pi$}{$\dfrac{16\pi}{3}$}
+\mcq{\tagpractice}{The mean value of $\sin x$ over $[0,\pi]$ is}{$\dfrac{2}{\pi}$}{$\dfrac1\pi$}{$\dfrac12$}{$2$}
+\mcq{\tagpractice}{The area enclosed by the cardioid $r=a(1+\cos\theta)$ is}{$3\pi a^2$}{$\pi a^2$}{$\dfrac{3\pi a^2}{4}$}{$\dfrac{3\pi a^2}{2}$}
+\mcq{\tagpractice}{The area enclosed between the parabolas $y^2=4x$ and $x^2=4y$ is}{$\dfrac83$}{$\dfrac{16}{3}$}{$\dfrac{32}{3}$}{$4$}
+\mcq{\tagpractice}{The total area between $y=\sin x$ and the $x$-axis for $0\le x\le2\pi$ is}{$4$}{$0$}{$2$}{$2\pi$}
+% --- ODE ---
+\mcq{\tagmodel{m2_promod_bea2074}}{The integrating factor of $\tan x\dfrac{dy}{dx}+y=\sin x$ is}{$\log\sec x$}{$\log\sin x$}{$\sec x$}{$\sin x$}
+\mcq{\tagext{GATE EC 2005}{m2_goec_tagde}}{The differential equation $3\dfrac{d^2y}{dt^2}+4\left(\dfrac{dy}{dt}\right)^3+y^2+2=x$ has}{order $1$, degree $2$}{order $2$, degree $3$}{order $2$, degree $1$}{order $3$, degree $4$}
+\mcq{\tagmodel{m2_promod_bea2074}}{The differential equation $x\,dx-y\,dy=0$ represents a family of}{circles}{ellipses}{parabolas}{hyperbolas}
+\mcq{\tagext{GATE EC 2008}{m2_goec_de}}{Which of the following is a solution of $\dfrac{dx(t)}{dt}+3x(t)=0$?}{$x(t)=3e^{-t}$}{$x(t)=2e^{-3t}$}{$x(t)=-\frac32t^2$}{$x(t)=3t^2$}
+\mcq{\tagext{GATE EC 2024}{m2_goec_2024q1}}{The complementary function of a differential equation is $y(t)=(At+B)e^{-2t}$. The equation is}{$\ddot y+4\dot y+4y=f(t)$}{$\ddot y+4y=f(t)$}{$\ddot y+3\dot y+2y=f(t)$}{$\ddot y+5\dot y+6y=f(t)$}
+\mcq{\tagext{GATE EC 2005}{m2_goec_de}}{A solution of $\dfrac{d^2y}{dx^2}-5\dfrac{dy}{dx}+6y=0$ is}{$y=e^{2x}+e^{-3x}$}{$y=e^{2x}+e^{3x}$}{$y=e^{-2x}+e^{3x}$}{$y=e^{-2x}+e^{-3x}$}
+\mcq{\tagext{GATE EC 2020}{m2_goec_de}}{The general solution of $\dfrac{d^2y}{dx^2}-6\dfrac{dy}{dx}+9y=0$ is}{$y=C_1e^{3x}+C_2e^{-3x}$}{$y=(C_1+C_2x)e^{-3x}$}{$y=(C_1+C_2x)e^{3x}$}{$y=C_1\cos3x+C_2\sin3x$}
+\mcq{\tagext{GATE EC 2006}{m2_goec_de}}{A solution of $\dot x(t)+2x(t)=\delta(t)$ with $x(0^-)=0$ is}{$e^{-2t}u(t)$}{$e^{2t}u(t)$}{$e^{-t}u(t)$}{$e^{t}u(t)$}
+\mcq{\tagpractice}{The order and degree of $\rho=\dfrac{\left[1+(y')^2\right]^{3/2}}{y''}$ ($\rho$ constant) are}{order $2$, degree $1$}{order $2$, degree $\frac32$}{order $1$, degree $2$}{order $2$, degree $2$}
+\mcq{\tagpractice}{The general solution of $\dfrac{dy}{dx}+2y=e^{-x}$ is}{$y=e^{-x}+Ce^{2x}$}{$y=-e^{-x}+Ce^{-2x}$}{$y=e^{-x}+Ce^{-2x}$}{$y=xe^{-x}+Ce^{-2x}$}
+\mcq{\tagpractice}{The substitution that reduces $\dfrac{dy}{dx}+P(x)y=Q(x)y^3$ to a linear equation is}{$z=y^{-3}$}{$z=y^{-2}$}{$z=y^{2}$}{$z=y^{-1}$}
+\mcq{\tagpractice}{The solution of the exact equation $(2xy+3)\,dx+(x^2+4y)\,dy=0$ is}{$x^2y+3x+4y^2=c$}{$2x^2y+3x+2y^2=c$}{$x^2y+3x+2y^2=c$}{$x^2y+3x=c$}
+\mcq{\tagpractice}{The general solution of $\dfrac{dy}{dx}=\dfrac{x+y}{x}$ $(x>0)$ is}{$y=x\ln x+cx$}{$y=\ln x+cx$}{$y=x\ln x+c$}{$y=\dfrac{x^2}{2}+cx$}
+\mcq{\tagpractice}{The general solution of $y''+2y'+5y=0$ is}{$e^{x}(c_1\cos2x+c_2\sin2x)$}{$e^{-x}(c_1\cos2x+c_2\sin2x)$}{$e^{-2x}(c_1\cos x+c_2\sin x)$}{$c_1e^{-x}+c_2e^{-5x}$}
+\mcq{\tagpractice}{A particular integral of $(D^2+4)y=\sin2x$ is}{$\dfrac{x}{4}\cos2x$}{$-\dfrac{x}{2}\cos2x$}{$\dfrac{x}{4}\sin2x$}{$-\dfrac{x}{4}\cos2x$}
+\mcq{\tagpractice}{A particular integral of $(D^2-3D+2)y=e^{3x}$ is}{$\dfrac{e^{3x}}{20}$}{$\dfrac{e^{3x}}{2}$}{$xe^{3x}$}{$\dfrac{e^{3x}}{11}$}
+\mcq{\tagpractice}{The general solution of $x^2y''+xy'-4y=0$ $(x>0)$ is}{$c_1e^{2x}+c_2e^{-2x}$}{$(c_1+c_2\ln x)x^2$}{$c_1x^2+c_2x^{-2}$}{$c_1x^4+c_2x^{-1}$}
+\mcq{\tagpractice}{The orthogonal trajectories of the family of parabolas $y=cx^2$ are}{$x^2+2y^2=k$}{$2x^2+y^2=k$}{$x^2-2y^2=k$}{$y=kx^{-2}$}
+\mcq{\tagpractice}{A population grows at a rate proportional to its size and doubles in 10 years. It triples in about}{$15$ years}{$20$ years}{$30$ years}{$15.8$ years}
+\mcq{\tagpractice}{The Wronskian $W(\sin x,\cos x)=y_1y_2'-y_2y_1'$ is}{$1$}{$-1$}{$0$}{$\sin2x$}
+\mcq{\tagpractice}{The solution of $y''+y=0$ with $y(0)=0$, $y'(0)=2$ is}{$y=\sin2x$}{$y=2\cos x$}{$y=2\sin x$}{$y=\sin x$}
+\mcq{\tagpractice}{The general solution of Clairaut's equation $y=px+p^2$, where $p=\dfrac{dy}{dx}$, is}{$y=cx+c$}{$y=cx^2+c$}{$x^2+4y=0$}{$y=cx+c^2$}
+\end{mcqs}
+
+\section{Answer Key}
+\begin{answerkey}
+\ans{1}{c}
+\ans{2}{a}
+\ans{3}{c}
+\ans{4}{b}
+\ans{5}{b}
+\ans{6}{d}
+\ans{7}{a}
+\ans{8}{d}
+\ans{9}{a}
+\ans{10}{b}
+\ans{11}{c}
+\ans{12}{d}
+\ans{13}{c}
+\ans{14}{b}
+\ans{15}{d}
+\ans{16}{a}
+\ans{17}{b}
+\ans{18}{a}
+\ans{19}{d}
+\ans{20}{c}
+\ans{21}{a}
+\ans{22}{d}
+\ans{23}{c}
+\ans{24}{b}
+\ans{25}{a}
+\ans{26}{d}
+\ans{27}{c}
+\ans{28}{b}
+\ans{29}{c}
+\ans{30}{b}
+\ans{31}{a}
+\ans{32}{d}
+\ans{33}{b}
+\ans{34}{c}
+\ans{35}{d}
+\ans{36}{a}
+\ans{37}{b}
+\ans{38}{b}
+\ans{39}{a}
+\ans{40}{d}
+\ans{41}{c}
+\ans{42}{a}
+\ans{43}{c}
+\ans{44}{d}
+\ans{45}{b}
+\ans{46}{a}
+\ans{47}{c}
+\ans{48}{d}
+\ans{49}{a}
+\ans{50}{d}
+\ans{51}{c}
+\ans{52}{d}
+\ans{53}{b}
+\ans{54}{c}
+\ans{55}{a}
+\ans{56}{b}
+\ans{57}{d}
+\ans{58}{c}
+\ans{59}{a}
+\ans{60}{b}
+\ans{61}{d}
+\ans{62}{c}
+\ans{63}{a}
+\ans{64}{c}
+\ans{65}{a}
+\ans{66}{b}
+\ans{67}{d}
+\ans{68}{b}
+\ans{69}{c}
+\ans{70}{a}
+\ans{71}{b}
+\ans{72}{d}
+\ans{73}{c}
+\ans{74}{d}
+\ans{75}{a}
+\ans{76}{b}
+\ans{77}{a}
+\ans{78}{b}
+\ans{79}{d}
+\ans{80}{c}
+\ans{81}{b}
+\ans{82}{c}
+\ans{83}{d}
+\ans{84}{a}
+\ans{85}{c}
+\ans{86}{a}
+\ans{87}{d}
+\ans{88}{b}
+\ans{89}{a}
+\ans{90}{d}
+\ans{91}{c}
+\ans{92}{d}
+\ans{93}{b}
+\ans{94}{a}
+\ans{95}{b}
+\ans{96}{c}
+\ans{97}{a}
+\ans{98}{d}
+\ans{99}{c}
+\ans{100}{b}
+\ans{101}{c}
+\ans{102}{a}
+\ans{103}{b}
+\ans{104}{d}
+\ans{105}{b}
+\ans{106}{c}
+\ans{107}{a}
+\ans{108}{d}
+\ans{109}{b}
+\ans{110}{c}
+\ans{111}{d}
+\end{answerkey}
+
+\section{Solutions}
+\begin{solutions}
+\sol{1}{$0\cdot\infty$ form. Write it as $\dfrac{1-x}{\cot(\pi x/2)}$ (now $\tfrac00$). L'H\^opital: $\dfrac{-1}{-\frac{\pi}{2}\csc^2(\pi x/2)}\to\dfrac{2}{\pi}$. The option $\frac\pi2$ comes from inverting the chain-rule factor.}
+\sol{2}{Only $x=1$ needs checking. LHL $=f(1)=5-4=1$; RHL $=4+3b$. Setting $4+3b=1$ gives $b=-1$.}
+\sol{3}{This is the definition of $e$. As a $1^\infty$ form: $e^{\lim x\cdot\frac1x}=e^1$. The tempting answer $1$ treats $1^\infty$ as 1.}
+\sol{4}{Put $u=\sqrt x\to0^+$: $\dfrac{u}{1-e^{2u}}\approx\dfrac{u}{-2u}=-\dfrac12$. (GATE asked for a numerical answer; options added.) The sign trap gives $0.5$.}
+\sol{5}{Series: numerator $=x^2+\frac{x^3}{2}-x^2+O(x^4)=\frac{x^3}{2}+\cdots$; denominator $=\frac{x^3}{2}+\cdots$. The ratio is $1$ (see Worked Example~1). The source listed no options; options added.}
+\sol{6}{Matching derivatives at $x=1$: $a=3+2=5$. Continuity: $a+b=1+1+1=3$, so $b=-2$. The value $5$ is $a$, not $b$. (Numerical-answer question; options added.)}
+\sol{7}{LMVT: $f(3)-f(-3)=6f'(c)\le12$, so $f(3)\le7+12=19$. The value 13 uses an interval length of 3 instead of 6. (Numerical-answer question; options added.)}
+\sol{8}{$1-\cos2x=2\sin^2x$, so the limit is $2\bigl(\frac{\sin x}{x}\bigr)^2\to2$. The option $\frac12$ is the limit of $\frac{1-\cos x}{x^2}$.}
+\sol{9}{$1^\infty$ form: $e^{\lim\frac{1}{x^2}(\cos x-1)}=e^{-1/2}$, because $\cos x-1\approx-\frac{x^2}{2}$. Answering 1 treats $1^\infty$ as determinate.}
+\sol{10}{Rationalise: $\dfrac{3x}{\sqrt{x^2+3x}+x}=\dfrac{3}{\sqrt{1+3/x}+1}\to\dfrac32$. Forgetting the second $x$ in the denominator gives 3.}
+\sol{11}{$\tan x-\sin x=\bigl(x+\frac{x^3}{3}\bigr)-\bigl(x-\frac{x^3}{6}\bigr)+\cdots=\frac{x^3}{2}+\cdots$, so the limit is $\frac12$. Replacing $\tan x$ and $\sin x$ by $x$ alone gives the wrong answer $0$.}
+\sol{12}{$\sqrt{x^2+1}=|x|\sqrt{1+1/x^2}$ and $|x|=-x$ for $x<0$, so the ratio tends to $-1$. Writing $\sqrt{x^2}=x$ gives the trap answer $+1$.}
+\sol{13}{$\dfrac{e^{2x}-1}{2x}\cdot\dfrac{2x}{\sin x}\to1\cdot2=2$. So $k=2$ removes the discontinuity.}
+\sol{14}{$|\sin x|$ has a corner at 0: left derivative $-1$, right derivative $+1$. $x|x|$ is differentiable at 0 (derivative $2|x|\to0$); $x^3$ and $\cos x$ are smooth.}
+\sol{15}{$f'(c)=3c^2=\dfrac{27-0}{3-0}=9$, so $c=\sqrt3\in(0,3)$. The midpoint $\frac32$ works only for quadratics.}
+\sol{16}{The series is $e^x$, so $y'=e^x=y$. Differentiating term by term gives the same series again: $0+1+x+\frac{x^2}{2!}+\cdots=y$.}
+\sol{17}{Chain rule: $f'(x)=\dfrac{1}{\ln x}\cdot\dfrac1x$, so $f'(e)=\dfrac{1}{1\cdot e}=e^{-1}$.}
+\sol{18}{$\ln y=x\ln x\Rightarrow y'=x^x(1+\ln x)$. At $x=e$: $e^e(1+1)=2e^e$. The option $e^{e}$ uses $x^x\ln x$ only; $e^{e}\cdot e$ uses the power rule $x\cdot x^{x-1}$ only.}
+\sol{19}{$\log_{10}x=\dfrac{\ln x}{\ln10}$, so the derivative is $\dfrac{1}{x\ln10}=\dfrac{1}{10\ln10}\approx0.0434$. The option $\frac1{10}$ forgets the change of base.}
+\sol{20}{$\dfrac{dy}{dx}=\dfrac{3t^2}{2t}=\dfrac{3t}{2}$. Then $\dfrac{d^2y}{dx^2}=\dfrac{d}{dt}\Bigl(\dfrac{3t}{2}\Bigr)\Big/\dfrac{dx}{dt}=\dfrac{3/2}{2t}=\dfrac{3}{4t}$. The option $\frac32$ forgets to divide by $dx/dt$.}
+\sol{21}{$\dfrac{dy}{dx}=-\dfrac{F_x}{F_y}=-\dfrac{3x^2-3y}{3y^2-3x}$. At $\bigl(\frac32,\frac32\bigr)$ numerator and denominator are both $\frac94-\frac32=\frac34$, so the slope is $-1$. Dropping the minus sign gives $1$.}
+\sol{22}{Put $x=\tan\theta$: $\dfrac{2x}{1+x^2}=\sin2\theta$, so the function is $2\theta=2\tan^{-1}x$ (valid for $|x|<1$). Its derivative is $\dfrac{2}{1+x^2}$. For $|x|>1$ the sign changes, which is why the domain is stated.}
+\sol{23}{Leibniz with $u=e^x$, $v=x^2$: $y_3=e^x(x^2+3\cdot2x+3\cdot2)=e^x(x^2+6x+6)$, so $y_3(0)=6$. Forgetting the binomial coefficient $\binom32=3$ in the last term gives 2.}
+\sol{24}{$y_1=\dfrac{ay}{\sqrt{1-x^2}}\Rightarrow(1-x^2)y_1^2=a^2y^2$. Differentiate and divide by $2y_1$: $(1-x^2)y_2-xy_1=a^2y$. The sign trap $-a^2y$ belongs to $y=\sin(a\sin^{-1}x)$.}
+\sol{25}{$\dfrac{d(\sin x)}{d(\cos x)}=\dfrac{\cos x}{-\sin x}=-\cot x$. Inverting the ratio gives $-\tan x$.}
+\sol{26}{$D^n(ax+b)^{-1}=\dfrac{(-1)^nn!\,a^n}{(ax+b)^{n+1}}$ with $a=2$. Check $n=1$: $-\dfrac{2}{(2x+3)^2}$. The other options drop $a^n$, the sign, or one power.}
+\sol{27}{$u$ is homogeneous of degree $2-1=1$, so Euler gives $xu_x+yu_y=1\cdot u$. \emph{Source note:} the printed stem asks for $u_x+u_y$ (no multipliers $x$, $y$); the keyed answer $u$ holds only for Euler's form, so the stem has been corrected. Option $2u$ uses the numerator's degree.}
+\sol{28}{$\sin u$ is homogeneous of degree 1. Corollary: $xu_x+yu_y=n\dfrac{f(u)}{f'(u)}=\dfrac{\sin u}{\cos u}=\tan u$. Answering $u$ wrongly treats $u$ itself as homogeneous.}
+\sol{29}{$\tan u=x^2+2y^2$ is homogeneous of degree 2. So $xu_x+yu_y=2\dfrac{\tan u}{\sec^2u}=2\sin u\cos u=\sin2u$. The option $\frac12\sin2u$ is the degree-1 answer.}
+\sol{30}{$u$ is homogeneous of degree $n=3$; second-order Euler gives $n(n-1)u=6u$. The option $9u$ uses $n^2$; $3u$ is the first-order result.}
+\sol{31}{$e^u=\dfrac{x^2+y^2}{x+y}$ has degree 1, so $xu_x+yu_y=1\cdot\dfrac{e^u}{e^u}=1$. Directly: $\ln$ of a degree-$n$ function always gives $n$.}
+\sol{32}{$\dfrac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}1&1\\1&-1\end{vmatrix}=-2$, and $JJ'=1$ gives $-\frac12$. The option $-2$ is the Jacobian the other way round.}
+\sol{33}{$\dfrac{du}{dt}=u_x\dot x+u_y\dot y=2xy\cdot2t+x^2\cdot3t^2=4+3=7$ at $t=1$. Check: $u=t^7$, $u'=7t^6$.}
+\sol{34}{For $x^2+y^2$: $u_{xx}+u_{yy}=2+2=4\neq0$. The other three are standard harmonic functions.}
+\sol{35}{$u_z=xye^{xyz}$; $u_{zy}=(x+x^2yz)e^{xyz}$; $u_{zyx}=(1+2xyz)e^{xyz}+(x+x^2yz)yz\,e^{xyz}=(1+3xyz+x^2y^2z^2)e^{xyz}$. The option $(1+xyz)e^{xyz}$ is only $u_{zy}/x$.}
+\sol{36}{$f(y/x)$ is homogeneous of degree 0, so Euler gives $0\cdot u=0$. Directly: $xu_x=-\frac yxf'$ and $yu_y=\frac yxf'$ cancel.}
+\sol{37}{Parallel means equal slope: $y'=4x-1=3\Rightarrow x=1$, and $y(1)=2-1+1=2$. The point is $(1,2)$; $(2,1)$ swaps the coordinates and is not on the curve.}
+\sol{38}{$f'=4x-2=0$ at $x=\frac12$, which is a \emph{minimum} ($f=5.5$). The maximum is at an endpoint: $f(0)=6$, $f(2)=8-4+6=10$.}
+\sol{39}{$f'=3x^2+30x-33=3(x+11)(x-1)$: two distinct real critical points. $f''=6x+30$ is negative at $x=-11$ (max) and positive at $x=1$ (min). Shortcut: $b^2=225>3ac=-99$. (GATE asked this as a multiple-select item; converted to single answer.)}
+\sol{40}{$f'=x^2-1=0$ at $x=\pm1$; $x=1$ is a local minimum with $f(1)=-\frac23$. But $f(-100)=-\frac{100\cdot9997}{3}\approx-3.3\times10^5$ is far smaller, so the global minimum is at the endpoint $x=-100$. The trap answer is the local minimum $x=1$. (Numerical-answer question; options added.)}
+\sol{41}{$f''>0$ makes $f'$ strictly increasing, so $f'$ vanishes at most once: hence at most one critical point, at most one local and one global minimum. But a minimum need not exist: $f=e^x$ has $f''>0$ and no minimum. (Converted from a multiple-select item; the true statements are the other three.)}
+\sol{42}{$f'=3x(x-2)$: positive on $(-1,0)$, negative on $(0,2)$, positive on $(2,3)$. So $f$ rises, falls, then rises again. (The source snippet truncated the options; options rebuilt.)}
+\sol{43}{Coefficient $=\dfrac{f''(\pi)}{2!}=\dfrac{e^\pi-\sin\pi}{2}=\dfrac{e^\pi}{2}$. Forgetting the $2!$ gives $e^\pi$. (Source options truncated; options rebuilt.)}
+\sol{44}{Tangent slope $=2$, so normal slope $=-\frac12$: $y-1=-\frac12(x-1)\Rightarrow x+2y=3$. $2x-y=1$ is the tangent; $x-2y+1=0$ has slope $+\frac12$ (sign error).}
+\sol{45}{$\dot V=4\pi r^2\dot r=4\pi(25)(2)=200\pi$. Using the surface-area rate $8\pi r\dot r=80\pi$ is another common slip.}
+\sol{46}{$V\propto r^3\Rightarrow\dfrac{\delta V}{V}=3\dfrac{\delta r}{r}=3\%$. The surface area would have $2\%$.}
+\sol{47}{$r=f_{xx}=6$, $s=f_{xy}=-3$, $t=f_{yy}=6$; $rt-s^2=27>0$ and $r>0$: minimum ($f=-1$). The saddle is the other stationary point $(0,0)$.}
+\sol{48}{Lagrange: $2x=2y=2z=\lambda\Rightarrow x=y=z=1$, value $3$. (It is the squared distance from the origin to the plane: $(3/\sqrt3)^2=3$.) $\sqrt3$ is the distance itself.}
+\sol{49}{$y_1=y_2=1$ at $x=0$: $\rho=\dfrac{(1+1)^{3/2}}{1}=2\sqrt2$. The option $\sqrt2$ uses the power $\frac12$ instead of $\frac32$.}
+\sol{50}{Divide: $\dfrac{x^2+1}{x-1}=x+1+\dfrac{2}{x-1}$, so $y=x+1$. ($x=1$ is the vertical asymptote.)}
+\sol{51}{$f'=3(x-1)^2\ge0$, zero only at $x=1$, where $f'$ does not change sign: an inflection point, not an extremum. (Cubic test: $b^2=9=3ac$, not $>$.)}
+\sol{52}{$V=x(12-2x)^2$, $V'=(12-2x)(12-6x)=0\Rightarrow x=2$ ($x=6$ gives $V=0$). $V(2)=128$ beats $V(3)=108$ and $V(1)=100$.}
+\sol{53}{Put $t=\sqrt x$, $dx/\sqrt x=2\,dt$: $2\int a^t\,dt=\dfrac{2a^t}{\ln a}=2a^{\sqrt x}\log_ae$ since $\frac1{\ln a}=\log_ae$. The option with $\log_ea$ multiplies by $\ln a$ instead of dividing.}
+\sol{54}{With $f=\frac1x$, $f'=-\frac1{x^2}$, the integrand is $e^x(f+f')$, so the integral is $e^xf=\dfrac{e^x}{x}$.}
+\sol{55}{Complete the square: $x^2+4x+13=(x+2)^2+3^2$. Then $\int\frac{dx}{u^2+a^2}=\frac1a\tan^{-1}\frac ua$ with $a=3$. Dropping $\frac1a$ is the usual slip.}
+\sol{56}{$\dfrac{1}{x^2-9}=\dfrac16\Bigl(\dfrac1{x-3}-\dfrac1{x+3}\Bigr)$, giving $\dfrac16\ln\left|\dfrac{x-3}{x+3}\right|$. The swapped fraction has the wrong sign; $\ln|x+\sqrt{x^2-9}|$ is $\int\frac{dx}{\sqrt{x^2-9}}$.}
+\sol{57}{By parts: $\frac{x e^{2x}}{2}-\int\frac{e^{2x}}{2}dx=\frac{xe^{2x}}2-\frac{e^{2x}}4=\frac{e^{2x}(2x-1)}{4}$. Differentiate to check: $\frac{2e^{2x}(2x-1)+2e^{2x}}{4}=xe^{2x}$.}
+\sol{58}{By parts with $u=\ln x$, $dv=dx$: $x\ln x-\int x\cdot\frac1x\,dx=x\ln x-x$. $\frac{(\ln x)^2}{2}$ is $\int\frac{\ln x}{x}dx$.}
+\sol{59}{Odd power: $\sin^3x=(1-\cos^2x)\sin x$; with $t=\cos x$, $-\int(1-t^2)dt=-t+\frac{t^3}{3}$. $\frac{\sin^4x}{4}$ would need an extra factor $\cos x$.}
+\sol{60}{$1+\cos x=2\cos^2\frac x2$, so the integrand is $\frac12\sec^2\frac x2$, whose integral is $\tan\frac x2$ (the $\frac12$ cancels the chain factor 2). $-\cot\frac x2$ is $\int\frac{dx}{1-\cos x}$.}
+\sol{61}{Partial fractions: $\dfrac{1}{x(x^2+1)}=\dfrac1x-\dfrac{x}{x^2+1}$, and $\int\frac{x}{x^2+1}dx=\frac12\ln(x^2+1)$.}
+\sol{62}{Formula $\int e^{ax}\sin bx\,dx=\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}$ with $a=b=1$. The $+\cos x$ version is $\int e^x\cos x\,dx$.}
+\sol{63}{$f(-x)=\dfrac{1}{-x-x^3}=-f(x)$: the integrand is odd, so the symmetric integral is 0. \emph{Note:} the integrand blows up at $x=0$, so the ordinary improper integral diverges; the source key (0) is the Cauchy principal value, which the stem now states. $2\int_0^a$ is the rule for \emph{even} functions.}
+\sol{64}{Wallis, both powers even: $\dfrac{(3\cdot1)(3\cdot1)}{8\cdot6\cdot4\cdot2}\cdot\dfrac\pi2=\dfrac{9}{384}\cdot\dfrac\pi2=\dfrac{3\pi}{256}$. \emph{Source note:} the BEA key marks $\frac2{35}$, which is $\int_0^{\pi/2}\sin^4\theta\cos^3\theta\,d\theta$ (an odd power, no $\frac\pi2$). None of the printed options was correct, so options (c) and (d) have been replaced.}
+\sol{65}{$\int t\ln t\,dt=\frac{t^2}{2}\ln t-\frac{t^2}{4}$. So $\frac{x^2}{2}\ln x-\frac{x^2}4+\frac14=\frac14\Rightarrow\ln x=\frac12\Rightarrow x=\sqrt e$.}
+\sol{66}{$x\sin x\ge0$ on $[0,\pi]$ and $\le0$ on $[\pi,2\pi]$. $\int_0^\pi x\sin x=\pi$, $\int_\pi^{2\pi}x\sin x=-3\pi$. Total $\pi+3\pi=4\pi$. Ignoring the modulus gives $\pi-3\pi=-2\pi$, hence the trap $k=2$. (Numerical-answer question; options added.)}
+\sol{67}{$4x^2y$ is odd in $y$ over $[-2,2]$ and $z^3$ is odd in $z$ over $[-1,1]$; both parts vanish. No computation needed. (Numerical-answer question; options added.)}
+\sol{68}{$\int_0^1(1-x)^{-1/2}dx=\bigl[-2\sqrt{1-x}\bigr]_0^1=0+2=2$. It converges because the power $\frac12<1$. (Numerical-answer question; options added.)}
+\sol{69}{Wallis, odd power: $\dfrac{4\cdot2}{5\cdot3\cdot1}=\dfrac8{15}$, with no $\frac\pi2$ factor. Adding $\frac\pi2$ gives $\frac{8\pi}{30}$; $\frac{16}{15}$ is $\int_0^\pi$.}
+\sol{70}{King's rule $x\to3-x$ gives $I=\int_0^3\frac{\sqrt{3-x}}{\sqrt{3-x}+\sqrt x}dx$. Adding: $2I=\int_0^31\,dx=3$, so $I=\frac32$.}
+\sol{71}{$\Gamma(\frac52)=\frac32\Gamma(\frac32)=\frac32\cdot\frac12\Gamma(\frac12)=\frac34\sqrt\pi$. $\frac{\sqrt\pi}2$ is $\Gamma(\frac32)$ and $\frac{15\sqrt\pi}{8}$ is $\Gamma(\frac72)$.}
+\sol{72}{$B(5,3)=\dfrac{\Gamma(5)\Gamma(3)}{\Gamma(8)}=\dfrac{4!\,2!}{7!}=\dfrac{48}{5040}=\dfrac1{105}$. Remember $B(m,n)$ uses the powers \emph{plus one}.}
+\sol{73}{$\int_0^\infty x^ne^{-ax}dx=\dfrac{n!}{a^{n+1}}=\dfrac{6}{2^4}=\dfrac38$. Using $a^n$ instead of $a^{n+1}$ gives $\frac34$.}
+\sol{74}{Leibniz rule: $f(b(x))\,b'(x)=\cos(x^2)\cdot2x$. Forgetting $b'(x)$ gives $\cos x^2$.}
+\sol{75}{$\int_0^\pi xf(\sin x)\,dx=\frac\pi2\int_0^\pi f(\sin x)\,dx$, so $I=\frac\pi2\int_0^\pi\frac{\sin x}{1+\cos^2x}dx=\frac\pi2\bigl[-\tan^{-1}(\cos x)\bigr]_0^\pi=\frac\pi2\cdot\frac\pi2=\frac{\pi^2}{4}$.}
+\sol{76}{Split at the integers: $\int_0^1 0+\int_1^2 1+\int_2^3 2=0+1+2=3$. $\frac92$ is $\int_0^3x\,dx$.}
+\sol{77}{$\int_1^\infty x^{-p}dx$ converges iff $p>1$ (here $p=\frac32$, value 2). $\int_0^1x^{-p}dx$ converges iff $p<1$, so $p=1$ and $p=2$ both diverge there; $\int_1^\infty\frac{dx}{x}$ diverges (logarithm).}
+\sol{78}{Inner: $\int_0^x xy\,dy=\frac{x^3}{2}$. Outer: $\int_0^1\frac{x^3}{2}dx=\frac18$. Using limits $0..1$ for both gives $\frac14$.}
+\sol{79}{Region: $0\le y\le x\le1$. Reversed: $\int_0^1\!\int_0^x e^{x^2}dy\,dx=\int_0^1xe^{x^2}dx=\frac12(e-1)$. ($e^{x^2}$ has no elementary antiderivative, which is the hint to swap.)}
+\sol{80}{Polar: $\int_0^{2\pi}\!\int_0^1r^2\cdot r\,dr\,d\theta=2\pi\cdot\frac14=\frac\pi2$. Taking the $\theta$-range as $\pi$ instead of $2\pi$ gives $\frac\pi4$; forgetting the Jacobian $r$ gives $\frac{2\pi}{3}$.}
+\sol{81}{The line is $y=\frac abx$; $V=\pi\int_0^b\frac{a^2}{b^2}x^2dx=\frac13\pi a^2b$: a cone of radius $a$ (the $y$-value at the far end) and height $b$. \emph{Source note:} options (b) and (d) were printed identically on the scan; (d) has been replaced.}
+\sol{82}{The curves meet at $x=0,1$, and $x\ge x^2$ there: $\int_0^1(x-x^2)dx=\frac12-\frac13=\frac16$. $\frac13$ is just the area under $y=x^2$.}
+\sol{83}{Area $=\pi ab=\pi\cdot3\cdot2=6\pi$. Using $a^2=9$, $b^2=4$ directly gives $36\pi$.}
+\sol{84}{$y'=\sqrt x$, $L=\int_0^8\sqrt{1+x}\,dx=\frac23\bigl[(1+x)^{3/2}\bigr]_0^8=\frac23(27-1)=\frac{52}{3}$. Forgetting the lower limit gives $18$.}
+\sol{85}{Disc method: $\pi\int_0^4(\sqrt x)^2dx=\pi\cdot\frac{16}{2}=8\pi$. $\frac{16\pi}{3}$ comes from $\pi\int y\,dx$ (not squaring $y$).}
+\sol{86}{Mean $=\frac1\pi\int_0^\pi\sin x\,dx=\frac2\pi\approx0.637$. $2$ is the integral itself (forgot to divide by the interval length).}
+\sol{87}{$A=\frac12\int_0^{2\pi}a^2(1+\cos\theta)^2d\theta=\frac{a^2}{2}\bigl(2\pi+0+\pi\bigr)=\frac{3\pi a^2}{2}$. Dropping the polar factor $\frac12$ gives $3\pi a^2$.}
+\sol{88}{They meet at $(0,0)$ and $(4,4)$. Area $=\int_0^4\bigl(2\sqrt x-\frac{x^2}{4}\bigr)dx=\frac{32}{3}-\frac{16}{3}=\frac{16}{3}$ (the formula $\frac{16a^2}{3}$ with $a=1$).}
+\sol{89}{Area needs $|\sin x|$: $2\int_0^\pi\sin x\,dx=4$. The signed integral $\int_0^{2\pi}\sin x\,dx=0$ is the trap.}
+\sol{90}{Divide by $\tan x$: $y'+\cot x\,y=\cos x$. IF $=e^{\int\cot x\,dx}=e^{\ln\sin x}=\sin x$. The option $\log\sin x$ is $\int P\,dx$, not $e^{\int P\,dx}$.}
+\sol{91}{The highest derivative is $y''$ (order 2), and it appears to the first power (degree 1). The cube belongs to $y'$, which is not the highest derivative. (Source options truncated; options rebuilt.)}
+\sol{92}{Integrate: $\frac{x^2}{2}-\frac{y^2}{2}=c\Rightarrow x^2-y^2=k$, rectangular hyperbolas. With a plus sign ($x\,dx+y\,dy=0$) it would be circles.}
+\sol{93}{The general solution is $x=Ce^{-3t}$; $C=2$ fits. Check $3e^{-t}$: $-3e^{-t}+9e^{-t}\neq0$.}
+\sol{94}{Repeated root $m=-2$: $(m+2)^2=m^2+4m+4$. The others have roots $\pm2i$, $\{-1,-2\}$ and $\{-2,-3\}$.}
+\sol{95}{AE $m^2-5m+6=0\Rightarrow m=2,3$. Only $e^{2x}+e^{3x}$ uses both roots with the right signs. (Option (d) rebuilt; the source snippet was truncated.)}
+\sol{96}{AE $(m-3)^2=0$: repeated root $m=3$, so $y=(C_1+C_2x)e^{3x}$. $e^{-3x}$ has the wrong sign; $\pm3$ and $\pm3i$ belong to $m^2-9$ and $m^2+9$. (Options (c), (d) rebuilt from a truncated snippet.)}
+\sol{97}{The impulse makes $x$ jump to $1$ at $t=0^+$; afterwards $\dot x=-2x$, so $x=e^{-2t}$ for $t>0$: $x=e^{-2t}u(t)$. (Laplace: $X(s)=\frac1{s+2}$.) (Option (d) rebuilt.)}
+\sol{98}{Clear the radical: $\rho^2(y'')^2=\bigl[1+(y')^2\bigr]^3$. Highest derivative $y''$ appears squared: order 2, degree 2. A degree is always a positive integer, so $\frac32$ is impossible.}
+\sol{99}{IF $=e^{2x}$: $(ye^{2x})'=e^{x}\Rightarrow ye^{2x}=e^x+C\Rightarrow y=e^{-x}+Ce^{-2x}$.}
+\sol{100}{Bernoulli with $n=3$: $z=y^{1-n}=y^{-2}$, giving $z'-2Pz=-2Q$. $y^{-3}$ is the factor you divide by, not the new variable.}
+\sol{101}{$M_y=2x=N_x$ (exact). $\int M\,dx=x^2y+3x$; the term of $N$ free of $x$ is $4y$, giving $2y^2$. Total $x^2y+3x+2y^2=c$.}
+\sol{102}{Homogeneous (or linear): $y'-\frac yx=1$, IF $=\frac1x$, $(y/x)'=\frac1x\Rightarrow\frac yx=\ln x+c$. So $y=x\ln x+cx$.}
+\sol{103}{AE $m^2+2m+5=0\Rightarrow m=-1\pm2i$: $\alpha=-1$, $\beta=2$. Swapping $\alpha$ and $\beta$ gives the third option; the last one wrongly factorises.}
+\sol{104}{Failure case ($D^2\to-4$ makes the denominator 0): $\frac{1}{D^2+a^2}\sin ax=-\frac{x}{2a}\cos ax$ with $a=2$, giving $-\frac x4\cos2x$. $\frac x4\sin2x$ is the PI for $\cos2x$.}
+\sol{105}{$\frac{e^{ax}}{f(a)}$ with $f(3)=9-9+2=2$. $\frac{e^{3x}}{20}$ comes from $9+9+2$ (sign slip); $xe^{3x}$ is for the failure case, which this is not.}
+\sol{106}{Cauchy--Euler: $m(m-1)+m-4=m^2-4=0\Rightarrow m=\pm2$. So $y=c_1x^2+c_2x^{-2}$. Exponentials are the answer only for constant coefficients.}
+\sol{107}{Family ODE: $y'=\frac{2y}{x}$. Replace $y'$ by $-\frac1{y'}$: $-\frac{dx}{dy}=\frac{2y}{x}\Rightarrow x\,dx+2y\,dy=0\Rightarrow x^2+2y^2=k$ (ellipses).}
+\sol{108}{$N=N_0e^{kt}$ with $k=\frac{\ln2}{10}$. Tripling: $t=\frac{\ln3}{k}=10\frac{\ln3}{\ln2}=10(1.585)\approx15.8$ years. $15$ years assumes linear growth.}
+\sol{109}{$\sin x(-\sin x)-\cos x\cos x=-1\neq0$, so the two functions are linearly independent. $0$ would mean dependence.}
+\sol{110}{$y=c_1\cos x+c_2\sin x$; $y(0)=c_1=0$; $y'(0)=c_2=2$. $\sin2x$ satisfies the initial conditions but not the equation ($y''=-4y$).}
+\sol{111}{Clairaut: replace $p$ by $c$. $x^2+4y=0$ (from $x+2p=0$) is the \emph{singular} solution: it satisfies the equation but has no arbitrary constant, so it is not the general solution.}
+\end{solutions}
