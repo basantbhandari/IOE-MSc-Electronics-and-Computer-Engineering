@@ -1,0 +1,572 @@
+% ================================================================
+%  Chapter 8: Elementary Trigonometry and Logarithm  (4 marks)
+% ================================================================
+\chapter[Elementary Trigonometry and Logarithm]{Elementary Trigonometry and Logarithm\quad{\normalsize\color{gray}[4 marks]}}\label{ch:trig}
+
+Mathematics~B gives \textbf{4 questions} to elementary trigonometry and logarithms; the brochure
+lists no sub-topics~\cite{m2_pcampus_brochure2081}. The only MSc-format model paper found (BEA 2074)
+asks one each on a Pythagorean identity, a general solution, a log chain and an inverse-trig
+simplification~\cite{m2_promod_bea2074}. These are school-level (+2) ideas, so they are the
+cheapest marks in the paper: aim for 4/4 in under 4 minutes. Priorities: identities and
+standard values, general solutions, the $x=\tan\theta$ substitution for inverse functions, the
+sine/cosine rules, and the change-of-base rule.
+
+% ----------------------------------------------------------------
+\section{Trigonometric Ratios and Identities}\label{ch:trig:identities}
+
+\subsection{Standard values, signs and allied angles}
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}c|ccccc@{}}
+\toprule
+$\theta$ & $0$ & $\frac{\pi}{6}=30^\circ$ & $\frac{\pi}{4}=45^\circ$ & $\frac{\pi}{3}=60^\circ$ & $\frac{\pi}{2}=90^\circ$\\
+\midrule
+$\sin\theta$ & $0$ & $\frac12$ & $\frac{1}{\sqrt2}$ & $\frac{\sqrt3}{2}$ & $1$\\
+$\cos\theta$ & $1$ & $\frac{\sqrt3}{2}$ & $\frac{1}{\sqrt2}$ & $\frac12$ & $0$\\
+$\tan\theta$ & $0$ & $\frac{1}{\sqrt3}$ & $1$ & $\sqrt3$ & undefined\\
+\bottomrule
+\end{tabular}
+\end{center}
+Also useful: $\sin15^\circ=\frac{\sqrt6-\sqrt2}{4}$, $\cos15^\circ=\frac{\sqrt6+\sqrt2}{4}$,
+$\tan15^\circ=2-\sqrt3$, $\tan75^\circ=2+\sqrt3$, $\sin18^\circ=\frac{\sqrt5-1}{4}$,
+$\cos36^\circ=\frac{\sqrt5+1}{4}$.
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Signs (ASTC):} quadrant I all positive; II only $\sin,\csc$; III only
+        $\tan,\cot$; IV only $\cos,\sec$.
+  \item \textbf{Allied angles:} for $\frac{n\pi}{2}\pm\theta$ with $n$ \emph{odd} the function
+        changes to its co-function ($\sin\leftrightarrow\cos$, $\tan\leftrightarrow\cot$,
+        $\sec\leftrightarrow\csc$); with $n$ \emph{even} it stays. The sign is the sign of the
+        original function in the quadrant where the angle lies (treat $\theta$ as acute).
+        E.g.\ $\cos(\frac{3\pi}{2}+\theta)=+\sin\theta$ (quadrant IV, $\cos>0$).
+  \item \textbf{Even/odd:} $\cos(-\theta)=\cos\theta$, $\sec(-\theta)=\sec\theta$; the
+        other four are odd.
+  \item \textbf{Periods:} $\sin,\cos,\sec,\csc$: $2\pi$; $\tan,\cot$: $\pi$;
+        $|\sin x|$, $\sin^2x$: $\pi$; $|\sin x|+|\cos x|$: $\frac\pi2$;
+        $\sin(ax+b)$: $\frac{2\pi}{|a|}$.
+  \item \textbf{Range of $a\sin\theta+b\cos\theta$:} $[-\sqrt{a^2+b^2},\,\sqrt{a^2+b^2}]$
+        (write it as $\sqrt{a^2+b^2}\sin(\theta+\phi)$).
+\end{itemize}
+
+\subsection{The identity toolkit}
+\begin{formulabox}[Pythagorean, compound and multiple angles]
+\renewcommand{\arraystretch}{1.55}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+$\sin^2\theta+\cos^2\theta=1$ & $\sec^2\theta-\tan^2\theta=1,\quad \csc^2\theta-\cot^2\theta=1$\\
+$\sin(A\pm B)=\sin A\cos B\pm\cos A\sin B$ & $\cos(A\pm B)=\cos A\cos B\mp\sin A\sin B$\\
+$\tan(A\pm B)=\dfrac{\tan A\pm\tan B}{1\mp\tan A\tan B}$ & $\sin(A+B)\sin(A-B)=\sin^2A-\sin^2B$\\
+$\sin2A=2\sin A\cos A=\dfrac{2\tan A}{1+\tan^2A}$ & $\cos2A=\cos^2A-\sin^2A=\dfrac{1-\tan^2A}{1+\tan^2A}$\\
+$\cos2A=2\cos^2A-1=1-2\sin^2A$ & $\tan2A=\dfrac{2\tan A}{1-\tan^2A}$\\
+$\sin3A=3\sin A-4\sin^3A$ & $\cos3A=4\cos^3A-3\cos A$\\
+$\tan3A=\dfrac{3\tan A-\tan^3A}{1-3\tan^2A}$ & $1-\cos A=2\sin^2\frac A2,\quad 1+\cos A=2\cos^2\frac A2$\\
+$\tan\dfrac A2=\dfrac{\sin A}{1+\cos A}=\dfrac{1-\cos A}{\sin A}$ & $\sin^2A=\dfrac{1-\cos2A}{2},\quad\cos^2A=\dfrac{1+\cos2A}{2}$\\
+\end{tabularx}
+\end{formulabox}
+
+\begin{formulabox}[Sum $\leftrightarrow$ product]
+\renewcommand{\arraystretch}{1.55}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+$\sin C+\sin D=2\sin\frac{C+D}{2}\cos\frac{C-D}{2}$ & $\sin C-\sin D=2\cos\frac{C+D}{2}\sin\frac{C-D}{2}$\\
+$\cos C+\cos D=2\cos\frac{C+D}{2}\cos\frac{C-D}{2}$ & $\cos C-\cos D=-2\sin\frac{C+D}{2}\sin\frac{C-D}{2}$\\
+$2\sin A\cos B=\sin(A+B)+\sin(A-B)$ & $2\cos A\cos B=\cos(A+B)+\cos(A-B)$\\
+$2\sin A\sin B=\cos(A-B)-\cos(A+B)$ & $\cos A\cos2A\cos4A\cdots\cos2^{n-1}A=\dfrac{\sin2^nA}{2^n\sin A}$\\
+\end{tabularx}
+\end{formulabox}
+
+\paragraph{Conditional identities.} If $A+B+C=\pi$ (angles of a triangle):
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $\tan A+\tan B+\tan C=\tan A\tan B\tan C$;
+  \item $\sin2A+\sin2B+\sin2C=4\sin A\sin B\sin C$;
+  \item $\cot\frac A2+\cot\frac B2+\cot\frac C2=\cot\frac A2\cot\frac B2\cot\frac C2$.
+\end{itemize}
+If $A+B=\frac\pi4$, then $(1+\tan A)(1+\tan B)=2$.
+
+\begin{tipbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Plug in a value.} For ``simplify'' MCQs, put $\theta=\frac\pi6$ or $\frac\pi4$
+        (avoid $0$, where many options coincide) and check which option
+        matches. Two test values eliminate almost every wrong option.
+  \item $\dfrac{\tan^2\theta}{1+\tan^2\theta}=\sin^2\theta$ and
+        $\dfrac{\cot^2\theta}{1+\cot^2\theta}=\cos^2\theta$; whenever you see $1+\tan^2$,
+        rewrite as $\sec^2$.
+  \item $\sin\theta\sin(60^\circ-\theta)\sin(60^\circ+\theta)=\frac14\sin3\theta$ and
+        $\cos\theta\cos(60^\circ-\theta)\cos(60^\circ+\theta)=\frac14\cos3\theta$; so
+        $\sin20^\circ\sin40^\circ\sin80^\circ=\frac{\sqrt3}{8}$ and
+        $\cos20^\circ\cos40^\circ\cos80^\circ=\frac18$.
+  \item $\tan\theta\tan(60^\circ-\theta)\tan(60^\circ+\theta)=\tan3\theta$.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $\sin(A+B)\ne\sin A+\sin B$ and $\sin2A\ne2\sin A$. Test with $A=B=\frac\pi4$ if unsure.
+  \item Calculator in the wrong mode (degrees vs.\ radians). Exam angles in $\pi$ are radians.
+  \item Allied angles: $\sin(\pi+\theta)=-\sin\theta$ but $\sin(\pi-\theta)=+\sin\theta$.
+  \item $\sin^2x$ has period $\pi$, not $2\pi$; $|\sin x|+|\cos x|$ has period $\frac\pi2$.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}[Worked Example 1 (BEA 2074 type)]
+$\dfrac{\tan^2\theta}{1+\tan^2\theta}+\dfrac{\cot^2\theta}{1+\cot^2\theta}
+=\dfrac{\tan^2\theta}{\sec^2\theta}+\dfrac{\cot^2\theta}{\csc^2\theta}
+=\sin^2\theta+\cos^2\theta=1.$
+Check: at $\theta=\frac\pi4$ both terms are $\frac12$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 2]
+Maximum of $3\sin x+4\cos x+2$: the trig part has amplitude $\sqrt{9+16}=5$, so the maximum
+is $5+2=7$ and the minimum is $-5+2=-3$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 3]
+$\cos^2 48^\circ-\sin^2 12^\circ=\cos(48^\circ+12^\circ)\cos(48^\circ-12^\circ)
+=\cos60^\circ\cos36^\circ=\frac12\cdot\frac{\sqrt5+1}{4}=\frac{\sqrt5+1}{8}.$
+(The identity $\cos^2A-\sin^2B=\cos(A+B)\cos(A-B)$ is the cosine twin of the
+$\sin^2A-\sin^2B$ formula.)
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Trigonometric Equations}\label{ch:trig:equations}
+A trigonometric equation has infinitely many roots. The \emph{principal solution} lies in
+$[0,2\pi)$; the \emph{general solution} lists all of them with an integer $n\in\Z$.
+
+\begin{formulabox}[General solutions ($n\in\Z$)]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+$\sin\theta=0$ & $\theta=n\pi$\\
+$\cos\theta=0$ & $\theta=(2n+1)\frac\pi2$\\
+$\tan\theta=0$ & $\theta=n\pi$\\
+$\sin\theta=\sin\alpha$ & $\theta=n\pi+(-1)^n\alpha$\\
+$\cos\theta=\cos\alpha$ & $\theta=2n\pi\pm\alpha$\\
+$\tan\theta=\tan\alpha$ & $\theta=n\pi+\alpha$\\
+$\sin^2\theta=\sin^2\alpha$, $\cos^2\theta=\cos^2\alpha$, $\tan^2\theta=\tan^2\alpha$ & $\theta=n\pi\pm\alpha$\\
+$\sin\theta=1$;\ \ $\sin\theta=-1$;\ \ $\cos\theta=1$;\ \ $\cos\theta=-1$ &
+$2n\pi+\frac\pi2$;\ \ $2n\pi-\frac\pi2$;\ \ $2n\pi$;\ \ $(2n+1)\pi$\\
+$a\cos\theta+b\sin\theta=c$ & divide by $r=\sqrt{a^2+b^2}$: $\cos(\theta-\phi)=\frac cr$,
+$\tan\phi=\frac ba$; solvable iff $|c|\le\sqrt{a^2+b^2}$\\
+\end{tabularx}
+\end{formulabox}
+
+\noindent\textbf{Method.} (1) Reduce to one function (use $\sin^2=1-\cos^2$ etc.) or factorise.
+(2) Solve the algebraic equation for that function; discard values outside $[-1,1]$ for
+$\sin,\cos$. (3) Write the general solution for each admissible value. (4) If you divided by
+something or squared, check for lost or extra roots.
+
+\begin{tipbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item To test an option, put $n=0,1,2$ and check the produced angles in the original equation.
+  \item $\sin\theta=\sin\alpha$ also gives $2n\pi+\alpha$ and $(2n+1)\pi-\alpha$; options may
+        be written in either form.
+  \item $\sin^2\theta=\frac14$: since $\sin^2\theta=\frac{1-\cos2\theta}{2}$, it is
+        $\cos2\theta=\frac12$, i.e.\ $2\theta=2n\pi\pm\frac\pi3$, $\theta=n\pi\pm\frac\pi6$.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Cancelling a common factor such as $\sin\theta$ loses the roots $\theta=n\pi$.
+  \item Squaring ($\sin\theta+\cos\theta=1\Rightarrow1+\sin2\theta=1$) creates extra roots;
+        $\theta=\pi$ satisfies $\sin2\theta=0$ but not the original equation.
+  \item $\cos\theta=\cos\alpha$ needs $2n\pi$, not $n\pi$; the $n\pi\pm\alpha$ form is only
+        for the \emph{squared} equations.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}[Worked Example 4]
+Solve $2\cos^2\theta+3\sin\theta=0$. Replace $\cos^2\theta=1-\sin^2\theta$:
+$2\sin^2\theta-3\sin\theta-2=0\Rightarrow(2\sin\theta+1)(\sin\theta-2)=0$.
+$\sin\theta=2$ is impossible, so $\sin\theta=-\frac12=\sin(-\frac\pi6)$ and
+$\theta=n\pi+(-1)^{n+1}\frac\pi6$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 5]
+$\sqrt3\cos\theta+\sin\theta=\sqrt2$. Divide by $2$:
+$\cos\theta\cos\frac\pi6+\sin\theta\sin\frac\pi6=\frac1{\sqrt2}$, i.e.\
+$\cos(\theta-\frac\pi6)=\cos\frac\pi4$. So $\theta=2n\pi\pm\frac\pi4+\frac\pi6$.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Inverse Trigonometric Functions}\label{ch:trig:inverse}
+The inverse functions are defined on restricted (principal) branches so that they are
+one-to-one.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Function & Domain & Principal range\\
+\midrule
+$\sin^{-1}x$ & $[-1,1]$ & $[-\frac\pi2,\frac\pi2]$\\
+$\cos^{-1}x$ & $[-1,1]$ & $[0,\pi]$\\
+$\tan^{-1}x$ & $\R$ & $(-\frac\pi2,\frac\pi2)$\\
+$\cot^{-1}x$ & $\R$ & $(0,\pi)$\\
+$\sec^{-1}x$ & $|x|\ge1$ & $[0,\pi]\setminus\{\frac\pi2\}$\\
+$\csc^{-1}x$ & $|x|\ge1$ & $[-\frac\pi2,\frac\pi2]\setminus\{0\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{formulabox}[Inverse-trig identities]
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+$\sin^{-1}x+\cos^{-1}x=\frac\pi2$ & $\tan^{-1}x+\cot^{-1}x=\frac\pi2,\quad\sec^{-1}x+\csc^{-1}x=\frac\pi2$\\
+$\sin^{-1}(-x)=-\sin^{-1}x,\ \tan^{-1}(-x)=-\tan^{-1}x$ & $\cos^{-1}(-x)=\pi-\cos^{-1}x,\ \cot^{-1}(-x)=\pi-\cot^{-1}x$\\
+$\tan^{-1}x+\tan^{-1}y=\tan^{-1}\dfrac{x+y}{1-xy}\ (xy<1)$ & $\tan^{-1}x-\tan^{-1}y=\tan^{-1}\dfrac{x-y}{1+xy}$\\
+\multicolumn{2}{@{}l@{}}{$\tan^{-1}x+\tan^{-1}y=\pi+\tan^{-1}\dfrac{x+y}{1-xy}$ if $x,y>0$ and $xy>1$}\\
+\multicolumn{2}{@{}l@{}}{$2\tan^{-1}x=\sin^{-1}\dfrac{2x}{1+x^2}\ (|x|\le1)=\cos^{-1}\dfrac{1-x^2}{1+x^2}\ (x\ge0)=\tan^{-1}\dfrac{2x}{1-x^2}\ (|x|<1)$}\\
+$\tan^{-1}\frac1x=\cot^{-1}x\ (x>0)$ & $\sin^{-1}x=\tan^{-1}\dfrac{x}{\sqrt{1-x^2}}=\cos^{-1}\sqrt{1-x^2}\ (0\le x<1)$\\
+$\sin(\sin^{-1}x)=x$ always (on $[-1,1]$) & $\sin^{-1}(\sin x)=x$ only for $x\in[-\frac\pi2,\frac\pi2]$\\
+\end{tabularx}
+\end{formulabox}
+
+\begin{tipbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Substitute.} $\frac{2x}{1+x^2},\frac{1-x^2}{1+x^2},\frac{2x}{1-x^2}$: put
+        $x=\tan\theta$. $\sqrt{1-x^2}$: put $x=\sin\theta$ or $\cos\theta$.
+        $\sqrt{\frac{1-x}{1+x}}$: put $x=\cos\theta$, giving $\tan\frac\theta2$.
+  \item \textbf{Right-triangle trick.} $\cos(\tan^{-1}\frac34)$: draw a 3-4-5 triangle;
+        answer $\frac45$.
+  \item \textbf{Test value.} With $x=1$ (or $x=\frac1{\sqrt3}$) most expressions collapse
+        to standard angles; check the options at one admissible value.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $\sin^{-1}x\ne\dfrac{1}{\sin x}$; the reciprocal is $\csc x$.
+  \item $\sin^{-1}(\sin\frac{2\pi}{3})=\frac\pi3$, not $\frac{2\pi}{3}$ (principal range).
+        Likewise $\cos^{-1}(\cos\frac{7\pi}{6})=\frac{5\pi}{6}$ and
+        $\tan^{-1}(\tan\frac{3\pi}{4})=-\frac\pi4$.
+  \item $\tan^{-1}2+\tan^{-1}3$: here $xy>1$, so the formula needs the $+\pi$:
+        the sum is $\pi-\frac\pi4=\frac{3\pi}{4}$, not $-\frac\pi4$.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}[Worked Example 6 (BEA 2074 type)]
+Simplify $\sin\!\left[\tan^{-1}\frac{1-x^2}{2x}+\cos^{-1}\frac{1-x^2}{1+x^2}\right]$ for $0<x<1$.
+Put $x=\tan\theta$ with $0<\theta<\frac\pi4$. Then $\frac{1-x^2}{2x}=\cot2\theta$, so
+$\tan^{-1}\cot2\theta=\frac\pi2-2\theta$; and $\cos^{-1}\cos2\theta=2\theta$. The bracket is
+$\frac\pi2$ and the answer is $\sin\frac\pi2=1$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 7]
+$\tan^{-1}\frac12+\tan^{-1}\frac13=\tan^{-1}\dfrac{\frac12+\frac13}{1-\frac16}=\tan^{-1}1=\frac\pi4$
+(here $xy=\frac16<1$, so no correction).
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Properties of Triangles}\label{ch:trig:triangle}
+Notation: angles $A,B,C$ opposite sides $a,b,c$; semi-perimeter $s=\frac{a+b+c}{2}$;
+area $\Delta$; circumradius $R$; inradius $r$.
+
+\begin{formulabox}[Triangle formulas]
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+Sine rule: $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R$ & Cosine rule: $\cos A=\dfrac{b^2+c^2-a^2}{2bc}$\\
+Projection: $a=b\cos C+c\cos B$ & Tangent (Napier): $\tan\dfrac{B-C}{2}=\dfrac{b-c}{b+c}\cot\dfrac A2$\\
+$\Delta=\frac12bc\sin A=\sqrt{s(s-a)(s-b)(s-c)}$ & $R=\dfrac{abc}{4\Delta},\qquad r=\dfrac{\Delta}{s}$\\
+$\sin\dfrac A2=\sqrt{\dfrac{(s-b)(s-c)}{bc}}$, $\cos\dfrac A2=\sqrt{\dfrac{s(s-a)}{bc}}$ & $\tan\dfrac A2=\sqrt{\dfrac{(s-b)(s-c)}{s(s-a)}}=\dfrac{r}{s-a}$\\
+$r=4R\sin\frac A2\sin\frac B2\sin\frac C2$ & Ex-radius $r_1=\dfrac{\Delta}{s-a}$\\
+\end{tabularx}
+\end{formulabox}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Type of angle from sides:} with $a$ the largest side, $a^2<b^2+c^2$
+        (acute), $=$ (right), $>$ (obtuse).
+  \item \textbf{Larger side faces larger angle.} The largest angle is opposite the longest side.
+  \item \textbf{Ambiguous case (SSA):} given $a,b,A$ with $A$ acute: $a<b\sin A$ no triangle;
+        $a=b\sin A$ one (right); $b\sin A<a<b$ two; $a\ge b$ one.
+  \item \textbf{Heights and distances:} angle of elevation $\alpha$ to a top of height $h$ from
+        distance $d$: $h=d\tan\alpha$. Moving closer from elevation $\alpha$ to $\beta$ by
+        distance $d$: $h=\dfrac{d\tan\alpha\tan\beta}{\tan\beta-\tan\alpha}$.
+\end{itemize}
+
+\begin{tipbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Angles in the ratio $1:2:3$ are $30^\circ,60^\circ,90^\circ$ and the sides are in the
+        ratio $1:\sqrt3:2$ (sine rule).
+  \item In an equilateral triangle of side $a$: $\Delta=\frac{\sqrt3}{4}a^2$,
+        $R=\frac{a}{\sqrt3}$, $r=\frac{a}{2\sqrt3}$, so $R=2r$.
+  \item For a right triangle with hypotenuse $c$: $R=\frac c2$ and $r=\frac{a+b-c}{2}$.
+  \item 3-4-5, 5-12-13, 8-15-17, 7-24-25 are right triangles: spot them immediately.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item The sine rule gives $2R$, not $R$.
+  \item Heron's formula uses the semi-perimeter $s$, not the perimeter.
+  \item From $\sin B$ the sine rule allows two angles ($B$ and $\pi-B$); check the angle sum
+        and ``larger side, larger angle'' before choosing.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}[Worked Example 8]
+Sides $13,14,15$: $s=21$, $\Delta=\sqrt{21\cdot8\cdot7\cdot6}=84$, $r=\frac{84}{21}=4$,
+$R=\frac{13\cdot14\cdot15}{4\cdot84}=\frac{65}{8}$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 9]
+If $a=2$, $b=\sqrt6$, $c=\sqrt3+1$, find $A$.
+$\cos A=\dfrac{6+(4+2\sqrt3)-4}{2\sqrt6(\sqrt3+1)}=\dfrac{6+2\sqrt3}{2\sqrt6(\sqrt3+1)}
+=\dfrac{2\sqrt3(\sqrt3+1)}{2\sqrt6(\sqrt3+1)}=\dfrac{1}{\sqrt2}$, so $A=45^\circ$.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Logarithms}\label{ch:trig:log}
+For $a>0$, $a\ne1$ and $x>0$: $\log_a x=y\iff a^y=x$. The base and the argument must be
+positive and the base must not be $1$; \emph{every} log equation must be checked against these
+conditions at the end.
+
+\begin{formulabox}[Laws of logarithms]
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+$\log_a(mn)=\log_am+\log_an$ & $\log_a\dfrac mn=\log_am-\log_an$\\
+$\log_a m^k=k\log_am$ & $\log_{a^p}m^q=\dfrac qp\log_am$\\
+Change of base: $\log_ab=\dfrac{\log_cb}{\log_ca}=\dfrac{\ln b}{\ln a}$ & $\log_ab=\dfrac{1}{\log_ba},\quad\log_ab\cdot\log_bc=\log_ac$\\
+$a^{\log_ax}=x,\qquad\log_aa=1,\qquad\log_a1=0$ & $a^{\log_bc}=c^{\log_ba}$\\
+$\log_{10}2\approx0.3010,\ \log_{10}3\approx0.4771$ & $\log_{10}e\approx0.4343,\ \ln10\approx2.3026$\\
+\end{tabularx}
+\end{formulabox}
+
+\paragraph{Characteristic and number of digits.} If $\log_{10}N=k+f$ with integer $k$ and
+$0\le f<1$, $k$ is the characteristic and $f$ the mantissa. For $N\ge1$ the number of digits of
+$N$ is $\lfloor\log_{10}N\rfloor+1$. For $0<N<1$, the number of zeros between the decimal point
+and the first non-zero digit is $|k|-1$ (e.g.\ $\log_{10}0.002=\bar3.3010$).
+
+\paragraph{Monotonicity.} $\log_ax$ is increasing if $a>1$ and decreasing if $0<a<1$. So
+$\log_{1/2}x>\log_{1/2}y\iff x<y$: an inequality \emph{flips} when the base is below 1.
+
+\paragraph{Log equations: method.} (1) Write the domain conditions. (2) Use the laws to get a
+single log on each side, or substitute $t=\log_ax$. (3) Remove the log
+($\log_af=\log_ag\Rightarrow f=g$; $\log_af=k\Rightarrow f=a^k$). (4) Reject roots outside the
+domain.
+
+\begin{tipbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Cyclic chain: $\log_ba\cdot\log_cb\cdot\log_ac=1$; and
+        $\frac1{\log_a(abc)}+\frac1{\log_b(abc)}+\frac1{\log_c(abc)}=1$.
+  \item $\log_ax=\log_bx$ with $a\ne b$ forces $x=1$.
+  \item Exponential equations $a^x=b$: $x=\log_ab=\frac{\log b}{\log a}$; for
+        $a^{2x}+pa^x+q=0$ put $t=a^x>0$.
+  \item ``Number of digits in $2^{100}$'': $100\times0.3010=30.10$, so $31$ digits.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $\log(m+n)\ne\log m+\log n$, and $\dfrac{\log m}{\log n}\ne\log\dfrac mn$.
+  \item $\log x^2=2\log|x|$, not $2\log x$; the second form loses negative $x$.
+  \item Forgetting the domain: $\log x+\log(x-3)=1$ (base 10) gives $x^2-3x-10=0$, so $x=5$ or $-2$; only $x=5$ is valid.
+  \item In calculus, $\log$ usually means $\ln$; in numerical problems with tables, $\log$
+        means $\log_{10}$. Read the options to decide.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}[Worked Example 10 (BEA 2074 type)]
+$x=\log_ba,\ y=\log_cb,\ z=\log_ac$. By change of base,
+$xyz=\dfrac{\ln a}{\ln b}\cdot\dfrac{\ln b}{\ln c}\cdot\dfrac{\ln c}{\ln a}=1$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 11]
+Solve $\log_2x+\log_4x+\log_{16}x=7$. Convert to base 2:
+$\log_2x\,(1+\frac12+\frac14)=7\Rightarrow\frac74\log_2x=7\Rightarrow\log_2x=4\Rightarrow x=16$.
+\end{examplebox}
+
+\begin{examplebox}[Worked Example 12]
+Solve $4^x-3\cdot2^{x+1}+8=0$. Put $t=2^x$: $t^2-6t+8=0$, $t=2$ or $4$, so $x=1$ or $2$.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Practice Questions}\label{ch:trig:practice}
+Questions follow the order of the sections above. Tagged items come from the BEA 2074 model paper;
+untagged items are original practice questions.
+\begin{mcqs}
+% --- Identities ---
+\mcq{\tagmodel{m2_promod_bea2074}}{The value of $\dfrac{\tan^2\theta}{1+\tan^2\theta}+\dfrac{\cot^2\theta}{1+\cot^2\theta}$ is}{$1$}{$-1$}{$2\tan\theta$}{$-2\cot\theta$}
+\mcq{\tagpractice}{$\sin75^\circ=$}{$\dfrac{\sqrt6-\sqrt2}{4}$}{$\dfrac{\sqrt6+\sqrt2}{4}$}{$\dfrac{\sqrt3+1}{2}$}{$\dfrac{\sqrt3+1}{4}$}
+\mcq{\tagpractice}{$\sin600^\circ\cos330^\circ+\cos120^\circ\sin150^\circ=$}{$1$}{$0$}{$-\frac12$}{$-1$}
+\mcq{\tagpractice}{The maximum value of $5\sin x-12\cos x+3$ is}{$20$}{$13$}{$16$}{$10$}
+\mcq{\tagpractice}{The fundamental period of $f(x)=|\sin x|+|\cos x|$ is}{$\dfrac{\pi}{2}$}{$\pi$}{$2\pi$}{$\dfrac{\pi}{4}$}
+\mcq{\tagpractice}{$\tan75^\circ-\tan15^\circ=$}{$2$}{$2\sqrt3$}{$\sqrt3$}{$4$}
+\mcq{\tagpractice}{If $A+B=45^\circ$, then $(1+\tan A)(1+\tan B)=$}{$1$}{$0$}{$2$}{$\sqrt2$}
+\mcq{\tagpractice}{$\sin20^\circ\sin40^\circ\sin80^\circ=$}{$\dfrac18$}{$\dfrac{\sqrt3}{4}$}{$\dfrac38$}{$\dfrac{\sqrt3}{8}$}
+\mcq{\tagpractice}{If $\tan\theta=\frac34$ and $\theta$ lies in the third quadrant, then $\sin\theta+\cos\theta=$}{$-\dfrac75$}{$\dfrac75$}{$-\dfrac15$}{$\dfrac15$}
+\mcq{\tagpractice}{If $\tan\theta=\frac12$, then $\cos2\theta=$}{$\dfrac45$}{$\dfrac35$}{$\dfrac34$}{$-\dfrac35$}
+\mcq{\tagpractice}{$\dfrac{\sin3\theta}{\sin\theta}-\dfrac{\cos3\theta}{\cos\theta}=$}{$1$}{$0$}{$2$}{$4$}
+\mcq{\tagpractice}{If $A+B+C=\pi$, then $\tan A+\tan B+\tan C$ equals}{$1$}{$0$}{$\cot A\cot B\cot C$}{$\tan A\tan B\tan C$}
+\mcq{\tagpractice}{If $\sin\theta+\cos\theta=\frac15$, then $\sin2\theta=$}{$\dfrac{24}{25}$}{$\dfrac{12}{25}$}{$-\dfrac{24}{25}$}{$-\dfrac{12}{25}$}
+\mcq{\tagpractice}{The minimum value of $9\tan^2\theta+4\cot^2\theta$ is}{$12$}{$13$}{$6$}{$0$}
+\mcq{\tagpractice}{$\cos^2\dfrac{\pi}{8}+\cos^2\dfrac{3\pi}{8}+\cos^2\dfrac{5\pi}{8}+\cos^2\dfrac{7\pi}{8}=$}{$1$}{$0$}{$4$}{$2$}
+\mcq{\tagpractice}{If $A=\dfrac{\pi}{15}$, then $\cos A\cos2A\cos4A\cos8A=$}{$\dfrac{1}{16}$}{$-\dfrac{1}{16}$}{$\dfrac18$}{$-\dfrac18$}
+% --- Equations ---
+\mcq{\tagmodel{m2_promod_bea2074}}{If $\sin^2\theta=\frac14$, then the general value of $\theta$ is}{$2n\pi\pm\frac{\pi}{3}$}{$n\pi\pm\frac{\pi}{3}$}{$n\pi\pm\frac{\pi}{6}$}{$n\pi+(-1)^n\frac{\pi}{3}$}
+\mcq{\tagpractice}{The general solution of $\tan\theta=-\sqrt3$ is}{$n\pi+\frac{\pi}{3}$}{$n\pi-\frac{\pi}{3}$}{$2n\pi-\frac{\pi}{3}$}{$n\pi+(-1)^n\frac{\pi}{3}$}
+\mcq{\tagpractice}{The general solution of $2\sin^2\theta=3\cos\theta$ is}{$n\pi\pm\frac{\pi}{3}$}{$2n\pi\pm\frac{2\pi}{3}$}{$n\pi+(-1)^n\frac{\pi}{6}$}{$2n\pi\pm\frac{\pi}{3}$}
+\mcq{\tagpractice}{The number of solutions of $\sin2x=\cos x$ in $[0,2\pi]$ is}{$4$}{$2$}{$3$}{$6$}
+\mcq{\tagpractice}{The general solution of $\sqrt3\cos\theta+\sin\theta=2$ is}{$2n\pi+\frac{\pi}{3}$}{$n\pi+\frac{\pi}{6}$}{$2n\pi-\frac{\pi}{6}$}{$2n\pi+\frac{\pi}{6}$}
+\mcq{\tagpractice}{The solutions of $\tan x=-\frac{1}{\sqrt3}$ in $[0,2\pi)$ are}{$\frac{5\pi}{6},\ \frac{11\pi}{6}$}{$\frac{\pi}{6},\ \frac{7\pi}{6}$}{$\frac{5\pi}{6},\ \frac{7\pi}{6}$}{$\frac{2\pi}{3},\ \frac{5\pi}{3}$}
+\mcq{\tagpractice}{The general solution of $\sin\theta+\sin3\theta+\sin5\theta=0$ is}{$\theta=\frac{n\pi}{3}$ or $n\pi\pm\frac{\pi}{6}$}{$\theta=\frac{n\pi}{6}$}{$\theta=\frac{n\pi}{3}$}{$\theta=n\pi\pm\frac{\pi}{3}$ only}
+\mcq{\tagpractice}{The general solution of $\cos2\theta=\cos\theta$ is}{$\theta=\frac{2n\pi}{3}$}{$\theta=2n\pi$}{$\theta=\frac{n\pi}{3}$}{$\theta=n\pi\pm\frac{\pi}{3}$}
+% --- Inverse trigonometric functions ---
+\mcq{\tagmodel{m2_promod_bea2074}}{$\sin\!\left[\tan^{-1}\dfrac{1-x^2}{2x}+\cos^{-1}\dfrac{1-x^2}{1+x^2}\right]$ ($x>0$) is equal to}{$0$}{$1$}{$\frac{1}{\sqrt2}$}{$\sqrt2$}
+\mcq{\tagpractice}{$\sin^{-1}\!\left(\sin\dfrac{2\pi}{3}\right)=$}{$\dfrac{2\pi}{3}$}{$-\dfrac{\pi}{3}$}{$\dfrac{\pi}{6}$}{$\dfrac{\pi}{3}$}
+\mcq{\tagpractice}{$\cos\!\left(\tan^{-1}\dfrac34\right)=$}{$\dfrac35$}{$\dfrac45$}{$\dfrac34$}{$\dfrac54$}
+\mcq{\tagpractice}{$\cos^{-1}\!\left(-\frac12\right)-\sin^{-1}\!\left(-\frac12\right)=$}{$\dfrac{\pi}{2}$}{$\dfrac{\pi}{6}$}{$\dfrac{5\pi}{6}$}{$-\dfrac{\pi}{2}$}
+\mcq{\tagpractice}{If $\sin^{-1}x+\sin^{-1}y=\dfrac{2\pi}{3}$, then $\cos^{-1}x+\cos^{-1}y=$}{$\dfrac{2\pi}{3}$}{$\dfrac{\pi}{6}$}{$\pi$}{$\dfrac{\pi}{3}$}
+\mcq{\tagpractice}{The domain of $f(x)=\sin^{-1}(2x-1)$ is}{$[-1,1]$}{$[0,1]$}{$[-1,0]$}{$[0,\frac12]$}
+\mcq{\tagpractice}{$\tan^{-1}1+\tan^{-1}2+\tan^{-1}3=$}{$\dfrac{\pi}{2}$}{$0$}{$\pi$}{$\dfrac{3\pi}{4}$}
+\mcq{\tagpractice}{For $x<0$, $\tan^{-1}x+\tan^{-1}\dfrac1x=$}{$-\dfrac{\pi}{2}$}{$\dfrac{\pi}{2}$}{$0$}{$\pi$}
+\mcq{\tagpractice}{$2\tan^{-1}\dfrac13+\tan^{-1}\dfrac17=$}{$\dfrac{\pi}{2}$}{$\dfrac{\pi}{3}$}{$\dfrac{\pi}{4}$}{$\dfrac{\pi}{6}$}
+\mcq{\tagpractice}{The solution of $\tan^{-1}2x+\tan^{-1}3x=\dfrac{\pi}{4}$ is}{$x=-1$ only}{$x=\frac16$ and $x=-1$}{$x=\frac13$}{$x=\frac16$ only}
+% --- Properties of triangles ---
+\mcq{\tagpractice}{The angles of a triangle are in the ratio $1:2:3$. The corresponding sides are in the ratio}{$1:\sqrt3:2$}{$1:2:3$}{$1:\sqrt2:\sqrt3$}{$2:\sqrt3:1$}
+\mcq{\tagpractice}{The area of a triangle with sides $5$, $6$ and $7$ is}{$12\sqrt6$}{$6\sqrt6$}{$6\sqrt3$}{$36$}
+\mcq{\tagpractice}{In a triangle with sides $a=7$, $b=5$, $c=3$, the largest angle is}{$120^\circ$}{$135^\circ$}{$150^\circ$}{$90^\circ$}
+\mcq{\tagpractice}{For the triangle with sides $3$, $4$, $5$, the ratio $R:r$ of circumradius to inradius is}{$2:1$}{$5:2$}{$5:1$}{$3:2$}
+\mcq{\tagpractice}{In $\triangle ABC$, $a=4$ and $A=30^\circ$. The circumradius $R$ is}{$8$}{$2$}{$4\sqrt3$}{$4$}
+\mcqlong{\tagpractice}{If $a\cos A=b\cos B$ in $\triangle ABC$, then the triangle is}{necessarily equilateral}{necessarily isosceles}{isosceles or right-angled}{necessarily right-angled}
+\mcq{\tagpractice}{In $\triangle ABC$, $A=30^\circ$, $b=10$ and $a=6$. The number of such triangles is}{two}{one}{none}{infinitely many}
+\mcq{\tagpractice}{In any $\triangle ABC$, $(b+c)\cos A+(c+a)\cos B+(a+b)\cos C=$}{$\dfrac{a+b+c}{2}$}{$2(a+b+c)$}{$0$}{$a+b+c$}
+\mcq{\tagpractice}{The angle of elevation of the top of a tower from a point on level ground is $30^\circ$. On walking $20$\,m towards the tower it becomes $60^\circ$. The height of the tower is}{$20\sqrt3$\,m}{$10\sqrt3$\,m}{$10$\,m}{$20$\,m}
+\mcq{\tagpractice}{In $\triangle ABC$, $b=\sqrt3$, $c=1$ and $A=30^\circ$. Then $a=$}{$2$}{$\sqrt2$}{$1$}{$\sqrt7$}
+% --- Logarithms ---
+\mcq{\tagmodel{m2_promod_bea2074}}{If $x=\log_b a$, $y=\log_c b$ and $z=\log_a c$, then $xyz$ is}{$0$}{$1$}{$2$}{$3$}
+\mcq{\tagpractice}{$\log_{\sqrt2}8=$}{$6$}{$3$}{$4$}{$\frac32$}
+\mcq{\tagpractice}{$2^{\log_4 9}=$}{$9$}{$\frac92$}{$3$}{$81$}
+\mcq{\tagpractice}{$\log_{10}(\tan1^\circ)+\log_{10}(\tan2^\circ)+\cdots+\log_{10}(\tan89^\circ)=$}{$1$}{$-1$}{$89$}{$0$}
+\mcq{\tagpractice}{The value of $3^{\log_5 7}-7^{\log_5 3}$ is}{$1$}{$4$}{$0$}{$\log_5\frac37$}
+\mcq{\tagpractice}{The solution of $\log_2x+\log_2(x-2)=3$ is}{$x=-2$ only}{$x=4$ and $x=-2$}{$x=2$}{$x=4$ only}
+\mcq{\tagpractice}{If $\log_3x+\log_9x=3$, then $x=$}{$9$}{$3$}{$27$}{$81$}
+\mcq{\tagpractice}{$\dfrac{1}{\log_a(abc)}+\dfrac{1}{\log_b(abc)}+\dfrac{1}{\log_c(abc)}=$}{$0$}{$1$}{$abc$}{$3$}
+\mcq{\tagpractice}{Given $\log_{10}2=0.3010$ and $\log_{10}3=0.4771$, the value of $\log_{10}1.5$ is}{$0.7781$}{$1.1761$}{$0.1505$}{$0.1761$}
+\mcq{\tagpractice}{Given $\log_{10}3=0.4771$, the number of digits in $3^{40}$ is}{$20$}{$19$}{$21$}{$40$}
+\mcq{\tagpractice}{The real solutions of $9^x-4\cdot3^x+3=0$ are}{$x=1,\ 3$}{$x=0,\ 1$}{$x=0$ only}{$x=1$ only}
+\mcq{\tagpractice}{The solution set of $\log_{1/2}(x-1)>1$ is}{$x>\frac32$}{$x<\frac32$}{$1<x<\frac32$}{$x>1$}
+\mcq{\tagpractice}{If $\log_ab=2$ and $\log_bc=3$, then $\log_c(a^2)=$}{$3$}{$12$}{$\frac1{12}$}{$\frac13$}
+\mcq{\tagpractice}{If $\log_23=k$, then $\log_{12}18=$}{$\dfrac{1+2k}{2+k}$}{$\dfrac{2+k}{1+2k}$}{$\dfrac{1+k}{2+k}$}{$\dfrac{2k}{2+k}$}
+\end{mcqs}
+
+\section{Answer Key}
+\begin{answerkey}
+\ans{1}{a}
+\ans{2}{b}
+\ans{3}{d}
+\ans{4}{c}
+\ans{5}{a}
+\ans{6}{b}
+\ans{7}{c}
+\ans{8}{d}
+\ans{9}{a}
+\ans{10}{b}
+\ans{11}{c}
+\ans{12}{d}
+\ans{13}{c}
+\ans{14}{a}
+\ans{15}{d}
+\ans{16}{b}
+\ans{17}{c}
+\ans{18}{b}
+\ans{19}{d}
+\ans{20}{a}
+\ans{21}{d}
+\ans{22}{a}
+\ans{23}{c}
+\ans{24}{a}
+\ans{25}{b}
+\ans{26}{d}
+\ans{27}{b}
+\ans{28}{c}
+\ans{29}{d}
+\ans{30}{b}
+\ans{31}{c}
+\ans{32}{a}
+\ans{33}{c}
+\ans{34}{d}
+\ans{35}{a}
+\ans{36}{b}
+\ans{37}{a}
+\ans{38}{b}
+\ans{39}{d}
+\ans{40}{c}
+\ans{41}{a}
+\ans{42}{d}
+\ans{43}{b}
+\ans{44}{c}
+\ans{45}{b}
+\ans{46}{a}
+\ans{47}{c}
+\ans{48}{d}
+\ans{49}{c}
+\ans{50}{d}
+\ans{51}{a}
+\ans{52}{b}
+\ans{53}{d}
+\ans{54}{a}
+\ans{55}{b}
+\ans{56}{c}
+\ans{57}{d}
+\ans{58}{a}
+\end{answerkey}
+
+\section{Solutions}
+\begin{solutions}
+\sol{1}{$1+\tan^2\theta=\sec^2\theta$ and $1+\cot^2\theta=\csc^2\theta$, so the sum is $\sin^2\theta+\cos^2\theta=1$. Check at $\theta=\frac\pi4$: $\frac12+\frac12=1$.}
+\sol{2}{$\sin(45^\circ+30^\circ)=\frac{1}{\sqrt2}\cdot\frac{\sqrt3}{2}+\frac{1}{\sqrt2}\cdot\frac12=\frac{\sqrt3+1}{2\sqrt2}=\frac{\sqrt6+\sqrt2}{4}$. The value $\frac{\sqrt6-\sqrt2}{4}$ is $\sin15^\circ$.}
+\sol{3}{$\sin600^\circ=\sin240^\circ=-\frac{\sqrt3}{2}$, $\cos330^\circ=\frac{\sqrt3}{2}$, $\cos120^\circ=-\frac12$, $\sin150^\circ=\frac12$. Sum $=-\frac34-\frac14=-1$. Sign errors in the quadrant give $0$ or $1$.}
+\sol{4}{Amplitude $\sqrt{5^2+12^2}=13$, so the maximum is $13+3=16$. Adding $5+12+3=20$ assumes both terms peak together, which they cannot.}
+\sol{5}{Replacing $x$ by $x+\frac\pi2$ swaps $|\sin x|$ and $|\cos x|$, so $f$ repeats after $\frac\pi2$; it does not repeat after $\frac\pi4$ (e.g.\ $f(0)=1$, $f(\frac\pi4)=\sqrt2$). $\pi$ is a period but not the smallest.}
+\sol{6}{$\tan75^\circ=2+\sqrt3$, $\tan15^\circ=2-\sqrt3$; difference $2\sqrt3$. (Their sum is $4$, a distractor.)}
+\sol{7}{$\tan(A+B)=1\Rightarrow\tan A+\tan B=1-\tan A\tan B$. Then $(1+\tan A)(1+\tan B)=1+(\tan A+\tan B)+\tan A\tan B=2$. Check with $A=0$, $B=45^\circ$: $1\cdot2=2$.}
+\sol{8}{$\sin\theta\sin(60^\circ-\theta)\sin(60^\circ+\theta)=\frac14\sin3\theta$ with $\theta=20^\circ$: $\frac14\sin60^\circ=\frac{\sqrt3}{8}$. The value $\frac18$ is the cosine product $\cos20^\circ\cos40^\circ\cos80^\circ$.}
+\sol{9}{3-4-5 triangle: $|\sin\theta|=\frac35$, $|\cos\theta|=\frac45$. In quadrant III both are negative, so the sum is $-\frac75$.}
+\sol{10}{$\cos2\theta=\dfrac{1-\tan^2\theta}{1+\tan^2\theta}=\dfrac{3/4}{5/4}=\dfrac35$. The value $\frac45$ is $\sin2\theta$ and $\frac34$ forgets the denominator.}
+\sol{11}{$(3-4\sin^2\theta)-(4\cos^2\theta-3)=6-4=2$. Alternatively, combine: $\frac{\sin(3\theta-\theta)}{\sin\theta\cos\theta}=\frac{\sin2\theta}{\frac12\sin2\theta}=2$.}
+\sol{12}{$\tan(A+B)=\tan(\pi-C)=-\tan C$ gives $\tan A+\tan B=-\tan C(1-\tan A\tan B)$; rearrange to $\tan A+\tan B+\tan C=\tan A\tan B\tan C$. (Check: $A=B=C=60^\circ$ gives $3\sqrt3$ on both sides.)}
+\sol{13}{Square: $1+\sin2\theta=\frac1{25}$, so $\sin2\theta=-\frac{24}{25}$. Halving gives the $\pm\frac{12}{25}$ distractors (that is $\sin\theta\cos\theta$).}
+\sol{14}{AM--GM: $9\tan^2\theta+4\cot^2\theta\ge2\sqrt{36}=12$, with equality at $\tan^2\theta=\frac23$. The value $13$ wrongly adds $9+4$.}
+\sol{15}{$\cos\frac{3\pi}{8}=\sin\frac\pi8$, $\cos\frac{5\pi}{8}=-\sin\frac\pi8$, $\cos\frac{7\pi}{8}=-\cos\frac\pi8$. So the sum is $2(\cos^2\frac\pi8+\sin^2\frac\pi8)=2$.}
+\sol{16}{Multiply and divide by $\sin A$ and use $2\sin x\cos x=\sin2x$ four times: the product is $\dfrac{\sin16A}{16\sin A}$. Since $16A=\pi+A$, $\sin16A=-\sin A$, so the value is $-\frac1{16}$. Missing the sign gives $\frac1{16}$.}
+\sol{17}{$\sin^2\theta=\sin^2\frac\pi6$, so $\theta=n\pi\pm\frac\pi6$. The $\frac\pi3$ options confuse $\sin\frac\pi6=\frac12$ with $\cos\frac\pi3$.}
+\sol{18}{$\tan\theta=\tan(-\frac\pi3)$, so $\theta=n\pi-\frac\pi3$. Using $2n\pi$ misses half the roots ($\tan$ has period $\pi$).}
+\sol{19}{$2(1-\cos^2\theta)=3\cos\theta\Rightarrow2\cos^2\theta+3\cos\theta-2=0\Rightarrow(2\cos\theta-1)(\cos\theta+2)=0$. Reject $\cos\theta=-2$; $\cos\theta=\frac12$ gives $2n\pi\pm\frac\pi3$.}
+\sol{20}{$\cos x(2\sin x-1)=0$: $\cos x=0$ gives $\frac\pi2,\frac{3\pi}2$; $\sin x=\frac12$ gives $\frac\pi6,\frac{5\pi}6$. Total 4. Cancelling $\cos x$ leaves only 2.}
+\sol{21}{Divide by $2$: $\cos\theta\cos\frac\pi6+\sin\theta\sin\frac\pi6=1$, i.e.\ $\cos(\theta-\frac\pi6)=1$, so $\theta=2n\pi+\frac\pi6$. Check $n=0$: $\sqrt3\cdot\frac{\sqrt3}2+\frac12=2$.}
+\sol{22}{$\tan$ is negative in quadrants II and IV; reference angle $\frac\pi6$. So $\pi-\frac\pi6=\frac{5\pi}6$ and $2\pi-\frac\pi6=\frac{11\pi}6$. The pair $\frac{2\pi}3,\frac{5\pi}3$ solves $\tan x=-\sqrt3$.}
+\sol{23}{$\sin5\theta+\sin\theta=2\sin3\theta\cos2\theta$, so the equation is $\sin3\theta(2\cos2\theta+1)=0$. $\sin3\theta=0$ gives $\frac{n\pi}3$; $\cos2\theta=-\frac12$ gives $n\pi\pm\frac\pi3$, which is already contained in $\frac{n\pi}3$. Hence $\theta=\frac{n\pi}3$. (Check $\theta=\frac\pi6$: $\frac12+1+\frac12\neq0$.)}
+\sol{24}{$\cos2\theta=\cos\theta\Rightarrow2\theta=2n\pi\pm\theta$, giving $\theta=2n\pi$ or $\theta=\frac{2n\pi}3$; the first family is inside the second. (Algebraically: $(2\cos\theta+1)(\cos\theta-1)=0$.) Option $2n\pi$ misses $\cos\theta=-\frac12$.}
+\sol{25}{Put $x=\tan\theta$, $0<\theta<\frac\pi2$. Then $\tan^{-1}(\cot2\theta)=\tan^{-1}\tan(\frac\pi2-2\theta)=\frac\pi2-2\theta$ and $\cos^{-1}(\cos2\theta)=2\theta$; the bracket is $\frac\pi2$ and $\sin\frac\pi2=1$. (The source states no range for $x$; we add $x>0$, since for $x<0$ the bracket is no longer $\frac\pi2$.)}
+\sol{26}{$\sin\frac{2\pi}3=\sin\frac\pi3$, and $\frac\pi3$ lies in the principal range $[-\frac\pi2,\frac\pi2]$. The tempting $\frac{2\pi}3$ is outside that range.}
+\sol{27}{Right triangle with opposite $3$, adjacent $4$, hypotenuse $5$: $\cos=\frac45$. $\frac35$ is the sine.}
+\sol{28}{$\cos^{-1}(-\frac12)=\pi-\frac\pi3=\frac{2\pi}3$ and $\sin^{-1}(-\frac12)=-\frac\pi6$. Difference $\frac{2\pi}3+\frac\pi6=\frac{5\pi}6$. Treating $\cos^{-1}(-x)$ as $-\cos^{-1}x$ gives $-\frac\pi2$ or $\frac\pi6$.}
+\sol{29}{$\cos^{-1}x+\cos^{-1}y=(\frac\pi2-\sin^{-1}x)+(\frac\pi2-\sin^{-1}y)=\pi-\frac{2\pi}3=\frac\pi3$.}
+\sol{30}{Need $-1\le2x-1\le1$, i.e.\ $0\le x\le1$. $[-1,1]$ is the domain of $\sin^{-1}$ itself, not of the composite.}
+\sol{31}{$\tan^{-1}2+\tan^{-1}3$: here $xy=6>1$, so it equals $\pi+\tan^{-1}\frac{5}{-5}=\pi-\frac\pi4=\frac{3\pi}4$. Adding $\tan^{-1}1=\frac\pi4$ gives $\pi$. Forgetting the $+\pi$ gives $0$.}
+\sol{32}{Both terms are negative (principal values of $\tan^{-1}$ of a negative number), so the sum cannot be $\frac\pi2$; since $\tan^{-1}(-t)=-\tan^{-1}t$, it is $-\frac\pi2$. Check $x=-1$: $-\frac\pi4-\frac\pi4$.}
+\sol{33}{$2\tan^{-1}\frac13=\tan^{-1}\frac{2/3}{1-1/9}=\tan^{-1}\frac34$. Then $\tan^{-1}\frac34+\tan^{-1}\frac17=\tan^{-1}\frac{25/28}{25/28}=\tan^{-1}1=\frac\pi4$.}
+\sol{34}{$\frac{5x}{1-6x^2}=1\Rightarrow6x^2+5x-1=0\Rightarrow x=\frac16$ or $-1$. At $x=-1$ the left side is $\tan^{-1}(-2)+\tan^{-1}(-3)=-\frac{3\pi}4\ne\frac\pi4$ (both terms negative), so it is extraneous.}
+\sol{35}{Angles $30^\circ,60^\circ,90^\circ$; by the sine rule sides $\propto\sin30^\circ:\sin60^\circ:\sin90^\circ=\frac12:\frac{\sqrt3}2:1=1:\sqrt3:2$. Sides are not proportional to angles, so $1:2:3$ is wrong.}
+\sol{36}{$s=9$; $\Delta=\sqrt{9\cdot4\cdot3\cdot2}=\sqrt{216}=6\sqrt6$. Using the full perimeter $18$ for $s$ gives nonsense; forgetting the square root gives larger values.}
+\sol{37}{The largest angle faces $a=7$: $\cos A=\frac{25+9-49}{2\cdot5\cdot3}=-\frac12$, so $A=120^\circ$. Since $49>25+9$, the triangle is obtuse, ruling out $90^\circ$.}
+\sol{38}{Right triangle: $R=\frac{\text{hypotenuse}}2=\frac52$; $\Delta=6$, $s=6$, $r=\frac\Delta s=1$. So $R:r=5:2$. $2:1$ is the equilateral-triangle ratio.}
+\sol{39}{$\frac{a}{\sin A}=2R\Rightarrow2R=\frac{4}{1/2}=8$, so $R=4$. The value $8$ is $2R$ (forgetting the factor 2).}
+\sol{40}{Sine rule: $2R\sin A\cos A=2R\sin B\cos B\Rightarrow\sin2A=\sin2B$, so $2A=2B$ or $2A=\pi-2B$, i.e.\ $A=B$ or $A+B=\frac\pi2$. Either is possible, so neither ``necessarily option is correct.}
+\sol{41}{Ambiguous case: $b\sin A=5$, and $5<a=6<b=10$, so two triangles exist ($\sin B=\frac56$, $B\approx56.4^\circ$ or $123.6^\circ$, both leave room for $C$).}
+\sol{42}{Regroup: $(b\cos C+c\cos B)+(c\cos A+a\cos C)+(a\cos B+b\cos A)=a+b+c$ by the projection formulas.}
+\sol{43}{$h=\dfrac{d\tan\alpha\tan\beta}{\tan\beta-\tan\alpha}=\dfrac{20\cdot\frac1{\sqrt3}\cdot\sqrt3}{\sqrt3-\frac1{\sqrt3}}=\dfrac{20}{2/\sqrt3}=10\sqrt3\approx17.3$\,m. The distractor $10$\,m is the distance from the second point to the foot of the tower ($h/\tan60^\circ$), not the height.}
+\sol{44}{$a^2=3+1-2\sqrt3\cdot1\cdot\cos30^\circ=4-3=1$, so $a=1$ (then $A=C=30^\circ$, $B=120^\circ$). $\sqrt7$ comes from using $+$ instead of $-$ in the cosine rule.}
+\sol{45}{Change of base: $xyz=\dfrac{\ln a}{\ln b}\cdot\dfrac{\ln b}{\ln c}\cdot\dfrac{\ln c}{\ln a}=1$.}
+\sol{46}{$\log_{2^{1/2}}2^3=\frac{3}{1/2}=6$. The value $\frac32$ multiplies by $\frac12$ instead of dividing.}
+\sol{47}{$\log_49=\log_23$ (since $\log_{2^2}3^2=\frac22\log_23$), so $2^{\log_23}=3$.}
+\sol{48}{The sum is $\log_{10}\prod\tan k^\circ$. Pair $\tan k^\circ\tan(90^\circ-k^\circ)=\tan k^\circ\cot k^\circ=1$, and $\tan45^\circ=1$, so the product is $1$ and the log is $0$.}
+\sol{49}{$a^{\log_bc}=c^{\log_ba}$ (take $\log_b$ of both sides: $\log_bc\log_ba$ each). So the two terms are equal and the difference is $0$.}
+\sol{50}{$\log_2[x(x-2)]=3\Rightarrow x^2-2x-8=0\Rightarrow x=4$ or $-2$. The domain needs $x>2$, so only $x=4$.}
+\sol{51}{$\log_9x=\frac12\log_3x$, so $\frac32\log_3x=3$, $\log_3x=2$, $x=9$. The value $27$ ignores the $\frac12$.}
+\sol{52}{$\frac1{\log_a(abc)}=\log_{abc}a$. The sum is $\log_{abc}a+\log_{abc}b+\log_{abc}c=\log_{abc}(abc)=1$.}
+\sol{53}{$\log1.5=\log\frac32=0.4771-0.3010=0.1761$. $0.7781$ is $\log6$; $1.1761$ is $\log15$; $0.1505=\frac12\log2$.}
+\sol{54}{$\log_{10}3^{40}=40\times0.4771=19.084$. Characteristic $19$, so the number has $19+1=20$ digits. Answering $19$ forgets the $+1$.}
+\sol{55}{Put $t=3^x>0$: $t^2-4t+3=0$, $t=1$ or $3$, so $x=0$ or $1$. The pair $1,3$ gives the values of $t$, not $x$.}
+\sol{56}{Domain $x>1$. Base $\frac12<1$ so the inequality flips: $x-1<\left(\frac12\right)^1$, i.e.\ $x<\frac32$. Together, $1<x<\frac32$. Not flipping gives $x>\frac32$; ignoring the domain gives $x<\frac32$.}
+\sol{57}{$\log_ac=\log_ab\cdot\log_bc=6$, so $\log_ca=\frac16$ and $\log_ca^2=\frac26=\frac13$. The value $12=2\times6$ forgets to invert.}
+\sol{58}{In base 2: $\log_{12}18=\dfrac{\log_2(2\cdot3^2)}{\log_2(2^2\cdot3)}=\dfrac{1+2k}{2+k}$. The first distractor is the reciprocal ($\log_{18}12$).}
+\end{solutions}

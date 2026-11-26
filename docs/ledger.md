@@ -13,3 +13,5 @@ Task 2: 5/6 research blocks complete; ec-circuits-electronics-comm interrupted, 
 Batch 1 dispatched (deleg_1dbf57ab): research ec1 + ch 1,2,4,5,6,12,13,15,16
 Batch 1 interrupted ~20:50 (parent hit token limit); partial work in build/parts/NN + chapters/15 theory. Re-dispatched in RESUME mode (deleg_33ec4542). Next: batch 2 = ch 3,7,8,9,10,11,14 (10/11/14 need ec1 research .bib first).
 Batch 1 complete: ch 1,2,4,5,6,12,13,15,16 PASS (848 Q); full book build 0 errors. ec1 research done (14 bib).
+Batch 2 dispatched (deleg_1efc6bb6): ch 3,7,8,9,10,11,14. Brief: added bib & escape + python raw-string rule.
+Batch 2 complete: ch 3,7,8,9,10,11,14 PASS. All 16 chapters: 1,495 Q. Verify batch A dispatched (deleg_1978c2a7): ch 3,4,6,10,11,12,13,14,15,16. Remaining verify: 1,2,5,7,8,9.

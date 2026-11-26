@@ -1,0 +1,1339 @@
+% ================================================================
+%  Chapter 11: Electronics Circuit and System
+% ================================================================
+\chapter[Electronics Circuit and System]{Electronics Circuit and System\quad{\normalsize\color{gray}[10 marks]}}\label{ch:electronics}
+
+This is the heaviest analog block of Section B: about 10 one-mark questions. Public
+licence-exam sets show the pattern clearly: power-amplifier classes and efficiency,
+oscillators (crystal, Wien, RC phase shift, Barkhausen), BJT $\alpha$/$\beta$ and biasing,
+ideal op-amp properties with one or two slew-rate/GBW numericals, ADC/DAC resolution and
+conversion speed, and short items on rectifiers, regulators, SMPS and thyristors.
+Priority: op-amps $\to$ amplifiers and power classes $\to$ oscillators $\to$ data converters
+$\to$ power supplies/SMPS $\to$ devices/IC technology $\to$ special amplifiers $\to$
+communication circuits.
+
+% ----------------------------------------------------------------
+\section{IC Technology and Device Models}
+\label{ch:electronics:dev}
+
+\paragraph{Planar IC fabrication (monolithic).} The process starts with a lightly doped
+\textbf{p-type silicon substrate} (wafer). Then: epitaxial growth (n-layer for bipolar ICs)
+$\to$ \textbf{oxidation} (thermal SiO$_2$, the masking and insulating layer) $\to$
+\textbf{photolithography} (resist, mask, UV exposure, etch windows in the oxide) $\to$
+\textbf{diffusion / ion implantation} of dopants through the windows $\to$ repeated
+masking steps (isolation, base, emitter, gate) $\to$ \textbf{metallization} (aluminium, or
+copper in modern processes) for interconnects $\to$ passivation (glass/nitride), testing,
+dicing, bonding and packaging.
+\begin{itemize}[nosep]
+  \item Components are isolated from each other by reverse-biased junctions (junction
+        isolation) or by oxide-filled trenches (dielectric isolation).
+  \item Integration scales: SSI ($<12$ gates), MSI (12--99), LSI (100--9999), VLSI
+        ($10^4$--$10^5$), ULSI ($>10^6$ transistors).
+  \item Capacitors and especially inductors are expensive in IC area; large-value $L$ is
+        avoided, which is why active (op-amp) filters and gyrators exist.
+\end{itemize}
+
+\paragraph{Diodes.} Shockley equation $I = I_s(e^{V/\eta V_T}-1)$ with
+$V_T = kT/q \approx 26$\,mV at 300\,K. Dynamic resistance $r_d = \eta V_T/I_D$. Silicon
+cut-in $\approx 0.7$\,V, germanium $\approx 0.3$\,V. Reverse saturation current roughly
+doubles every 10\,$^\circ$C. \textbf{Zener} diodes work in reverse breakdown as voltage
+references; \textbf{varactors} are reverse-biased junctions used as voltage-variable
+capacitors (VCOs, tuning); \textbf{Schottky} (metal--semiconductor) diodes have low drop
+($\approx0.3$\,V) and no minority-carrier storage, so they switch fast.
+\textbf{Negative-resistance} devices (current falls as voltage rises over part of the
+characteristic): \textbf{tunnel diode}, UJT, DIAC; they can build oscillators directly.
+
+\paragraph{BJT.} Three terminals, two junctions. Active region: BE forward, BC reverse
+(amplifier). Saturation: both forward (closed switch). Cut-off: both reverse (open switch).
+\begin{formulabox}[BJT and FET relations]
+\begin{tabular}{@{}ll@{}}
+Currents & $I_E = I_C + I_B,\quad I_C = \beta I_B + (1+\beta)I_{CBO}\approx\beta I_B$ \\
+Gains & $\alpha = \dfrac{I_C}{I_E} = \dfrac{\beta}{1+\beta},\qquad \beta=\dfrac{\alpha}{1-\alpha},\qquad 1+\beta = \dfrac{1}{1-\alpha}$ \\[2mm]
+Small signal & $r_e = \dfrac{V_T}{I_E}\approx\dfrac{26\text{ mV}}{I_E},\quad r_\pi = \beta r_e = \dfrac{\beta}{g_m},\quad g_m = \dfrac{I_C}{V_T}$ \\[2mm]
+JFET (Shockley) & $I_D = I_{DSS}\left(1-\dfrac{V_{GS}}{V_P}\right)^2,\quad g_m = \dfrac{2I_{DSS}}{|V_P|}\left(1-\dfrac{V_{GS}}{V_P}\right),\ g_{m0}=\dfrac{2I_{DSS}}{|V_P|}$ \\[2mm]
+E-MOSFET (n) & on if $V_{GS}>V_{th}$;\quad sat.\ ($V_{DS}\ge V_{GS}-V_{th}$): $I_D = k(V_{GS}-V_{th})^2$ \\
+& ohmic ($V_{DS}< V_{GS}-V_{th}$): channel acts as a voltage-controlled resistor \\
+MOSFET $g_m$ & $g_m = 2k(V_{GS}-V_{th}) = 2\sqrt{kI_D}$
+\end{tabular}
+\end{formulabox}
+
+\paragraph{FETs.} Unipolar (majority-carrier) devices controlled by gate \emph{voltage}.
+JFET: reverse-biased gate junction, depletion-mode only, $I_D=I_{DSS}$ at $V_{GS}=0$ and
+$I_D = 0$ at $V_{GS}=V_P$ (pinch-off). MOSFET: gate insulated by SiO$_2$, so the gate,
+oxide and channel form a \textbf{capacitor} whose electric field controls the channel;
+input resistance $10^{10}$--$10^{15}\,\Omega$. Depletion MOSFET (D-MOSFET) conducts at
+$V_{GS}=0$ and works in both modes; enhancement MOSFET (E-MOSFET) needs $V_{GS}>V_{th}$ to
+induce a channel. Output characteristic of an E-MOSFET: \emph{ohmic region at low $V_{DS}$,
+saturation (constant-current) region at higher $V_{DS}$}. MOSFET gates are damaged by
+static (thin oxide).
+
+\paragraph{Logic families and memories (device level).}
+\begin{itemize}[nosep]
+  \item \textbf{CMOS} uses complementary n- and p-MOSFETs only; in either static state one
+        device is off, so static power $\approx 0$; dynamic power $P = C V_{DD}^2 f$.
+        Very high fan-out, wide supply range, high noise margin ($\approx 0.45V_{DD}$).
+  \item \textbf{TTL}: multi-emitter input transistor, phase splitter, and the
+        \textbf{totem-pole} output stage (active pull-up over pull-down transistor): an output
+        buffer giving low output impedance in both states. Totem-pole outputs must not be
+        wired together; \textbf{open-collector} outputs can (wired-AND) with a pull-up.
+        Standard TTL: $t_{pd}\approx 10$\,ns, $P\approx10$\,mW/gate, fan-out 10.
+  \item \textbf{ECL}: non-saturating differential pair, fastest bipolar family, high power.
+  \item \textbf{EPROM/EEPROM/Flash}: floating-gate MOSFET. Charge stored on the isolated
+        gate shifts $V_{th}$. EEPROM (FLOTOX) erases electrically by Fowler--Nordheim
+        tunnelling through a thin oxide of about 10\,nm; EPROM is erased by UV light.
+\end{itemize}
+
+\begin{tipbox}
+\begin{itemize}[nosep]
+  \item $\alpha$ is always just below 1 (0.95--0.995); $\beta$ is 50--300. If an option
+        gives $\alpha>1$ it is $1+1/\beta$ or $\beta/\alpha$-type confusion. Quick:
+        $\beta=100\Rightarrow\alpha=0.990$; $\beta=50\Rightarrow\alpha=0.980$;
+        $\alpha=0.98\Rightarrow\beta=49$; $\alpha=0.99\Rightarrow\beta=99$.
+  \item A CB question giving $I_E$ and $I_B$: first $I_C = I_E - I_B$, then
+        $\alpha = I_C/I_E$.
+  \item ``Voltage-controlled'' $\to$ FET; ``current-controlled'' $\to$ BJT;
+        ``lowest power'' $\to$ CMOS; ``fastest'' $\to$ ECL; ``negative resistance'' $\to$
+        tunnel diode.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep]
+  \item For an n-channel \emph{enhancement} MOSFET the turn-on condition is on $V_{GS}$
+        (gate--source), not on $V_{DS}$. $V_{DS}$ only decides ohmic vs saturation.
+  \item The MOSFET ``saturation'' region is the \emph{constant-current} region, i.e.\ the
+        BJT \emph{active} region. BJT saturation corresponds to the MOSFET \emph{ohmic}
+        region. The names are swapped between devices.
+  \item For a JFET $V_P$ is negative (n-channel); squaring hides the sign but $g_m$ uses
+        $|V_P|$.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+An n-channel JFET has $I_{DSS}=10$\,mA and $V_P=-4$\,V. At $V_{GS}=-2$\,V find $I_D$ and
+$g_m$.\\
+$I_D = 10(1-\tfrac{-2}{-4})^2 = 10(0.5)^2 = 2.5$\,mA.\quad
+$g_{m0} = 2(10)/4 = 5$\,mS, so $g_m = 5(1-0.5) = 2.5$\,mS.
+\end{examplebox}
+
+\begin{examplebox}
+In a CB stage $I_E = 2$\,mA and $I_B = 20\,\mu$A. Then $I_C = 1.98$\,mA,
+$\alpha = 1.98/2 = 0.99$ and $\beta = I_C/I_B = 99$. Check: $\beta/(1+\beta)=99/100=0.99$.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Untuned Amplifiers: Biasing, Small-Signal Gain, Feedback and Power Stages}
+\label{ch:electronics:amp}
+
+\paragraph{Biasing.} Biasing fixes the dc operating point (Q-point) so the transistor stays
+in the \textbf{active region} over the whole signal swing; for maximum symmetrical swing the
+Q-point is placed at the \textbf{centre of the ac load line}. Bias must also be
+\emph{stable} against changes in $\beta$, $V_{BE}$ ($-2.5$\,mV/$^\circ$C) and $I_{CBO}$
+(doubles per 10\,$^\circ$C), otherwise thermal runaway can occur.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Bias circuit & Stability factor $S=\partial I_C/\partial I_{CBO}$ & Remark \\
+\midrule
+Fixed (base resistor) & $1+\beta$ (worst) & Q-point depends directly on $\beta$ \\
+Collector-to-base feedback & $<1+\beta$ & moderate, negative feedback via $R_B$ \\
+Emitter bias & improved by $R_E$ & $R_E$ gives dc negative feedback \\
+Voltage divider (self) bias & $\approx 1 + R_{Th}/R_E$ (best) & nearly independent of $\beta$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Voltage-divider analysis (stiff divider): $V_B = V_{CC}R_2/(R_1+R_2)$,
+$V_E = V_B - 0.7$, $I_E = V_E/R_E$, $V_{CE} \approx V_{CC} - I_C(R_C+R_E)$.
+
+\paragraph{Small-signal configurations ($r_e$ model).}
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & CE & CB & CC (emitter follower) \\
+\midrule
+Voltage gain & $-R_C/r_e$ (large, inverted) & $+R_C/r_e$ (large) & $\approx 1$ \\
+Current gain & $\beta$ & $\alpha<1$ & $1+\beta$ \\
+Input impedance & medium ($\beta r_e$) & low ($r_e$) & high ($\beta R_E$) \\
+Output impedance & medium--high ($R_C$) & high & very low \\
+Phase shift & $180^\circ$ & $0^\circ$ & $0^\circ$ \\
+Use & general amplification & high-frequency, cascode & buffer, impedance matching \\
+\bottomrule
+\end{tabular}
+\end{center}
+If $R_E$ is left \emph{unbypassed}: $A_v \approx -R_C/(r_e+R_E)$ (lower but stable gain)
+and $Z_{in}\approx\beta(r_e+R_E)$ (higher). Adding the emitter \textbf{bypass capacitor}
+restores the high gain $-R_C/r_e$ and lowers $Z_{in}$ to $\beta r_e$. FET analogues: CS
+$A_v=-g_mR_D$, CD (source follower) $A_v=g_mR_S/(1+g_mR_S)<1$.
+
+\paragraph{Frequency response and multistage amplifiers.} Coupling and bypass capacitors set
+the lower cut-off $f_L$; junction/stray capacitances set $f_H$. Bandwidth $=f_H-f_L$. In
+cascade the gains multiply (dB add), while the bandwidth shrinks. RC coupling is the cheapest
+and most common (audio); transformer coupling gives impedance matching (power stages); direct
+coupling passes dc (op-amp internals). \textbf{Miller effect:} a capacitance $C_f$ between
+input and output of an inverting stage of gain $A_v$ appears at the input as
+$C_{in}=C_f(1-A_v)=C_f(1+|A_v|)$; it is why the CE stage has the poorest
+high-frequency response and why the \emph{cascode} (CE + CB) is used.
+
+\paragraph{Negative feedback.} $A_f = A/(1+A\beta)$; for $A\beta\gg1$, $A_f\approx1/\beta$
+(set by passive parts). Gain falls by the factor $D=1+A\beta$, while bandwidth, linearity,
+gain stability and noise/distortion all improve by about the same factor (gain--bandwidth
+product constant). Impedances by topology:
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Topology (output sampled -- input mixed) & Amplifier stabilised & $Z_{in}$ & $Z_{out}$ \\
+\midrule
+Voltage--series (series--shunt) & voltage amplifier & $\times D$ & $\div D$ \\
+Current--series (series--series) & transconductance & $\times D$ & $\times D$ \\
+Voltage--shunt (shunt--shunt) & transresistance & $\div D$ & $\div D$ \\
+Current--shunt (shunt--series) & current amplifier & $\div D$ & $\times D$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Rule: series mixing raises $Z_{in}$, shunt mixing lowers it; voltage sampling lowers
+$Z_{out}$, current sampling raises it.
+
+\paragraph{Power amplifiers.} Classified by the conduction angle of the output device.
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Class & Conduction & Max.\ efficiency & Devices & Notes \\
+\midrule
+A & $360^\circ$ & 25\,\% ($R$ load); 50\,\% (transformer) & 1 & most linear, idle loss \\
+B & $180^\circ$ & $\pi/4 = 78.5$\,\% & 2 (push-pull) & crossover distortion \\
+AB & $180^\circ$--$360^\circ$ & 50--78.5\,\% & 2 & bias removes crossover \\
+C & $<180^\circ$ & up to 90\,\%+ & 1 + tank & RF only, most distortion \\
+D & switching & $>90$\,\% & 2 or 4 & PWM, audio/switch-mode \\
+\bottomrule
+\end{tabular}
+\end{center}
+Push-pull (class B/AB) uses two transistors each handling one half-cycle; a complementary
+symmetry stage uses an npn--pnp pair (no transformer). Even harmonics cancel in push-pull.
+For class B with peak output $V_p$ and supply $V_{CC}$: $\eta = \frac{\pi}{4}\frac{V_p}{V_{CC}}$;
+total transistor dissipation is maximum at $V_p = 2V_{CC}/\pi$, where
+$P_{D,\max} = 2V_{CC}^2/(\pi^2R_L)\approx0.4P_{o,\max}$ (about $0.2P_{o,\max}$ per transistor).
+
+\begin{formulabox}[Amplifier formulas]
+$A_v^{CE}=-\dfrac{R_C\parallel R_L}{r_e}$,\quad
+$A_f=\dfrac{A}{1+A\beta}$,\quad $f_{Hf}=f_H(1+A\beta)$,\quad
+$C_{in}=C_f(1-A_v)$\\[1mm]
+$n$ identical stages: $f_H^{(n)}=f_H\sqrt{2^{1/n}-1}$,\quad $f_L^{(n)}=\dfrac{f_L}{\sqrt{2^{1/n}-1}}$\\[1mm]
+Class A (series-fed): $\eta_{max}=25\%$;\quad transformer-coupled class A: $50\%$;\quad
+class B: $\eta=\dfrac{\pi V_p}{4V_{CC}}\le 78.5\%$\\[1mm]
+Darlington: $\beta_D\approx\beta_1\beta_2$, $Z_{in}$ very high, $V_{BE}\approx1.4$\,V
+\end{formulabox}
+
+\begin{tipbox}
+\begin{itemize}[nosep]
+  \item ``Highest efficiency + highest distortion'' $\to$ class C. ``Most linear / one
+        transistor'' $\to$ class A. ``Crossover distortion'' $\to$ class B. ``Push-pull''
+        $\to$ a power amplifier (class B/AB).
+  \item Negative feedback trades gain for everything else; positive feedback is for
+        oscillators and Schmitt triggers.
+  \item Two-stage bandwidth shrink factor $0.644$; three stages $0.51$.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep]
+  \item ``Class A efficiency 30\,\%'' appears in a recall key; the textbook maxima are
+        25\,\% (resistive load) and 50\,\% (transformer coupled). Read the circuit stated.
+  \item $A_v=-\beta R_C/r_e$ is wrong: with $r_e = 26\text{ mV}/I_E$ the CE gain is
+        $-R_C/r_e$; $\beta$ appears only with $r_\pi=\beta r_e$ ($-\beta R_C/r_\pi$).
+  \item Removing (not adding) the emitter bypass capacitor reduces gain.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+Voltage-divider bias: $V_{CC}=12$\,V, $R_1=40$\,k$\Omega$, $R_2=10$\,k$\Omega$,
+$R_E=1$\,k$\Omega$, $R_C=3$\,k$\Omega$, $\beta$ large.\\
+$V_B = 12(10/50)=2.4$\,V, $V_E=1.7$\,V, $I_E = 1.7$\,mA, $V_C = 12-3(1.7)=6.9$\,V,
+$V_{CE}=5.2$\,V (active). With $R_E$ bypassed, $r_e = 26/1.7\approx15.3\,\Omega$ and
+$A_v\approx-3000/15.3\approx-196$.
+\end{examplebox}
+
+\begin{examplebox}
+An amplifier with $A=1000$ and bandwidth 10\,kHz gets negative feedback $\beta=0.01$.
+$D = 1+10=11$, so $A_f = 1000/11 = 90.9$ and the bandwidth becomes $110$\,kHz (GBW stays
+$10^7$\,Hz). Three identical stages, each with $f_H=1$\,MHz, give
+$f_H^{(3)} = 1\cdot\sqrt{2^{1/3}-1}=0.51$\,MHz.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Tuned Amplifiers and Oscillators}
+\label{ch:electronics:osc}
+
+\paragraph{Tuned amplifiers.} The collector (or drain) load is a parallel LC tank, so the
+stage amplifies a narrow band around $f_0$ (RF/IF stages of receivers). At resonance the tank
+is resistive with dynamic resistance $R_D = L/(Cr) = Q\omega_0L$, so gain peaks there.
+\begin{itemize}[nosep]
+  \item \textbf{Single-tuned}: one tank; $BW = f_0/Q_{eff}$; selectivity improves with $Q$.
+  \item \textbf{Double-tuned}: two coupled tanks; at critical coupling ($kQ=1$) the response
+        is flat-topped with steeper skirts, i.e.\ better selectivity \emph{and} bandwidth.
+        Over-coupling gives a double hump.
+  \item \textbf{Stagger-tuned}: cascaded single-tuned stages at slightly different
+        frequencies, giving a wider, flat passband.
+  \item $n$ synchronously tuned identical stages: $BW_n = BW_1\sqrt{2^{1/n}-1}$.
+  \item Instability: the CE collector--base capacitance feeds output back to input; it is
+        cancelled by \textbf{neutralization} (Hazeltine, Neutrodyne) or avoided by cascode.
+  \item Class C tuned power amplifiers drive the tank with current pulses; the tank's
+        flywheel action restores a sinusoid. Used in RF transmitters (VHF/UHF), FM and as
+        frequency multipliers (tank tuned to $nf$).
+\end{itemize}
+
+\paragraph{Oscillators.} An oscillator is an amplifier with \textbf{positive feedback} that
+needs no input. \textbf{Barkhausen criterion}: loop gain $|A\beta|=1$ and total loop phase
+$0^\circ$ (or $360^\circ$). For start-up $|A\beta|$ is made slightly greater than 1; the
+amplitude then settles by non-linearity or an AGC element (lamp, thermistor, JFET, diodes).
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Oscillator & Frequency & Gain condition & Use \\
+\midrule
+RC phase shift (3 RC) & $\dfrac{1}{2\pi RC\sqrt6}$ & $|A|\ge29$ & audio, fixed \\[2mm]
+Wien bridge & $\dfrac{1}{2\pi RC}$ & $A\ge3$ ($R_f = 2R_1$) & audio, variable \\[2mm]
+Hartley (tapped $L$) & $\dfrac{1}{2\pi\sqrt{(L_1+L_2+2M)C}}$ & $h_{fe}\ge$ $L$-tap ratio & RF \\[2mm]
+Colpitts (tapped $C$) & $\dfrac{1}{2\pi\sqrt{LC_{eq}}}$, $C_{eq}=\dfrac{C_1C_2}{C_1+C_2}$ & $h_{fe}\ge C_2/C_1$ & RF, VHF \\[2mm]
+Clapp & Colpitts + series $C_3$ & -- & better stability \\
+Crystal & $f_s$, or between $f_s$ and $f_p$ & -- & highest stability \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Quartz crystal.} Mechanical vibration couples to electrical charge by the
+\textbf{piezoelectric effect}. Equivalent circuit: series $R$--$L_m$--$C_m$ (motional arm)
+in parallel with the holder capacitance $C_0$. It has \textbf{two resonant frequencies}:
+series $f_s = 1/(2\pi\sqrt{L_mC_m})$ (minimum, resistive impedance) and parallel
+(anti-resonance) $f_p = f_s\sqrt{1+C_m/C_0}$, slightly above $f_s$. Between $f_s$ and $f_p$
+the crystal is inductive. $Q$ is $10^4$ to $10^6$, so frequency stability is unmatched.
+Stability ranking: crystal $>$ LC $>$ RC. Overtone crystals run at odd harmonics.
+
+\paragraph{Relaxation generators.} Astable multivibrator (no stable state,
+square wave), monostable (one stable state, one-shot pulse), bistable (two stable states,
+flip-flop), Schmitt trigger (hysteresis), UJT relaxation oscillator (sawtooth), 555 timer.
+555 astable: $t_H = 0.693(R_A+R_B)C$, $t_L=0.693R_BC$, $f = 1.44/[(R_A+2R_B)C]$; monostable
+pulse $T = 1.1RC$.
+
+\begin{formulabox}[Tuned circuits and oscillators]
+$f_0=\dfrac{1}{2\pi\sqrt{LC}}$,\quad $BW=\dfrac{f_0}{Q}$,\quad $R_D=\dfrac{L}{Cr}=Q\omega_0L$\\[1mm]
+Barkhausen: $|A\beta|=1,\ \angle A\beta = 0^\circ$\qquad RC phase shift: $f=\dfrac{1}{2\pi RC\sqrt6},\ A\ge29$\\[1mm]
+Wien: $f = \dfrac{1}{2\pi RC},\ A\ge3$\qquad Crystal: $f_p = f_s\sqrt{1+C_m/C_0}$
+\end{formulabox}
+
+\begin{tipbox}
+\begin{itemize}[nosep]
+  \item Each of the three RC sections in a phase-shift oscillator gives $60^\circ$; the
+        inverting amplifier gives the other $180^\circ$. Wien: the bridge gives $0^\circ$ at
+        $f_0$ so the amplifier must be \emph{non-inverting} with gain 3.
+  \item ``Tapped inductor'' = Hartley; ``tapped capacitor'' = Colpitts (memory hook:
+        \textbf{C}olpitts--\textbf{C}apacitor).
+  \item Doubling $C$ in any LC oscillator divides $f$ by $\sqrt2$; doubling $R$ or $C$ in an
+        RC oscillator halves $f$.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep]
+  \item Oscillators use \emph{positive} feedback; ``negative feedback'' is the classic wrong
+        option. The Barkhausen magnitude condition is $=1$, not $>1$ (that is the start-up
+        condition).
+  \item A crystal has two resonances, not one; $f_p$ is \emph{above} $f_s$.
+  \item Wien and RC phase-shift oscillators are audio/low-frequency; they are not used at
+        RF because $R$ and $C$ become impractically small.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+(a) Tank with $L=100\,\mu$H, $C=253$\,pF: $f_0=1/(2\pi\sqrt{2.53\times10^{-14}})\approx1.0$\,MHz;
+with $Q=50$, $BW = 20$\,kHz.\\
+(b) Colpitts with $L=1$\,mH, $C_1=C_2=20$\,nF: $C_{eq}=10$\,nF,
+$f = 1/(2\pi\sqrt{10^{-3}\cdot10^{-8}})\approx50.3$\,kHz.\\
+(c) RC phase shift with $R=10$\,k$\Omega$, $C=10$\,nF: $f = 1/(2\pi\times10^{-4}\sqrt6)\approx650$\,Hz.
+The same $R$, $C$ in a Wien bridge give $1.59$\,kHz.
+\end{examplebox}
+% ----------------------------------------------------------------
+\section{Operational Amplifier: Ideal Model and Linear Circuits}
+\label{ch:electronics:opamp}
+
+An op-amp is a direct-coupled, high-gain \textbf{differential} amplifier:
+$v_o = A_{OL}(v_+ - v_-)$. Internally (e.g.\ 741): differential input stage $\to$ high-gain
+intermediate stage (with level shifter) $\to$ class-AB push-pull output stage; a small
+internal capacitor ($30$\,pF in the 741) gives a single dominant pole (frequency
+compensation).
+
+\paragraph{Ideal op-amp.} $A_{OL}=\infty$, $R_i=\infty$, $R_o=0$, bandwidth $=\infty$,
+CMRR $=\infty$, slew rate $=\infty$, zero offsets and drift. It is an ideal
+\textbf{voltage-controlled voltage source} (VCVS). With \emph{negative feedback} two rules
+solve every linear circuit:
+\begin{enumerate}[nosep]
+  \item \textbf{Virtual short}: $v_+ = v_-$ (the differential input voltage is zero);
+  \item \textbf{No input current}: $i_+ = i_- = 0$.
+\end{enumerate}
+In the inverting amplifier the inverting input is a \emph{virtual ground}: at ground
+potential but carrying no current to ground.
+
+\begin{center}
+\begin{circuitikz}[scale=0.8, transform shape]
+\draw (0,0) node[op amp](A){};
+\draw (A.-) -- ++(-0.4,0) coordinate(n) to[R,l_=$R_1$] ++(-2,0) node[left]{$v_i$};
+\draw (n) -- ++(0,1.3) to[R,l=$R_f$] ++(3.1,0) -| (A.out);
+\draw (A.+) -- ++(-0.4,0) node[ground]{};
+\draw (A.out) -- ++(0.5,0) node[right]{$v_o=-\dfrac{R_f}{R_1}v_i$};
+\begin{scope}[xshift=7.6cm]
+\draw (0,0) node[op amp, noinv input up](B){};
+\draw (B.+) -- ++(-1,0) node[left]{$v_i$};
+\draw (B.-) -- ++(-0.4,0) coordinate(m) -- ++(0,-1.2) coordinate(g) to[R,l_=$R_1$] ++(0,-1.4) node[ground]{};
+\draw (g) to[R,l_=$R_f$] (g -| B.out) -- (B.out);
+\draw (B.out) -- ++(0.5,0) node[right]{$v_o=\left(1+\dfrac{R_f}{R_1}\right)v_i$};
+\end{scope}
+\end{circuitikz}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Circuit & Output & Notes \\
+\midrule
+Inverting & $-\dfrac{R_f}{R_1}v_i$ & $Z_{in}=R_1$; gain can be $<1$ \\[1.5mm]
+Non-inverting & $\left(1+\dfrac{R_f}{R_1}\right)v_i$ & $Z_{in}\to\infty$; gain $\ge1$ \\[1.5mm]
+Voltage follower & $v_o = v_i$ & buffer; used in sample-and-hold, impedance isolation \\[1mm]
+Inverting summer & $-R_f\left(\dfrac{v_1}{R_1}+\dfrac{v_2}{R_2}+\cdots\right)$ & audio mixer, weighted (DAC) sum \\[1.5mm]
+Difference amp & $\dfrac{R_f}{R_1}(v_2-v_1)$ & needs matched ratios $R_f/R_1 = R_4/R_3$ \\[1.5mm]
+Integrator & $-\dfrac{1}{RC}\displaystyle\int v_i\,dt$ & square in $\to$ triangle out; low-pass; $R_f\parallel C$ limits dc gain \\[1.5mm]
+Differentiator & $-RC\,\dfrac{dv_i}{dt}$ & triangle in $\to$ square out; high-pass; noisy, add series $R$ \\[1.5mm]
+V-to-I converter & $i_L = v_i/R$ & load floating in feedback path \\
+I-to-V (transimpedance) & $v_o = -i_iR_f$ & photodiode amplifiers \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Active filters}: first-order low-pass $f_c = 1/(2\pi RC)$; Sallen--Key second-order;
+Butterworth (maximally flat), Chebyshev (ripple, sharper), Bessel (linear phase). Each order
+adds $-20$\,dB/decade of roll-off. \textbf{Precision rectifier}: the diode inside the
+feedback loop is driven by $A_{OL}$, so the effective cut-in becomes $0.7/A_{OL}\approx0$.
+Peak detectors and clippers use the same idea.
+
+\begin{formulabox}[Op-amp linear circuits]
+$A_{inv}=-\dfrac{R_f}{R_1}$,\quad $A_{non}=1+\dfrac{R_f}{R_1}$,\quad
+$v_o^{summer}=-R_f\sum\dfrac{v_k}{R_k}$,\quad $v_o^{diff}=\dfrac{R_f}{R_1}(v_2-v_1)$\\[1mm]
+Integrator: $v_o=-\dfrac1{RC}\displaystyle\int v_i\,dt$ (dc step $V$: ramp slope $-V/RC$)\quad
+Differentiator: $v_o=-RC\dfrac{dv_i}{dt}$\\[1mm]
+Integrator corner with $R_f$: $f_a = \dfrac1{2\pi R_fC}$;\quad first-order active filter
+$f_c=\dfrac{1}{2\pi RC}$
+\end{formulabox}
+
+\begin{tipbox}
+\begin{itemize}[nosep]
+  \item Non-inverting gain is always ``1 + (inverting gain magnitude)'': same resistors,
+        gain 10 inverting $\leftrightarrow$ 11 non-inverting.
+  \item For any mixed-input circuit use superposition: inverting gain on $v_-$-side inputs,
+        $(1+R_f/R_1)\times$(divider) on the $v_+$ input.
+  \item ``Square to triangle'' = integrator; ``triangle to square'' = differentiator;
+        ``unity gain, high $Z_{in}$, low $Z_{out}$'' = voltage follower.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep]
+  \item Virtual short holds only with negative feedback and in the linear region; a
+        comparator (open loop) or a saturated output breaks it.
+  \item Ideal $R_i=\infty$ and $R_o=0$, \emph{not} the reverse.
+  \item The ideal op-amp is a VCVS (voltage in, voltage out), not a VCCS.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+(a) Inverting amplifier, $R_1=10$\,k$\Omega$, $R_f=100$\,k$\Omega$, $v_i=0.5$\,V:
+$v_o=-5$\,V. The same resistors non-inverting give $v_o=5.5$\,V.\\
+(b) Summer with $R_f=R_1=R_2=R_3=10$\,k$\Omega$ and inputs $1$, $2$, $-0.5$\,V:
+$v_o = -(1+2-0.5)=-2.5$\,V.\\
+(c) Integrator, $R=10$\,k$\Omega$, $C=0.1\,\mu$F ($RC=1$\,ms), $+1$\,V dc applied for 2\,ms
+from 0\,V: $v_o = -(1/10^{-3})(1)(2\times10^{-3})=-2$\,V.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Op-Amp Characterization (Practical Limits)}
+\label{ch:electronics:char}
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & Ideal & 741 typical \\
+\midrule
+Open-loop gain $A_{OL}$ & $\infty$ & $2\times10^5$ (106 dB) \\
+Input resistance & $\infty$ & 2\,M$\Omega$ \\
+Output resistance & 0 & 75\,$\Omega$ \\
+Unity-gain bandwidth (GBW) & $\infty$ & 1\,MHz \\
+Open-loop $-3$\,dB bandwidth & $\infty$ & $\approx5$--10\,Hz \\
+Slew rate & $\infty$ & 0.5\,V/$\mu$s \\
+CMRR & $\infty$ & 90\,dB \\
+Input offset voltage $V_{io}$ & 0 & 1--2\,mV (max 6\,mV) \\
+Input bias current $I_B$ & 0 & 80\,nA \\
+Input offset current $I_{io}=|I_{B1}-I_{B2}|$ & 0 & 20\,nA \\
+PSRR (SVRR) & $\infty$ (0\,$\mu$V/V) & 30\,$\mu$V/V \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}[nosep]
+  \item \textbf{Gain--bandwidth product} (single-pole, internally compensated):
+        $A_{CL}\cdot f_{CL} = GBW = f_T$. Closed-loop bandwidth $f_{CL} = GBW/(1+R_f/R_1)$,
+        i.e.\ divide by the \emph{noise gain} (for an inverting amplifier of gain $-10$ the
+        noise gain is 11).
+  \item \textbf{Slew rate} $SR = (dv_o/dt)_{max}$, set by the compensation capacitor:
+        $SR = I_{max}/C_c$. A sine $V_p\sin\omega t$ needs $\omega V_p\le SR$, so the
+        \textbf{full-power bandwidth} is $f_{max} = SR/(2\pi V_p)$. Slew limiting turns a
+        sine into a triangle; it is a large-signal limit, GBW is a small-signal limit.
+  \item \textbf{CMRR} $=|A_d/A_{cm}|$, in dB $20\log_{10}|A_d/A_{cm}|$. Output
+        $v_o = A_dv_d + A_{cm}v_{cm}$ with $v_d = v_1-v_2$ and $v_{cm}=(v_1+v_2)/2$.
+  \item \textbf{Offsets}: output error $= (1+R_f/R_1)V_{io}$ from offset voltage plus
+        $R_fI_B$ from bias current. Placing $R_{comp}=R_1\parallel R_f$ in the
+        non-inverting lead cancels the $I_B$ term, leaving $R_fI_{io}$. Offset-null pins
+        (741: pins 1 and 5 with a 10\,k$\Omega$ pot) trim $V_{io}$. Thermal drift
+        ($\mu$V/$^\circ$C) cannot be nulled once and for all.
+  \item \textbf{Frequency compensation}: a dominant pole makes the gain fall at
+        $-20$\,dB/decade down to unity gain with phase margin $\approx90^\circ$, so the
+        amplifier is stable at any closed-loop gain (unity-gain stable).
+\end{itemize}
+
+\begin{formulabox}[Characterization]
+$f_{CL} = \dfrac{GBW}{1+R_f/R_1}$\qquad $f_{max}=\dfrac{SR}{2\pi V_p}$,\quad
+$V_{p,max}=\dfrac{SR}{2\pi f}$\qquad $t_{rise}\approx\dfrac{0.35}{f_{-3dB}}$\\[1mm]
+$\text{CMRR}_{dB}=20\log_{10}\left|\dfrac{A_d}{A_{cm}}\right|$\qquad
+$V_{o,offset} = \left(1+\dfrac{R_f}{R_1}\right)V_{io} + R_fI_B$\qquad
+$R_{comp}=R_1\parallel R_f$
+\end{formulabox}
+
+\begin{tipbox}
+\begin{itemize}[nosep]
+  \item $1/(2\pi)\approx0.159$: SR in V/$\mu$s times $0.159\times10^6$ divided by $V_p$
+        gives $f_{max}$. Example: $0.5$\,V/$\mu$s, $10$\,V peak $\Rightarrow 7.96$\,kHz.
+  \item A slew-rate question that gives a gain in dB: find the allowed \emph{output} peak
+        first, then divide by the gain to get the input limit.
+  \item 20\,dB $=10\times$, 40\,dB $=100\times$, 6\,dB $\approx2\times$, 3\,dB
+        $\approx\sqrt2$ (voltage).
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep]
+  \item Using $V_{pp}$ instead of $V_p$ in $f_{max}=SR/(2\pi V_p)$ halves the answer.
+  \item CMRR in dB uses $20\log$, not $10\log$ (voltage-gain ratio).
+  \item GBW is divided by the closed-loop gain as a \emph{ratio}, never by the dB value.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+A 741 ($GBW=1$\,MHz, $SR=0.5$\,V/$\mu$s, CMRR $=90$\,dB, $A_d=10^5$).\\
+(a) Non-inverting gain 20\,dB ($=10$): $f_{CL}=100$\,kHz.\\
+(b) Largest undistorted 10\,V-peak sine: $f_{max}=0.5\times10^6/(2\pi\cdot10)\approx7.96$\,kHz.\\
+(c) $A_{cm}=A_d/10^{90/20}=10^5/31623\approx3.16$.\\
+(d) $V_{io}=2$\,mV, $R_f=100$\,k$\Omega$, $R_1=1$\,k$\Omega$: output offset
+$=101\times2\text{ mV}=202$\,mV.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Comparators, Instrumentation, Isolation and Log Amplifiers}
+\label{ch:electronics:special}
+
+\paragraph{Comparator and Schmitt trigger.} An open-loop op-amp (or a dedicated
+comparator such as the LM311) saturates at $\pm V_{sat}$ according to the sign of $v_+-v_-$: zero-crossing
+detector, level detector, window detector. Noise near the threshold causes multiple
+transitions; the \textbf{Schmitt trigger} adds \emph{positive} feedback through a divider
+$\beta = R_2/(R_1+R_2)$ so that the thresholds become $V_{UT}=+\beta V_{sat}$,
+$V_{LT}=-\beta V_{sat}$ (inverting type), with \textbf{hysteresis}
+$V_H = 2\beta V_{sat}$. It converts a slow or noisy wave into a clean square wave.
+
+\paragraph{Square/triangle generators.} An op-amp \textbf{astable multivibrator} is a Schmitt
+trigger whose output charges $C$ through $R$ back to the inverting input:
+$T = 2RC\ln\frac{1+\beta}{1-\beta}$ ($=2.197RC$ for $\beta=0.5$). A Schmitt trigger driving
+an integrator in a loop gives square \emph{and} triangle outputs (function generator); the
+triangle then shaped by diodes gives a sine. The monostable op-amp circuit gives one pulse
+per trigger.
+
+\paragraph{Instrumentation amplifier (IA).} A difference amplifier preceded by two
+non-inverting buffers sharing a gain resistor $R_G$ (three-op-amp IA):
+\[
+v_o = \left(1+\frac{2R}{R_G}\right)\frac{R_3}{R_2}(v_2 - v_1).
+\]
+Properties: very high input impedance on both inputs, very high CMRR (100--120\,dB),
+gain set by \emph{one} resistor $R_G$ without disturbing the matched ratio, low drift. Used
+for transducer bridges (strain gauge, thermocouple), biomedical (ECG) signals: a tiny
+differential signal on a large common-mode voltage. Examples: AD620, INA128.
+
+\paragraph{Isolation amplifier.} Input and output stages have separate grounds and supplies,
+with \textbf{galvanic isolation} (no ohmic path) through a transformer (modulated carrier),
+an optocoupler, or a capacitive barrier. It breaks ground loops, withstands kilovolt
+common-mode voltages and protects patients/operators (medical equipment, high-side current
+sensing, industrial 4--20\,mA loops). Specifications: isolation voltage, isolation-mode
+rejection ratio (IMRR), leakage current.
+
+\paragraph{Log and antilog amplifiers.} A diode or transistor (BE junction) in the
+feedback path of an inverting amplifier exploits $I = I_se^{V/V_T}$:
+\[
+\text{Log: } v_o = -V_T\ln\frac{v_i}{RI_s},\qquad
+\text{Antilog: } v_o = -RI_s\,e^{v_i/V_T}.
+\]
+Log amp: element in \emph{feedback}, input must be one polarity, output changes by
+$V_T\ln10\approx60$\,mV per decade of input at room temperature. Antilog: element at the
+\emph{input}, resistor in feedback. Both are temperature sensitive ($V_T$ and $I_s$), so
+practical circuits use matched transistor pairs and thermistor compensation. Uses: analog
+\textbf{multiplication and division} ($\log a\pm\log b$ then antilog), compression of wide
+dynamic range signals (dB meters, sonar), square/root and power functions, RMS converters.
+
+\begin{formulabox}[Special op-amp circuits]
+Schmitt: $V_{UT,LT}=\pm\beta V_{sat}$, $V_H=2\beta V_{sat}$, $\beta=\dfrac{R_2}{R_1+R_2}$\qquad
+Astable: $T=2RC\ln\dfrac{1+\beta}{1-\beta}$\\[1mm]
+3-op-amp IA: $A = \left(1+\dfrac{2R}{R_G}\right)\dfrac{R_3}{R_2}$\qquad
+Log: $v_o=-V_T\ln\dfrac{v_i}{RI_s}$\qquad Antilog: $v_o=-RI_se^{v_i/V_T}$
+\end{formulabox}
+
+\begin{tipbox}
+\begin{itemize}[nosep]
+  \item ``Positive feedback + hysteresis'' $\to$ Schmitt trigger; ``no stable state, square
+        wave'' $\to$ astable; ``high CMRR, one resistor sets gain'' $\to$ instrumentation
+        amplifier; ``galvanic isolation / ground loop / patient safety'' $\to$ isolation
+        amplifier.
+  \item Multiply via logs: $\ln v_1 + \ln v_2 = \ln(v_1v_2)$ $\to$ antilog. Divide: subtract.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep]
+  \item An instrumentation amplifier is \emph{not} the same as an isolation amplifier: the
+        IA shares a common ground and gives high CMRR; the isolation amplifier has no
+        ohmic connection between input and output grounds.
+  \item The 2 in $1+2R/R_G$ is easily forgotten. Halving $R_G$ does not double the gain
+        exactly.
+  \item Log amps are not used to \emph{add} signals (a summer does that); they make
+        multipliers and dividers.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+(a) Inverting Schmitt trigger, $V_{sat}=\pm12$\,V, $R_2=1$\,k$\Omega$, $R_1=9$\,k$\Omega$:
+$\beta=0.1$, thresholds $\pm1.2$\,V, hysteresis 2.4\,V.\\
+(b) IA with $R=10$\,k$\Omega$, $R_G=2$\,k$\Omega$, $R_3/R_2=2$: $A=(1+20/2)\times2=22$. For
+$v_2-v_1=5$\,mV, $v_o=110$\,mV.\\
+(c) Log amp at 300\,K: input rising from 0.1\,V to 10\,V (two decades) changes $v_o$ by about
+$-2\times59.9\approx-120$\,mV.
+\end{examplebox}
+% ----------------------------------------------------------------
+\section{Power Supplies and Linear Regulators}
+\label{ch:electronics:psu}
+
+A linear dc supply is: transformer $\to$ rectifier $\to$ filter $\to$ regulator.
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Half-wave & Full-wave centre-tap & Full-wave bridge \\
+\midrule
+Diodes & 1 & 2 & 4 \\
+$V_{dc}$ (no filter) & $V_m/\pi = 0.318V_m$ & $2V_m/\pi=0.637V_m$ & $2V_m/\pi$ \\
+$V_{rms}$ / $I_{rms}$ & $V_m/2$ & $V_m/\sqrt2$ & $V_m/\sqrt2$ \\
+Ripple factor $\gamma$ & 1.21 & 0.482 & 0.482 \\
+Efficiency $\eta_{max}$ & 40.6\,\% & 81.2\,\% & 81.2\,\% \\
+PIV per diode & $V_m$ & $2V_m$ & $V_m$ \\
+Ripple frequency & $f$ & $2f$ & $2f$ \\
+TUF & 0.287 & 0.693 & 0.812 \\
+\bottomrule
+\end{tabular}
+\end{center}
+($V_m$ is the peak secondary voltage across the diodes' load; with real silicon diodes
+subtract $0.7$\,V per conducting diode, two for a bridge.) Form factor of full-wave output
+$=1.11$, of half-wave $=1.57$.
+
+\paragraph{Filters.} A shunt \textbf{capacitor} charges to $V_m$ and discharges into the load
+between peaks: peak-to-peak ripple $V_{r} \approx I_{dc}/(f_rC)$ where $f_r$ is the ripple
+frequency ($f$ for half-wave, $2f$ for full-wave); $V_{dc}\approx V_m - V_r/2$. Ripple
+factor (full-wave) $\gamma = 1/(4\sqrt3 fCR_L)$. Larger $C$ or load resistance means less
+ripple but larger surge (peak diode) current. A series inductor (choke-input, $L$-section)
+filter improves regulation and is better at heavy loads; $\pi$ (CLC) filters give very low
+ripple.
+
+\paragraph{Regulation.} Load regulation $=\dfrac{V_{NL}-V_{FL}}{V_{FL}}\times100\%$; line
+regulation $=\Delta V_o/\Delta V_{in}$ (or \%/V). An ideal supply has 0\,\% regulation and
+zero output resistance.
+
+\begin{center}
+\begin{circuitikz}[scale=0.8, transform shape]
+\draw (0,2.2) to[V, l_=$V_{in}$] (0,0) -- (5,0);
+\draw (0,2.2) to[R, l=$R_s$, i>^=$I_s$] (3,2.2) -- (5,2.2) to[R, l=$R_L$, i>^=$I_L$] (5,0);
+\draw (3,0) to[zDo, l=$V_Z$, i<_=$I_Z$] (3,2.2);
+\end{circuitikz}\\[-1mm]
+{\small Zener shunt regulator: $I_s = I_Z + I_L$ stays nearly constant; the Zener absorbs load changes.}
+\end{center}
+\begin{itemize}[nosep]
+  \item \textbf{Zener shunt regulator}: series $R_s$ then Zener in parallel with the load.
+        $R_s = (V_{in}-V_Z)/(I_L+I_{Z})$. The Zener must stay above $I_{Z,min}$ at minimum
+        $V_{in}$ and maximum $I_L$, and below $P_{Z,max}$ when the load is removed (worst
+        case: all current through the Zener).
+  \item \textbf{Series (emitter-follower) regulator}: a pass transistor in series with the
+        load, driven by an error amplifier comparing a fraction of $V_o$ with a reference.
+        Short-circuit protection by current limiting or foldback.
+  \item \textbf{Three-terminal ICs}: 78xx fixed positive (7805 $=+5$\,V), 79xx fixed
+        negative; dropout $\approx2$\,V (input must exceed output by about 2--3\,V); 
+        LM317 adjustable: $V_o = 1.25(1+R_2/R_1) + I_{adj}R_2\approx1.25(1+R_2/R_1)$;
+        LDO regulators drop only 0.1--0.5\,V.
+  \item Linear regulator efficiency $\approx V_o/V_{in}$ (30--60\,\%); the difference is
+        dissipated in the pass element: $P_D = (V_{in}-V_o)I_L$.
+\end{itemize}
+
+\begin{formulabox}[Power supply formulas]
+HW: $V_{dc}=\dfrac{V_m}{\pi}$, $\gamma=1.21$, $\eta=40.6\%$\qquad
+FW: $V_{dc}=\dfrac{2V_m}{\pi}$, $\gamma=0.482$, $\eta=81.2\%$\qquad
+$\gamma=\sqrt{F^2-1}$ ($F$ = form factor)\\[1mm]
+C filter: $V_{r(pp)}=\dfrac{I_{dc}}{f_rC}$,\quad FW $\gamma=\dfrac{1}{4\sqrt3fCR_L}$\\[1mm]
+Zener: $R_s=\dfrac{V_{in}-V_Z}{I_Z+I_L}$\qquad LM317: $V_o=1.25\left(1+\dfrac{R_2}{R_1}\right)$
+\end{formulabox}
+
+\begin{tipbox}
+\begin{itemize}[nosep]
+  \item Any full-wave rectifier doubles the ripple frequency: 50\,Hz mains $\to$ 100\,Hz,
+        60\,Hz $\to$ 120\,Hz.
+  \item Bridge vs centre-tap: same $V_{dc}$ and ripple, but the bridge has PIV $V_m$ (no
+        centre-tapped transformer) at the cost of two diode drops.
+  \item Resistor power ratings: $I_{max}=\sqrt{P/R}$, e.g.\ 1\,k$\Omega$, 1\,W
+        $\Rightarrow31.6$\,mA.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep]
+  \item PIV of a centre-tap diode is $2V_m$, not $V_m$ (the other half-winding adds in
+        series).
+  \item $V_m$ means peak, not rms: a 12\,V (rms) transformer has $V_m = 16.97$\,V.
+  \item Ripple factor 1.21 is for half-wave; 0.482 for full-wave. Efficiency 40.6/81.2\,\%
+        are rectification efficiencies, not regulator efficiencies.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+(a) $V_m=20$\,V (ideal diodes): half-wave $V_{dc}=6.37$\,V; bridge $12.73$\,V.\\
+(b) Full-wave, 50\,Hz mains, $I_{dc}=100$\,mA, $C=1000\,\mu$F: $V_{r(pp)} =
+0.1/(100\times10^{-3}) = 1$\,V.\\
+(c) Zener regulator: $V_{in}=20$\,V, $V_Z=12$\,V, $I_L=20$\,mA, desired $I_Z=10$\,mA:
+$R_s=8/0.03=267\,\Omega$ (use 270\,$\Omega$).\\
+(d) LM317 with $R_1=240\,\Omega$, $R_2=720\,\Omega$: $V_o=1.25\times4=5$\,V.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Switched-Mode Power Supplies and Power Electronics}
+\label{ch:electronics:smps}
+
+\paragraph{SMPS principle.} The pass element is a \textbf{switch} (MOSFET/IGBT) operated
+fully on or fully off at high frequency (20\,kHz--MHz); the duty cycle $D = t_{on}/T_s$ is
+adjusted by PWM feedback. An ideal switch dissipates no power, so efficiency is 70--95\,\%;
+the high frequency shrinks transformers and filter components (light, compact). Drawbacks:
+switching noise/EMI, output ripple at $f_s$, complex control, slower transient response, and
+a \textbf{pulsed (chopped) input current}, so input ripple is high unless an input filter is
+added.
+
+\begin{center}
+\begin{circuitikz}[scale=0.8, transform shape]
+\draw (0,2.4) to[V, l_=$V_{in}$] (0,0) -- (6.4,0);
+\draw (0,2.4) to[cspst, l=$S$ (PWM)] (2.4,2.4) coordinate(x)
+  to[L, l=$L$, i>^=$i_L$] (5,2.4) -- (6.4,2.4) to[R, l=$R_L$, v^>=$V_o$] (6.4,0);
+\draw (x) to[D*, l_=$D$] (2.4,0);
+\draw (5,2.4) to[C, l_=$C$] (5,0);
+\end{circuitikz}\\[-1mm]
+{\small Buck converter: $S$ on for $DT_s$ ($L$ charges from $V_{in}-V_o$); $S$ off, the diode freewheels ($L$ discharges into the load).}
+\end{center}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Converter (CCM, ideal) & $V_o/V_{in}$ & Polarity & Notes \\
+\midrule
+Buck (step-down) & $D$ & same & $\Delta I_L = \dfrac{(V_{in}-V_o)D}{f_sL}$ \\[1.5mm]
+Boost (step-up) & $\dfrac{1}{1-D}$ & same & $V_o>V_{in}$; input current continuous \\
+Buck--boost & $-\dfrac{D}{1-D}$ & inverted & step up if $D>0.5$ \\[1.5mm]
+\'Cuk & $-\dfrac{D}{1-D}$ & inverted & capacitive energy transfer \\[1.5mm]
+Flyback (isolated) & $\dfrac{N_2}{N_1}\dfrac{D}{1-D}$ & set by winding & coupled inductor, low power \\[1.5mm]
+Forward (isolated) & $\dfrac{N_2}{N_1}D$ & set by winding & needs core reset winding \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Power semiconductor devices.}
+\begin{itemize}[nosep]
+  \item \textbf{SCR (thyristor)}: p-n-p-n, three junctions, terminals anode, cathode, gate.
+        Turn-on methods: gate triggering (normal), forward voltage above $V_{BO}$, high
+        $dv/dt$, temperature, light (LASCR). Once latched the gate loses control. Latching
+        current $I_L$ (to turn on) $>$ holding current $I_H$ (to stay on). Turn-off
+        (\emph{commutation}): bring anode current below $I_H$ and apply reverse voltage for
+        longer than $t_q$; natural (line) commutation in ac circuits, forced commutation in
+        dc choppers. Two-transistor analogy: latches when $\alpha_1+\alpha_2\to1$.
+  \item \textbf{TRIAC}: two SCRs in anti-parallel with one gate; bidirectional ac control
+        (fan regulators, light dimmers). \textbf{DIAC}: bidirectional trigger diode, no gate,
+        used to fire TRIACs; shows negative resistance after breakover.
+  \item \textbf{GTO}: turned on \emph{and off} by the gate (large negative gate current).
+  \item \textbf{Power MOSFET}: voltage-driven, fastest switching, positive temperature
+        coefficient of $R_{DS(on)}$ (easy paralleling); best at lower voltage, high frequency.
+  \item \textbf{IGBT}: MOSFET input (voltage drive, high $Z_{in}$) with BJT-like low
+        conduction drop; medium frequency, high power (inverters, drives).
+  \item \textbf{UJT}: negative-resistance device for SCR triggering;
+        $V_P=\eta V_{BB}+V_D$; relaxation oscillator period $T\approx RC\ln\frac{1}{1-\eta}$.
+\end{itemize}
+
+\paragraph{Converter families.} ac--dc: rectifiers (diode = uncontrolled, SCR =
+controlled by firing angle $\alpha$). dc--dc: choppers (step-down $V_o=DV_s$, step-up).
+dc--ac: inverters (VSI/CSI, PWM, square wave). ac--ac: ac voltage controllers (TRIAC) and
+cycloconverters (frequency changers).
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Controlled rectifier & Average output \\
+\midrule
+1-phase half-wave, $R$ load & $\dfrac{V_m}{2\pi}(1+\cos\alpha)$ \\[1.5mm]
+1-phase full-wave (semi/full), $R$ load & $\dfrac{V_m}{\pi}(1+\cos\alpha)$ \\[1.5mm]
+1-phase full converter, highly inductive load & $\dfrac{2V_m}{\pi}\cos\alpha$ (negative, i.e.\ inverting, for $\alpha>90^\circ$) \\[1.5mm]
+3-phase full converter, inductive load & $\dfrac{3\sqrt3V_m}{\pi}\cos\alpha = 1.35V_{LL}\cos\alpha$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{formulabox}[SMPS and power electronics]
+Buck $V_o=DV_{in}$;\quad Boost $V_o=\dfrac{V_{in}}{1-D}$;\quad Buck--boost $V_o=-\dfrac{DV_{in}}{1-D}$;\quad
+$D=\dfrac{t_{on}}{T_s}$\\[1mm]
+SCR: $I_L>I_H$;\quad half-wave $V_{dc}=\dfrac{V_m}{2\pi}(1+\cos\alpha)$;\quad full converter (inductive) $V_{dc}=\dfrac{2V_m}{\pi}\cos\alpha$
+\end{formulabox}
+
+\begin{tipbox}
+\begin{itemize}[nosep]
+  \item Check converter formulas at the extremes: $D=0\Rightarrow$ buck gives 0, boost gives
+        $V_{in}$; $D\to1\Rightarrow$ boost and buck--boost blow up.
+  \item ``Gate can turn it off'' $\to$ GTO (or IGBT/MOSFET), never a plain SCR.
+        ``Bidirectional, ac lamp dimmer'' $\to$ TRIAC, triggered by a DIAC.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep]
+  \item Holding current is \emph{smaller} than latching current.
+  \item An SCR is turned off by reducing anode current below $I_H$, not by removing the
+        gate signal.
+  \item Buck--boost and \'Cuk outputs are \emph{inverted}; the flyback is the isolated
+        version of the buck--boost.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+(a) Buck: $V_{in}=24$\,V, $D=0.5$, $f_s=50$\,kHz, $L=100\,\mu$H: $V_o=12$\,V,
+$\Delta I_L = (12)(0.5)/(5\times10^4\times10^{-4})=1.2$\,A.\\
+(b) $V_{in}=12$\,V, $D=0.6$: boost gives $30$\,V; buck--boost gives $-18$\,V.\\
+(c) 230\,V mains ($V_m=325$\,V), $\alpha=60^\circ$: half-wave SCR, $R$ load,
+$V_{dc}=\frac{325}{2\pi}(1.5)=77.6$\,V; full converter with highly inductive load,
+$V_{dc}=\frac{650}{\pi}(0.5)=103.5$\,V.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Digital-to-Analog and Analog-to-Digital Converters}
+\label{ch:electronics:dac}
+
+\paragraph{DAC.} Output $V_o = K\cdot D$ where $D$ is the input code.
+\begin{itemize}[nosep]
+  \item \textbf{Resolution} (step size, 1 LSB): $V_{ref}/2^n$ when the reference defines the
+        range (full-scale output $=V_{ref}(1-2^{-n})$); some texts write
+        $V_{FS}/(2^n-1)$ when $V_{FS}$ is the maximum output. Percentage resolution
+        $=100/(2^n-1)$\,\% $\approx 100/2^n$. Each extra bit halves the step.
+  \item \textbf{Binary-weighted resistor DAC}: resistors $R, 2R, 4R, \ldots, 2^{n-1}R$ into a
+        summing amplifier; simple but needs a wide range of precise values.
+  \item \textbf{R--2R ladder}: only two values ($R$, $2R$), easy to match and trim in ICs;
+        $V_o = -V_{ref}\dfrac{D}{2^n}$ (with $R_f=R$). Each node sees $R$ looking right, so
+        currents halve per stage.
+  \item Specifications: resolution, accuracy, \textbf{settling time} (to $\pm\frac12$ LSB),
+        linearity, monotonicity, offset/gain errors, glitches.
+\end{itemize}
+
+\paragraph{ADC.} Sample-and-hold (switch + capacitor + unity-gain buffer) freezes the input
+during conversion; the sampling rate must be at least twice the highest input frequency
+(Nyquist). Quantization error is $\pm\frac12$ LSB (rounding) or up to 1 LSB (truncation).
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+ADC type & Conversion time & Hardware & Remark \\
+\midrule
+Flash (parallel) & 1 clock (fastest) & $2^n-1$ comparators & video/RF; costly \\
+Successive approx. & $n$ clocks, fixed & comparator, DAC, SAR & most common \\
+Counter (ramp) & $\le 2^n-1$ clocks, variable & comparator, counter, DAC & slow \\
+Tracking (servo) & fast after lock & up/down counter & slow signals \\
+Dual-slope & $\le 2^{n+1}$ clocks (slowest) & integrator, counter & DMMs; rejects hum \\
+Sigma--delta & oversampling & 1-bit modulator, filter & high resolution \\
+\bottomrule
+\end{tabular}
+\end{center}
+Dual-slope: integrate $V_{in}$ for a fixed time $T_1$, then de-integrate with $-V_{ref}$ until
+zero: $V_{in} = V_{ref}T_2/T_1$, independent of $R$, $C$ and clock drift; choosing $T_1$ as a
+multiple of the mains period cancels 50/60\,Hz hum.
+
+\begin{formulabox}[Converters]
+LSB $=\dfrac{V_{ref}}{2^n}$\ (or $\dfrac{V_{FS}}{2^n-1}$)\qquad \%res $=\dfrac{100}{2^n-1}$\qquad
+R--2R: $V_o=-V_{ref}\dfrac{D}{2^n}$\\[1mm]
+Flash: $2^n-1$ comparators\quad SAR: $T_c=nT_{clk}$\quad Counter: $T_{c,max}=(2^n-1)T_{clk}$\\[1mm]
+Ideal SQNR (full-scale sine) $=6.02n+1.76$ dB\qquad Dual slope: $V_{in}=V_{ref}\dfrac{T_2}{T_1}$
+\end{formulabox}
+
+\begin{tipbox}
+\begin{itemize}[nosep]
+  \item ``Conversion time $\approx n$ (or $n+2$) clocks'' $\to$ SAR. ``One clock'' $\to$
+        flash. ``Best noise rejection, slowest, DMM'' $\to$ dual slope.
+  \item $2^{10}=1024$, $2^{12}=4096$: 12-bit over 5\,V $\Rightarrow$ 1.22\,mV (both
+        conventions round the same).
+  \item Every extra bit adds about 6\,dB of SQNR.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep]
+  \item Flash needs $2^n-1$ comparators, not $2^n$ or $n$.
+  \item The sample-and-hold buffer is a \emph{unity-gain non-inverting} amplifier (voltage
+        follower), not an inverting one.
+  \item The counter-type ADC conversion time depends on the input; SAR's does not.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+(a) 8-bit DAC, $V_{ref}=10$\,V: LSB $=10/256 = 39.1$\,mV. A 4-bit R--2R ladder with
+$V_{ref}=10$\,V and input 1011: $|V_o| = 10\times11/16=6.875$\,V.\\
+(b) 8-bit flash: 255 comparators. 10-bit SAR with a 1\,MHz clock: $10\,\mu$s.\\
+(c) 12-bit ideal ADC: SQNR $=6.02(12)+1.76=74$\,dB.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Communication Circuits}
+\label{ch:electronics:comm}
+
+\paragraph{Superheterodyne receiver.} RF amplifier (tuned) $\to$ \textbf{mixer} + local
+oscillator $\to$ fixed \textbf{IF} amplifier $\to$ detector $\to$ audio amplifier; AGC
+feeds back the detected carrier level to the RF/IF gains. Advantages: most of the gain and
+selectivity is at one fixed IF (455\,kHz AM, 10.7\,MHz FM). LO usually above the signal:
+$f_{LO}=f_s+f_{IF}$; \textbf{image frequency} $f_{im} = f_s + 2f_{IF}$, rejected by the RF
+stage's selectivity.
+
+\paragraph{Mixers and modulators.} A mixer is a non-linear (square-law) or multiplying
+device producing $f_1\pm f_2$; balanced modulators (diode ring, Gilbert cell) suppress the
+carrier (DSB-SC). AM generation: collector/plate modulation of a class C stage (high-level)
+or low-level modulation followed by linear amplification. FM: varactor-tuned VCO or Armstrong
+(indirect) method.
+
+\paragraph{Detectors.} \textbf{Envelope (diode) detector}: diode + $RC$ that follows the
+envelope; needs $1/f_c\ll RC\ll 1/f_m$; too large $RC$ causes diagonal clipping
+($RC\le\sqrt{1-m^2}/(\omega_m m)$). Synchronous (product) detector for DSB-SC/SSB. FM
+demodulators: slope detector, Foster--Seeley discriminator, ratio detector (rejects AM),
+PLL, quadrature detector.
+
+\paragraph{Phase-locked loop (PLL).} Phase detector $\to$ \textbf{low-pass (loop) filter}
+$\to$ VCO, with the VCO output fed back to the phase detector. The LPF removes the
+high-frequency (sum) components and noise from the phase detector output, leaving a dc
+control voltage that pulls the VCO into lock. Lock (tracking) range $\ge$ capture range.
+Uses: FM demodulation (the VCO control voltage is the message), frequency synthesis
+(divider in the loop: $f_{out}=Nf_{ref}$), clock recovery, FSK decoding. IC: 565.
+
+\paragraph{Noise.} Thermal noise $v_n=\sqrt{4kTRB}$, available power $kTB$. Noise factor
+$F = \text{SNR}_{in}/\text{SNR}_{out}\ge1$; noise figure NF $=10\log F$ dB; an ideal
+(noiseless) amplifier has $F=1$, NF $=0$\,dB. Equivalent noise temperature
+$T_e=(F-1)T_0$, $T_0=290$\,K. Cascade (Friis): $F = F_1 + \dfrac{F_2-1}{G_1} +
+\dfrac{F_3-1}{G_1G_2}+\cdots$, so the first stage (LNA) dominates.
+
+\paragraph{RF power and matching.} RF transmitter final stages (VHF/UHF) use class C tuned
+amplifiers (constant-envelope FM, CW) for efficiency; linear (class A/AB) stages are needed
+for AM/SSB/QAM. Impedance matching networks ($L$, $\pi$, $T$, quarter-wave transformer)
+transfer maximum power.
+
+\begin{formulabox}[Communication circuits]
+$f_{LO}=f_s+f_{IF}$,\quad $f_{im}=f_s+2f_{IF}$\qquad
+Envelope detector: $\dfrac{1}{f_c}\ll RC\ll\dfrac1{f_m}$\\[1mm]
+$F_{dB}=10\log_{10}F$,\quad $T_e=(F-1)290$\,K,\quad Friis: $F=F_1+\dfrac{F_2-1}{G_1}+\cdots$\qquad
+PLL synthesizer: $f_o=Nf_{ref}$
+\end{formulabox}
+
+\begin{tipbox}
+\begin{itemize}[nosep]
+  \item Image frequency is always $2f_{IF}$ away from the wanted signal (on the LO side).
+  \item In Friis, convert dB to ratios first; a high-gain first stage makes later stages
+        irrelevant.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep]
+  \item The loop filter in a PLL is a \emph{low}-pass filter: it removes high-frequency
+        components; it does not change the input frequency.
+  \item An ideal amplifier has noise figure 0\,dB ($F=1$), not ``infinite'' or ``1\,dB''.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+(a) AM superhet tuned to 1000\,kHz, IF 455\,kHz: $f_{LO}=1455$\,kHz, image $=1910$\,kHz.\\
+(b) LNA with NF $3$\,dB ($F_1=2$) and gain 10\,dB ($G_1=10$) followed by a mixer with NF
+6\,dB ($F_2=3.98$): $F = 2+2.98/10 = 2.30$, i.e.\ NF $\approx3.6$\,dB.
+\end{examplebox}
+
+% ----------------------------------------------------------------
+\section{Practice Questions}
+\label{ch:electronics:mcq}
+\begin{mcqs}
+
+\subsection*{IC Technology and Device Models}
+\mcq{\tagext{NTC Level 7 (model)}{ec1_engghall_ntcmodel}}{The first layer in a (monolithic) IC is made up of}{n-type material}{a thin SiO$_2$ layer}{an aluminium layer}{p-type silicon substrate}
+\mcq{\tagext{NTC Level 7 (model)}{ec1_engghall_ntcmodel}}{CMOS uses only}{MOSFETs}{bipolar transistors}{JFETs}{DTL gates}
+\mcq{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{What is a key feature of CMOS technology?}{Highest speed}{High storage capacity}{High heat dissipation}{Low power consumption}
+\mcq{\tagext{NEC Licence (AEEE model)}{ec1_utc_aeee}}{Which of the following devices has negative resistance?}{Gas diode}{Vacuum diode}{Tunnel diode}{None of the above}
+\mcq{\tagext{NEC Licence (AEEE model)}{ec1_utc_aeee}}{A MOSFET uses the electric field of a \dots\ to control the channel current.}{Capacitor}{Battery}{Generator}{None of the above}
+\mcq{\tagext{NEC Licence (AExE model)}{ec1_nec_aexe2025}}{For an n-channel E-MOSFET with $V_{th}=5$\,V, the condition to turn on the device is}{$V_{DS}>5$\,V}{$V_{GS}<5$\,V}{$V_{GS}>5$\,V}{$V_{DS}=5$\,V}
+\mcqlong{\tagext{NEC Licence (ECIE model)}{ec1_scribd_ecie}}{The output V--I characteristic of an enhancement-type MOSFET has}{only an ohmic region}{only a saturation region}{an ohmic region at low voltage and a saturation region at high voltage}{a saturation region at low voltage and a saturation region at high voltage}
+\mcqlong{\tagext{NEC Licence (AEEE model)}{ec1_utc_aeee}}{In standard TTL, the `totem pole' refers to}{the multi-emitter input stage}{the phase splitter}{the open-collector output stage}{the output buffer (active pull-up output stage)}
+\mcq{\tagext{NEC Licence (AExE model)}{ec1_nec_aexe2025}}{An EEPROM cell has a drain-to-floating-gate (tunnel oxide) gap of about}{5\,nm}{10\,nm}{12\,nm}{15\,nm}
+\mcq{\tagext{NEC Licence (AEEE model)}{ec1_utc_aeee}}{A transistor in common-base configuration has $I_E = 2$\,mA and $I_B = 20\,\mu$A. The current gain $\alpha$ is}{0.95}{1.98}{0.99}{0.98}
+\mcq{\tagext{NEC Licence (ECIE model)}{ec1_scribd_ecie}}{In a transistor amplifier, if $\beta = 100$, then $\alpha$ is}{0.99}{1.01}{101}{99}
+\mcq{\tagpractice}{For a BJT with $\alpha = 0.98$, the common-emitter current gain $\beta$ is}{50}{98}{0.49}{49}
+\mcq{\tagpractice}{An n-channel E-MOSFET has $k=0.5$\,mA/V$^2$ and $V_{th}=2$\,V. With $V_{GS}=4$\,V and $V_{DS}=5$\,V, the drain current is}{2\,mA}{1\,mA}{4\,mA}{8\,mA}
+\mcq{\tagpractice}{An n-channel JFET has $I_{DSS}=12$\,mA and $V_P=-6$\,V. Its transconductance at $V_{GS}=-3$\,V is}{4\,mS}{1\,mS}{3\,mS}{2\,mS}
+\mcq{\tagpractice}{A CMOS gate on a 5\,V supply charges and discharges a 10\,pF load once every cycle of a 10\,MHz clock. Its dynamic power is about}{2.5\,mW}{0.5\,mW}{1.25\,mW}{25\,mW}
+
+\subsection*{Untuned Amplifiers and Power Amplifiers}
+\mcqlong{\tagext{NEC Licence 2082 (recall)}{ec1_scribd_nec2082}}{Why is biasing done in a BJT?}{To increase power}{To maintain operation in the active region}{To reduce noise}{To increase gain}
+\mcqlong{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{For maximum undistorted swing, where should the Q-point of a properly biased amplifier lie?}{In saturation}{In cut-off}{At the centre of the (ac) load line in the active region}{In the breakdown region}
+\mcq{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{The no-load voltage gain of a fixed-bias CE amplifier (emitter grounded for ac, $r_e$ = small-signal emitter resistance) is}{$-\beta R_C/r_e$}{$\beta R_C/r_e$}{$-R_C/r_e$}{$(\beta/R_C)\,r_e$}
+\mcqlong{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{When a bypass capacitor is connected across the emitter resistor of a CE amplifier, the voltage gain and input impedance}{both increase}{gain increases, input impedance decreases}{gain decreases, input impedance increases}{both decrease}
+\mcq{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{How many transistors are used in a class A (single-ended) power amplifier?}{1}{2}{3}{4}
+\mcq{\tagext{NEC Licence 2082 (recall)}{ec1_scribd_nec2082}}{The maximum efficiency of a series-fed (resistive-load) class A amplifier is approximately}{25\,\%}{30\,\%}{50\,\%}{75\,\%}
+\mcq{\tagext{NEC Licence (recall)}{ec1_scribd_yashi_ecie}}{Which amplifier class offers the highest efficiency but also suffers from the greatest distortion?}{Class A}{Class B}{Class C}{Class AB}
+\mcq{\tagext{NEC Licence (ECIE model)}{ec1_scribd_ecie}}{A push-pull amplifier is a}{power amplifier}{voltage amplifier}{current amplifier}{both current and voltage amplifier}
+\mcq{\tagext{NEC Licence (AExE model)}{ec1_nec_aexe2025}}{A UHF signal (power stage of a transmitter) can be amplified using a}{Class A amplifier}{Class AB amplifier}{Class C amplifier}{Class B amplifier}
+\mcq{\tagpractice}{Voltage-divider bias: $V_{CC}=10$\,V, $R_1=30$\,k$\Omega$, $R_2=10$\,k$\Omega$, $R_C=2.4$\,k$\Omega$, $R_E=1.2$\,k$\Omega$, $V_{BE}=0.7$\,V, $\beta$ very large. $V_{CE}$ is}{6.4\,V}{5.0\,V}{2.8\,V}{4.6\,V}
+\mcq{\tagpractice}{A CE stage with bypassed $R_E$ runs at $I_E=2$\,mA, has $R_C=5$\,k$\Omega$ and drives $R_L=5$\,k$\Omega$. Taking $r_e=26\text{ mV}/I_E$, its voltage gain is about}{$-385$}{$-192$}{$-96$}{$-1.92$}
+\mcq{\tagpractice}{An amplifier with open-loop gain 2000 uses negative feedback with $\beta=0.0095$. If the open-loop gain falls by 10\,\%, the closed-loop gain changes by about}{10\,\%}{5\,\%}{0.05\,\%}{0.5\,\%}
+\mcq{\tagpractice}{A complementary class B stage has $V_{CC}=20$\,V, $R_L=8\,\Omega$ and delivers a 16\,V-peak sine. Its efficiency is about}{78.5\,\%}{62.8\,\%}{50\,\%}{80\,\%}
+\mcq{\tagpractice}{A 2\,pF capacitance connects the input and output of an inverting stage of gain $-99$. The Miller input capacitance is}{198\,pF}{196\,pF}{2\,pF}{200\,pF}
+\mcq{\tagpractice}{Two identical non-interacting stages each have an upper cut-off of 200\,kHz. The overall upper cut-off is about}{129\,kHz}{100\,kHz}{141\,kHz}{200\,kHz}
+\mcq{\tagpractice}{Voltage-series (series--shunt) negative feedback with loop gain $A\beta = 9$ changes the input and output impedances of the amplifier by}{$Z_{in}\div10$, $Z_{out}\times10$}{$Z_{in}\times9$, $Z_{out}\div9$}{both $\times10$}{$Z_{in}\times10$, $Z_{out}\div10$}
+\mcq{\tagpractice}{A complementary-symmetry class B stage has $V_{CC}=24$\,V and $R_L=8\,\Omega$. The maximum total power dissipated in the two transistors (over all signal levels) is about}{36\,W}{7.3\,W}{14.6\,W}{28.8\,W}
+
+\subsection*{Tuned Amplifiers and Oscillators}
+\mcqlong{\tagext{NEC Licence (AEEE model)}{ec1_utc_aeee}}{An oscillator produces oscillations due to}{positive feedback}{negative feedback}{partly positive and partly negative feedback}{neither positive nor negative feedback}
+\mcq{\tagext{NEC Licence (AExE model)}{ec1_nec_aexe2025}}{A \dots\ oscillator generates electrical oscillations of constant frequency based on the piezoelectric effect.}{Hartley}{RC phase shift}{Crystal}{Colpitts}
+\mcqlong{\tagext{NEC Licence (ECIE model)}{ec1_scribd_ecie}}{Regarding various types of oscillators, which statement is correct?}{LC oscillators are more stable than crystal oscillators.}{Crystal oscillators have high $Q$.}{The phase-shift oscillator has the widest frequency range.}{The Wien bridge oscillator is used when only a single fixed frequency is required.}
+\mcq{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{Which of the following gives the most stable frequency?}{RC filter / oscillator}{LC filter / oscillator}{Crystal oscillator}{Op-amp active filter}
+\mcq{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{How many resonant frequencies does a quartz crystal typically have?}{1}{2}{3}{4}
+\mcq{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{A Wien bridge oscillator is best described as a}{high-frequency (RF) oscillator}{low-frequency (audio) oscillator}{microwave oscillator}{voltage-controlled oscillator}
+\mcq{\tagpractice}{An op-amp RC phase-shift oscillator uses three equal sections with $R=4.7$\,k$\Omega$ and $C=10$\,nF. Its frequency is about}{3.39\,kHz}{1.96\,kHz}{8.47\,kHz}{1.38\,kHz}
+\mcq{\tagpractice}{A Colpitts oscillator has $L=50\,\mu$H, $C_1=1$\,nF and $C_2=4$\,nF. Its frequency is about}{318\,kHz}{796\,kHz}{712\,kHz}{356\,kHz}
+\mcq{\tagpractice}{A Wien bridge oscillator uses $R_1=10$\,k$\Omega$ from the inverting input to ground. The feedback resistor $R_f$ needed for sustained oscillation is}{10\,k$\Omega$}{29\,k$\Omega$}{30\,k$\Omega$}{20\,k$\Omega$}
+\mcq{\tagpractice}{A crystal has $C_m=0.02$\,pF, holder capacitance $C_0=4$\,pF and series resonance $f_s=2$\,MHz. Its parallel resonance lies above $f_s$ by about}{5\,kHz}{10\,kHz}{2.5\,kHz}{0.5\,kHz}
+\mcq{\tagpractice}{A Hartley oscillator has $L_1=L_2=1$\,mH, mutual inductance $M=0.25$\,mH and $C=10$\,nF. Its frequency is about}{35.6\,kHz}{33.6\,kHz}{41.1\,kHz}{31.8\,kHz}
+\mcq{\tagpractice}{A single-tuned amplifier resonates at 10.7\,MHz with an effective $Q$ of 50. Its 3\,dB bandwidth is}{107\,kHz}{535\,kHz}{214\,kHz}{428\,kHz}
+\mcqlong{\tagpractice}{Compared with a single-tuned stage, a critically coupled double-tuned amplifier gives}{a flatter passband with steeper skirts}{a narrower, sharper peak}{a double-humped response}{lower gain at resonance but identical shape}
+
+\subsection*{Op-Amp Ideal Model and Linear Circuits}
+\mcqlong{\tagext{GATE EC 2004}{ec1_gfg_opamp}}{An ideal op-amp is an ideal}{voltage-controlled current source}{voltage-controlled voltage source}{current-controlled current source}{current-controlled voltage source}
+\mcq{\tagext{GATE EC 2001}{ec1_gfg_opamp}}{The ideal op-amp has the following characteristics:}{$R_i=\infty$, $A=\infty$, $R_o=0$}{$R_i=0$, $A=\infty$, $R_o=0$}{$R_i=\infty$, $A=\infty$, $R_o=\infty$}{$R_i=0$, $A=\infty$, $R_o=\infty$}
+\mcqlong{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{For an ideal op-amp in a closed-loop configuration with negative feedback, which statement is true?}{The input impedance is zero and the output impedance is infinite.}{The output voltage is determined by the input impedance and the load resistance.}{The voltage difference between the inverting and non-inverting inputs is zero.}{The current into the inverting input equals the current into the non-inverting input.}
+\mcqlong{\tagext{GATE EC 2000}{ec1_gfg_opamp}}{The amplifier most commonly used in sample-and-hold circuits is}{a unity-gain inverting amplifier}{a unity-gain non-inverting amplifier}{an inverting amplifier with a gain of 10}{an inverting amplifier with a gain of 100}
+\mcq{\tagpractice}{A non-inverting amplifier has $R_1=2$\,k$\Omega$ and $R_f=18$\,k$\Omega$. For $v_i=0.4$\,V the output is}{$-3.6$\,V}{3.6\,V}{4.4\,V}{4.0\,V}
+\mcq{\tagpractice}{An inverting amplifier uses $R_1=4.7$\,k$\Omega$ and $R_f=47$\,k$\Omega$. The input impedance seen by the source is}{47\,k$\Omega$}{4.7\,k$\Omega$}{51.7\,k$\Omega$}{infinite}
+\mcq{\tagpractice}{A difference amplifier has $R_1=R_3=10$\,k$\Omega$ and $R_f=R_4=50$\,k$\Omega$. With $v_1=1.2$\,V on the inverting side and $v_2=1.5$\,V on the non-inverting side, $v_o$ is}{$-1.5$\,V}{13.5\,V}{0.3\,V}{1.5\,V}
+\begin{mcqx}{\tagpractice}For the ideal op-amp circuit shown, with $v_1=1$\,V and $v_2=2$\,V, the output $v_o$ is
+\begin{center}
+\begin{circuitikz}[scale=0.75, transform shape]
+\draw (0,0) node[op amp](A){};
+\draw (A.-) -- ++(-0.4,0) coordinate(n) to[R,l_=10\,k$\Omega$] ++(-2.2,0) node[left]{$v_1$};
+\draw (n) -- ++(0,1.2) to[R,l=30\,k$\Omega$] ++(3.3,0) -| (A.out);
+\draw (A.+) -- ++(-0.4,0) coordinate(p) to[R,l^=10\,k$\Omega$] ++(-2.2,0) node[left]{$v_2$};
+\draw (p) to[R,l=10\,k$\Omega$] ++(0,-1.6) node[ground]{};
+\draw (A.out) -- ++(0.6,0) node[right]{$v_o$};
+\end{circuitikz}
+\end{center}
+\options{1\,V}{5\,V}{$-3$\,V}{7\,V}
+\end{mcqx}
+\mcq{\tagpractice}{A $\pm2$\,V, 1\,kHz symmetric square wave drives an ideal integrator with $R=10$\,k$\Omega$ and $C=0.1\,\mu$F (no dc offset). The output is a triangle wave of peak-to-peak amplitude}{2\,V}{0.5\,V}{1\,V}{4\,V}
+
+\subsection*{Op-Amp Characterization}
+\mcq{\tagext{GATE EC 2002}{ec1_gfg_opamp}}{A 741-type op-amp has a gain--bandwidth product of 1\,MHz. A non-inverting amplifier using it with a voltage gain of 20\,dB will have a $-3$\,dB bandwidth of}{50\,kHz}{100\,kHz}{$1000/17$\,kHz}{$1000/7.07$\,kHz}
+\mcq{\tagext{GATE EC 2001}{ec1_gfg_opamp}}{An amplifier using an op-amp with slew rate 1\,V/$\mu$s has a gain of 40\,dB. To amplify sinusoids from dc to 20\,kHz without slew-rate distortion, the input signal level must not exceed}{795\,mV}{395\,mV}{79.5\,mV}{39.5\,mV}
+\mcq{\tagpractice}{An op-amp with GBW $=1$\,MHz is used as an inverting amplifier of gain $-9$. The closed-loop bandwidth is about}{111\,kHz}{100\,kHz}{1\,MHz}{90\,kHz}
+\mcq{\tagpractice}{The minimum slew rate needed for a 10\,V-peak, 50\,kHz sine output without distortion is about}{3.14\,V/$\mu$s}{0.5\,V/$\mu$s}{1.57\,V/$\mu$s}{31.4\,V/$\mu$s}
+\mcq{\tagpractice}{A differential amplifier has $A_d=2000$ and $A_{cm}=0.2$. Its CMRR is}{40\,dB}{100\,dB}{80\,dB}{60\,dB}
+\mcq{\tagpractice}{A non-inverting amplifier has $R_1=10$\,k$\Omega$, $R_f=1$\,M$\Omega$, no bias-compensating resistor, $V_{io}=1$\,mV and $I_B=100$\,nA. The worst-case output offset voltage is about}{101\,mV}{100\,mV}{1.1\,mV}{201\,mV}
+\mcq{\tagpractice}{An op-amp with slew rate $0.5$\,V/$\mu$s must switch its output from $-10$\,V to $+10$\,V. The minimum time taken is}{20\,$\mu$s}{40\,$\mu$s}{10\,$\mu$s}{4\,$\mu$s}
+\mcq{\tagpractice}{In an inverting amplifier with $R_1=10$\,k$\Omega$ and $R_f=100$\,k$\Omega$, the resistor placed in the non-inverting lead to cancel the effect of input bias current should be about}{9.1\,k$\Omega$}{10\,k$\Omega$}{110\,k$\Omega$}{100\,k$\Omega$}
+\mcq{\tagpractice}{A difference amplifier has $A_d=1000$ and CMRR $=80$\,dB. With $v_1=5.002$\,V and $v_2=4.998$\,V, the output magnitude is about (assume the two terms add)}{4.0\,V}{5.0\,V}{4.5\,V}{4.0005\,V}
+
+\subsection*{Comparators, Instrumentation, Isolation and Log Amplifiers}
+\mcq{\tagext{NEC Licence (recall)}{ec1_scribd_yashi_ecie}}{A square-wave generator built with an op-amp is an example of a(n)}{astable multivibrator}{bistable multivibrator}{Schmitt trigger}{differentiator}
+\mcq{\tagext{NEC Licence (AEEE model)}{ec1_utc_aeee}}{Logarithmic amplifiers are used (with antilog amplifiers) to build analog}{adders}{dividers only}{multipliers only}{multipliers and dividers}
+\mcq{\tagpractice}{An inverting Schmitt trigger saturates at $\pm15$\,V and its positive-feedback divider has $R_1=8$\,k$\Omega$ (output to $v_+$) and $R_2=2$\,k$\Omega$ ($v_+$ to ground). The hysteresis width is}{3\,V}{6\,V}{3.75\,V}{12\,V}
+\mcq{\tagpractice}{A three-op-amp instrumentation amplifier has input-stage resistors $R=50$\,k$\Omega$ and a unity-gain difference stage. The gain-setting resistor $R_G$ for an overall gain of 101 is}{500\,$\Omega$}{2\,k$\Omega$}{495\,$\Omega$}{1\,k$\Omega$}
+\mcqlong{\tagpractice}{The main reason for using an instrumentation amplifier for a strain-gauge bridge is its}{galvanic isolation between input and output grounds}{very high slew rate}{high CMRR and high input impedance on both inputs}{built-in logarithmic response}
+\mcqlong{\tagpractice}{An isolation amplifier is essential in}{an ECG front end connected to a patient}{a voltage follower for a sample-and-hold}{an audio mixer}{an op-amp integrator}
+\mcq{\tagpractice}{In a transistor log amplifier at room temperature ($V_T=26$\,mV), a tenfold increase of the input voltage changes the output by about}{26\,mV}{60\,mV}{600\,mV}{2.3\,V}
+\mcq{\tagpractice}{An op-amp astable multivibrator uses $R=10$\,k$\Omega$, $C=0.1\,\mu$F and a positive-feedback fraction $\beta=0.5$. Its frequency is about}{500\,Hz}{227\,Hz}{910\,Hz}{455\,Hz}
+\mcqlong{\tagpractice}{To divide $v_1$ by $v_2$ with log/antilog amplifiers, the two log outputs are fed to}{a summing amplifier, then an antilog amplifier}{a difference amplifier, then an antilog amplifier}{a difference amplifier, then another log amplifier}{an integrator, then an antilog amplifier}
+
+\subsection*{Power Supplies and Regulators}
+\mcq{\tagext{NEC Licence (ECIE model)}{ec1_scribd_ecie}}{If the line frequency is 60\,Hz, the output (ripple) frequency of a bridge rectifier is}{30\,Hz}{60\,Hz}{120\,Hz}{240\,Hz}
+\mcq{\tagext{NTC Level 7 (model)}{ec1_engghall_ntcmodel}}{A 1\,k$\Omega$, 1\,W resistor can safely carry a current of}{20\,mA}{30\,mA}{40\,mA}{50\,mA}
+\mcq{\tagpractice}{A bridge rectifier with silicon diodes ($0.7$\,V each) is fed from a 12\,V (rms) secondary. The peak load voltage is about}{16.3\,V}{17.0\,V}{15.6\,V}{10.8\,V}
+\mcq{\tagpractice}{In a centre-tap full-wave rectifier each half of the secondary gives 12\,V (rms). The PIV rating needed per diode is about}{17.0\,V}{24\,V}{12\,V}{33.9\,V}
+\mcq{\tagpractice}{A half-wave rectifier with a 500\,$\mu$F capacitor filter supplies 50\,mA from 50\,Hz mains. The peak-to-peak ripple is about}{2\,V}{1\,V}{4\,V}{0.5\,V}
+\mcq{\tagpractice}{A Zener shunt regulator has $V_Z=10$\,V, series resistor $R_s=100\,\Omega$ and input varying from 15\,V to 20\,V. The Zener must be rated to dissipate at least}{0.5\,W}{1\,W}{0.45\,W}{2\,W}
+\mcq{\tagpractice}{A 7912 IC regulator provides}{$+12$\,V}{$+7.9$\,V}{$-12$\,V}{adjustable 1.25--12\,V}
+\mcq{\tagpractice}{A linear regulator delivers 5\,V at 1\,A from an unregulated 12\,V input. The power dissipated in the pass transistor is}{5\,W}{12\,W}{17\,W}{7\,W}
+\mcq{\tagpractice}{A Zener regulator has $V_Z=10$\,V, $R_s=100\,\Omega$, $I_{Z,min}=5$\,mA, and the input can fall to 15\,V. The maximum load current it can regulate is}{50\,mA}{95\,mA}{45\,mA}{5\,mA}
+
+\subsection*{SMPS and Power Electronics}
+\mcq{\tagext{NEC Licence (AEEE model)}{ec1_utc_aeee}}{The input ripple (current) of an SMPS is}{high}{low}{nil}{very low}
+\mcq{\tagpractice}{An ideal buck converter operates from 48\,V at duty cycle 0.25. Its output is}{64\,V}{12\,V}{36\,V}{$-16$\,V}
+\mcq{\tagpractice}{An ideal boost converter must step 5\,V up to 12\,V. The required duty cycle is about}{0.58}{0.42}{0.71}{0.29}
+\mcq{\tagpractice}{An ideal buck--boost converter is fed from 15\,V and must give $-5$\,V. The duty cycle is}{0.33}{0.75}{0.67}{0.25}
+\mcq{\tagpractice}{A buck converter steps 20\,V down to 5\,V at $f_s=100$\,kHz with $L=50\,\mu$H. The peak-to-peak inductor ripple current is}{0.75\,A}{1\,A}{0.25\,A}{3\,A}
+\mcq{\tagpractice}{A single-phase half-wave SCR rectifier with resistive load is fed by $V_m=200$\,V and fired at $\alpha=90^\circ$. The average load voltage is about}{63.7\,V}{0\,V}{31.8\,V}{15.9\,V}
+\mcq{\tagpractice}{Which power device can be turned off by a negative gate current?}{SCR}{TRIAC}{DIAC}{GTO}
+\mcq{\tagpractice}{For an SCR, the latching current $I_L$ and holding current $I_H$ satisfy}{$I_L>I_H$}{$I_L<I_H$}{$I_L=I_H$}{$I_L=0$ because the gate keeps it on}
+\mcqlong{\tagpractice}{A light dimmer for ac mains most commonly uses a}{single SCR triggered by a UJT}{TRIAC triggered by a DIAC}{power MOSFET buck converter}{GTO with forced commutation}
+\mcq{\tagpractice}{A single-phase fully controlled bridge with a highly inductive (continuous current) load is fed from 230\,V (rms), 50\,Hz and fired at $\alpha=120^\circ$. The average output voltage is about}{$+103.5$\,V}{$+51.8$\,V}{$-103.5$\,V}{0\,V}
+
+\subsection*{DAC and ADC}
+\mcq{\tagext{NEC Licence (AEEE model)}{ec1_utc_aeee}}{For a 12-bit ADC with input range 0--5\,V, the resolution is}{2.44\,mV}{0.416\,mV}{2.4\,mV}{1.22\,mV}
+\mcq{\tagext{GATE EC 2000}{ec1_goec}}{The number of comparators in a 4-bit flash ADC is}{4}{5}{15}{16}
+\mcq{\tagext{GATE EC 1996}{ec1_goec}}{A 12-bit ADC operates with a 1\,$\mu$s clock period and its total conversion time is 14\,$\mu$s. The ADC must be of the}{flash type}{counting type}{integrating type}{successive approximation type}
+\mcq{\tagext{GATE EC 2023}{ec1_goec}}{The signal-to-noise ratio of an ideal ADC with a full-scale sinusoidal input is 61.96\,dB. The resolution of the ADC is}{8 bits}{10 bits}{12 bits}{14 bits}
+\mcq{\tagpractice}{An 8-bit R--2R DAC with $V_{ref}=10.24$\,V (output magnitude $V_{ref}D/2^n$) receives the code 01100100. The output magnitude is}{3.92\,V}{6.40\,V}{2.00\,V}{4.00\,V}
+\mcq{\tagpractice}{An 8-bit counter-type (digital ramp) ADC uses a 1\,MHz clock. Its maximum conversion time is}{255\,$\mu$s}{8\,$\mu$s}{1\,$\mu$s}{16\,$\mu$s}
+\mcq{\tagpractice}{A dual-slope ADC integrates the input for a fixed 1000 counts and then de-integrates with $V_{ref}=1$\,V, taking 375 counts to return to zero. The input voltage is}{2.67\,V}{0.375\,V}{0.625\,V}{3.75\,V}
+\mcqlong{\tagpractice}{The main advantage of the R--2R ladder DAC over the binary-weighted resistor DAC is that it}{needs no reference voltage}{has a faster settling time in all cases}{needs only two resistor values}{uses fewer switches}
+\mcq{\tagpractice}{The percentage resolution of a 10-bit DAC is about}{0.98\,\%}{0.39\,\%}{0.0098\,\%}{0.098\,\%}
+
+\subsection*{Communication Circuits}
+\mcq{\tagext{NEC Licence (AEEE model)}{ec1_utc_aeee}}{The noise factor of an ideal amplifier, expressed in dB, is}{0}{0.5}{5}{10}
+\mcqlong{\tagext{NEC Licence (AEEE model)}{ec1_utc_aeee}}{The low-pass filter in a phase-locked loop}{improves low-frequency noise}{removes high-frequency noise and components}{tracks the voltage changes}{changes the input frequency}
+\mcq{\tagpractice}{An FM superheterodyne receiver (IF 10.7\,MHz, LO above the signal) is tuned to 100\,MHz. The image frequency is}{121.4\,MHz}{110.7\,MHz}{89.3\,MHz}{78.6\,MHz}
+\mcq{\tagpractice}{An LNA with noise figure 2\,dB and gain 20\,dB is followed by a mixer with noise figure 10\,dB. The overall noise figure is about}{12\,dB}{2.2\,dB}{2.0\,dB}{10\,dB}
+\mcq{\tagpractice}{For envelope detection of an AM wave with carrier 1\,MHz and maximum modulating frequency 5\,kHz, a suitable detector time constant $RC$ is}{20\,$\mu$s}{0.1\,$\mu$s}{1\,ms}{10\,ms}
+\mcq{\tagpractice}{An amplifier has a noise figure of 3\,dB. Its equivalent noise temperature (with $T_0=290$\,K) is about}{580\,K}{290\,K}{870\,K}{145\,K}
+\mcq{\tagpractice}{A PLL frequency synthesizer has a 25\,kHz reference and a divide-by-$N$ counter with $N=4000$ in the feedback path. The VCO output frequency is}{6.25\,Hz}{4.025\,MHz}{100\,MHz}{25\,MHz}
+\end{mcqs}
+
+\section{Answer Key}
+\begin{answerkey}
+\ans{1}{d}
+\ans{2}{a}
+\ans{3}{d}
+\ans{4}{c}
+\ans{5}{a}
+\ans{6}{c}
+\ans{7}{c}
+\ans{8}{d}
+\ans{9}{b}
+\ans{10}{c}
+\ans{11}{a}
+\ans{12}{d}
+\ans{13}{a}
+\ans{14}{d}
+\ans{15}{a}
+\ans{16}{b}
+\ans{17}{c}
+\ans{18}{c}
+\ans{19}{b}
+\ans{20}{a}
+\ans{21}{a}
+\ans{22}{c}
+\ans{23}{a}
+\ans{24}{c}
+\ans{25}{d}
+\ans{26}{b}
+\ans{27}{d}
+\ans{28}{b}
+\ans{29}{d}
+\ans{30}{a}
+\ans{31}{d}
+\ans{32}{c}
+\ans{33}{a}
+\ans{34}{c}
+\ans{35}{b}
+\ans{36}{c}
+\ans{37}{b}
+\ans{38}{b}
+\ans{39}{d}
+\ans{40}{b}
+\ans{41}{d}
+\ans{42}{a}
+\ans{43}{d}
+\ans{44}{c}
+\ans{45}{a}
+\ans{46}{b}
+\ans{47}{a}
+\ans{48}{c}
+\ans{49}{b}
+\ans{50}{d}
+\ans{51}{b}
+\ans{52}{d}
+\ans{53}{a}
+\ans{54}{c}
+\ans{55}{b}
+\ans{56}{c}
+\ans{57}{b}
+\ans{58}{a}
+\ans{59}{c}
+\ans{60}{d}
+\ans{61}{b}
+\ans{62}{a}
+\ans{63}{c}
+\ans{64}{a}
+\ans{65}{d}
+\ans{66}{b}
+\ans{67}{d}
+\ans{68}{c}
+\ans{69}{a}
+\ans{70}{b}
+\ans{71}{d}
+\ans{72}{b}
+\ans{73}{c}
+\ans{74}{b}
+\ans{75}{c}
+\ans{76}{d}
+\ans{77}{a}
+\ans{78}{b}
+\ans{79}{c}
+\ans{80}{d}
+\ans{81}{c}
+\ans{82}{a}
+\ans{83}{b}
+\ans{84}{a}
+\ans{85}{d}
+\ans{86}{a}
+\ans{87}{c}
+\ans{88}{d}
+\ans{89}{a}
+\ans{90}{b}
+\ans{91}{c}
+\ans{92}{d}
+\ans{93}{c}
+\ans{94}{d}
+\ans{95}{b}
+\ans{96}{d}
+\ans{97}{a}
+\ans{98}{b}
+\ans{99}{c}
+\ans{100}{d}
+\ans{101}{a}
+\ans{102}{b}
+\ans{103}{a}
+\ans{104}{b}
+\ans{105}{a}
+\ans{106}{b}
+\ans{107}{c}
+\end{answerkey}
+
+\section{Solutions}
+\begin{solutions}
+\sol{1}{Planar processing starts on a lightly doped p-type wafer (substrate); oxide, diffusions and finally aluminium metallization are built on it. (No source key; our answer.)}
+\sol{2}{Complementary MOS = n-channel and p-channel enhancement MOSFETs only. (Source spells it ``COMS''; no source key.)}
+\sol{3}{In either static state one MOSFET of each complementary pair is off, so static current (and power) is almost zero; ECL, not CMOS, is the speed leader. Source key: low power.}
+\sol{4}{Heavy doping gives the tunnel diode a region where current falls as voltage rises (negative dynamic resistance). (No source key; our answer.)}
+\sol{5}{Gate metal, oxide and channel form a capacitor; the gate voltage sets the field that induces/depletes the channel. (No source key; our answer.)}
+\sol{6}{An enhancement channel forms only when the gate--source voltage exceeds the threshold; $V_{DS}$ just decides ohmic vs saturation. (No official key; our answer.)}
+\sol{7}{For $V_{DS}<V_{GS}-V_{th}$ the channel is resistive (ohmic); beyond pinch-off ($V_{DS}\ge V_{GS}-V_{th}$) $I_D$ is nearly constant (saturation). (No source key; our answer.)}
+\sol{8}{The totem pole is the stacked pull-up/pull-down transistor pair at the output, a low-impedance output buffer in both states. It is the opposite of an open-collector output. (Source option reads ``The output buffer''; no source key.)}
+\sol{9}{In the FLOTOX EEPROM cell a thin tunnel oxide of roughly 10\,nm over the drain lets electrons cross by Fowler--Nordheim tunnelling. This is a textbook-specific number (no official key); 10\,nm is the standard figure.}
+\sol{10}{$I_C = I_E - I_B = 1.98$\,mA, $\alpha = 1.98/2 = 0.99$. Option 1.98 is $I_C$ in mA, not a gain. (No source key; our answer.)}
+\sol{11}{$\alpha=\beta/(1+\beta)=100/101=0.990$. $\alpha$ is always just below 1. (Source text was garbled; restored. No source key.)}
+\sol{12}{$\beta = \alpha/(1-\alpha) = 0.98/0.02 = 49$. 50 is $1/(1-\alpha)=1+\beta$.}
+\sol{13}{$V_{DS}=5\ge V_{GS}-V_{th}=2$, so saturation: $I_D=k(V_{GS}-V_{th})^2=0.5(2)^2=2$\,mA. 8\,mA uses $kV_{GS}^2$ (forgot $V_{th}$); 1\,mA forgets the square.}
+\sol{14}{$g_{m0}=2I_{DSS}/|V_P| = 4$\,mS; $g_m = g_{m0}(1-V_{GS}/V_P) = 4(0.5)=2$\,mS. 4\,mS is $g_{m0}$ (value at $V_{GS}=0$).}
+\sol{15}{$P = CV_{DD}^2f = 10^{-11}\times25\times10^7 = 2.5$\,mW. 0.5\,mW uses $V$ instead of $V^2$; 1.25\,mW counts only the $\frac12CV^2$ stored per charge, forgetting the equal energy lost in the charging resistance.}
+\sol{16}{Biasing sets a stable Q-point so the transistor stays in the active region over the whole signal swing. Source key: B.}
+\sol{17}{Mid-load-line gives equal room to swing toward saturation and cut-off. Source answer: ``center''. (The recall listed saturation/cut-off/active/center; we merged ``active'' and ``center'' into one unambiguous option.)}
+\sol{18}{$A_v = -\beta i_b R_C/(i_b\beta r_e) = -R_C/r_e$. The recall key is (a), $-\beta R_C/r_e$, which is correct only if ``$r_e$'' denotes $\beta r_e=r_\pi$; with $r_e$ as defined the correct answer is (c). Source key says (a); correct is (c).}
+\sol{19}{Bypassing removes ac degeneration: $A_v$ rises from $-R_C/(r_e+R_E)$ to $-R_C/r_e$ and $Z_{in}$ falls from $\beta(r_e+R_E)$ to $\beta r_e$. The recall was garbled (it mentioned a class B amplifier) and its key was (a); correct is (b).}
+\sol{20}{A class A stage uses one device conducting for the full $360^\circ$. Two (push-pull) is class B/AB. Also asked in NEC 2082 recall (item 41) and the Yashi chapter-wise set; all keys: one.}
+\sol{21}{Series-fed class A: $\eta_{max}=25\,\%$ (transformer-coupled: 50\,\%). The recall asked only ``efficiency of class A'' and its key is 30\,\%, which matches no textbook value; we added ``series-fed'' to make it unambiguous. Source key says B (30\,\%); correct is A (25\,\%).}
+\sol{22}{Class C conducts for less than $180^\circ$: efficiency can exceed 90\,\% but the output current is a pulse train, usable only with a tuned tank. Source key: C.}
+\sol{23}{Push-pull (class B/AB) output stages deliver power to a low-impedance load efficiently. (No source key; our answer.)}
+\sol{24}{RF/UHF power stages use tuned class C amplifiers for efficiency; the tank restores the sinusoid. (No official key; our answer. The original stem omits ``power stage''; a small-signal UHF preamplifier would be class A.)}
+\sol{25}{$V_B=10(10/40)=2.5$\,V, $V_E=1.8$\,V, $I_E=1.5$\,mA, $V_{CE}=10-1.5(2.4+1.2)=4.6$\,V. 6.4\,V is $V_C$ (forgot to subtract $V_E$).}
+\sol{26}{$r_e=13\,\Omega$; $A_v=-(R_C\parallel R_L)/r_e=-2500/13\approx-192$. $-385$ ignores the load.}
+\sol{27}{$1+A\beta=20$, $A_f=100$. Sensitivity: $dA_f/A_f = (dA/A)/(1+A\beta)=10\%/20=0.5\%$ (exact recomputation with $A=1800$ gives 0.55\,\%). Feedback desensitises the gain by the factor $D$.}
+\sol{28}{$\eta=\frac{\pi}{4}\frac{V_p}{V_{CC}}=0.785\times0.8=62.8\,\%$ ($P_o=16$\,W, $P_{dc}=2V_{CC}V_p/(\pi R_L)=25.5$\,W). 78.5\,\% applies only at $V_p=V_{CC}$.}
+\sol{29}{$C_{in}=C_f(1-A_v)=2(1+99)=200$\,pF. 198\,pF forgets the ``1+''.}
+\sol{30}{$f_H^{(2)}=f_H\sqrt{2^{1/2}-1}=200\times0.644=128.7$\,kHz. 141\,kHz is $f_H/\sqrt2$; 100\,kHz is halving.}
+\sol{31}{Series mixing raises $Z_{in}$ and voltage sampling lowers $Z_{out}$, each by $D=1+A\beta=10$ (not 9).}
+\sol{32}{$P_{D,max}=\dfrac{2V_{CC}^2}{\pi^2R_L}=\dfrac{2\times576}{9.87\times8}=14.6$\,W, reached at $V_p=2V_{CC}/\pi$. 36\,W is $P_{o,max}=V_{CC}^2/2R_L$; 7.3\,W is the dissipation per transistor.}
+\sol{33}{Barkhausen: loop gain 1 at $0^\circ$ loop phase, i.e.\ regenerative (positive) feedback. Some oscillators (Wien) also use negative feedback for amplitude/gain setting, but oscillation itself comes from the positive loop. (No source key; our answer.)}
+\sol{34}{Quartz converts mechanical vibration to charge and back (piezoelectric effect), giving a very stable resonance. (No official key; our answer.)}
+\sol{35}{Quartz $Q$ is $10^4$--$10^6$. (a) is reversed; (c) the phase-shift oscillator is hard to tune (three ganged parts); (d) the Wien bridge is the classic \emph{variable}-frequency audio oscillator. (No source key; our answer.)}
+\sol{36}{Stability ranking: crystal $>$ LC $>$ RC, due to the crystal's huge $Q$. (Recall stem read ``Which of the following is a stable filter?''; reworded. Source key: crystal oscillator.)}
+\sol{37}{Series resonance $f_s$ (motional $L_mC_m$) and parallel resonance $f_p=f_s\sqrt{1+C_m/C_0}$, slightly higher. Source key: 2.}
+\sol{38}{$f=1/(2\pi RC)$; practical $R$, $C$ give a few Hz to about 1\,MHz, mainly audio. Source key: low-frequency.}
+\sol{39}{$f=1/(2\pi RC\sqrt6)=1/(2\pi\times4.7\times10^{-5}\times2.449)=1.38$\,kHz. 3.39\,kHz is the Wien formula $1/(2\pi RC)$; 1.96\,kHz uses $\sqrt3$.}
+\sol{40}{$C_{eq}=C_1C_2/(C_1+C_2)=0.8$\,nF; $f=1/(2\pi\sqrt{50\times10^{-6}\times0.8\times10^{-9}})=796$\,kHz. 318\,kHz adds the capacitors (parallel) instead of series.}
+\sol{41}{The bridge attenuates by 1/3 at $f_0$, so $1+R_f/R_1=3\Rightarrow R_f=2R_1=20$\,k$\Omega$ (slightly more for start-up). 29 belongs to the RC phase-shift oscillator.}
+\sol{42}{$f_p=f_s\sqrt{1+C_m/C_0}\approx f_s(1+C_m/2C_0)$; $f_p-f_s\approx2\times10^6\times0.0025=5$\,kHz. 10\,kHz forgets the 1/2 from the square root.}
+\sol{43}{$L_{eq}=L_1+L_2+2M=2.5$\,mH; $f=1/(2\pi\sqrt{2.5\times10^{-3}\times10^{-8}})=31.8$\,kHz. 35.6\,kHz ignores $M$; 33.6\,kHz adds $M$ only once.}
+\sol{44}{$BW=f_0/Q=10.7\,\text{MHz}/50=214$\,kHz.}
+\sol{45}{At critical coupling ($kQ=1$) the response is flat-topped and falls off faster outside the band. A double hump appears only when over-coupled.}
+\sol{46}{Infinite input resistance (input is a voltage) and zero output resistance (output is a voltage): VCVS. (Quiz shows no key; our answer B.)}
+\sol{47}{Infinite input resistance draws no current; zero output resistance drives any load. (Our answer A.)}
+\sol{48}{Virtual short: with finite output and $A\to\infty$, $v_+-v_-=v_o/A\to0$. (d) is trivially true for an ideal op-amp only because both currents are zero; the defining property the source keys is (c). Source key: C.}
+\sol{49}{The hold capacitor is buffered by a voltage follower (unity-gain non-inverting): very high input resistance so it does not discharge the capacitor. (Our answer B.)}
+\sol{50}{$A=1+18/2=10$, $v_o=4$\,V. $-3.6$\,V is the inverting result.}
+\sol{51}{The inverting input is a virtual ground, so the source sees $R_1$ alone. Infinite input impedance belongs to the non-inverting configuration.}
+\sol{52}{Matched ratios: $v_o=(R_f/R_1)(v_2-v_1)=5\times0.3=1.5$\,V. $-1.5$\,V reverses the inputs; 13.5\,V adds them.}
+\sol{53}{Superposition. $v_1$ alone: $-(30/10)(1)=-3$\,V. $v_2$ alone: $v_+=2\times\frac{10}{20}=1$\,V, gain $1+30/10=4$, giving $+4$\,V. Total $v_o=1$\,V. 5\,V forgets the divider on $v_2$; $-3$\,V ignores $v_2$.}
+\sol{54}{Each half-period (0.5\,ms) the output ramps by $V\,\Delta t/RC=2\times0.5\times10^{-3}/10^{-3}=1$\,V, so 1\,V peak-to-peak.}
+\sol{55}{20\,dB is a gain of 10; $f_{CL}=GBW/A=1\,\text{MHz}/10=100$\,kHz. Options C and D do not follow from any correct use of the gain ratio; always convert dB to a ratio before dividing. (Our answer B.)}
+\sol{56}{$V_{o,p}\le SR/(2\pi f_{max}) = 10^6/(2\pi\times2\times10^4)=7.96$\,V. Gain 40\,dB $=100$, so $v_{i,p}\le79.6$\,mV. (Our answer C.)}
+\sol{57}{Bandwidth is set by the noise gain $1+R_f/R_1=10$, not by $|A_{CL}|=9$: $f=1\,\text{MHz}/10=100$\,kHz. 111\,kHz divides by 9.}
+\sol{58}{$SR\ge2\pi fV_p=2\pi\times5\times10^4\times10=3.14\times10^6$\,V/s $=3.14$\,V/$\mu$s.}
+\sol{59}{CMRR $=2000/0.2=10^4$, i.e.\ $20\log10^4=80$\,dB. 40\,dB uses $10\log$.}
+\sol{60}{$(1+R_f/R_1)V_{io}+R_fI_B=101\times1\text{ mV}+10^6\times10^{-7}\text{ V}=101+100=201$\,mV. Each single term alone gives 101 or 100\,mV.}
+\sol{61}{$\Delta t=\Delta V/SR=20/0.5=40\,\mu$s. 20\,$\mu$s uses only a 10\,V change.}
+\sol{62}{$R_{comp}=R_1\parallel R_f=10\times100/110=9.09$\,k$\Omega$; the remaining error is then $R_fI_{io}$.}
+\sol{63}{$v_d=4$\,mV, $v_{cm}=5$\,V, $A_{cm}=A_d/10^4=0.1$. $v_o=1000(0.004)+0.1(5)=4+0.5=4.5$\,V: a 12.5\,\% error from common mode. 4.0\,V ignores CMRR.}
+\sol{64}{It has no stable state and switches continuously. A Schmitt trigger is its core but needs the $RC$ timing feedback to oscillate. Source key: A.}
+\sol{65}{$\ln a+\ln b=\ln ab$ and $\ln a-\ln b=\ln(a/b)$, followed by an antilog stage. Source options were ``Adders / Dividers / Multipliers / All of the above'' with no key; ``all'' is wrong because adding needs only a summer, so we replaced the last two options to make one correct answer.}
+\sol{66}{$\beta=R_2/(R_1+R_2)=0.2$; thresholds $\pm3$\,V, so $V_H=2\beta V_{sat}=6$\,V. 3\,V is one threshold; 3.75\,V uses $R_2/R_1$.}
+\sol{67}{$1+2R/R_G=101\Rightarrow R_G=2(50\text{ k})/100=1$\,k$\Omega$. 500\,$\Omega$ forgets the factor 2.}
+\sol{68}{The bridge gives a millivolt differential signal on a volts-level common-mode voltage. Galvanic isolation is the isolation amplifier's feature, not the IA's.}
+\sol{69}{Galvanic isolation limits leakage current through the patient and breaks ground loops; the others need no isolation barrier.}
+\sol{70}{$\Delta v_o=V_T\ln10=26\times2.303\approx60$\,mV per decade (with inverted sign). 26\,mV is $V_T$ alone.}
+\sol{71}{$T=2RC\ln\frac{1+\beta}{1-\beta}=2(1\text{ ms})\ln3=2.197$\,ms, $f=455$\,Hz. 500\,Hz assumes $T=2RC$.}
+\sol{72}{$\ln v_1-\ln v_2=\ln(v_1/v_2)$, so subtract then take the antilog. Summing would multiply.}
+\sol{73}{Full-wave rectification produces two output pulses per input cycle: $2\times60=120$\,Hz. (No source key; our answer.)}
+\sol{74}{$I_{max}=\sqrt{P/R}=\sqrt{10^{-3}}=31.6$\,mA. 40 and 50\,mA exceed the rating; 30\,mA is the largest safe option (20\,mA is safe but not the intended answer). (No source key; our answer.)}
+\sol{75}{$V_m=12\sqrt2=16.97$\,V; two diodes conduct in series, so $V_{L,peak}=16.97-1.4=15.6$\,V. 16.3\,V subtracts only one drop.}
+\sol{76}{PIV $=2V_m=2\times12\sqrt2=33.9$\,V: the reverse-biased diode sees both half-windings. 17\,V is the bridge value.}
+\sol{77}{$V_r=I_{dc}/(fC)=0.05/(50\times5\times10^{-4})=2$\,V (half-wave ripple frequency $=f$). 1\,V uses $2f$ (full-wave).}
+\sol{78}{Worst case: $V_{in}=20$\,V with the load disconnected, so all of $(20-10)/100=0.1$\,A flows in the Zener: $P_Z=10\times0.1=1$\,W. 0.5\,W uses $V_{in,min}$.}
+\sol{79}{79xx = fixed negative regulator, last two digits = voltage. 78xx is positive; LM317 is adjustable.}
+\sol{80}{$P_D=(V_{in}-V_o)I_L=7\times1=7$\,W; efficiency only $5/12=42\,\%$, which is the motivation for SMPS.}
+\sol{81}{At $V_{in,min}$: $I_s=(15-10)/100=50$\,mA; keeping $I_Z\ge5$\,mA leaves $I_{L,max}=45$\,mA. 95\,mA uses $V_{in}=20$\,V.}
+\sol{82}{The switch draws current in pulses (chopped), so the input current ripple is high and an input EMI filter is needed. Low confidence: no source key; our answer.}
+\sol{83}{$V_o=DV_{in}=12$\,V. 64\,V is the boost formula; $-16$\,V the buck--boost.}
+\sol{84}{$V_o=V_{in}/(1-D)\Rightarrow D=1-5/12=0.583$. 0.42 is $V_{in}/V_o$ (the buck answer).}
+\sol{85}{$|V_o|/V_{in}=D/(1-D)=1/3\Rightarrow D=0.25$. 0.33 is the ratio itself, not $D$.}
+\sol{86}{$D=0.25$; $\Delta I_L=(V_{in}-V_o)D/(f_sL)=15\times0.25/(10^5\times5\times10^{-5})=0.75$\,A. 1\,A is $V_{in}D/(f_sL)$, forgetting to subtract $V_o$. (Check: $V_o(1-D)/(f_sL)=5\times0.75/5=0.75$\,A, same.)}
+\sol{87}{$V_{dc}=\frac{V_m}{2\pi}(1+\cos\alpha)=\frac{200}{2\pi}(1)=31.8$\,V. 63.7\,V is the uncontrolled half-wave value $V_m/\pi$; 0\,V is the full converter with inductive load at $90^\circ$.}
+\sol{88}{The gate turn-off thyristor is designed for gate commutation. An ordinary SCR or TRIAC needs its current brought below $I_H$; a DIAC has no gate.}
+\sol{89}{After the gate pulse, the anode current must reach $I_L$ to latch; once on, it stays on until the current falls below the smaller $I_H$. The gate has no control after latching.}
+\sol{90}{A TRIAC conducts in both half-cycles with phase control; the DIAC gives symmetrical triggering. A single SCR would control only one half-cycle.}
+\sol{91}{$V_{dc}=\frac{2V_m}{\pi}\cos\alpha=\frac{2\times325.3}{\pi}(-0.5)=-103.5$\,V: for $\alpha>90^\circ$ the converter inverts (power flows back to the ac side). $+51.8$\,V is the resistive-load formula $\frac{V_m}{\pi}(1+\cos\alpha)$.}
+\sol{92}{$5/2^{12}=5/4096=1.22$\,mV ($5/4095$ also rounds to 1.22\,mV). 2.44\,mV corresponds to 11 bits. (No source key; our answer.)}
+\sol{93}{A flash converter needs $2^n-1=15$ comparators (one per threshold). (Our answer.)}
+\sol{94}{14 clocks $=n+2$ for $n=12$: one clock per bit plus overhead, the SAR signature. A counting type would need up to 4095 clocks; flash needs 1. Site key: D.}
+\sol{95}{SQNR $=6.02n+1.76\Rightarrow n=(61.96-1.76)/6.02=10$. (GATE numerical-answer item converted to MCQ; site key 10.)}
+\sol{96}{$D=0110\,0100_2=100$; $V_o=10.24\times100/256=4.00$\,V. 3.92\,V uses $2^n-1$ with 10\,V; 6.40\,V misreads the code as 160.}
+\sol{97}{Worst case the counter steps through $2^n-1=255$ counts at 1\,$\mu$s each. 8\,$\mu$s would be SAR; 1\,$\mu$s flash.}
+\sol{98}{$V_{in}=V_{ref}T_2/T_1=1\times375/1000=0.375$\,V. 2.67\,V inverts the ratio.}
+\sol{99}{Only $R$ and $2R$ are required, easy to match and trim in an IC; the weighted DAC needs a $2^{n-1}:1$ spread of precise values. Switch count is the same ($n$).}
+\sol{100}{$100/(2^{10}-1)=100/1023=0.0978\,\%$. 0.39\,\% is the 8-bit value.}
+\sol{101}{A noiseless amplifier has $F=\text{SNR}_{in}/\text{SNR}_{out}=1$, i.e.\ $10\log1=0$\,dB. (No source key; our answer.)}
+\sol{102}{The loop filter removes the sum-frequency term and noise from the phase-detector output, leaving the dc/slow control voltage for the VCO. (Source option reads ``Removes high frequency noise''; no source key.)}
+\sol{103}{$f_{im}=f_s+2f_{IF}=100+21.4=121.4$\,MHz. 110.7\,MHz is the LO.}
+\sol{104}{Ratios: $F_1=1.585$, $G_1=100$, $F_2=10$. Friis: $F=1.585+9/100=1.675$, NF $=10\log1.675=2.24$\,dB. 12\,dB adds dB values.}
+\sol{105}{Need $1/f_c=1\,\mu\text{s}\ll RC\ll1/f_m=200\,\mu$s; 20\,$\mu$s fits. 0.1\,$\mu$s passes the carrier ripple; 1\,ms and 10\,ms cause diagonal clipping.}
+\sol{106}{$F=10^{0.3}\approx2$; $T_e=(F-1)T_0\approx290$\,K (288.6\,K exactly). 580\,K is $FT_0$.}
+\sol{107}{In lock $f_{VCO}/N=f_{ref}$, so $f_{VCO}=4000\times25$\,kHz $=100$\,MHz.}
+\end{solutions}

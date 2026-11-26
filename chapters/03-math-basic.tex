@@ -1,0 +1,681 @@
+% Chapter 3: Basic Mathematics (Mathematics B, block 2.1, 3 marks)
+\chapter[Basic Mathematics: Sets, Functions, Coordinate Geometry]{Basic Mathematics: Sets, Functions, Coordinate Geometry\quad{\normalsize\color{gray}[3 marks]}}\label{ch:mathbasic}
+Basic Mathematics carries \textbf{3 one-mark questions}: expect about one on sets and functions, one on plane
+(2-D) coordinate geometry, and one on solid (3-D) coordinate geometry. The only coaching mock found (BEA
+Thapathali, 2074 BS) asked one set-algebra simplification, one conic eccentricity and one 3-D angle (cube
+diagonals). Every item here is a 30--60 second question if you know the standard forms, so the payoff per hour of study is high.
+Priorities: set identities and counting, domain/range/inverse, distance and line formulas,
+circle and conic standard forms (eccentricity, foci, latus rectum), direction cosines, plane distance, and the sphere.
+
+% ============================================================
+\section{Sets}\label{ch:mathbasic:sets}
+\subsection{Notation and laws}
+A set is a well-defined collection; $|A|$ or $n(A)$ is its cardinality. $A\subseteq B$ means every element of $A$ is in $B$;
+$A'$ (or $A^c$) is the complement relative to the universal set $U$; $A-B=A\cap B'$; the symmetric difference is
+$A\triangle B=(A-B)\cup(B-A)$. The power set $\mathcal P(A)$ is the set of all subsets of $A$.
+
+\begin{formulabox}[Set algebra]
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Commutative, associative & $A\cup B=B\cup A$, \ $A\cap(B\cap C)=(A\cap B)\cap C$\\
+Distributive & $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$, \ $A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$\\
+De Morgan & $(A\cup B)'=A'\cap B'$, \quad $(A\cap B)'=A'\cup B'$\\
+Absorption & $A\cup(A\cap B)=A$, \quad $A\cap(A\cup B)=A$\\
+Difference & $A-B=A\cap B'$, \ $A-(B\cup C)=(A-B)\cap(A-C)$, \ $A-(B\cap C)=(A-B)\cup(A-C)$\\
+Symmetric difference & $A\triangle B=(A\cup B)-(A\cap B)$; \ $A\triangle A=\varnothing$, \ $A\triangle\varnothing=A$\\
+Cartesian product & $A\times(B\cap C)=(A\times B)\cap(A\times C)$; \ $|A\times B|=|A|\,|B|$\\
+\bottomrule
+\end{tabularx}
+\end{formulabox}
+
+\subsection{Counting (inclusion--exclusion)}
+\begin{formulabox}[Cardinality]
+\begin{itemize}[nosep]
+\item $n(A\cup B)=n(A)+n(B)-n(A\cap B)$; \ $n(A-B)=n(A)-n(A\cap B)$; \ $n(A\triangle B)=n(A)+n(B)-2n(A\cap B)$.
+\item $n(A\cup B\cup C)=n(A)+n(B)+n(C)-n(A\cap B)-n(B\cap C)-n(C\cap A)+n(A\cap B\cap C)$.
+\item Exactly one of $A,B$: $n(A)+n(B)-2n(A\cap B)$. \ Neither: $n(U)-n(A\cup B)$.
+\item $|A|=n$: $2^n$ subsets, $2^n-1$ proper subsets, $\binom nr$ subsets of size $r$; $|\mathcal P(\mathcal P(A))|=2^{2^n}$.
+\item Relations on $A$ ($|A|=n$): $2^{n^2}$ in all; reflexive $2^{n^2-n}$; symmetric $2^{n(n+1)/2}$.
+\end{itemize}
+\end{formulabox}
+
+\begin{tipbox}
+\begin{itemize}[nosep]
+\item Simplify set expressions with a \textbf{membership table} (or a two-circle Venn diagram): mark the four regions
+$A\cap B$, $A\cap B'$, $A'\cap B$, $A'\cap B'$ as 1/0 and read off the answer. It is faster than chaining laws.
+\item Bounds: $\max(n(A),n(B))\le n(A\cup B)\le\min\big(n(U),\,n(A)+n(B)\big)$ and
+$n(A)+n(B)-n(U)\le n(A\cap B)\le\min(n(A),n(B))$.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep]
+\item $\varnothing\subseteq A$ always, but $\varnothing\in A$ only if $\varnothing$ is listed as an element. $\{\varnothing\}$ has one element, not zero.
+\item ``Proper subsets'' excludes $A$ itself ($2^n-1$); ``non-empty proper subsets'' excludes $\varnothing$ too ($2^n-2$).
+\item In ``exactly one'' questions do not forget the factor 2 on the intersection.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+\textbf{Q.} Simplify $(A\cup B)'\cup(A'\cap B)$.\\
+\textbf{A.} By De Morgan, $(A\cup B)'=A'\cap B'$. Then $(A'\cap B')\cup(A'\cap B)=A'\cap(B'\cup B)=A'\cap U=A'$.
+\end{examplebox}
+
+\begin{examplebox}
+\textbf{Q.} Of 100 students, 60 study C++, 50 study Python and 20 study both. How many study neither? How many exactly one?\\
+\textbf{A.} $n(C\cup P)=60+50-20=90$, so neither $=10$. Exactly one $=60+50-2(20)=70$.
+\end{examplebox}
+
+% ============================================================
+\section{Relations and Functions}\label{ch:mathbasic:func}
+\subsection{Relations}
+A relation from $A$ to $B$ is a subset of $A\times B$. A relation $R$ on $A$ is \emph{reflexive} if $(a,a)\in R$ for all $a$,
+\emph{symmetric} if $(a,b)\in R\Rightarrow(b,a)\in R$, \emph{transitive} if $(a,b),(b,c)\in R\Rightarrow(a,c)\in R$, and an
+\emph{equivalence relation} if all three hold. (Relations are treated fully in the Discrete Structure chapter.)
+
+\subsection{Functions: domain, range, types}
+A function $f:A\to B$ assigns to each $a\in A$ exactly one $f(a)\in B$. $A$ is the domain, $B$ the codomain, and
+$f(A)$ the range.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Type & Definition & Test\\
+\midrule
+One-one (injective) & $f(x_1)=f(x_2)\Rightarrow x_1=x_2$ & horizontal line meets graph at most once; strictly monotonic\\
+Onto (surjective) & range $=$ codomain & solve $y=f(x)$ for $x$ in the domain, for every $y$\\
+Bijective & one-one and onto & then $f^{-1}$ exists\\
+Even / odd & $f(-x)=f(x)$ / $f(-x)=-f(x)$ & symmetric about $y$-axis / origin\\
+Periodic & $f(x+T)=f(x)$ & smallest such $T>0$ is the period\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{formulabox}[Functions: counts and rules]
+\begin{itemize}[nosep]
+\item $|A|=m$, $|B|=n$: functions $n^m$; one-one $\dfrac{n!}{(n-m)!}$ ($m\le n$); bijections $n!$ ($m=n$);
+onto functions $\sum_{k=0}^{n}(-1)^k\binom nk(n-k)^m$ (e.g.\ $m=3,n=2$: $2^3-2=6$; $m=4,n=3$: $36$).
+\item Inverse: write $y=f(x)$, solve for $x$, swap the names. For $f(x)=\dfrac{ax+b}{cx+d}$, \ $f^{-1}(x)=\dfrac{-dx+b}{cx-a}$.
+\item $(f\circ g)(x)=f(g(x))$; in general $f\circ g\ne g\circ f$. \ $(f\circ g)^{-1}=g^{-1}\circ f^{-1}$; \ $f(f^{-1}(x))=x$.
+\item Domains: $\sqrt{u}$ needs $u\ge0$; $\dfrac1u$ needs $u\ne0$; $\log u$ needs $u>0$; $\sin^{-1}u,\cos^{-1}u$ need $|u|\le1$.
+\item Ranges: $ax^2+bx+c$ ($a>0$) has range $[c-b^2/4a,\infty)$; $\dfrac{ax+b}{cx+d}$ has range $\R\setminus\{a/c\}$; $a\sin x+b\cos x\in[-\sqrt{a^2+b^2},\sqrt{a^2+b^2}]$.
+\item Periods: $\sin,\cos$: $2\pi$; $\tan$: $\pi$; $|\sin x|$, $\sin^2x$: $\pi$; $\sin(kx)$: $2\pi/|k|$; $|\sin x|+|\cos x|$: $\pi/2$.
+\item Any $f$ = even part $\tfrac12[f(x)+f(-x)]$ + odd part $\tfrac12[f(x)-f(-x)]$.
+\end{itemize}
+\end{formulabox}
+
+\begin{tipbox}
+\begin{itemize}[nosep]
+\item To check an inverse option, plug a number: if $f(1)=5$, the correct $f^{-1}$ must give $f^{-1}(5)=1$.
+\item $f(x)=\dfrac{ax+b}{cx-a}$ is its own inverse ($f\circ f=x$). So is $f(x)=k-x$ and $f(x)=k/x$.
+\item Greatest integer $\lfloor x\rfloor$: $\lfloor x\rfloor\le x<\lfloor x\rfloor+1$; fractional part $\{x\}=x-\lfloor x\rfloor\in[0,1)$ has period 1.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep]
+\item ``One-one'' depends on the domain: $x^2$ is not one-one on $\R$ but is one-one on $[0,\infty)$.
+\item ``Onto'' depends on the codomain: $e^x:\R\to\R$ is not onto (range $(0,\infty)$).
+\item $f(g(x))$ means apply $g$ first. Reading $f\circ g$ left to right is the most common slip.
+\item $f^{-1}(x)\ne\dfrac1{f(x)}$.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+\textbf{Q.} Find the domain of $f(x)=\sqrt{\dfrac{x-1}{3-x}}$.\\
+\textbf{A.} Need $\dfrac{x-1}{3-x}\ge0$ with $x\ne3$. The sign chart over the critical points $1,3$ gives $1\le x<3$, so the domain is $[1,3)$.
+\end{examplebox}
+
+\begin{examplebox}
+\textbf{Q.} $f(x)=2x+3$, $g(x)=x^2$. Find $(f\circ g)(2)$ and $(g\circ f)(2)$.\\
+\textbf{A.} $f(g(2))=f(4)=11$; $g(f(2))=g(7)=49$. Different, so composition does not commute.
+\end{examplebox}
+
+% ============================================================
+\section{Plane Coordinate Geometry: Points and Lines}\label{ch:mathbasic:lines}
+\begin{formulabox}[Points]
+\begin{itemize}[nosep]
+\item Distance $\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$. Section point dividing $P_1P_2$ in ratio $m:n$:
+internal $\left(\dfrac{mx_2+nx_1}{m+n},\dfrac{my_2+ny_1}{m+n}\right)$; external: replace $n$ by $-n$.
+\item Centroid $\left(\dfrac{x_1+x_2+x_3}3,\dfrac{y_1+y_2+y_3}3\right)$. Incentre $\dfrac{ax_1+bx_2+cx_3}{a+b+c}$ (same for $y$), $a,b,c$ = opposite sides.
+\item Area of triangle $=\tfrac12\abs{x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)}$; zero iff the points are collinear.
+\item Line $ax+by+c=0$ divides the segment $P_1P_2$ in the ratio $-(ax_1+by_1+c):(ax_2+by_2+c)$.
+\end{itemize}
+\end{formulabox}
+
+\begin{formulabox}[Straight lines]
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Slope--intercept & $y=mx+c$, \ $m=\tan\theta=\dfrac{y_2-y_1}{x_2-x_1}$\\
+Point--slope / two-point & $y-y_1=m(x-x_1)$; \ $\dfrac{y-y_1}{y_2-y_1}=\dfrac{x-x_1}{x_2-x_1}$\\
+Intercept / normal form & $\dfrac xa+\dfrac yb=1$; \ $x\cos\alpha+y\sin\alpha=p$\\
+General $ax+by+c=0$ & slope $-a/b$, intercepts $-c/a$, $-c/b$\\
+Angle between lines & $\tan\theta=\abs{\dfrac{m_1-m_2}{1+m_1m_2}}$; parallel $m_1=m_2$; perpendicular $m_1m_2=-1$ ($a_1a_2+b_1b_2=0$)\\
+Point to line & $d=\dfrac{\abs{ax_1+by_1+c}}{\sqrt{a^2+b^2}}$\\
+Parallel lines & $ax+by+c_1=0$, $ax+by+c_2=0$: \ $d=\dfrac{\abs{c_1-c_2}}{\sqrt{a^2+b^2}}$\\
+Foot / image of $(x_1,y_1)$ & $\dfrac{x-x_1}a=\dfrac{y-y_1}b=-\dfrac{ax_1+by_1+c}{a^2+b^2}$ (foot); $-\dfrac{2(ax_1+by_1+c)}{a^2+b^2}$ (image)\\
+Concurrency of three lines & $\begin{vmatrix}a_1&b_1&c_1\\a_2&b_2&c_2\\a_3&b_3&c_3\end{vmatrix}=0$\\
+Angle bisectors & $\dfrac{a_1x+b_1y+c_1}{\sqrt{a_1^2+b_1^2}}=\pm\dfrac{a_2x+b_2y+c_2}{\sqrt{a_2^2+b_2^2}}$\\
+\bottomrule
+\end{tabularx}
+\end{formulabox}
+
+\subsection{Pair of straight lines and transformation of axes}
+\begin{itemize}[nosep]
+\item $ax^2+2hxy+by^2=0$ is a pair of lines through the origin with $m_1+m_2=-2h/b$, $m_1m_2=a/b$ and
+$\tan\theta=\dfrac{2\sqrt{h^2-ab}}{\abs{a+b}}$. Perpendicular iff $a+b=0$; coincident iff $h^2=ab$.
+\item $ax^2+2hxy+by^2+2gx+2fy+c=0$ is a pair of lines iff
+$\Delta=abc+2fgh-af^2-bg^2-ch^2=0$. If $\Delta\ne0$ it is a conic: ellipse ($h^2<ab$; a circle if also $a=b$, $h=0$), parabola ($h^2=ab$), hyperbola ($h^2>ab$; rectangular if $a+b=0$).
+\item Shift of origin to $(h,k)$: $x=X+h$, $y=Y+k$. Rotation by $\theta$: $x=X\cos\theta-Y\sin\theta$,
+$y=X\sin\theta+Y\cos\theta$. The $xy$ term disappears when $\tan2\theta=\dfrac{2h}{a-b}$ ($\theta=45^\circ$ if $a=b$).
+\item Under rotation, $a+b$ and $ab-h^2$ are invariant.
+\end{itemize}
+
+\begin{tipbox}
+\begin{itemize}[nosep]
+\item Distance from the origin to $ax+by+c=0$ is $\abs c/\sqrt{a^2+b^2}$.
+\item Area of the triangle cut off by $\dfrac xa+\dfrac yb=1$ with the axes is $\tfrac12\abs{ab}$.
+\item A line through $(x_1,y_1)$ parallel to $ax+by+c=0$: $ax+by=ax_1+by_1$; perpendicular: $bx-ay=bx_1-ay_1$.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep]
+\item Before using the parallel-line distance formula, make the $x,y$ coefficients identical: $3x+4y=5$ and $6x+8y=20$ are $5$ and $10$ over $\sqrt{9+16}$ only after halving the second.
+\item The slope of $ax+by+c=0$ is $-a/b$, not $a/b$ or $-b/a$.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+\textbf{Q.} Distance between $3x+4y-5=0$ and $6x+8y+10=0$.\\
+\textbf{A.} Second line: $3x+4y+5=0$. $d=\abs{-5-5}/5=2$.
+\end{examplebox}
+
+% ============================================================
+\section{Circles}\label{ch:mathbasic:circle}
+\begin{formulabox}[Circle]
+\begin{itemize}[nosep]
+\item $(x-h)^2+(y-k)^2=r^2$. General $x^2+y^2+2gx+2fy+c=0$: centre $(-g,-f)$, $r=\sqrt{g^2+f^2-c}$ (real circle iff $g^2+f^2>c$).
+\item Diameter form: $(x-x_1)(x-x_2)+(y-y_1)(y-y_2)=0$.
+\item Write $S_1=x_1^2+y_1^2+2gx_1+2fy_1+c$. Point inside/on/outside iff $S_1<0,=0,>0$. Length of tangent $=\sqrt{S_1}$.
+\item Tangent at $(x_1,y_1)$ on the circle: $xx_1+yy_1+g(x+x_1)+f(y+y_1)+c=0$ (``$T=0$'').
+\item $y=mx+c$ touches $x^2+y^2=a^2$ iff $c^2=a^2(1+m^2)$; tangents: $y=mx\pm a\sqrt{1+m^2}$.
+\item Line $L$ is a tangent / secant / misses iff (distance from centre) $=,<,>$ $r$. Chord length $=2\sqrt{r^2-d^2}$.
+\item Two circles, centres distance $d$: touch externally $d=r_1+r_2$; internally $d=\abs{r_1-r_2}$; orthogonal iff $2g_1g_2+2f_1f_2=c_1+c_2$ (equivalently $d^2=r_1^2+r_2^2$). Common chord / radical axis: $S_1-S_2=0$.
+\item Number of common tangents: 4 (separate), 3 (touch externally), 2 (intersect), 1 (touch internally), 0 (one inside the other).
+\end{itemize}
+\end{formulabox}
+
+\begin{tipbox}
+A second-degree equation is a circle only if the $x^2$ and $y^2$ coefficients are equal and there is no $xy$ term. Divide by
+the common coefficient \emph{before} reading $g,f,c$: $2x^2+2y^2-4x+8y-2=0$ has centre $(1,-2)$ and radius $\sqrt{1+4+1}=\sqrt6$.
+\end{tipbox}
+
+\begin{examplebox}
+\textbf{Q.} Find the length of the chord cut on $x+y=1$ by $x^2+y^2=9$.\\
+\textbf{A.} $d=1/\sqrt2$, so chord $=2\sqrt{9-\tfrac12}=2\sqrt{17/2}=\sqrt{34}$.
+\end{examplebox}
+
+% ============================================================
+\section{Conic Sections}\label{ch:mathbasic:conic}
+A conic is the locus of points whose distance from a focus is $e$ times the distance from a directrix: parabola $e=1$,
+ellipse $e<1$, hyperbola $e>1$.
+
+\begin{formulabox}[Standard conics]
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}lXXX@{}}
+\toprule
+ & Parabola $y^2=4ax$ & Ellipse $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ ($a>b$) & Hyperbola $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$\\
+\midrule
+Eccentricity & $e=1$ & $b^2=a^2(1-e^2)$ & $b^2=a^2(e^2-1)$\\
+Foci & $(a,0)$ & $(\pm ae,0)$ & $(\pm ae,0)$\\
+Directrices & $x=-a$ & $x=\pm a/e$ & $x=\pm a/e$\\
+Latus rectum & $4a$ & $2b^2/a$ & $2b^2/a$\\
+Vertices / axes & $(0,0)$ & major $2a$, minor $2b$ & transverse $2a$, conjugate $2b$\\
+Parametric point & $(at^2,2at)$ & $(a\cos\theta,b\sin\theta)$ & $(a\sec\theta,b\tan\theta)$\\
+Tangent at $(x_1,y_1)$ & $yy_1=2a(x+x_1)$ & $\dfrac{xx_1}{a^2}+\dfrac{yy_1}{b^2}=1$ & $\dfrac{xx_1}{a^2}-\dfrac{yy_1}{b^2}=1$\\
+$y=mx+c$ tangent iff & $c=a/m$ & $c^2=a^2m^2+b^2$ & $c^2=a^2m^2-b^2$\\
+Focal property & --- & $PS+PS'=2a$ & $\abs{PS-PS'}=2a$\\
+\bottomrule
+\end{tabularx}
+\end{formulabox}
+
+\begin{itemize}[nosep]
+\item Other parabolas: $y^2=-4ax$ (opens left), $x^2=4ay$ (focus $(0,a)$, directrix $y=-a$), $x^2=-4ay$.
+\item Ellipse with $b>a$: the major axis is vertical, $a^2=b^2(1-e^2)$, foci $(0,\pm be)$, latus rectum $2a^2/b$.
+\item Hyperbola: asymptotes $y=\pm\frac bax$; rectangular hyperbola $a=b$ ($e=\sqrt2$), e.g.\ $xy=c^2$; the conjugate hyperbola $-\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ satisfies $\frac1{e_1^2}+\frac1{e_2^2}=1$.
+\item Shifted conics: in $\frac{(x-h)^2}{a^2}\pm\frac{(y-k)^2}{b^2}=1$ the centre is $(h,k)$; $e$ and the latus rectum do not change.
+\end{itemize}
+
+\begin{tipbox}
+\begin{itemize}[nosep]
+\item \textbf{Eccentricity in one line:} ellipse $e=\sqrt{1-\dfrac{(\text{smaller denom})}{(\text{larger denom})}}$; hyperbola $e=\sqrt{1+\dfrac{(\text{denom of negative term})}{(\text{denom of positive term})}}$.
+\item Always normalise the right side to $1$ first: $(x-1)^2-4(y-3)^2=2$ becomes $\frac{(x-1)^2}{2}-\frac{(y-3)^2}{1/2}=1$, so $e=\sqrt{1+\frac{1/2}{2}}=\frac{\sqrt5}2$.
+\item For $y^2=kx$ the focus is $(k/4,0)$; for $y^2=4a(x-h)$ it is $(h+a,0)$.
+\end{itemize}
+\end{tipbox}
+
+\begin{trapbox}
+\begin{itemize}[nosep]
+\item In $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$, $a$ is the denominator's square root, not the denominator: for $\frac{x^2}{25}+\frac{y^2}{9}=1$, $a=5$, foci $(\pm4,0)$.
+\item Ellipse: $c^2=a^2-b^2$; hyperbola: $c^2=a^2+b^2$ (here $c=ae$). Swapping these is the classic wrong option.
+\item The hyperbola's ``positive'' term decides the transverse axis, not the larger denominator.
+\end{itemize}
+\end{trapbox}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw[->,gray] (-5.6,0) -- (5.8,0) node[right,black] {$x$};
+\draw[->,gray] (0,-3.4) -- (0,3.6) node[above,black] {$y$};
+\draw[thick,ioeblue] (0,0) ellipse (5 and 3);
+\fill[ioered] (4,0) circle (2.5pt) node[below] {\small $S(4,0)$};
+\fill[ioered] (-4,0) circle (2.5pt) node[below] {\small $S'(-4,0)$};
+\draw[dashed] (4,-1.8) -- (4,1.8);
+\node[right] at (4,1.2) {\small $\ell=2b^2/a$};
+\node[ioeblue] at (0,-4.1) {\small $\frac{x^2}{25}+\frac{y^2}{9}=1,\ e=\frac45$};
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}
+\textbf{Q.} Find the eccentricity and foci of $9x^2+25y^2=225$.\\
+\textbf{A.} $\frac{x^2}{25}+\frac{y^2}{9}=1$: $e=\sqrt{1-9/25}=4/5$, foci $(\pm ae,0)=(\pm4,0)$, latus rectum $2\cdot9/5=18/5$.
+\end{examplebox}
+
+\begin{examplebox}
+\textbf{Q.} Focus and directrix of $x^2=-8y$.\\
+\textbf{A.} $4a=8$, $a=2$, opening downward: focus $(0,-2)$, directrix $y=2$.
+\end{examplebox}
+
+% ============================================================
+\section{Three-Dimensional Geometry}\label{ch:mathbasic:3d}
+\subsection{Points, direction cosines and direction ratios}
+\begin{formulabox}[Direction cosines]
+\begin{itemize}[nosep]
+\item Distance and section formulas extend with a $z$ term. Distance of $(x,y,z)$ from the $x$-axis is $\sqrt{y^2+z^2}$.
+\item If a line makes angles $\alpha,\beta,\gamma$ with the axes, its direction cosines are $l=\cos\alpha$, $m=\cos\beta$, $n=\cos\gamma$ and
+$l^2+m^2+n^2=1$ (so $\sin^2\alpha+\sin^2\beta+\sin^2\gamma=2$, $\cos2\alpha+\cos2\beta+\cos2\gamma=-1$).
+\item Direction ratios $a:b:c$ give $l,m,n=\dfrac{a,b,c}{\pm\sqrt{a^2+b^2+c^2}}$. Line through $P_1,P_2$: d.r.\ $x_2-x_1:y_2-y_1:z_2-z_1$.
+\item Angle between lines: $\cos\theta=\abs{l_1l_2+m_1m_2+n_1n_2}=\dfrac{\abs{a_1a_2+b_1b_2+c_1c_2}}{\sqrt{\sum a_1^2}\sqrt{\sum a_2^2}}$. Perpendicular iff $a_1a_2+b_1b_2+c_1c_2=0$; parallel iff $\frac{a_1}{a_2}=\frac{b_1}{b_2}=\frac{c_1}{c_2}$.
+\item Projection of $P_1P_2$ on a line with d.c.\ $l,m,n$:\\ $\abs{l(x_2-x_1)+m(y_2-y_1)+n(z_2-z_1)}$.
+\end{itemize}
+\end{formulabox}
+
+\begin{tipbox}[Cube facts (unit cube, edge along the axes)]
+\begin{itemize}[nosep]
+\item Body diagonal d.r.\ $(1,1,1)$, d.c.\ $\big(\tfrac1{\sqrt3},\tfrac1{\sqrt3},\tfrac1{\sqrt3}\big)$: a line equally inclined to the axes.
+\item Two body diagonals, e.g.\ $(1,1,1)$ and $(-1,1,1)$: $\cos\theta=\tfrac13$, $\theta=\cos^{-1}\tfrac13$.
+\item Body diagonal and an edge: $\cos^{-1}\tfrac1{\sqrt3}$. Body diagonal and a face diagonal: $\cos^{-1}\sqrt{\tfrac23}$.
+\item A line making angles $\alpha,\beta,\gamma,\delta$ with the four body diagonals: $\sum\cos^2=\tfrac43$.
+\end{itemize}
+\end{tipbox}
+
+\subsection{Planes}
+\begin{formulabox}[Plane]
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+General & $ax+by+cz+d=0$; $(a,b,c)$ are the d.r.\ of the normal\\
+Through $(x_1,y_1,z_1)$ & $a(x-x_1)+b(y-y_1)+c(z-z_1)=0$\\
+Intercept / normal form & $\dfrac xp+\dfrac yq+\dfrac zr=1$; \ $lx+my+nz=p$ ($p$ = distance from $O$)\\
+Through three points & $\begin{vmatrix}x-x_1&y-y_1&z-z_1\\x_2-x_1&y_2-y_1&z_2-z_1\\x_3-x_1&y_3-y_1&z_3-z_1\end{vmatrix}=0$\\
+Point to plane & $\dfrac{\abs{ax_1+by_1+cz_1+d}}{\sqrt{a^2+b^2+c^2}}$; \ parallel planes: $\dfrac{\abs{d_1-d_2}}{\sqrt{a^2+b^2+c^2}}$\\
+Angle between planes & $\cos\theta=\dfrac{\abs{a_1a_2+b_1b_2+c_1c_2}}{\sqrt{\sum a_1^2}\sqrt{\sum a_2^2}}$ (angle between normals)\\
+Line and plane & $\sin\phi=\dfrac{\abs{aa'+bb'+cc'}}{\sqrt{\sum a^2}\sqrt{\sum a'^2}}$; line $\parallel$ plane iff $aa'+bb'+cc'=0$\\
+Through intersection & $P_1+\lambda P_2=0$\\
+\bottomrule
+\end{tabularx}
+\end{formulabox}
+
+\subsection{Straight lines in space}
+\begin{formulabox}[Lines]
+\begin{itemize}[nosep]
+\item Symmetric form: $\dfrac{x-x_1}a=\dfrac{y-y_1}b=\dfrac{z-z_1}c\,(=t)$; general point $(x_1+at,\,y_1+bt,\,z_1+ct)$. Vector form $\vec r=\vec a+t\vec b$.
+\item A line given as two planes $P_1=0=P_2$ has direction $\vec n_1\times\vec n_2$.
+\item Shortest distance between skew lines $\vec r=\vec a_1+t\vec b_1$, $\vec r=\vec a_2+s\vec b_2$:
+$\;SD=\dfrac{\abs{(\vec a_2-\vec a_1)\cdot(\vec b_1\times\vec b_2)}}{\abs{\vec b_1\times\vec b_2}}$. \ Parallel lines: $\dfrac{\abs{(\vec a_2-\vec a_1)\times\vec b}}{\abs{\vec b}}$.
+\item The lines are coplanar (they intersect or are parallel) iff $[\vec a_2-\vec a_1,\ \vec b_1,\ \vec b_2]=0$.
+\item Foot of perpendicular from $P$ to a line: take the general point $Q(t)$ and solve $\vec{PQ}\cdot\vec b=0$.
+\end{itemize}
+\end{formulabox}
+
+\subsection{Sphere, cone and cylinder}
+\begin{formulabox}[Sphere and other surfaces]
+\begin{itemize}[nosep]
+\item $x^2+y^2+z^2+2ux+2vy+2wz+d=0$: centre $(-u,-v,-w)$, radius $\sqrt{u^2+v^2+w^2-d}$.
+\item Diameter form: $(x-x_1)(x-x_2)+(y-y_1)(y-y_2)+(z-z_1)(z-z_2)=0$.
+\item Plane section: a plane at distance $p<R$ from the centre cuts a circle of radius $\sqrt{R^2-p^2}$; the plane touches the sphere iff $p=R$.
+\item Tangent plane at $(x_1,y_1,z_1)$: $xx_1+yy_1+zz_1+u(x+x_1)+v(y+y_1)+w(z+z_1)+d=0$.
+\item Spheres through the circle $S=0,\ P=0$: $S+\lambda P=0$. Two spheres are orthogonal iff $2u_1u_2+2v_1v_2+2w_1w_2=d_1+d_2$.
+\item Right circular cone, vertex $O$, axis d.r.\ $(l,m,n)$ (unit), semi-vertical angle $\alpha$: $(lx+my+nz)^2=(x^2+y^2+z^2)\cos^2\alpha$.
+\item Right circular cylinder of radius $r$ about the $z$-axis: $x^2+y^2=r^2$.
+\end{itemize}
+\end{formulabox}
+
+\begin{trapbox}
+\begin{itemize}[nosep]
+\item The angle between a line and a plane uses $\sin$, not $\cos$: the normal's direction gives the complement.
+\item Direction ratios are not direction cosines. $(1,2,2)$ are d.r.; the d.c.\ are $(\tfrac13,\tfrac23,\tfrac23)$.
+\item Angles of $45^\circ,60^\circ,\gamma$ with the axes: $\tfrac12+\tfrac14+\cos^2\gamma=1$, so $\gamma=60^\circ$ or $120^\circ$; a ``line making $30^\circ$ with all axes'' is impossible because $3\cdot\tfrac34\ne1$.
+\item Sphere: the coefficients of $x^2,y^2,z^2$ must be equal and there are no $xy,yz,zx$ terms. Divide through before reading $u,v,w,d$.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+\textbf{Q.} Distance between the planes $2x-y+2z=3$ and $4x-2y+4z+3=0$.\\
+\textbf{A.} Halve the second: $2x-y+2z+\tfrac32=0$. $d=\abs{-3-\tfrac32}/3=\tfrac32$.
+\end{examplebox}
+
+\begin{examplebox}
+\textbf{Q.} Radius of the circle cut on the sphere $x^2+y^2+z^2=25$ by the plane $x+2y+2z=9$.\\
+\textbf{A.} $p=9/3=3$, so $r=\sqrt{25-9}=4$.
+\end{examplebox}
+
+\begin{examplebox}
+\textbf{Q.} Shortest distance between the $x$-axis and the line $x=0,\ z=2$ (i.e.\ $\vec r=(0,0,2)+t(0,1,0)$).\\
+\textbf{A.} $\vec b_1\times\vec b_2=\hat i\times\hat j=\hat k$, $\vec a_2-\vec a_1=(0,0,2)$: $SD=\abs{2}/1=2$. (Common perpendicular: the $z$-axis.)
+\end{examplebox}
+
+% ============================================================
+\section{Practice Questions}\label{ch:mathbasic:mcq}
+\begin{mcqs}
+% ---- Sets ----
+\mcq{\tagmodel{m1_promod_bea2074}}{Let $A$ and $B$ be two sets. Then $(A\cup B)'\cup(A'\cap B)$ is equal to}
+  {$A'$}{$A$}{$B'$}{$\varnothing$}
+\mcq{\tagext{Online MSc MCQ compilation}{m1_scribd_sectiona}}{If $n(A)=20$, $n(B)=15$ and $n(A\cap B)=5$, then $n(A\cup B)=$}
+  {$30$}{$35$}{$20$}{$40$}
+\mcq{\tagpractice}{The number of proper subsets of a set with 5 elements is}
+  {$32$}{$30$}{$31$}{$25$}
+\mcq{\tagpractice}{In a group of 100 students, 60 study C++, 50 study Python and 20 study both. The number studying exactly one of the two languages is}
+  {$70$}{$90$}{$50$}{$110$}
+\mcq{\tagpractice}{If $A=\{1,2,3,4\}$ and $B=\{3,4,5\}$, then $A\triangle B$ (symmetric difference) is}
+  {$\{3,4\}$}{$\{1,2\}$}{$\{1,2,3,4,5\}$}{$\{1,2,5\}$}
+\mcq{\tagpractice}{The number of elements in $\mathcal P(\mathcal P(\varnothing))$ is}
+  {$2$}{$0$}{$1$}{$4$}
+\mcq{\tagpractice}{For any sets $A,B,C$, the set $A-(B\cup C)$ always equals}
+  {$(A-B)\cup(A-C)$}{$(A-B)\cup C$}{$A\cap(B'\cup C')$}{$(A-B)\cap(A-C)$}
+\mcq{\tagpractice}{In a class of 60, 30 like Maths, 25 like Physics and 20 like Chemistry; 12 like Maths and Physics, 10 like Physics and Chemistry, 8 like Maths and Chemistry, and 5 like all three. How many like none of the three?}
+  {$0$}{$10$}{$15$}{$5$}
+\mcq{\tagpractice}{If $n(A)=3$ and $n(B)=4$, the number of relations from $A$ to $B$ is}
+  {$4096$}{$12$}{$128$}{$81$}
+\mcq{\tagpractice}{$U$ has 60 elements, $n(A)=40$ and $n(B)=30$. The least possible value of $n(A\cap B)$ is}
+  {$0$}{$20$}{$10$}{$30$}
+\mcq{\tagpractice}{Which of the following is the empty set?}
+  {$\{0\}$}{$\{\varnothing\}$}{$\{x\in\N: x<2\}$}{$\{x\in\R: x^2+1=0\}$}
+\mcq{\tagpractice}{If $A\subseteq B$, then $A\cup(B-A)$ equals}
+  {$A$}{$B$}{$\varnothing$}{$B-A$}
+\mcq{\tagpractice}{The number of reflexive relations on a set with 3 elements is}
+  {$512$}{$8$}{$64$}{$27$}
+% ---- Functions ----
+\mcq{\tagext{Online MSc MCQ compilation}{m1_scribd_sectiona}}{If $f(x)=2x+3$, then $f^{-1}(x)=$}
+  {$\frac{x+3}{2}$}{$\frac{x-3}{2}$}{$2x-3$}{$x-3$}
+\mcq{\tagpractice}{The domain of $f(x)=\dfrac{1}{\sqrt{x^2-5x+6}}$ is}
+  {$[2,3]$}{$(2,3)$}{$(-\infty,2]\cup[3,\infty)$}{$(-\infty,2)\cup(3,\infty)$}
+\mcq{\tagpractice}{The domain of $f(x)=\log(4-x^2)$ is}
+  {$(-2,2)$}{$[-2,2]$}{$(0,2)$}{$\R\setminus\{-2,2\}$}
+\mcq{\tagpractice}{The range of $f(x)=x^2-4x+7$, $x\in\R$, is}
+  {$[7,\infty)$}{$[-3,\infty)$}{$[3,\infty)$}{$(3,\infty)$}
+\mcq{\tagpractice}{The range of $f(x)=\dfrac{2x+1}{x-3}$, $x\ne3$, is}
+  {$\R\setminus\{3\}$}{$\R\setminus\{-\frac12\}$}{$\R$}{$\R\setminus\{2\}$}
+\mcq{\tagpractice}{If $f(x)=x+1$ and $g(x)=2x^2$, then $(g\circ f)(1)$ is}
+  {$3$}{$4$}{$9$}{$8$}
+\mcq{\tagpractice}{The number of onto functions from $\{1,2,3,4\}$ to $\{a,b,c\}$ is}
+  {$81$}{$64$}{$36$}{$24$}
+\mcq{\tagpractice}{The number of one-one functions from a set with 3 elements to a set with 5 elements is}
+  {$60$}{$125$}{$10$}{$243$}
+\mcq{\tagpractice}{If $f(x)=\dfrac{3x+2}{5x-3}$, $x\ne\frac35$, then $f^{-1}(x)$ is}
+  {$\dfrac{5x-3}{3x+2}$}{$\dfrac{3x+2}{5x-3}$}{$\dfrac{3x-2}{5x+3}$}{$\dfrac{2-3x}{5x-3}$}
+\mcq{\tagpractice}{Which of the following functions is odd?}
+  {$x^2\cos x$}{$e^x+e^{-x}$}{$|x|+1$}{$\log\dfrac{1-x}{1+x}$}
+\mcq{\tagpractice}{The fundamental period of $f(x)=|\sin x|+|\cos x|$ is}
+  {$\dfrac{\pi}{2}$}{$2\pi$}{$\pi$}{$\dfrac{\pi}{4}$}
+\mcqlong{\tagpractice}{The function $f:\R\to\R$, $f(x)=x^2$, is}
+  {neither one-one nor onto}{one-one but not onto}{onto but not one-one}{bijective}
+\mcq{\tagpractice}{If $f(x)=\dfrac{x}{x-1}$, $x\ne1$, then $f(f(x))$ equals}
+  {$\dfrac1x$}{$\dfrac{x}{x-1}$}{$x$}{$-x$}
+\mcq{\tagpractice}{If $f(x)+2f\!\left(\dfrac1x\right)=3x$ for all $x\ne0$, then $f(2)$ equals}
+  {$1$}{$2$}{$-1$}{$\dfrac32$}
+\mcq{\tagpractice}{The domain of $f(x)=\dfrac{1}{\sqrt{x-\lfloor x\rfloor}}$, where $\lfloor x\rfloor$ is the greatest integer $\le x$, is}
+  {$\R\setminus\Z$}{$\R$}{$\Z$}{$(0,1)$}
+\mcq{\tagpractice}{If $f(x)=\dfrac{x+2}{x-1}$, $x\ne1$, then $f^{-1}(3)$ equals}
+  {$\dfrac25$}{$5$}{$\dfrac{1}{3}$}{$\dfrac52$}
+% ---- Points and lines ----
+\mcq{\tagpractice}{The distance between the parallel lines $5x+12y-13=0$ and $10x+24y+13=0$ is}
+  {$\dfrac12$}{$2$}{$\dfrac32$}{$\dfrac{13}{2}$}
+\mcq{\tagpractice}{The area of the triangle with vertices $(1,2)$, $(3,5)$ and $(-2,4)$ is}
+  {$13$}{$\dfrac{13}{2}$}{$7$}{$\dfrac{13}{4}$}
+\mcq{\tagpractice}{The points $(k,1)$, $(2,3)$ and $(4,7)$ are collinear when $k$ equals}
+  {$1$}{$0$}{$2$}{$-1$}
+\mcq{\tagpractice}{The acute angle between the lines $y=\sqrt3\,x+5$ and $\sqrt3\,y=x-2$ is}
+  {$15^\circ$}{$45^\circ$}{$30^\circ$}{$60^\circ$}
+\mcq{\tagpractice}{The foot of the perpendicular from $(1,2)$ to the line $x+y-5=0$ is}
+  {$(2,3)$}{$(3,2)$}{$(3,4)$}{$(1,4)$}
+\mcq{\tagpractice}{The lines $x+y=3$, $2x-y=0$ and $kx+y=5$ are concurrent for $k=$}
+  {$1$}{$3$}{$2$}{$5$}
+\mcq{\tagpractice}{The acute angle between the pair of lines $x^2-5xy+4y^2=0$ is}
+  {$\tan^{-1}\dfrac53$}{$\tan^{-1}\dfrac34$}{$45^\circ$}{$\tan^{-1}\dfrac35$}
+\mcq{\tagpractice}{The equation $\lambda x^2-10xy+12y^2+5x-16y-3=0$ represents a pair of straight lines when $\lambda=$}
+  {$1$}{$3$}{$-2$}{$2$}
+\mcq{\tagpractice}{To remove the $xy$-term from $x^2+2\sqrt3\,xy+3y^2+4x-5=0$, the axes must be rotated through}
+  {$30^\circ$}{$45^\circ$}{$60^\circ$}{$90^\circ$}
+\mcq{\tagpractice}{The curve $x^2+4xy+4y^2+x-y+1=0$ is}
+  {a parabola}{an ellipse}{a hyperbola}{a pair of straight lines}
+% ---- Circles ----
+\mcq{\tagpractice}{The centre and radius of $x^2+y^2-6x+4y-12=0$ are}
+  {$(-3,2)$ and $5$}{$(3,-2)$ and $\sqrt{12}$}{$(3,-2)$ and $5$}{$(6,-4)$ and $8$}
+\mcq{\tagpractice}{The length of the tangent from $(5,3)$ to the circle $x^2+y^2-2x+4y-4=0$ is}
+  {$32$}{$4\sqrt2$}{$2\sqrt2$}{$6$}
+\mcq{\tagpractice}{The line $y=x+c$ touches the circle $x^2+y^2=8$ when $c=$}
+  {$\pm2$}{$\pm4$}{$\pm2\sqrt2$}{$\pm8$}
+\mcq{\tagpractice}{The number of common tangents to the circles $x^2+y^2=4$ and $x^2+y^2-6x-8y+16=0$ is}
+  {$1$}{$2$}{$4$}{$3$}
+\mcq{\tagpractice}{The circles $x^2+y^2-4x+2y+k=0$ and $x^2+y^2+6x+4y-5=0$ cut orthogonally when $k=$}
+  {$3$}{$-13$}{$13$}{$-3$}
+\mcqlong{\tagpractice}{The equation of the circle on the segment joining $(1,2)$ and $(5,6)$ as diameter is}
+  {$x^2+y^2-6x-8y-17=0$}{$x^2+y^2-6x-8y+17=0$}{$x^2+y^2+6x+8y+17=0$}{$x^2+y^2-6x-8y+25=0$}
+% ---- Conic sections ----
+\mcq{\tagmodel{m1_promod_bea2074}}{The eccentricity of the hyperbola $(x-1)^2-4(y-3)^2=2$ is}
+  {$\frac52$}{$\frac{\sqrt5}{2}$}{$2$}{$\frac32$}
+\mcq{\tagpractice}{The eccentricity of the ellipse $4x^2+9y^2=36$ is}
+  {$\dfrac23$}{$\dfrac{\sqrt{13}}{3}$}{$\dfrac{\sqrt5}{3}$}{$\dfrac59$}
+\mcq{\tagpractice}{The focus of the parabola $y^2-4y-8x+20=0$ is}
+  {$(2,4)$}{$(4,2)$}{$(2,2)$}{$(0,2)$}
+\mcq{\tagpractice}{The length of the latus rectum of the ellipse $16x^2+25y^2=400$ is}
+  {$\dfrac{25}{2}$}{$\dfrac{8}{5}$}{$\dfrac{16}{5}$}{$\dfrac{32}{5}$}
+\mcq{\tagpractice}{The foci of the hyperbola $9x^2-16y^2=144$ are}
+  {$(\pm\sqrt7,0)$}{$(\pm5,0)$}{$(0,\pm5)$}{$(\pm4,0)$}
+\mcq{\tagpractice}{The eccentricity of the rectangular hyperbola $xy=16$ is}
+  {$1$}{$2$}{$\sqrt2$}{$4$}
+\mcq{\tagpractice}{An ellipse has its latus rectum equal to half its major axis. Its eccentricity is}
+  {$\dfrac12$}{$\dfrac{\sqrt3}{2}$}{$\dfrac{1}{\sqrt3}$}{$\dfrac{1}{\sqrt2}$}
+\mcq{\tagpractice}{The line $y=2x+k$ is a tangent to the parabola $y^2=8x$ when $k=$}
+  {$2$}{$1$}{$\dfrac12$}{$4$}
+\mcq{\tagpractice}{The eccentricity of a hyperbola is $\frac54$. The eccentricity of its conjugate hyperbola is}
+  {$\dfrac45$}{$\dfrac35$}{$\dfrac53$}{$\dfrac{5}{4}$}
+% ---- Three-dimensional geometry ----
+\mcq{\tagmodel{m1_promod_bea2074}}{The angle between two diagonals of a cube is}
+  {$\sin^{-1}\frac13$}{$\cos^{-1}\frac13$}{$\sin^{-1}\frac23$}{$\cos^{-1}\frac23$}
+\mcq{\tagpractice}{The direction cosines of the line with direction ratios $2,-1,2$ are}
+  {$\frac23,-\frac13,\frac23$}{$2,-1,2$}{$\frac25,-\frac15,\frac25$}{$\frac{2}{\sqrt3},-\frac{1}{\sqrt3},\frac{2}{\sqrt3}$}
+\mcq{\tagpractice}{A line makes angles $60^\circ$ and $45^\circ$ with the $x$- and $y$-axes. The acute angle it makes with the $z$-axis is}
+  {$30^\circ$}{$60^\circ$}{$45^\circ$}{$90^\circ$}
+\mcq{\tagpractice}{The distance of the point $(2,3,4)$ from the $x$-axis is}
+  {$\sqrt{29}$}{$\sqrt{13}$}{$2$}{$5$}
+\mcq{\tagpractice}{The perpendicular distance of $(1,1,1)$ from the plane $2x-y+2z+6=0$ is}
+  {$9$}{$1$}{$\dfrac{5}{3}$}{$3$}
+\mcq{\tagpractice}{The angle between the planes $x+y+2z=9$ and $2x-y+z=15$ is}
+  {$60^\circ$}{$30^\circ$}{$45^\circ$}{$90^\circ$}
+\mcq{\tagpractice}{The angle between the line $\dfrac{x-1}{2}=\dfrac{y}{3}=\dfrac{z+2}{6}$ and the plane $10x+2y-11z=3$ is}
+  {$\cos^{-1}\dfrac{8}{21}$}{$\sin^{-1}\dfrac{40}{21}$}{$\tan^{-1}\dfrac{8}{21}$}{$\sin^{-1}\dfrac{8}{21}$}
+\mcq{\tagpractice}{The lines $\dfrac{x-1}{2}=\dfrac{y-2}{3}=\dfrac{z-3}{4}$ and $\dfrac{x-2}{3}=\dfrac{y-3}{4}=\dfrac{z-k}{5}$ are coplanar when $k=$}
+  {$3$}{$5$}{$4$}{$-4$}
+\mcq{\tagpractice}{The shortest distance between the lines $\dfrac{x-3}{1}=\dfrac{y-5}{-2}=\dfrac{z-7}{1}$ and $\dfrac{x+1}{7}=\dfrac{y+1}{-6}=\dfrac{z+1}{1}$ is}
+  {$\sqrt{29}$}{$2\sqrt{29}$}{$4\sqrt{29}$}{$\sqrt{58}$}
+\mcq{\tagpractice}{The centre and radius of the sphere $x^2+y^2+z^2-2x+4y-6z-11=0$ are}
+  {$(-1,2,-3)$ and $5$}{$(1,-2,3)$ and $5$}{$(1,-2,3)$ and $\sqrt{11}$}{$(2,-4,6)$ and $5$}
+\mcq{\tagpractice}{The plane $2x+3y-z=5\sqrt{14}$ cuts the sphere $x^2+y^2+z^2=49$ in a circle of radius}
+  {$2\sqrt6$}{$5$}{$7$}{$\sqrt{74}$}
+\mcq{\tagpractice}{The plane $x+2y+2z=k$ touches the sphere $x^2+y^2+z^2=9$ when $k=$}
+  {$\pm9$}{$\pm3$}{$\pm27$}{$\pm\sqrt3$}
+\mcq{\tagpractice}{The plane making intercepts $2$, $3$ and $4$ on the $x$-, $y$- and $z$-axes is}
+  {$2x+3y+4z=1$}{$6x+4y+3z=12$}{$2x+3y+4z=12$}{$4x+3y+2z=12$}
+\mcq{\tagpractice}{The distance between the parallel planes $2x-2y+z+3=0$ and $4x-4y+2z+5=0$ is}
+  {$\dfrac13$}{$\dfrac23$}{$\dfrac16$}{$\dfrac83$}
+\mcq{\tagpractice}{The line $\dfrac x1=\dfrac y2=\dfrac z3$ meets the plane $x+y+z=12$ at}
+  {$(1,2,3)$}{$(4,4,4)$}{$(2,4,6)$}{$(3,4,5)$}
+\mcq{\tagpractice}{Which of the following cannot be the direction cosines of a line?}
+  {$\frac12,\frac12,\frac12$}{$\frac{1}{\sqrt3},\frac{1}{\sqrt3},\frac{1}{\sqrt3}$}{$\frac12,\frac12,\frac{1}{\sqrt2}$}{$0,0,1$}
+\mcq{\tagpractice}{The foot of the perpendicular from $(1,6,3)$ to the line $\dfrac x1=\dfrac{y-1}{2}=\dfrac{z-2}{3}$ is}
+  {$(1,0,7)$}{$(0,1,2)$}{$(1,3,5)$}{$(2,5,8)$}
+\mcq{\tagpractice}{The equation of the plane through $(1,1,1)$ perpendicular to the line joining $(1,2,3)$ and $(3,4,5)$ is}
+  {$x+y+z=0$}{$x+2y+3z=6$}{$x-y+z=1$}{$x+y+z=3$}
+\end{mcqs}
+
+\section{Answer Key}
+\begin{answerkey}
+\ans{1}{a}
+\ans{2}{a}
+\ans{3}{c}
+\ans{4}{a}
+\ans{5}{d}
+\ans{6}{a}
+\ans{7}{d}
+\ans{8}{b}
+\ans{9}{a}
+\ans{10}{c}
+\ans{11}{d}
+\ans{12}{b}
+\ans{13}{c}
+\ans{14}{b}
+\ans{15}{d}
+\ans{16}{a}
+\ans{17}{c}
+\ans{18}{d}
+\ans{19}{d}
+\ans{20}{c}
+\ans{21}{a}
+\ans{22}{b}
+\ans{23}{d}
+\ans{24}{a}
+\ans{25}{a}
+\ans{26}{c}
+\ans{27}{c}
+\ans{28}{a}
+\ans{29}{d}
+\ans{30}{c}
+\ans{31}{b}
+\ans{32}{a}
+\ans{33}{c}
+\ans{34}{a}
+\ans{35}{b}
+\ans{36}{d}
+\ans{37}{d}
+\ans{38}{c}
+\ans{39}{a}
+\ans{40}{c}
+\ans{41}{b}
+\ans{42}{b}
+\ans{43}{d}
+\ans{44}{d}
+\ans{45}{b}
+\ans{46}{b}
+\ans{47}{c}
+\ans{48}{b}
+\ans{49}{d}
+\ans{50}{b}
+\ans{51}{c}
+\ans{52}{d}
+\ans{53}{b}
+\ans{54}{c}
+\ans{55}{b}
+\ans{56}{a}
+\ans{57}{b}
+\ans{58}{d}
+\ans{59}{d}
+\ans{60}{a}
+\ans{61}{d}
+\ans{62}{c}
+\ans{63}{b}
+\ans{64}{b}
+\ans{65}{a}
+\ans{66}{a}
+\ans{67}{b}
+\ans{68}{c}
+\ans{69}{c}
+\ans{70}{a}
+\ans{71}{c}
+\ans{72}{d}
+\end{answerkey}
+
+\section{Solutions}
+\begin{solutions}
+\sol{1}{De Morgan: $(A\cup B)'=A'\cap B'$. So the expression is $(A'\cap B')\cup(A'\cap B)=A'\cap(B'\cup B)=A'$. (The scanned mock reads ``$(A\cup B)'$ and $(A'\cap B)$''; it is read here as the union, which matches the mock's highlighted answer $A'$.)}
+\sol{2}{$n(A\cup B)=20+15-5=30$. $35$ forgets to subtract the intersection.}
+\sol{3}{$2^5-1=31$. $32$ counts all subsets; $30$ also removes $\varnothing$ (non-empty proper subsets).}
+\sol{4}{Exactly one $=60+50-2(20)=70$. $90$ is $n(C\cup P)$ (at least one); $50$ subtracts the intersection only once from the wrong total.}
+\sol{5}{$A\triangle B=(A-B)\cup(B-A)=\{1,2\}\cup\{5\}$. $\{3,4\}$ is $A\cap B$; $\{1,2\}$ is only $A-B$.}
+\sol{6}{$\mathcal P(\varnothing)=\{\varnothing\}$ has 1 element, so its power set has $2^1=2$ elements: $\varnothing$ and $\{\varnothing\}$.}
+\sol{7}{$A-(B\cup C)=A\cap(B\cup C)'=A\cap B'\cap C'=(A\cap B')\cap(A\cap C')$. The union form is De Morgan for $A-(B\cap C)$, and so is $A\cap(B'\cup C')$. Counter-example to $(A-B)\cup C$: $A=\{1,2\}$, $B=\{1\}$, $C=\{2\}$ gives $\varnothing$ on the left and $\{2\}$ on the right.}
+\sol{8}{$n(M\cup P\cup C)=30+25+20-12-10-8+5=50$, so none $=60-50=10$. Forgetting the $+5$ gives $45$ and answer $15$.}
+\sol{9}{A relation is any subset of $A\times B$, which has $12$ elements: $2^{12}=4096$. $12$ is $|A\times B|$; $4^3=64$ counts functions $A\to B$ and $81=3^4$ counts functions $B\to A$.}
+\sol{10}{$n(A\cup B)\le60$, so $n(A\cap B)=40+30-n(A\cup B)\ge10$. $30$ is the \emph{greatest} possible value ($\min(40,30)$).}
+\sol{11}{$x^2=-1$ has no real solution. $\{0\}$ and $\{\varnothing\}$ each have one element; $\{x\in\N:x<2\}=\{1\}$.}
+\sol{12}{$B-A$ is the part of $B$ outside $A$; adding back $A$ (which lies inside $B$) gives $B$.}
+\sol{13}{The 3 diagonal pairs are forced; each of the other $9-3=6$ pairs is free: $2^6=64$. $512=2^9$ counts all relations.}
+\sol{14}{$y=2x+3\Rightarrow x=(y-3)/2$, so $f^{-1}(x)=\frac{x-3}2$. Check: $f(1)=5$ and $\frac{5-3}2=1$. $\frac{x+3}2$ has the wrong sign.}
+\sol{15}{Need $x^2-5x+6=(x-2)(x-3)>0$ (strict, since the root is in a denominator): $x<2$ or $x>3$. The closed version would allow division by zero.}
+\sol{16}{$4-x^2>0\iff -2<x<2$. The endpoints give $\log0$, which is undefined.}
+\sol{17}{$f(x)=(x-2)^2+3\ge3$, with equality at $x=2$, so the range is $[3,\infty)$. $7$ is $f(0)$, not the minimum.}
+\sol{18}{For $\frac{ax+b}{cx+d}$ the excluded value is $a/c=2$: $\frac{2x+1}{x-3}=2$ gives $1=-6$, impossible. $3$ is excluded from the \emph{domain}, not the range.}
+\sol{19}{$(g\circ f)(1)=g(f(1))=g(2)=8$. $3=f(g(1))$ is the reversed composition.}
+\sol{20}{Inclusion--exclusion: $3^4-\binom31 2^4+\binom32 1^4=81-48+3=36$. $81$ is all functions.}
+\sol{21}{$5\cdot4\cdot3=60$. $125=5^3$ counts all functions; $10=\binom53$ chooses the image set but ignores order; $243=3^5$ reverses base and exponent.}
+\sol{22}{$y(5x-3)=3x+2\Rightarrow x(5y-3)=3y+2$, so $f^{-1}(x)=\frac{3x+2}{5x-3}=f(x)$. Shortcut: $\frac{ax+b}{cx-a}$ is always its own inverse. The reciprocal $\frac1{f}$ is the classic trap.}
+\sol{23}{$f(-x)=\log\frac{1+x}{1-x}=-\log\frac{1-x}{1+x}=-f(x)$. The other three satisfy $f(-x)=f(x)$ (even).}
+\sol{24}{$f(x+\frac\pi2)=|\cos x|+|\sin x|=f(x)$, and no smaller shift works ($f(0)=1$, $f(\frac\pi4)=\sqrt2$). $\pi$ is a period but not the smallest.}
+\sol{25}{$f(-1)=f(1)$, so it is not one-one; negative numbers have no pre-image, so it is not onto. Restricting to $[0,\infty)\to[0,\infty)$ would make it bijective.}
+\sol{26}{$f(f(x))=\dfrac{x/(x-1)}{x/(x-1)-1}=\dfrac{x/(x-1)}{1/(x-1)}=x$. ($f$ is of the self-inverse form $\frac{ax+b}{cx-a}$ with $a=1,b=0,c=1$.)}
+\sol{27}{Put $x=2$: $f(2)+2f(\frac12)=6$. Put $x=\frac12$: $f(\frac12)+2f(2)=\frac32$. Solving: $f(\frac12)=\frac72$, $f(2)=-1$. (In general $f(x)=\frac2x-x$.)}
+\sol{28}{$x-\lfloor x\rfloor\in[0,1)$ is $0$ exactly when $x$ is an integer, so integers must be removed. $(0,1)$ is the range of $\{x\}$ off the integers, not the domain.}
+\sol{29}{$f^{-1}(3)$ is the $x$ with $f(x)=3$: $x+2=3x-3$, so $x=\frac52$. (Also $f$ is self-inverse, so $f^{-1}(3)=f(3)=\frac52$.) $\frac1{f(3)}=\frac25$ is the trap.}
+\sol{30}{Halve the second line: $5x+12y+\frac{13}2=0$. $d=\dfrac{|-13-\frac{13}2|}{13}=\dfrac{19.5}{13}=\dfrac32$. Using $c_2=13$ without halving gives $2$.}
+\sol{31}{$\frac12|1(5-4)+3(4-2)+(-2)(2-5)|=\frac12|1+6+6|=\frac{13}2$. $13$ forgets the $\frac12$.}
+\sol{32}{Slope of the last two points is $\frac{7-3}{4-2}=2$, so $\frac{3-1}{2-k}=2$, $k=1$.}
+\sol{33}{The lines make $60^\circ$ and $30^\circ$ with the $x$-axis, so the angle is $30^\circ$. Formula: $\tan\theta=\left|\frac{\sqrt3-1/\sqrt3}{1+1}\right|=\frac1{\sqrt3}$.}
+\sol{34}{$\frac{x-1}1=\frac{y-2}1=-\frac{1+2-5}{2}=1$, so the foot is $(2,3)$. $(3,4)$ is the \emph{image} (twice the step). $(3,2)$ and $(1,4)$ lie on the line but the segment from $(1,2)$ to them is not perpendicular to it.}
+\sol{35}{The first two meet at $(1,2)$. Substituting into the third: $k+2=5$, $k=3$.}
+\sol{36}{$a=1$, $h=-\frac52$, $b=4$: $\tan\theta=\dfrac{2\sqrt{h^2-ab}}{|a+b|}=\dfrac{2\cdot\frac32}{5}=\dfrac35$. Check: the lines are $x=y$ and $x=4y$ (slopes $1,\frac14$).}
+\sol{37}{With $a=\lambda$, $h=-5$, $b=12$, $g=\frac52$, $f=-8$, $c=-3$: $\Delta=abc+2fgh-af^2-bg^2-ch^2=-36\lambda+200-64\lambda-75+75=200-100\lambda=0$, so $\lambda=2$. (Then the equation factors as $(x-2y+3)(2x-6y-1)=0$.)}
+\sol{38}{$\tan2\theta=\dfrac{2h}{a-b}=\dfrac{2\sqrt3}{1-3}=-\sqrt3$, so $2\theta=120^\circ$, $\theta=60^\circ$. $45^\circ$ is only correct when $a=b$.}
+\sol{39}{$a=1$, $h=2$, $b=4$: $h^2=ab$. Also $\Delta=abc+2fgh-af^2-bg^2-ch^2=4-1-\frac14-1-4=-\frac94\ne0$, so it is not a line pair. Hence a parabola.}
+\sol{40}{$2g=-6$, $2f=4$: centre $(-g,-f)=(3,-2)$, $r=\sqrt{9+4+12}=5$. The sign slip gives $(-3,2)$; $\sqrt{12}$ ignores $g^2+f^2$.}
+\sol{41}{$S_1=25+9-10+12-4=32$, tangent length $=\sqrt{S_1}=4\sqrt2$. $32$ forgets the square root.}
+\sol{42}{Tangency: $c^2=a^2(1+m^2)=8\cdot2=16$, so $c=\pm4$. Equivalently the distance $|c|/\sqrt2$ equals $r=2\sqrt2$.}
+\sol{43}{Centres $(0,0)$ and $(3,4)$, radii $2$ and $\sqrt{9+16-16}=3$. $d=5=r_1+r_2$: they touch externally, so there are 3 common tangents.}
+\sol{44}{$2(g_1g_2+f_1f_2)=c_1+c_2$: $2((-2)(3)+(1)(2))=-8=k-5$, so $k=-3$. Dropping the factor 2 gives $-4=k-5$, $k=1$ (not listed); a sign slip gives $13$.}
+\sol{45}{$(x-1)(x-5)+(y-2)(y-6)=0\Rightarrow x^2+y^2-6x-8y+17=0$. Check: centre $(3,4)$, $r^2=9+16-17=8=\frac{(4^2+4^2)}{4}$.}
+\sol{46}{Divide by 2: $\frac{(x-1)^2}{2}-\frac{(y-3)^2}{1/2}=1$, so $a^2=2$, $b^2=\frac12$, $e=\sqrt{1+\frac{b^2}{a^2}}=\sqrt{1+\frac14}=\frac{\sqrt5}2$. Since $e$ depends only on $b^2/a^2$, skipping the division gives the same $e$, but $a$, $b$, the foci and the latus rectum all need the normalised form.}
+\sol{47}{$\frac{x^2}9+\frac{y^2}4=1$: $e=\sqrt{1-\frac49}=\frac{\sqrt5}3$. $\frac{\sqrt{13}}3$ uses the hyperbola formula; $\frac59$ forgets the square root.}
+\sol{48}{$(y-2)^2=8x-16=8(x-2)$: vertex $(2,2)$, $4a=8$, $a=2$, focus $(2+2,2)=(4,2)$. $(2,2)$ is the vertex; $(0,2)$ lies on the directrix $x=0$.}
+\sol{49}{$\frac{x^2}{25}+\frac{y^2}{16}=1$, $a=5$, $b=4$: $\frac{2b^2}a=\frac{32}5$. $\frac{16}5$ is the semi-latus rectum.}
+\sol{50}{$\frac{x^2}{16}-\frac{y^2}{9}=1$: $c^2=a^2+b^2=25$, foci $(\pm5,0)$ on the transverse ($x$-) axis. $\sqrt7$ uses the ellipse relation $a^2-b^2$; $(\pm4,0)$ are the vertices.}
+\sol{51}{$xy=c^2$ is $x^2-y^2=2c^2$ rotated by $45^\circ$; $a=b$ gives $e=\sqrt{1+1}=\sqrt2$, independent of $c$.}
+\sol{52}{$\frac{2b^2}a=a\Rightarrow b^2=\frac{a^2}2\Rightarrow e^2=1-\frac{b^2}{a^2}=\frac12$, $e=\frac1{\sqrt2}$.}
+\sol{53}{For $y^2=4ax$ the tangent condition is $c=a/m$: $a=2$, $m=2$, so $k=1$. Check: $(2x+1)^2=8x\Rightarrow(2x-1)^2=0$, one touching point $(\frac12,2)$.}
+\sol{54}{$\frac1{e_1^2}+\frac1{e_2^2}=1$: $\frac1{e_2^2}=1-\frac{16}{25}=\frac9{25}$, $e_2=\frac53$. (Any eccentricity of a hyperbola must exceed 1, which rules out $\frac45$ and $\frac35$.)}
+\sol{55}{Body diagonals have direction ratios $(1,1,1)$ and $(-1,1,1)$: $\cos\theta=\frac{-1+1+1}{\sqrt3\sqrt3}=\frac13$. $\cos^{-1}\frac1{\sqrt3}$ would be diagonal--edge; $\cos^{-1}\frac23$ is not a cube angle.}
+\sol{56}{Divide by $\sqrt{4+1+4}=3$. Dividing by the sum $5$ or by $\sqrt3$ does not give $l^2+m^2+n^2=1$.}
+\sol{57}{$\cos^2\gamma=1-\frac14-\frac12=\frac14$, so $\gamma=60^\circ$ (or $120^\circ$, which is obtuse). $45^\circ$ would need $\cos^2\gamma=\frac12$.}
+\sol{58}{Distance from the $x$-axis $=\sqrt{y^2+z^2}=\sqrt{9+16}=5$. $\sqrt{29}$ is the distance from the origin; $2$ is the distance from the $yz$-plane.}
+\sol{59}{$\dfrac{|2-1+2+6|}{\sqrt{4+1+4}}=\dfrac93=3$. $9$ forgets the denominator.}
+\sol{60}{$\cos\theta=\dfrac{|2-1+2|}{\sqrt6\sqrt6}=\dfrac12$, so $\theta=60^\circ$.}
+\sol{61}{$\sin\phi=\dfrac{|20+6-66|}{7\cdot15}=\dfrac{40}{105}=\dfrac8{21}$. A line--plane angle uses $\sin$ because $(10,2,-11)$ is the normal; $\cos^{-1}$ gives the angle with the normal.}
+\sol{62}{Need $\begin{vmatrix}1&1&k-3\\2&3&4\\3&4&5\end{vmatrix}=0$: $1(15-16)-1(10-12)+(k-3)(8-9)=-1+2-(k-3)=4-k=0$, so $k=4$.}
+\sol{63}{$\vec b_1\times\vec b_2=(1,-2,1)\times(7,-6,1)=(4,6,8)$, $|{\cdot}|=\sqrt{116}=2\sqrt{29}$. $\vec a_2-\vec a_1=(-4,-6,-8)$; dot product $=-16-36-64=-116$. $SD=\frac{116}{2\sqrt{29}}=2\sqrt{29}$.}
+\sol{64}{Centre $(-u,-v,-w)=(1,-2,3)$, $r=\sqrt{1+4+9+11}=5$.}
+\sol{65}{Distance of the centre from the plane: $p=\frac{5\sqrt{14}}{\sqrt{14}}=5$. Radius $=\sqrt{R^2-p^2}=\sqrt{49-25}=2\sqrt6$. $\sqrt{74}$ adds instead of subtracting.}
+\sol{66}{Tangency: distance from the centre $=$ radius: $\frac{|k|}{3}=3$, so $k=\pm9$.}
+\sol{67}{$\frac x2+\frac y3+\frac z4=1$; multiply by 12: $6x+4y+3z=12$. Check the $x$-intercept: $6x=12$, $x=2$.}
+\sol{68}{Halve the second: $2x-2y+z+\frac52=0$. $d=\frac{|3-\frac52|}{3}=\frac16$. Not halving gives $\frac{|3-5|}{3}=\frac23$.}
+\sol{69}{General point $(t,2t,3t)$: $6t=12$, $t=2$. $(4,4,4)$ and $(3,4,5)$ lie on the plane but not on the line.}
+\sol{70}{Direction cosines need $l^2+m^2+n^2=1$; $\frac14\cdot3=\frac34\ne1$. The other three satisfy it.}
+\sol{71}{Point $Q=(t,1+2t,2+3t)$; $\vec{PQ}=(t-1,2t-5,3t-1)$; $\vec{PQ}\cdot(1,2,3)=14t-14=0$, $t=1$, $Q=(1,3,5)$. $(1,0,7)$ is the image of $P$ in the line; the perpendicular distance is $\sqrt{13}$.}
+\sol{72}{Normal $\propto(2,2,2)\propto(1,1,1)$; through $(1,1,1)$: $x+y+z=3$.}
+\end{solutions}

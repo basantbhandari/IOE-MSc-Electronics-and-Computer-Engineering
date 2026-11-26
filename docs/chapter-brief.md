@@ -76,6 +76,9 @@ tables, formula boxes and bullet lists over paragraphs.
 - No \usepackage in chapter files. If you truly need a macro, define it with \providecommand
   at the top of your chapter and tell the parent.
 - Avoid Unicode math symbols in source; use LaTeX commands. Straight ASCII quotes in code.
+- Bib entries: escape `&` as `\&` in every field except url.
+- If you generate LaTeX from Python strings, use raw strings (`r'...'`) so `\'`, `\t`, `\b`
+  etc. survive, and check that quote characters did not end your strings early.
 - `\label{}` names must be prefixed with your chapter label to avoid clashes
   (e.g. `ch:calculus:fig1`).
 

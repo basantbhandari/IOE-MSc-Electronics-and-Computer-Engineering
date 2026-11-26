@@ -1,0 +1,795 @@
+% Chapter 10: Electrical Circuit and System
+\chapter[Electrical Circuit and System]{Electrical Circuit and System\quad{\normalsize\color{gray}[5 marks]}}\label{ch:circuits}
+Section B gives Electrical Circuit and System about 5 one-mark questions. The syllabus lists
+basic laws, network theorems, AC power (1-phase and 3-phase), resonance, transients, pole-zero
+plots and two-port networks. The public NEC-licence and GATE items show the pattern: one-line
+definitions plus one-step numericals (maximum power transfer, power factor, $f_0$, star--delta, $\tau$).
+Learn the formula boxes first; each section is worth at most one question, so breadth beats depth.
+
+% ------------------------------------------------------------------
+\section{Basic Laws and Network Analysis}
+\begin{itemize}[nosep]
+\item \textbf{Ohm's law}: $V=IR$ for a linear resistor at constant temperature. Conductance $G=1/R$ (siemens).
+\item \textbf{KCL}: the algebraic sum of currents at a node is zero. It expresses \emph{conservation of charge}.
+\item \textbf{KVL}: the algebraic sum of voltages round a closed loop is zero. It expresses \emph{conservation of energy}.
+\item \textbf{Nodal analysis} writes KCL at $(n-1)$ non-reference nodes. \textbf{Mesh analysis} writes KVL round
+  $b-n+1$ independent meshes (planar circuits only). A voltage source between two non-reference nodes forms a
+  \emph{supernode}; a current source shared by two meshes forms a \emph{supermesh}.
+\item \textbf{Real sources}: a practical voltage source is $E$ in series with $r$, so the terminal voltage is
+  $V=E-Ir<E$ while it delivers current. A practical current source is $I_s$ in parallel with $r$. Source
+  transformation: $E=I_sr$, the same $r$.
+\item \textbf{Element types}: linear (superposition holds), bilateral (same $V$--$I$ law in both directions: R, L, C;
+  a diode is unilateral), active (sources, op-amps) vs passive (R, L, C), lumped vs distributed.
+\end{itemize}
+
+\begin{formulabox}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+Series / parallel & $R_s=\sum R_i$; \quad $1/R_p=\sum 1/R_i$; \quad two in parallel: $R_1R_2/(R_1+R_2)$ \\
+Voltage divider & $V_1=V\,\dfrac{R_1}{R_1+R_2}$ \\
+Current divider & $I_1=I\,\dfrac{R_2}{R_1+R_2}$ \quad (the \emph{other} resistor on top) \\
+Delta $\to$ star & $R_a=\dfrac{R_{ab}R_{ca}}{R_{ab}+R_{bc}+R_{ca}}$ (product of the two adjacent arms over the sum) \\
+Star $\to$ delta & $R_{ab}=R_a+R_b+\dfrac{R_aR_b}{R_c}$ \\
+Balanced & $R_Y=R_\Delta/3$, \quad $R_\Delta=3R_Y$ \\
+Power & $P=VI=I^2R=V^2/R$; \quad energy $W=Pt$ \\
+Inductor / capacitor & $v=L\,di/dt$, $W_L=\tfrac12Li^2$; \quad $i=C\,dv/dt$, $W_C=\tfrac12Cv^2$ \\
+Series $L$ and $C$ & $L$ add like resistors; $C$ add like conductances ($C_s=C_1C_2/(C_1+C_2)$)
+\end{tabularx}
+\end{formulabox}
+
+\textbf{Superposition}: in a linear network, any response equals the sum of the responses to each independent
+source acting alone. Turn a voltage source \emph{off} by shorting it and a current source by opening it;
+leave dependent sources in place. Superposition gives voltages and currents but \emph{not power}, because
+power is quadratic: $(I_1+I_2)^2R\neq I_1^2R+I_2^2R$.
+
+\begin{tipbox}
+\begin{itemize}[nosep]
+\item Three equal resistors $R$ in a triangle: between any two corners you see $R\parallel 2R=\tfrac23R$.
+\item $n$ equal resistors in parallel give $R/n$. A balanced Wheatstone bridge ($R_1/R_2=R_3/R_4$) carries
+  no current in the galvanometer arm, so delete that arm.
+\item Check a nodal answer quickly by recomputing one branch current with KCL at a different node.
+\end{itemize}
+\end{tipbox}
+\begin{trapbox}
+\begin{itemize}[nosep]
+\item Delta-to-star \emph{divides} by 3 ($3\,\Omega\to1\,\Omega$); star-to-delta \emph{multiplies} by 3. Picking 9\,$\Omega$
+  for ``delta 3\,$\Omega$ to star'' is the classic slip.
+\item KCL is charge, KVL is energy. Nodal uses KCL, mesh uses KVL; options swap these.
+\item Capacitors in series combine like resistors in \emph{parallel} (and vice versa).
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+\begin{center}
+\begin{circuitikz}[scale=0.8, transform shape]
+\draw (0,0) to[V,invert,l=$12$\,V] (0,2.4) to[R,l=$4\,\Omega$] (2.6,2.4) to[R,l=$4\,\Omega$,*-*] (2.6,0) -- (0,0);
+\draw (2.6,2.4) -- (4.4,2.4) to[I,invert,l=$1$\,A] (4.4,0) -- (2.6,0);
+\draw (2.6,2.4) node[above]{$V$};
+\end{circuitikz}
+\end{center}
+\textbf{Q.} Find the node voltage $V$ (the 1\,A source pushes current \emph{into} the top node).\\
+\textbf{A.} Nodal: $\dfrac{V-12}{4}+\dfrac{V}{4}=1\Rightarrow V=8$ V. By superposition: the 12\,V source alone gives
+$12\cdot\tfrac{4}{8}=6$ V; the 1\,A source alone sees $4\parallel4=2\,\Omega$, giving 2 V. Total 8 V.
+\end{examplebox}
+\begin{examplebox}
+\textbf{Q.} A delta has $R_{ab}=10\,\Omega$, $R_{bc}=20\,\Omega$, $R_{ca}=20\,\Omega$. Find the equivalent star.\\
+\textbf{A.} Sum $=50$. $R_a=10\cdot20/50=4\,\Omega$, $R_b=10\cdot20/50=4\,\Omega$, $R_c=20\cdot20/50=8\,\Omega$.
+The star arm at a node uses the two delta arms that \emph{touch} that node.
+\end{examplebox}
+
+% ------------------------------------------------------------------
+\section{Thevenin, Norton and Maximum Power Transfer}
+Any linear two-terminal network can be replaced by $V_{th}$ in series with $Z_{th}$ (Thevenin) or by
+$I_N$ in parallel with $Z_{th}$ (Norton).
+\begin{itemize}[nosep]
+\item $V_{th}=$ open-circuit voltage $V_{oc}$; \quad $I_N=$ short-circuit current $I_{sc}$; \quad $Z_{th}=V_{oc}/I_{sc}$.
+\item With only independent sources, $Z_{th}$ is the impedance seen at the terminals with all sources off.
+\item With dependent sources, use $V_{oc}/I_{sc}$, or apply a test source $V_t$ and find $Z_{th}=V_t/I_t$
+  (independent sources off, dependent sources kept). $R_{th}$ may then even be negative.
+\item Other theorems: \emph{reciprocity} (the ratio excitation/response is unchanged when they swap places, in a
+  linear bilateral single-source network); \emph{Millman} (parallel sources: $V=\sum (E_i/R_i)/\sum(1/R_i)$),
+  \emph{Tellegen} ($\sum v_ki_k=0$ for any network satisfying KCL and KVL), \emph{substitution} and
+  \emph{compensation}.
+\end{itemize}
+
+\begin{formulabox}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+DC (resistive) & $R_L=R_{th}$, \quad $P_{max}=\dfrac{V_{th}^2}{4R_{th}}$, \quad efficiency $\eta=50\%$ \\
+AC, $Z_L$ free & $Z_L=Z_{th}^{*}$, \quad $P_{max}=\dfrac{|V_{th}|^2}{4R_{th}}$ ($V_{th}$ rms) \\
+AC, $Z_L=R_L$ only & $R_L=|Z_{th}|$ \\
+AC, $|Z_L|$ fixed, angle free & $|Z_L|=|Z_{th}|$ \\
+Efficiency in general & $\eta=\dfrac{R_L}{R_L+R_{th}}$ (relative to the Thevenin source)
+\end{tabularx}
+\end{formulabox}
+\begin{tipbox}
+\begin{itemize}[nosep]
+\item Inductive $Z_{th}$ $\Rightarrow$ capacitive load, and vice versa: the reactances must cancel.
+\item At $R_L=R_{th}$ the load voltage is $V_{th}/2$ and the current is $V_{th}/(2R_{th})$.
+\item For a source of angular frequency $\omega$ with $R+j\omega L$, the matching load is $R$ in series with
+  $C=1/(\omega^2L)$.
+\end{itemize}
+\end{tipbox}
+\begin{trapbox}
+\begin{itemize}[nosep]
+\item MPT maximises \emph{load power}, not efficiency. Efficiency at MPT is only 50\% (with respect to the
+  Thevenin source); power utilities never operate there.
+\item The 50\% is relative to the \emph{Thevenin equivalent}. The power actually drawn from the original source can be
+  larger (internal shunt paths also dissipate), so the true efficiency can be 50\% or less.
+\item $P_{max}=V_{th}^2/(4R_{th})$, not $V_{th}^2/R_{th}$ or $V_{th}^2/(2R_{th})$.
+\end{itemize}
+\end{trapbox}
+
+\begin{examplebox}
+\begin{center}
+\begin{circuitikz}[scale=0.8, transform shape]
+\draw (0,0) to[V,invert,l=$12$\,V] (0,2.2) to[R,l=$6\,\Omega$] (2.4,2.2) to[R,l=$2\,\Omega$,-o] (4.6,2.2) node[right]{$a$};
+\draw (2.4,2.2) to[R,l=$3\,\Omega$] (2.4,0);
+\draw (0,0) -- (2.4,0) to[short,-o] (4.6,0) node[right]{$b$};
+\end{circuitikz}
+\end{center}
+\textbf{Q.} Find the Thevenin equivalent at $ab$ and the maximum power a load can draw.\\
+\textbf{A.} $V_{th}=12\cdot\tfrac{3}{9}=4$ V (no current in the $2\,\Omega$). $R_{th}=(6\parallel3)+2=4\,\Omega$.
+So $R_L=4\,\Omega$ and $P_{max}=4^2/(4\cdot4)=1$ W. Norton: $I_N=4/4=1$ A.
+\end{examplebox}
+\begin{examplebox}
+\textbf{Q.} A 10\,V source in series with $5\,\Omega$ feeds node $a$. From $a$ to ground is a dependent current
+source drawing $0.1V_a$ (A). Find $R_{th}$ at $a$.\\
+\textbf{A.} Open circuit: $(V_a-10)/5+0.1V_a=0\Rightarrow V_{oc}=20/3$ V. Short circuit: $V_a=0$ kills the dependent
+source, so $I_{sc}=10/5=2$ A. $R_{th}=V_{oc}/I_{sc}=10/3\approx3.33\,\Omega$ (not $5\,\Omega$; switching
+the dependent source off is the trap).
+\end{examplebox}
+\begin{examplebox}
+\textbf{Q.} $V_{th}=10$ V rms, $Z_{th}=3+j4\,\Omega$. Find $P_{max}$ (a) with $Z_L$ free, (b) with a pure resistor.\\
+\textbf{A.} (a) $Z_L=3-j4$, $P=100/(4\cdot3)=8.33$ W. (b) $R_L=|Z_{th}|=5\,\Omega$:
+$|I|=10/|8+j4|=1.118$ A, $P=1.118^2\cdot5=6.25$ W. Restricting the load always costs power.
+\end{examplebox}
+
+% ------------------------------------------------------------------
+\section{AC Circuits and Power: Single Phase and Three Phase}
+\subsection*{Sinusoids and phasors}
+$v(t)=V_m\sin(\omega t+\theta)$ with $\omega=2\pi f$ and $T=1/f$. Frequency is the number of cycles per
+second. Nameplate AC values (230 V, 5 A) are \emph{rms} values.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Waveform & rms & average (half cycle) & FF $=$ rms/avg & CF $=$ peak/rms \\
+\midrule
+Sine & $V_m/\sqrt2$ & $2V_m/\pi$ & 1.11 & $\sqrt2=1.414$ \\
+Square & $V_m$ & $V_m$ & 1 & 1 \\
+Triangle & $V_m/\sqrt3$ & $V_m/2$ & 1.155 & $\sqrt3=1.732$ \\
+Half-wave rectified & $V_m/2$ & $V_m/\pi$ (full period) & 1.57 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Element & Impedance & Phase of $I$ w.r.t.\ $V$ & Frequency behaviour \\
+\midrule
+$R$ & $R$ & in phase & constant \\
+$L$ & $j\omega L$, $X_L=2\pi fL$ & lags $90^\circ$ & $X_L\propto f$; short at DC \\
+$C$ & $1/(j\omega C)$, $X_C=1/(2\pi fC)$ & leads $90^\circ$ & $X_C\propto 1/f$; open at DC \\
+\bottomrule
+\end{tabular}
+\end{center}
+Series RL: $Z=R+jX_L$, $\phi=\tan^{-1}(X_L/R)$ lagging. Parallel RL: $Y=1/R-j/X_L$, current lags by
+$\tan^{-1}(R/X_L)$. In both cases $R=X_L$ gives $45^\circ$ lagging. In an RLC circuit the phase angle depends on
+$R$, $L$, $C$ \emph{and} $\omega$.
+
+\subsection*{Complex power}
+\begin{formulabox}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+Complex power & $S=VI^{*}=P+jQ$ \;(rms phasors) \\
+Active (real) power & $P=VI\cos\phi=I^2R$ \quad (W) \\
+Reactive power & $Q=VI\sin\phi=I^2X$ \quad (VAR); $+$ for inductive (lagging), $-$ for capacitive (leading) \\
+Apparent power & $|S|=VI=\sqrt{P^2+Q^2}$ \quad (VA) \\
+Power factor & $\text{pf}=\cos\phi=P/|S|=R/|Z|$, \quad $0\le\text{pf}\le1$; DC and pure R: pf $=1$ \\
+PF correction & $Q_C=P(\tan\phi_1-\tan\phi_2)$, \quad $C=Q_C/(\omega V^2)$ \\
+Average power, pure L or C & zero (energy only sloshes back and forth)
+\end{tabularx}
+\end{formulabox}
+\textbf{Adding loads}: add $P$ and $Q$ separately (never add apparent powers or power factors).
+
+\subsection*{Balanced three-phase systems}
+\begin{formulabox}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+Star (Y) & $V_L=\sqrt3V_{ph}$ ($V_L$ leads $V_{ph}$ by $30^\circ$), \quad $I_L=I_{ph}$ \\
+Delta ($\Delta$) & $V_L=V_{ph}$, \quad $I_L=\sqrt3I_{ph}$ (lags by $30^\circ$) \\
+Power & $P=\sqrt3V_LI_L\cos\phi=3V_{ph}I_{ph}\cos\phi$; \; $Q=\sqrt3V_LI_L\sin\phi$; \; $|S|=\sqrt3V_LI_L$ \\
+Same $Z_{ph}$, same supply & $P_\Delta=3P_Y$ (and $I_{L,\Delta}=3I_{L,Y}$) \\
+Two-wattmeter method & $P=W_1+W_2$, \quad $\tan\phi=\sqrt3\,\dfrac{W_1-W_2}{W_1+W_2}$, \quad $W_{1,2}=V_LI_L\cos(30^\circ\mp\phi)$ \\
+& pf $=1$: $W_1=W_2$; \; pf $=0.5$: one reads 0; \; pf $<0.5$: one reads negative
+\end{tabularx}
+\end{formulabox}
+\begin{tipbox}
+\begin{itemize}[nosep]
+\item 3--4--5 triangle: $Z=3+j4$ gives pf 0.6; $Z=8+j6$ gives pf 0.8. Most setters use these.
+\item The phase angle $\phi$ in $\sqrt3V_LI_L\cos\phi$ is the angle of the \emph{phase} impedance, not the angle between
+  $V_L$ and $I_L$.
+\item A balanced star with an isolated neutral carries zero neutral current.
+\end{itemize}
+\end{tipbox}
+\begin{trapbox}
+\begin{itemize}[nosep]
+\item Leading pf (capacitive) means $Q<0$: write $S=P-jQ$. Sign errors here are the most common wrong option.
+\item ``$10$ kVA at 0.8 pf'' is $8$ kW $+$ $6$ kVAR, whereas ``$10$ kW at 0.8 pf'' is $10$ kW $+$ $7.5$ kVAR.
+\item Converting the same three impedances from star to delta on the same supply triples the power; an
+  \emph{equivalent} delta ($Z_\Delta=3Z_Y$) draws the same power. Read the stem carefully.
+\end{itemize}
+\end{trapbox}
+\begin{examplebox}
+\textbf{Q.} A coil ($R=30\,\Omega$, $X_L=40\,\Omega$) is on 230 V, 50 Hz. Find $I$, $P$, $Q$, $S$, pf, and the shunt $C$ for unity pf.\\
+\textbf{A.} $|Z|=50\,\Omega$, $I=4.6$ A, $P=I^2R=634.8$ W, $Q=I^2X_L=846.4$ VAR, $S=1058$ VA, pf $=0.6$ lagging.
+$C=Q/(\omega V^2)=846.4/(314.16\times230^2)=50.9\,\mu$F.
+\end{examplebox}
+\begin{examplebox}
+\textbf{Q.} Three impedances $8+j6\,\Omega$ are star connected to a 400 V (line) supply. Find the power. Repeat in delta.\\
+\textbf{A.} Star: $V_{ph}=230.9$ V, $I=230.9/10=23.1$ A, $P=3I^2R=3(23.1)^2(8)=12.8$ kW.
+Delta: $I_{ph}=40$ A, $I_L=69.3$ A, $P=3(40)^2(8)=38.4$ kW $=3\times12.8$ kW. Two-wattmeter check (star):
+$W_1=9.17$ kW, $W_2=3.63$ kW, sum 12.8 kW, $\tan\phi=\sqrt3(5.54/12.8)=0.75\Rightarrow$ pf 0.8.
+\end{examplebox}
+
+% ------------------------------------------------------------------
+\section{Resonance}
+\begin{formulabox}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+Resonant frequency & $f_0=\dfrac{1}{2\pi\sqrt{LC}}$, \; $\omega_0=1/\sqrt{LC}$ \; (series and ideal parallel) \\
+Series RLC quality factor & $Q=\dfrac{\omega_0L}{R}=\dfrac{1}{\omega_0CR}=\dfrac1R\sqrt{\dfrac LC}$ \\
+Bandwidth (half-power) & $BW=f_2-f_1=f_0/Q=\dfrac{R}{2\pi L}$ (Hz), \quad $\omega_0=\sqrt{\omega_1\omega_2}$ \\
+Voltage magnification & $V_L=V_C=QV$ at series resonance \\
+Ideal parallel RLC & $Q=\dfrac{R}{\omega_0L}=\omega_0CR=R\sqrt{\dfrac CL}$, \; $BW=\dfrac{1}{2\pi RC}$, current magnification $Q$ \\
+Practical tank ($r$ in series with $L$) & $\omega_0=\sqrt{\dfrac{1}{LC}-\dfrac{r^2}{L^2}}$, \quad $Z_{dyn}=\dfrac{L}{Cr}$
+\end{tabularx}
+\end{formulabox}
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+At resonance & Series RLC (acceptor) & Parallel RLC (rejector, tank) \\
+\midrule
+Impedance & minimum, $=R$ & maximum, $=R$ (or $L/Cr$) \\
+Line current & maximum, $V/R$ & minimum \\
+Power factor & 1 & 1 \\
+Magnified quantity & voltage across $L$ and $C$ & current in $L$ and $C$ \\
+Below $f_0$ & capacitive & inductive \\
+Above $f_0$ & inductive & capacitive \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{tipbox}
+\begin{itemize}[nosep]
+\item $R$ does not affect $f_0$ of a series circuit; it only sets $Q$ and the bandwidth.
+\item Scale rules: $f_0\propto1/\sqrt{LC}$. Quadrupling $C$ halves $f_0$.
+\item Higher $Q$ means a sharper peak (better selectivity) and a narrower bandwidth.
+\end{itemize}
+\end{tipbox}
+\begin{trapbox}
+\begin{itemize}[nosep]
+\item ``Impedance at resonance'': series is \emph{minimum}, parallel is \emph{maximum}. Know which one is asked.
+\item At series resonance $V_L$ and $V_C$ can be many times the supply voltage; they cancel each other, so
+  the voltage across $R$ equals the supply.
+\item $BW=R/(2\pi L)$ is in hertz; $R/L$ is in rad/s.
+\end{itemize}
+\end{trapbox}
+\begin{examplebox}
+\textbf{Q.} Series RLC: $R=10\,\Omega$, $L=0.1$ H, $C=10\,\mu$F, supply 10 V. Find $f_0$, $Q$, $BW$ and $V_C$ at resonance.\\
+\textbf{A.} $f_0=1/(2\pi\sqrt{10^{-6}})=159.2$ Hz. $Q=\tfrac1{10}\sqrt{0.1/10^{-5}}=10$. $BW=15.9$ Hz. $V_C=QV=100$ V.
+\end{examplebox}
+\begin{examplebox}
+\textbf{Q.} A coil ($L=1$ mH, $r=10\,\Omega$) is in parallel with $C=0.1\,\mu$F. Find $f_0$ and the dynamic impedance.\\
+\textbf{A.} $\omega_0=\sqrt{10^{10}-10^{8}}=99\,499$ rad/s, $f_0=15.84$ kHz (the ideal formula gives 15.92 kHz).
+$Z_{dyn}=L/(Cr)=10^{-3}/(10^{-7}\cdot10)=1\,$k$\Omega$.
+\end{examplebox}
+
+% ------------------------------------------------------------------
+\section{Transient and Steady-State Response}
+\begin{itemize}[nosep]
+\item \textbf{Continuity}: capacitor voltage and inductor current cannot change instantly (finite power).
+  Capacitor current and inductor voltage can jump.
+\item \textbf{At $t=0^+$}: an uncharged capacitor behaves as a short circuit; an inductor with zero current
+  behaves as an open circuit. A charged C is a voltage source $v_C(0^-)$; a fluxed L is a current source $i_L(0^-)$.
+\item \textbf{At DC steady state ($t\to\infty$)}: C is an open circuit, L is a short circuit.
+\item \textbf{Total response} $=$ natural (transient, from the poles) $+$ forced (steady state, follows the input).
+  Equivalently, zero-input $+$ zero-state response.
+\end{itemize}
+\begin{formulabox}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+Time constants & $\tau_{RC}=RC$, \quad $\tau_{RL}=L/R$ \; ($R$ = Thevenin resistance seen by C or L) \\
+First-order rule & $x(t)=x(\infty)+[x(0^+)-x(\infty)]\,e^{-t/\tau}$ \\
+Milestones & $1\tau$: 63.2\% of the change done; $2\tau$: 86.5\%; $3\tau$: 95\%; $5\tau$: 99.3\% (``steady'') \\
+Series RLC & $\alpha=\dfrac R{2L}$, \; $\omega_0=\dfrac1{\sqrt{LC}}$, \; $\zeta=\dfrac{\alpha}{\omega_0}=\dfrac R2\sqrt{\dfrac CL}$, \; $R_{crit}=2\sqrt{L/C}$ \\
+Parallel RLC & $\alpha=\dfrac1{2RC}$, \; $\zeta=\dfrac1{2R}\sqrt{\dfrac LC}$ \\
+Roots & $s_{1,2}=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}$; \; $\zeta>1$ overdamped, $=1$ critical, $<1$ underdamped,
+$\omega_d=\sqrt{\omega_0^2-\alpha^2}$; \; $\zeta=0$ undamped (sustained oscillation)
+\end{tabularx}
+\end{formulabox}
+\begin{tipbox}
+\begin{itemize}[nosep]
+\item Three numbers solve any first-order DC transient: $x(0^+)$, $x(\infty)$ and $\tau$. Find each from a
+  separate simple circuit (L/C replaced by sources, shorts or opens).
+\item A larger series $R$ \emph{shortens} $\tau_{RL}$ but \emph{lengthens} $\tau_{RC}$.
+\item Series RLC: a larger $R$ means more damping. Parallel RLC: a larger $R$ means \emph{less} damping.
+\end{itemize}
+\end{tipbox}
+\begin{trapbox}
+\begin{itemize}[nosep]
+\item $\tau_{RL}=L/R$, not $R/L$ or $LR$.
+\item Opening a switch in an inductive circuit: the inductor keeps its current and forces it through whatever
+  resistance remains, so the voltage spike can exceed the supply voltage.
+\item The time constant uses the resistance seen \emph{after} switching, which may differ from the one before.
+\end{itemize}
+\end{trapbox}
+\begin{examplebox}
+\begin{center}
+\begin{circuitikz}[scale=0.8, transform shape]
+\draw (0,0) to[V,invert,l=$12$\,V] (0,2.2) to[opening switch,l={$t=0$}] (2,2.2) to[R,l=$2\,\Omega$] (4,2.2)
+  to[L,l=$1$\,H] (4,0) -- (0,0);
+\draw (4,2.2) -- (5.8,2.2) to[R,l=$4\,\Omega$] (5.8,0) -- (4,0);
+\end{circuitikz}
+\end{center}
+\textbf{Q.} The switch has been closed for a long time and opens at $t=0$. Find $i_L(t)$ and $v$ across the $4\,\Omega$ at $0^+$.\\
+\textbf{A.} Before: L is a short, so $i_L(0^-)=12/2=6$ A (the $4\,\Omega$ is shorted). After: L discharges through the
+$4\,\Omega$ only (the $2\,\Omega$ branch is open), $\tau=1/4=0.25$ s, $i_L=6e^{-4t}$ A. At $0^+$ the $4\,\Omega$ carries 6 A,
+so $|v|=24$ V, twice the supply.
+\end{examplebox}
+\begin{examplebox}
+\textbf{Q.} An uncharged $1\,\mu$F capacitor charges through $1\,$k$\Omega$ from 10 V. Find $v_C$ at 2 ms.\\
+\textbf{A.} $\tau=1$ ms, $v_C=10(1-e^{-2})=8.65$ V.
+\end{examplebox}
+
+% ------------------------------------------------------------------
+\section{Network Functions, Poles and Zeros}
+A network function is a ratio of Laplace transforms with zero initial conditions: driving-point
+($Z_{in}(s)$, $Y_{in}(s)$, same port) or transfer ($V_2/V_1$, $I_2/I_1$, $V_2/I_1$, different ports).
+Write
+\[H(s)=K\,\frac{(s-z_1)(s-z_2)\cdots}{(s-p_1)(s-p_2)\cdots};\]
+zeros make $H=0$, poles make $H\to\infty$.
+$H(s)$ is the Laplace transform of the impulse response $h(t)$, which is zero for $t<0$ in a causal system.
+\begin{itemize}[nosep]
+\item \textbf{Stability (BIBO)}: all poles in the open left half plane (LHP). Simple poles on the $j\omega$ axis give marginal
+  stability (sustained oscillation); repeated $j\omega$ poles or any RHP pole give instability.
+\item \textbf{Pole location and $h(t)$}: real negative pole $\to$ decaying exponential; complex LHP pair $\to$ damped
+  sinusoid; $j\omega$ pair $\to$ pure sinusoid; pole at origin $\to$ step.
+\item \textbf{Minimum phase}: all poles \emph{and} zeros in the LHP. A zero in the RHP makes it non-minimum phase.
+  \textbf{All-pass}: each zero mirrors a pole across the $j\omega$ axis ($|H(j\omega)|$ constant).
+\item \textbf{Hurwitz polynomial}: all roots have $\text{Re}\le0$ (strictly Hurwitz: $<0$). Necessary: all
+  coefficients positive and none missing (unless purely even or odd). Test: the continued-fraction expansion of
+  (even part)/(odd part) gives \emph{all positive} quotients. Routh test: no sign change in the first column.
+\item \textbf{Positive real (PR) functions} (realisable driving-point impedances): real for real $s$, $\text{Re}\,Z(j\omega)\ge0$,
+  poles and zeros in the closed LHP, $j\omega$-axis poles simple with positive real residues, degrees of numerator and
+  denominator differ by at most 1.
+\item \textbf{LC (lossless) impedance}: simple poles and zeros on the $j\omega$ axis, alternating, with a pole or zero at 0
+  and at $\infty$; odd rational function. \textbf{RC impedance}: alternating simple poles/zeros on the negative real
+  axis, the critical frequency nearest the origin is a \emph{pole}, $Z(0)>Z(\infty)$. \textbf{RL impedance}: the dual
+  (nearest the origin is a \emph{zero}).
+\end{itemize}
+\begin{formulabox}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+Impedances in $s$ & $R$; \quad $sL$; \quad $1/(sC)$ \;(with initial conditions: $sL$ and source $Li(0)$; $1/sC$ and $v(0)/s$) \\
+Second-order form & $H(s)=\dfrac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2}$, poles $-\zeta\omega_n\pm j\omega_n\sqrt{1-\zeta^2}$ \\
+Sinusoidal steady state & input $A\cos(\omega t)$ gives $A|H(j\omega)|\cos(\omega t+\angle H(j\omega))$ \\
+Initial / final value & $f(0^+)=\lim_{s\to\infty}sF(s)$; \; $f(\infty)=\lim_{s\to0}sF(s)$ (only if the poles of $sF(s)$ are in the LHP) \\
+DC gain & $H(0)$; \; high-frequency gain $H(\infty)$
+\end{tabularx}
+\end{formulabox}
+\begin{tipbox}
+\begin{itemize}[nosep]
+\item Quadratic $s^2+bs+c$ is Hurwitz iff $b>0$ and $c>0$. Cubic $s^3+a_2s^2+a_1s+a_0$ is Hurwitz iff all $a_i>0$ and $a_2a_1>a_0$.
+\item Pole-zero plot plus a gain constant fixes $H(s)$ completely; the plot alone fixes it only up to $K$.
+\end{itemize}
+\end{tipbox}
+\begin{trapbox}
+\begin{itemize}[nosep]
+\item Zeros may lie in the RHP in a \emph{stable} system; stability depends on poles only.
+\item Cancel common factors before judging: $(s+1)/[(s+1)(s+2)]$ has only one pole, at $-2$.
+\item The final-value theorem fails for $1/(s^2+1)$ (poles on the $j\omega$ axis): $\cos t$ has no final value.
+\end{itemize}
+\end{trapbox}
+\begin{examplebox}
+\textbf{Q.} $H(s)=\dfrac{5}{s^2+2s+5}$. Locate the poles, find $\zeta$ and $\omega_n$, and describe $h(t)$.\\
+\textbf{A.} Poles $-1\pm j2$ (LHP, stable). $\omega_n=\sqrt5=2.24$ rad/s, $\zeta=1/\sqrt5=0.447$ (underdamped).
+$h(t)=\tfrac52e^{-t}\sin2t$, a damped sinusoid at $\omega_d=2$ rad/s.
+\end{examplebox}
+\begin{examplebox}
+\textbf{Q.} For what $K$ is $s^3+2s^2+3s+K$ Hurwitz?\\
+\textbf{A.} Need $K>0$ and $2\cdot3>K$, so $0<K<6$. At $K=6$ there is a $j\omega$-axis pair at $\pm j\sqrt3$.
+\end{examplebox}
+
+% ------------------------------------------------------------------
+\section{Two-Port Networks}
+\begin{center}
+\begin{circuitikz}[scale=0.75, transform shape]
+\draw (2,0) rectangle (4,2); \node at (3,1) {two-port};
+\draw (0,2) node[left]{$+$} to[short,o-,i=$I_1$] (2,2); \draw (0,0) node[left]{$-$} to[short,o-] (2,0);
+\draw (6,2) node[right]{$+$} to[short,o-,i=$I_2$] (4,2); \draw (6,0) node[right]{$-$} to[short,o-] (4,0);
+\node at (-0.3,1) {$V_1$}; \node at (6.3,1) {$V_2$};
+\end{circuitikz}
+\end{center}
+Both currents are taken \emph{into} the network. Six parameter sets exist; the exam uses four.
+\begin{formulabox}
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+Set & Equations & Measured with \\
+$z$ (impedance) & $V_1=z_{11}I_1+z_{12}I_2$, \; $V_2=z_{21}I_1+z_{22}I_2$ & open circuits ($I=0$) \\
+$y$ (admittance) & $I_1=y_{11}V_1+y_{12}V_2$, \; $I_2=y_{21}V_1+y_{22}V_2$, \; $[y]=[z]^{-1}$ & short circuits ($V=0$) \\
+$h$ (hybrid) & $V_1=h_{11}I_1+h_{12}V_2$, \; $I_2=h_{21}I_1+h_{22}V_2$ & $h_{11}$ ($\Omega$), $h_{21}$: port 2 shorted; $h_{12}$, $h_{22}$ (S): port 1 open \\
+$ABCD$ (transmission) & $V_1=AV_2-BI_2$, \; $I_1=CV_2-DI_2$ & $A$, $C$: port 2 open; $B$ ($\Omega$), $D$: port 2 shorted
+\end{tabularx}
+\end{formulabox}
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & $z$ & $y$ & $h$ & $ABCD$ \\
+\midrule
+Reciprocal & $z_{12}=z_{21}$ & $y_{12}=y_{21}$ & $h_{12}=-h_{21}$ & $AD-BC=1$ \\
+Symmetric (also reciprocal) & $z_{11}=z_{22}$ & $y_{11}=y_{22}$ & $\Delta h=1$ & $A=D$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{formulabox}[Conversions and connections]
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+$z$ from $ABCD$ & $z_{11}=A/C$, $z_{12}=\Delta_T/C$, $z_{21}=1/C$, $z_{22}=D/C$ \quad ($\Delta_T=AD-BC$) \\
+$ABCD$ from $z$ & $A=z_{11}/z_{21}$, $B=\Delta_z/z_{21}$, $C=1/z_{21}$, $D=z_{22}/z_{21}$ \\
+$y$ from $ABCD$ & $y_{11}=D/B$, $y_{12}=-\Delta_T/B$, $y_{21}=-1/B$, $y_{22}=A/B$ \\
+$h$ from $z$ & $h_{11}=\Delta_z/z_{22}$, $h_{12}=z_{12}/z_{22}$, $h_{21}=-z_{21}/z_{22}$, $h_{22}=1/z_{22}$ \\
+Elementary sections & series $Z$: $\begin{pmatrix}1&Z\\0&1\end{pmatrix}$ (no $z$-matrix); \; shunt $Y$: $\begin{pmatrix}1&0\\Y&1\end{pmatrix}$ (no $y$-matrix) \\
+T-network ($Z_a$, $Z_b$ series, $Z_c$ shunt) & $z_{11}=Z_a+Z_c$, $z_{12}=z_{21}=Z_c$, $z_{22}=Z_b+Z_c$ \\
+$\pi$-network ($Y_a$, $Y_b$ shunt, $Y_c$ series) & $y_{11}=Y_a+Y_c$, $y_{12}=y_{21}=-Y_c$, $y_{22}=Y_b+Y_c$ \\
+Interconnections & series--series: add $z$; parallel--parallel: add $y$; series--parallel: add $h$;
+parallel--series: add $g$; \textbf{cascade: multiply $ABCD$} (in order) \\
+Terminated network & $Z_{in}=\dfrac{AZ_L+B}{CZ_L+D}$; \; image impedance (symmetric) $Z_0=\sqrt{B/C}=\sqrt{Z_{oc}Z_{sc}}$
+\end{tabularx}
+\end{formulabox}
+\begin{tipbox}
+\begin{itemize}[nosep]
+\item Units decide many items: $h_{11}$ and $B$ are ohms, $h_{22}$ and $C$ are siemens, $h_{12}$, $h_{21}$, $A$, $D$ are pure numbers.
+\item Any passive RLC network (no dependent sources) is reciprocal. Test $AD-BC=1$ first.
+\item For BJT small-signal models, $h$-parameters are standard: $h_{ie}$ (input resistance), $h_{fe}$ ($\approx\beta$).
+\end{itemize}
+\end{tipbox}
+\begin{trapbox}
+\begin{itemize}[nosep]
+\item In $ABCD$ the port-2 current appears as $-I_2$, because the transmission set uses current flowing \emph{out}.
+\item Reciprocity in $h$ is $h_{12}=-h_{21}$ (with a minus sign), unlike $z$ and $y$.
+\item Cascade multiplies $ABCD$; it does not add any matrix. Series connection adds $z$, not $ABCD$.
+\end{itemize}
+\end{trapbox}
+\begin{examplebox}
+\textbf{Q.} A T-network has series arms $2\,\Omega$ and $4\,\Omega$ and a shunt arm $6\,\Omega$. Find $[z]$, $[y]$ and $ABCD$.\\
+\textbf{A.} $z_{11}=8$, $z_{12}=z_{21}=6$, $z_{22}=10$; $\Delta_z=80-36=44$. $y_{11}=10/44$, $y_{12}=y_{21}=-6/44$,
+$y_{22}=8/44$ S. $A=8/6=4/3$, $B=44/6=22/3\,\Omega$, $C=1/6$ S, $D=10/6=5/3$. Check: $AD-BC=\tfrac{20}{9}-\tfrac{22}{18}=1$ (reciprocal);
+$A\neq D$ (not symmetric).
+\end{examplebox}
+\begin{examplebox}
+\textbf{Q.} Find $Z_{in}$ of the same T-network when port 2 is terminated in $R_L=2\,\Omega$.\\
+\textbf{A.} $Z_{in}=\dfrac{(4/3)(2)+22/3}{(1/6)(2)+5/3}=\dfrac{10}{2}=5\,\Omega$. Direct check: $2+[6\parallel(4+2)]=2+3=5\,\Omega$.
+\end{examplebox}
+
+% ------------------------------------------------------------------
+\section{Practice Questions}
+\begin{mcqs}
+\mcq{\tagext{NEC Licence Model (ECIE)}{ec1_scribd_ecie}}{KVL is performed using:}{Nodal analysis}{Mesh analysis}{Voltage analysis}{Voltage ratio}
+\mcq{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{Which of the following is based on the principle of conservation of charge?}{KCL}{KVL}{Ohm's law}{Coulomb's law}
+\mcqlong{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{What is the relationship between terminal voltage and emf (for a source delivering current)?}{Terminal voltage is equal to emf}{Terminal voltage is greater than emf}{Terminal voltage is less than emf}{There is no relationship between terminal voltage and emf}
+\mcqlong{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{What is a key property of bilateral circuits?}{They only allow current to flow in one direction}{They have different impedances for different directions of current flow}{They have the same impedance regardless of the direction of current flow}{They require AC power sources to function}
+\mcq{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{If a delta connection has $3\,\Omega$ resistance in each arm, what is the equivalent resistance in each arm of the star connection?}{$1\,\Omega$}{$3\,\Omega$}{$9\,\Omega$}{$27\,\Omega$}
+\mcq{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{If three $2\,\Omega$ resistors are connected in a triangle, what is the resistance measured between any two terminals?}{$0.67\,\Omega$}{$1\,\Omega$}{$1.33\,\Omega$}{$2\,\Omega$}
+\mcq{\tagext{NEC Licence 2082 (recall)}{ec1_scribd_nec2082}}{What does the superposition theorem \emph{not} calculate?}{Voltage}{Current}{Power}{Node voltage}
+\mcq{\tagpractice}{Resistors of $2\,\Omega$, $3\,\Omega$ and $6\,\Omega$ are connected in parallel. The equivalent resistance is}{$11\,\Omega$}{$0.5\,\Omega$}{$2\,\Omega$}{$1\,\Omega$}
+\mcq{\tagpractice}{A current of 6 A divides between $4\,\Omega$ and $12\,\Omega$ in parallel. The current in the $4\,\Omega$ resistor is}{1.5 A}{4.5 A}{2 A}{3 A}
+\mcq{\tagpractice}{A 12 V battery of internal resistance $0.5\,\Omega$ supplies a $5.5\,\Omega$ load. The terminal voltage is}{12 V}{11.5 V}{11 V}{10 V}
+\begin{mcqx}{\tagpractice}
+In the circuit below, the current source draws 2 A \emph{out of} the top node. The node voltage $V$ is
+\begin{center}
+\begin{circuitikz}[scale=0.75, transform shape]
+\draw (0,0) to[V,invert,l=$20$\,V] (0,2.2) to[R,l=$4\,\Omega$,-*] (2.6,2.2) to[R,l=$4\,\Omega$] (2.6,0) -- (0,0);
+\draw (2.6,2.2) node[above]{$V$} -- (4.4,2.2) to[I,l=$2$\,A] (4.4,0) -- (2.6,0);
+\end{circuitikz}
+\end{center}
+\options{6 V}{10 V}{14 V}{12 V}
+\end{mcqx}
+\mcq{\tagpractice}{Three sources are in parallel: 10 V with $2\,\Omega$, 20 V with $4\,\Omega$, and a $4\,\Omega$ resistor alone. By Millman's theorem the common voltage is}{7.5 V}{10 V}{15 V}{30 V}
+\mcq{\tagpractice}{A star has arms $R_a=1\,\Omega$, $R_b=2\,\Omega$, $R_c=3\,\Omega$. The equivalent delta arm $R_{ab}$ is}{$3\,\Omega$}{$6\,\Omega$}{$3.67\,\Omega$}{$11\,\Omega$}
+\mcq{\tagpractice}{A connected planar network has 7 branches and 4 nodes. The numbers of independent mesh (KVL) and node (KCL) equations are}{3 and 4}{7 and 4}{3 and 3}{4 and 3}
+\mcq{\tagpractice}{Capacitors of $4\,\mu$F and $12\,\mu$F are connected in series. The equivalent capacitance is}{$16\,\mu$F}{$3\,\mu$F}{$8\,\mu$F}{$48\,\mu$F}
+\mcq{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{Maximum power that can be transfer from source to load is (efficiency at maximum power transfer):}{25\%}{75\%}{50\%}{100\%}
+\mcqlong{\tagext{NEC Licence Model (ECIE)}{ec1_scribd_ecie}}{A source delivers maximum power to a resistance through a network. The ratio of power delivered to the source power:}{Is always 0.5}{May be 0.5 or less}{May be 0.5 or more}{Always 1.0}
+\mcq{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{What would be the nature of $Z_L$ if the $Z_{eq}$ reactance is inductive, according to the maximum power transfer theorem?}{Inductive}{Capacitive}{Resistive}{Reactive}
+\mcqlong{\tagext{GATE EC 2003}{ec1_goec}}{A source of angular frequency 1 rad/s has a source impedance consisting of $1\,\Omega$ resistance in series with 1 H inductance. The load that will obtain the maximum power transfer is}{$1\,\Omega$ resistance}{$1\,\Omega$ resistance in parallel with 1 H inductance}{$1\,\Omega$ resistance in series with 1 F capacitor}{$1\,\Omega$ resistance in parallel with 1 F capacitor}
+\mcq{\tagpractice}{A network has $V_{th}=12$ V and $R_{th}=3\,\Omega$. The maximum power it can deliver to a resistive load is}{48 W}{24 W}{12 W}{6 W}
+\mcq{\tagpractice}{A network has open-circuit voltage 10 V and short-circuit current 2 A at a pair of terminals. Its Norton equivalent is}{2 A in parallel with $5\,\Omega$}{2 A in series with $5\,\Omega$}{10 A in parallel with $5\,\Omega$}{2 A in parallel with $20\,\Omega$}
+\begin{mcqx}{\tagpractice}
+A $6\,\Omega$ load is connected across $ab$. The load current is
+\begin{center}
+\begin{circuitikz}[scale=0.75, transform shape]
+\draw (0,0) to[V,invert,l=$24$\,V] (0,2.2) to[R,l=$4\,\Omega$] (2.4,2.2) to[short,-o] (4,2.2) node[right]{$a$};
+\draw (2.4,2.2) to[R,l=$12\,\Omega$,*-*] (2.4,0);
+\draw (0,0) -- (2.4,0) to[short,-o] (4,0) node[right]{$b$};
+\end{circuitikz}
+\end{center}
+\options{2.4 A}{1.5 A}{3 A}{2 A}
+\end{mcqx}
+\mcq{\tagpractice}{A source has $V_{th}=20$ V (rms) and $Z_{th}=4+j3\,\Omega$. With the load chosen for maximum power, the load power is}{16 W}{25 W}{20 W}{100 W}
+\mcq{\tagpractice}{If the load in an AC circuit must be a pure resistance, it receives maximum power from a source with $Z_{th}=6+j8\,\Omega$ when $R_L$ equals}{$6\,\Omega$}{$8\,\Omega$}{$10\,\Omega$}{$14\,\Omega$}
+\mcq{\tagpractice}{A two-terminal network contains a $2\,\Omega$ resistor in series with a current-controlled voltage source of $3i$, where $i$ is the current entering the terminals and the source voltage aids the resistor drop (no independent sources). Its Thevenin resistance is}{$2\,\Omega$}{$-1\,\Omega$}{$3\,\Omega$}{$5\,\Omega$}
+\mcq{\tagpractice}{A Thevenin source drives a load $R_L=3R_{th}$. The efficiency of power transfer (relative to the Thevenin source) is}{75\%}{50\%}{33\%}{25\%}
+\mcqlong{\tagpractice}{Thevenin's theorem can be applied directly to a network that is}{Linear (it may contain independent and dependent sources)}{Non-linear, such as a diode bridge}{Linear, but only if it has no dependent sources}{Only purely resistive with no sources}
+\mcq{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{How is frequency defined in AC?}{Number of waves (cycles) per second}{Time period of one wave}{Amplitude of the wave}{Phase difference between voltage and current}
+\mcq{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{What type of value is a 230 V rating on a heater?}{Peak value}{Average value}{RMS value}{Instantaneous value}
+\mcqlong{\tagext{NEC Licence Model (ECIE)}{ec1_scribd_ecie}}{The peak factor is the ratio of:}{Peak and rms values}{Peak and average values}{Rms and average values}{Average values of two consecutive waves}
+\mcqlong{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{How does capacitive reactance change with increasing frequency?}{Capacitive reactance increases}{Capacitive reactance decreases}{Capacitive reactance remains constant}{Capacitive reactance becomes zero}
+\mcq{\tagext{NEC Licence Model (AEEE)}{ec1_utc_aeee}}{A 400 mH coil of negligible resistance carries an effective current of 6 mA at 1000 Hz. The voltage across the coil is}{15.07 V}{15079.67 V}{150.79 V}{15079 V}
+\mcq{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{When a sinusoidal voltage is applied across an RL parallel circuit with $R=X_L$, the phase angle of the total current will be}{$45^\circ$ lagging}{$45^\circ$ leading}{$90^\circ$ lagging}{$90^\circ$ leading}
+\mcq{\tagext{NEC Licence 2082 (recall)}{ec1_scribd_nec2082}}{In an RLC circuit, the phase difference between voltage and current depends on:}{Resistance only}{Inductance only}{Capacitance only}{R, L and C}
+\mcq{\tagext{NEC Licence 2082 (recall)}{ec1_scribd_nec2082}}{Power factor is the ratio of:}{Apparent / reactive power}{Real power / apparent power}{Reactive / real power}{Voltage / current}
+\mcq{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{Power factor $R/Z$ has maximum value of:}{0.0}{0.5}{1.0}{1.5}
+\mcq{\tagext{NEC Licence 2082 (recall)}{ec1_scribd_nec2082}}{In DC circuits, power factor is:}{0}{0.5}{1}{Depends on frequency}
+\mcq{\tagpractice}{The voltage $v=311\sin(314t)$ V has rms value and frequency of about}{311 V, 314 Hz}{220 V, 50 Hz}{220 V, 314 Hz}{198 V, 50 Hz}
+\mcq{\tagpractice}{The form factor of a pure sine wave is}{1.414}{0.707}{1.11}{1.57}
+\mcq{\tagpractice}{A series circuit with $R=6\,\Omega$ and $X_L=8\,\Omega$ is connected to 100 V AC. The active power drawn is}{1000 W}{800 W}{1667 W}{600 W}
+\mcq{\tagpractice}{Voltage $100\angle0^\circ$ V (rms) drives a current $5\angle-30^\circ$ A (rms). The complex power $S=VI^*$ is}{$433+j250$ VA}{$433-j250$ VA}{$250+j433$ VA}{$500+j0$ VA}
+\mcq{\tagext{GATE EC 2014 Set 1}{ec1_goec}}{A 230 V rms source supplies two loads in parallel. The first draws 10 kW at 0.8 leading power factor and the second draws 10 kVA at 0.8 lagging power factor. The complex power delivered by the source is}{$(18+j1.5)$ kVA}{$(18-j1.5)$ kVA}{$(20+j1.5)$ kVA}{$(20-j1.5)$ kVA}
+\mcq{\tagpractice}{A 10 kW load at 0.6 pf lagging is to be corrected to 0.8 pf lagging. The capacitor kVAR required is}{13.33 kVAR}{7.5 kVAR}{5.83 kVAR}{2.5 kVAR}
+\mcq{\tagext{NEC Licence Model (AEEE)}{ec1_utc_aeee}}{If $P$ is the power of a star-connected system, the power of an equivalent delta-connected system (same phase impedances, same supply) will be}{$P$}{$2P$}{$3P$}{$P/3$}
+\mcq{\tagpractice}{A balanced 3-phase load takes 10 A line current from a 400 V (line) supply at 0.8 pf. The power drawn is}{3.2 kW}{5.54 kW}{9.6 kW}{6.93 kW}
+\mcq{\tagpractice}{Three $20\,\Omega$ resistors are star connected to a 400 V (line), 3-phase supply. The total power is}{24 kW}{2.67 kW}{13.9 kW}{8 kW}
+\mcq{\tagpractice}{In the two-wattmeter method for a balanced 3-phase load, one wattmeter reads zero. The load power factor is}{0}{0.5}{0.866}{1}
+\mcq{\tagpractice}{The average power absorbed by a pure inductor connected to a sinusoidal source is}{$VI$}{$VI/2$}{$I^2X_L$}{zero}
+\mcqlong{\tagext{NEC Licence Model (AEEE)}{ec1_utc_aeee}}{At series resonance, the voltage across L or C is}{Equal to applied voltage}{Less than applied voltage}{Much more than applied voltage}{Equal to voltage across R}
+\mcq{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{Determine the resonant frequency (in Hz) for $R=10\,\Omega$, $L=0.1$ H, $C=10\,\mu$F.}{157}{158}{159}{160}
+\mcq{\tagpractice}{A series RLC circuit has $R=10\,\Omega$, $L=10$ mH and $C=1\,\mu$F. Its bandwidth is about}{159 Hz}{1592 Hz}{15.9 Hz}{1000 Hz}
+\mcq{\tagpractice}{Above its resonant frequency, a series RLC circuit behaves as}{a pure resistance}{a capacitive circuit}{an open circuit}{an inductive circuit}
+\mcqlong{\tagpractice}{At resonance, a parallel (tank) circuit presents}{maximum impedance and minimum line current}{minimum impedance and maximum line current}{zero impedance}{maximum impedance and maximum line current}
+\mcq{\tagpractice}{If the capacitance of an LC resonant circuit is made four times larger, the resonant frequency becomes}{four times}{double}{half}{one-quarter}
+\mcq{\tagpractice}{The half-power frequencies of a series resonant circuit are 990 Hz and 1010 Hz. Its quality factor is about}{20}{100}{50}{10}
+\mcq{\tagpractice}{A coil of $L=100\,\mu$H and resistance $10\,\Omega$ is in parallel with $C=100$ pF. The dynamic impedance at resonance is}{$10\,$k$\Omega$}{$100\,$k$\Omega$}{$1\,$M$\Omega$}{$10\,\Omega$}
+\mcq{\tagpractice}{A series RLC circuit with $Q=20$ is driven at resonance by a 5 V source. The voltage across the capacitor is}{5 V}{0.25 V}{25 V}{100 V}
+\mcq{\tagext{NEC Licence 2082 (recall)}{ec1_scribd_nec2082}}{Time constant of an RL circuit is:}{$R/L$}{$L/R$}{$RC$}{$1/RC$}
+\mcq{\tagpractice}{An RC circuit has $R=10\,$k$\Omega$ and $C=100\,\mu$F. The capacitor is practically fully charged (about 99\%) after roughly}{1 s}{0.1 s}{5 s}{10 s}
+\mcqlong{\tagpractice}{At the instant a switch connects a DC source to an \emph{uncharged} capacitor through a resistor, the capacitor behaves as}{an open circuit}{a short circuit}{a current source}{a voltage source equal to the supply}
+\mcq{\tagpractice}{In the DC steady state, an ideal inductor behaves as}{a short circuit}{an open circuit}{a capacitor}{a current-controlled source}
+\begin{mcqx}{\tagpractice}
+The switch closes at $t=0$ with zero initial current. The initial rate of rise $di/dt$ at $t=0^+$ is
+\begin{center}
+\begin{circuitikz}[scale=0.75, transform shape]
+\draw (0,0) to[V,invert,l=$10$\,V] (0,2) to[closing switch,l={$t=0$}] (2,2) to[R,l=$5\,\Omega$] (4,2) to[L,l=$2$\,H] (4,0) -- (0,0);
+\end{circuitikz}
+\end{center}
+\options{2 A/s}{0.4 A/s}{25 A/s}{5 A/s}
+\end{mcqx}
+\mcq{\tagpractice}{For a series RLC circuit with $L=1$ H and $C=1\,\mu$F, the resistance for critical damping is}{$1\,$k$\Omega$}{$2\,$k$\Omega$}{$500\,\Omega$}{$4\,$k$\Omega$}
+\mcq{\tagpractice}{A series RLC circuit has $R=4\,\Omega$, $L=1$ H, $C=0.2$ F. Its natural response is}{overdamped}{critically damped}{underdamped}{undamped}
+\mcq{\tagpractice}{A $10\,\mu$F capacitor charged to 100 V discharges through a $1\,$M$\Omega$ resistor. Its voltage after 10 s is about}{36.8 V}{63.2 V}{10 V}{0 V}
+\mcq{\tagpractice}{In a first-order circuit $v_C(0^+)=2$ V, $v_C(\infty)=10$ V and $\tau=1$ ms. The value of $v_C$ at $t=1$ ms is about}{6.32 V}{8.0 V}{5.06 V}{7.06 V}
+\mcq{\tagpractice}{A 0.6 H inductor is connected, after switching, to a $6\,\Omega$ and a $3\,\Omega$ resistor in parallel (no source). The time constant is}{0.3 s}{0.1 s}{0.067 s}{5.4 s}
+\mcqlong{\tagext{NEC Licence Model (AEEE)}{ec1_utc_aeee}}{The minimum phase transfer function is the one having}{Poles and zeros in the right half plane}{Poles and zeros in the left half plane}{Poles in the left half plane and zeros in the right half plane}{Poles in the right half plane and zeros in the left half plane}
+\mcqlong{\tagext{NEC Licence Model (AEEE)}{ec1_utc_aeee}}{If the polynomial $P(s)$ and its derivative give a continued fraction expansion with \underline{\hspace{1.5cm}} coefficients, then $P(s)$ is Hurwitz.}{All negative}{All positive}{Positive or negative}{Positive and negative}
+\mcqlong{\tagpractice}{The transfer function $H(s)=\dfrac{s-1}{(s+2)(s+3)}$ is}{stable and minimum phase}{unstable because of the zero at $s=1$}{marginally stable}{stable but non-minimum phase}
+\mcq{\tagpractice}{The poles of $H(s)=\dfrac{1}{s^2+4s+13}$ are}{$-2\pm j3$}{$2\pm j3$}{$-4\pm j13$}{$-3\pm j2$}
+\mcq{\tagpractice}{Which polynomial is (strictly) Hurwitz?}{$s^3+s^2+2s+3$}{$s^3+2s^2+3s+4$}{$s^3+2s+3$}{$s^3+3s^2-s+2$}
+\mcq{\tagpractice}{Using the final value theorem, $f(\infty)$ for $F(s)=\dfrac{10}{s(s+5)}$ is}{10}{0}{$\infty$}{2}
+\mcq{\tagpractice}{For $F(s)=\dfrac{2s+3}{s^2+5s+6}$, the initial value $f(0^+)$ is}{0.5}{2}{3}{0}
+\mcq{\tagpractice}{A system $H(s)=\dfrac{1}{s+1}$ is driven by $\cos t$. The steady-state output is}{$\cos t$}{$0.707\cos(t+45^\circ)$}{$0.707\cos(t-45^\circ)$}{$0.5\cos(t-90^\circ)$}
+\mcqlong{\tagpractice}{For an RC driving-point impedance $Z(s)$, which statement is true?}{Poles and zeros lie on the $j\omega$ axis}{The critical frequency nearest the origin is a zero}{Poles and zeros alternate on the negative real axis and the one nearest the origin is a pole}{$Z(\infty)>Z(0)$}
+\mcq{\tagpractice}{The impulse response of a system with $H(s)=\dfrac{1}{s+2}$ is}{$e^{2t}u(t)$}{$e^{-2t}u(t)$}{$2e^{-t}u(t)$}{$(1-e^{-2t})u(t)$}
+\mcq{\tagpractice}{For $H(s)=\dfrac{25}{s^2+6s+25}$, the damping ratio and undamped natural frequency are}{0.6 and 5 rad/s}{0.3 and 5 rad/s}{0.6 and 25 rad/s}{1.2 and 5 rad/s}
+\mcq{\tagpractice}{A network function has a simple pair of poles at $s=\pm j4$ and all other poles in the LHP. Its impulse response}{decays to zero}{grows without bound}{contains a sustained sinusoid of 4 rad/s}{is a step}
+\mcq{\tagext{GATE EC 2016 Set 1}{ec1_goec}}{A two-port network has transmission matrix $T=\begin{pmatrix}A&B\\C&D\end{pmatrix}$. If the network is reciprocal, then}{$T^{-1}=T$}{$T^2=T$}{$\det T=0$}{$\det T=1$}
+\mcq{\tagext{GATE EC 2006}{ec1_goec}}{A two-port network is represented by ABCD parameters $\begin{pmatrix}V_1\\I_1\end{pmatrix}=\begin{pmatrix}A&B\\C&D\end{pmatrix}\begin{pmatrix}V_2\\-I_2\end{pmatrix}$. If port 2 is terminated by $R_L$, the input impedance at port 1 is}{$\dfrac{A+BR_L}{C+DR_L}$}{$\dfrac{AR_L+C}{BR_L+D}$}{$\dfrac{DR_L+A}{BR_L+C}$}{$\dfrac{B+AR_L}{D+CR_L}$}
+\mcq{\tagext{GATE EC 1991}{ec1_goec}}{Two two-port networks are connected in cascade. The parameters of the combination are obtained by multiplying the individual}{$z$-parameter matrices}{$h$-parameter matrices}{$y$-parameter matrices}{ABCD parameter matrices}
+\mcq{\tagpractice}{Which $h$-parameter has the unit of ohms?}{$h_{11}$}{$h_{12}$}{$h_{21}$}{$h_{22}$}
+\begin{mcqx}{\tagpractice}
+For the T-network below, the $z$-parameters $z_{11}$ and $z_{12}$ are
+\begin{center}
+\begin{circuitikz}[scale=0.75, transform shape]
+\draw (0,2) node[left]{1} to[short,o-] (0.3,2) to[R,l=$3\,\Omega$] (2.3,2) to[R,l=$3\,\Omega$] (4.3,2) to[short,-o] (4.6,2) node[right]{2};
+\draw (2.3,2) to[R,l=$6\,\Omega$,*-*] (2.3,0);
+\draw (0,0) node[left]{1$'$} to[short,o-o] (4.6,0) node[right]{2$'$};
+\end{circuitikz}
+\end{center}
+\options{$9\,\Omega$ and $6\,\Omega$}{$3\,\Omega$ and $6\,\Omega$}{$9\,\Omega$ and $3\,\Omega$}{$6\,\Omega$ and $9\,\Omega$}
+\end{mcqx}
+\mcq{\tagpractice}{A network has $z=\begin{pmatrix}4&2\\2&4\end{pmatrix}\Omega$. Its $y_{11}$ and $y_{12}$ are}{$0.25$ S and $0.5$ S}{$\tfrac13$ S and $-\tfrac16$ S}{$\tfrac13$ S and $\tfrac16$ S}{$\tfrac14$ S and $-\tfrac12$ S}
+\mcq{\tagpractice}{For a single series impedance $Z$ treated as a two-port, which parameter set does \emph{not} exist?}{$y$-parameters}{$ABCD$ parameters}{$h$-parameters}{$z$-parameters}
+\mcq{\tagpractice}{A two-port is symmetrical if}{$AD-BC=1$}{$A=D$}{$B=C$}{$h_{12}=-h_{21}$}
+\mcq{\tagpractice}{A series $2\,\Omega$ resistor is followed (cascaded) by a shunt admittance of 0.5 S. The parameter $A$ of the combination is}{1}{0.5}{2}{3}
+\mcq{\tagpractice}{The reciprocity condition in terms of $h$-parameters is}{$h_{12}=h_{21}$}{$h_{11}h_{22}-h_{12}h_{21}=1$}{$h_{11}=h_{22}$}{$h_{12}=-h_{21}$}
+\mcq{\tagpractice}{When two two-ports are connected in series at both input and output (series--series), the overall network is found by adding their}{$y$-parameters}{$z$-parameters}{$h$-parameters}{$ABCD$ parameters}
+\mcq{\tagpractice}{A symmetric two-port has $A=D=2$, $B=3\,\Omega$, $C=1$ S. Its image (characteristic) impedance is}{$3\,\Omega$}{$0.577\,\Omega$}{$1.73\,\Omega$}{$1.5\,\Omega$}
+\mcq{\tagpractice}{A reciprocal two-port has $z_{11}=z_{22}=10\,\Omega$ and $z_{12}=z_{21}=5\,\Omega$. Its $h_{21}$ is}{$0.5$}{$-0.5$}{$-2$}{$7.5$}
+\end{mcqs}
+
+\section{Answer Key}
+\begin{answerkey}
+\ans{1}{b}
+\ans{2}{a}
+\ans{3}{c}
+\ans{4}{c}
+\ans{5}{a}
+\ans{6}{c}
+\ans{7}{c}
+\ans{8}{d}
+\ans{9}{b}
+\ans{10}{c}
+\ans{11}{a}
+\ans{12}{b}
+\ans{13}{c}
+\ans{14}{d}
+\ans{15}{b}
+\ans{16}{c}
+\ans{17}{b}
+\ans{18}{b}
+\ans{19}{c}
+\ans{20}{c}
+\ans{21}{a}
+\ans{22}{d}
+\ans{23}{b}
+\ans{24}{c}
+\ans{25}{d}
+\ans{26}{a}
+\ans{27}{a}
+\ans{28}{a}
+\ans{29}{c}
+\ans{30}{a}
+\ans{31}{b}
+\ans{32}{a}
+\ans{33}{a}
+\ans{34}{d}
+\ans{35}{b}
+\ans{36}{c}
+\ans{37}{c}
+\ans{38}{b}
+\ans{39}{c}
+\ans{40}{d}
+\ans{41}{a}
+\ans{42}{b}
+\ans{43}{c}
+\ans{44}{c}
+\ans{45}{b}
+\ans{46}{d}
+\ans{47}{b}
+\ans{48}{d}
+\ans{49}{c}
+\ans{50}{c}
+\ans{51}{a}
+\ans{52}{d}
+\ans{53}{a}
+\ans{54}{c}
+\ans{55}{c}
+\ans{56}{b}
+\ans{57}{d}
+\ans{58}{b}
+\ans{59}{c}
+\ans{60}{b}
+\ans{61}{a}
+\ans{62}{d}
+\ans{63}{b}
+\ans{64}{c}
+\ans{65}{a}
+\ans{66}{d}
+\ans{67}{a}
+\ans{68}{b}
+\ans{69}{b}
+\ans{70}{d}
+\ans{71}{a}
+\ans{72}{b}
+\ans{73}{d}
+\ans{74}{b}
+\ans{75}{c}
+\ans{76}{c}
+\ans{77}{b}
+\ans{78}{a}
+\ans{79}{c}
+\ans{80}{d}
+\ans{81}{d}
+\ans{82}{d}
+\ans{83}{a}
+\ans{84}{a}
+\ans{85}{b}
+\ans{86}{d}
+\ans{87}{b}
+\ans{88}{c}
+\ans{89}{d}
+\ans{90}{b}
+\ans{91}{c}
+\ans{92}{b}
+\end{answerkey}
+
+\section{Solutions}
+\begin{solutions}
+\sol{1}{Mesh analysis writes KVL round each mesh; nodal analysis writes KCL at each node. The source publishes no key; this is our answer.}
+\sol{2}{Charge cannot pile up at a node, so the currents entering equal those leaving: KCL. KVL comes from conservation of energy.}
+\sol{3}{$V=E-Ir$: the internal drop $Ir$ makes $V<E$ while the source delivers current. They are equal only on open circuit, and $V>E$ only while a battery is being charged.}
+\sol{4}{A bilateral element (R, L, C) has the same $V$--$I$ relation for either current direction. A diode is the standard unilateral element.}
+\sol{5}{Balanced delta to star: $R_Y=R_\Delta/3=1\,\Omega$. The trap 9\,$\Omega$ multiplies instead of dividing.}
+\sol{6}{Between two corners you see $2\,\Omega$ in parallel with the other two in series: $2\parallel4=8/6=1.33\,\Omega$.}
+\sol{7}{Superposition relies on linearity. Power is proportional to $I^2$, so the powers from individual sources do not add. The source's option (d) was ``Resistance'', which superposition does not calculate either; we replaced it with ``Node voltage'' so that only one option is correct.}
+\sol{8}{$1/R=1/2+1/3+1/6=1$, so $R=1\,\Omega$. $11\,\Omega$ is the series value.}
+\sol{9}{$I_4=6\times\dfrac{12}{4+12}=4.5$ A. The smaller resistor takes the larger share; 1.5 A uses the wrong numerator.}
+\sol{10}{$I=12/6=2$ A, $V=E-Ir=12-1=11$ V.}
+\sol{11}{KCL at the node: $\dfrac{V-20}{4}+\dfrac{V}{4}+2=0\Rightarrow V/2=3\Rightarrow V=6$ V. Taking the source as injecting current gives 14 V; ignoring it gives 10 V.}
+\sol{12}{$V=\dfrac{10/2+20/4+0/4}{1/2+1/4+1/4}=\dfrac{10}{1}=10$ V.}
+\sol{13}{$R_{ab}=R_a+R_b+R_aR_b/R_c=1+2+2/3=3.67\,\Omega$. $3\,\Omega$ forgets the product term.}
+\sol{14}{Meshes $=b-n+1=7-4+1=4$; independent nodes $=n-1=3$.}
+\sol{15}{Series capacitors combine like parallel resistors: $4\cdot12/16=3\,\mu$F.}
+\sol{16}{At $R_L=R_{th}$ half the power is lost in $R_{th}$, so $\eta=50\%$. The stem wording is the source's. The source publishes no key; this is our answer.}
+\sol{17}{Relative to the Thevenin equivalent the ratio is exactly 0.5. The real source can also lose power in internal paths (for example a shunt resistor across it), so the true ratio is 0.5 or less. Some keys give (c); we keep (b). The source publishes no key; this is our answer.}
+\sol{18}{$Z_L=Z_{eq}^{*}$: the load reactance must cancel the source reactance, so an inductive $Z_{eq}$ needs a capacitive load. The source publishes no key; this is our answer.}
+\sol{19}{$Z_s=1+j1$, so $Z_L=1-j1$. A 1 F capacitor at $\omega=1$ has $X_C=1\,\Omega$, so $1\,\Omega$ in series with 1 F gives exactly $1-j1$. The parallel option (d) gives $(1-j)/2$. The answer is ours (no key on the source page).}
+\sol{20}{$P_{max}=V_{th}^2/(4R_{th})=144/12=12$ W. 48 W is $V^2/R$, which forgets the factor 4.}
+\sol{21}{$I_N=I_{sc}=2$ A and $R_N=V_{oc}/I_{sc}=5\,\Omega$, in parallel.}
+\sol{22}{$V_{th}=24\cdot12/16=18$ V, $R_{th}=4\parallel12=3\,\Omega$, $I=18/(3+6)=2$ A. 2.4 A ignores the $12\,\Omega$; 3 A ignores $R_{th}$.}
+\sol{23}{$Z_L=4-j3$, $P_{max}=|V_{th}|^2/(4R_{th})=400/16=25$ W. Using $|Z_{th}|=5$ in place of $R_{th}$ gives 20 W.}
+\sol{24}{For a purely resistive load, $R_L=|Z_{th}|=\sqrt{36+64}=10\,\Omega$. $6\,\Omega$ would be right only if the reactance could also be cancelled.}
+\sol{25}{Apply a test current $i$: $V=2i+3i=5i$, so $R_{th}=5\,\Omega$. Turning the dependent source off (giving $2\,\Omega$) is the error.}
+\sol{26}{$\eta=R_L/(R_L+R_{th})=3/4=75\%$. Efficiency rises above 50\% as $R_L$ grows, but the load power falls.}
+\sol{27}{Thevenin and Norton need linearity at the terminals; dependent sources are allowed (use $V_{oc}/I_{sc}$ or a test source), so (c) is a misconception. A load may be non-linear, but the network replaced must be linear.}
+\sol{28}{$f=1/T$ cycles per second (Hz). The period is $T$, its reciprocal.}
+\sol{29}{AC ratings are rms values, which give the same heating as that DC voltage. The peak is $230\sqrt2=325$ V.}
+\sol{30}{Peak (crest) factor $=$ peak/rms $=\sqrt2=1.414$ for a sine. Rms/average is the form factor (1.11). The source publishes no key; this is our answer.}
+\sol{31}{$X_C=1/(2\pi fC)$ falls as $f$ rises. It tends to zero only as $f\to\infty$.}
+\sol{32}{$X_L=2\pi(1000)(0.4)=2513\,\Omega$; $V=IX_L=0.006\times2513=15.08$ V. Option (a) is the source's value (15.07, truncated). The source publishes no key; this is our answer.}
+\sol{33}{$I_R$ is in phase and $I_L$ lags by $90^\circ$ with equal magnitudes, so the total lags by $45^\circ$. The source prints (c) and (d) both as $90^\circ$ lagging; we corrected (d) to leading. The source publishes no key; this is our answer.}
+\sol{34}{$\phi=\tan^{-1}[(X_L-X_C)/R]$ involves all three (and the frequency).}
+\sol{35}{$\text{pf}=P/|S|=\cos\phi$. Reactive/real is $\tan\phi$; $V/I$ is impedance.}
+\sol{36}{$|Z|\ge R$, so $R/|Z|\le1$, with equality at unity pf (pure resistance or resonance). The source publishes no key; this is our answer.}
+\sol{37}{In steady DC there is no phase shift (L is a short, C an open), so $P=VI$ and pf $=1$.}
+\sol{38}{$V_{rms}=311/\sqrt2=220$ V; $f=314/(2\pi)=50$ Hz. 198 V is the average-type slip ($0.637\times311$).}
+\sol{39}{FF $=$ rms/average $=(V_m/\sqrt2)/(2V_m/\pi)=\pi/(2\sqrt2)=1.11$. 1.414 is the peak factor; 1.57 is the half-wave rectified FF.}
+\sol{40}{$|Z|=10\,\Omega$, $I=10$ A, $P=I^2R=600$ W. 800 VAR is the reactive power and 1000 VA the apparent power.}
+\sol{41}{$S=100\times5\angle{+30^\circ}=433+j250$ VA. The current lags, so the load is inductive and $Q>0$. Using $VI$ without the conjugate gives (b).}
+\sol{42}{Load 1: $P=10$ kW, $Q=-10\tan(36.87^\circ)=-7.5$ kVAR (leading). Load 2: $10(0.8+j0.6)=8+j6$ kVA. Sum $=18-j1.5$ kVA. The answer is ours (no key on the source page).}
+\sol{43}{$Q_C=P(\tan\phi_1-\tan\phi_2)=10(1.333-0.75)=5.83$ kVAR. 13.33 kVAR would correct to unity pf.}
+\sol{44}{In delta each impedance sees $V_L$ instead of $V_L/\sqrt3$, so the power is 3 times. The source says only ``equivalent delta''; a truly equivalent delta ($Z_\Delta=3Z_Y$) would draw the same $P$. We added the bracket and keep the usual key (c). The source publishes no key; this is our answer.}
+\sol{45}{$P=\sqrt3V_LI_L\cos\phi=1.732\times400\times10\times0.8=5.54$ kW. 9.6 kW uses 3 instead of $\sqrt3$; 6.93 kW is the apparent power.}
+\sol{46}{$V_{ph}=400/\sqrt3=230.9$ V, $P=3V_{ph}^2/R=V_L^2/R=160000/20=8$ kW. In delta it would be 24 kW.}
+\sol{47}{$W_2=V_LI_L\cos(30^\circ+\phi)=0$ when $\phi=60^\circ$, so pf $=0.5$. At unity pf the two readings are equal.}
+\sol{48}{Current lags by $90^\circ$, so $P=VI\cos90^\circ=0$. $I^2X_L$ is the reactive power (VAR), not watts.}
+\sol{49}{$V_L=V_C=QV$, and $Q$ is usually much greater than 1 (voltage magnification). The voltage across $R$ equals the supply. The source publishes no key; this is our answer.}
+\sol{50}{$f_0=1/(2\pi\sqrt{0.1\times10^{-5}})=1/(2\pi\times10^{-3})=159.2$ Hz. $R$ does not affect $f_0$.}
+\sol{51}{$f_0=1592$ Hz, $Q=\tfrac1{10}\sqrt{10^{-2}/10^{-6}}=10$, $BW=f_0/Q=159$ Hz. Directly: $BW=R/(2\pi L)=10/(0.0628)=159$ Hz.}
+\sol{52}{Above $f_0$, $X_L>X_C$, so the net reactance is inductive and current lags. A parallel RLC is the reverse (capacitive above $f_0$).}
+\sol{53}{The tank is a rejector: impedance is maximum ($L/Cr$) and the line current is minimum, while a large current circulates between L and C.}
+\sol{54}{$f_0\propto1/\sqrt{C}$, so $\times4$ in $C$ gives $\times\tfrac12$ in $f_0$.}
+\sol{55}{$f_0=\sqrt{990\times1010}\approx1000$ Hz, $BW=20$ Hz, $Q=f_0/BW=50$.}
+\sol{56}{$Z_{dyn}=L/(Cr)=10^{-4}/(10^{-10}\times10)=10^5\,\Omega=100\,$k$\Omega$.}
+\sol{57}{$V_C=QV=20\times5=100$ V.}
+\sol{58}{$\tau=L/R$ (seconds: H/$\Omega$ = s). $R/L$ is its reciprocal, the decay rate.}
+\sol{59}{$\tau=RC=10^4\times10^{-4}=1$ s; about $5\tau=5$ s gives 99.3\%. 1 s is only 63.2\%.}
+\sol{60}{$v_C$ cannot jump, so $v_C(0^+)=0$: the capacitor acts as a short and the initial current is $V/R$. It becomes an open circuit only at steady state.}
+\sol{61}{$v=L\,di/dt=0$ when the current is constant, so it is a short circuit. A capacitor is the open circuit in DC steady state.}
+\sol{62}{At $0^+$, $i=0$ so there is no drop on $R$ and $v_L=10$ V: $di/dt=V/L=5$ A/s. Then $i=2(1-e^{-2.5t})$ A with $\tau=0.4$ s; 2 A is the final current.}
+\sol{63}{$R_{crit}=2\sqrt{L/C}=2\sqrt{10^6}=2000\,\Omega$. Forgetting the 2 gives $1\,$k$\Omega$.}
+\sol{64}{Characteristic equation $s^2+(R/L)s+1/(LC)=s^2+4s+5=0$, roots $-2\pm j1$ (complex): underdamped. Check: $\zeta=\tfrac R2\sqrt{C/L}=2\sqrt{0.2}=0.894<1$.}
+\sol{65}{$\tau=10^{-5}\times10^6=10$ s, $v=100e^{-1}=36.8$ V. 63.2 V is the charging value after $1\tau$.}
+\sol{66}{$v=10+(2-10)e^{-1}=10-2.94=7.06$ V. 6.32 V assumes $v(0)=0$.}
+\sol{67}{$R_{th}=6\parallel3=2\,\Omega$, $\tau=L/R=0.6/2=0.3$ s. 0.067 s uses the series sum $9\,\Omega$.}
+\sol{68}{Minimum phase means all poles and zeros in the LHP. Option (c) is a stable non-minimum-phase system. The source publishes no key; this is our answer.}
+\sol{69}{The Hurwitz test expands the ratio of even and odd parts (or, for a purely even/odd $P$, $P/P'$) in a continued fraction; all quotients must be positive. The source publishes no key; this is our answer.}
+\sol{70}{Poles $-2$, $-3$ are in the LHP, so it is stable. The zero at $+1$ (RHP) makes it non-minimum phase. Zeros never decide stability.}
+\sol{71}{$s=\dfrac{-4\pm\sqrt{16-52}}{2}=-2\pm j3$.}
+\sol{72}{For a cubic, need all coefficients positive and $a_2a_1>a_0$: (b) $2\cdot3=6>4$ \checkmark; (a) $1\cdot2=2<3$ fails; (c) has a missing $s^2$ term; (d) has a negative coefficient. Roots of (b): $-1.65$, $-0.17\pm j1.55$.}
+\sol{73}{$f(\infty)=\lim_{s\to0}sF(s)=10/5=2$. The poles of $sF(s)$ ($-5$) are in the LHP, so the theorem applies.}
+\sol{74}{$f(0^+)=\lim_{s\to\infty}sF(s)=\lim\dfrac{2s^2+3s}{s^2+5s+6}=2$.}
+\sol{75}{$H(j1)=1/(1+j)=0.707\angle-45^\circ$, so $y_{ss}=0.707\cos(t-45^\circ)$. A first-order low-pass lags, so $+45^\circ$ is wrong.}
+\sol{76}{RC impedances have simple alternating poles and zeros on the negative real axis, a pole nearest the origin, and $Z(0)>Z(\infty)$. Option (a) describes LC functions; (b) describes RL impedances.}
+\sol{77}{$\mathcal{L}^{-1}\{1/(s+2)\}=e^{-2t}u(t)$. Option (d) has the shape of the step response, not the impulse response.}
+\sol{78}{$\omega_n^2=25\Rightarrow\omega_n=5$; $2\zeta\omega_n=6\Rightarrow\zeta=0.6$. Using $\omega_n=25$ is the usual slip.}
+\sol{79}{Simple $j\omega$-axis poles give an undamped sinusoid at $\omega=4$ rad/s: marginal stability. Repeated $j\omega$ poles would grow ($t\sin4t$).}
+\sol{80}{Reciprocity in transmission parameters is $AD-BC=1$, that is $\det T=1$. The answer is ours (no key on the source page).}
+\sol{81}{With $V_2=-I_2R_L$: $V_1=(AR_L+B)(-I_2)$, $I_1=(CR_L+D)(-I_2)$, so $Z_{in}=(AR_L+B)/(CR_L+D)$. Check with an empty network ($A=D=1$, $B=C=0$): $Z_{in}=R_L$. The answer is ours (no key on the source page).}
+\sol{82}{In cascade, port 2 of the first is port 1 of the second, so the transmission (ABCD) matrices multiply in order. $z$ add in series, $y$ add in parallel. The answer is ours.}
+\sol{83}{$h_{11}=V_1/I_1$ with port 2 shorted (input impedance, $\Omega$). $h_{12}$ and $h_{21}$ are ratios, and $h_{22}$ is in siemens.}
+\sol{84}{$z_{11}=Z_a+Z_c=3+6=9\,\Omega$ (port 2 open); $z_{12}=Z_c=6\,\Omega$ (the shared shunt arm). By symmetry $z_{22}=9\,\Omega$.}
+\sol{85}{$[y]=[z]^{-1}$, $\Delta_z=16-4=12$: $y_{11}=4/12=\tfrac13$ S, $y_{12}=-2/12=-\tfrac16$ S. Inverting element by element ($1/z_{11}$) gives (a).}
+\sol{86}{A series element forces $I_1=-I_2$, so the two currents cannot be chosen independently; the open-circuit tests are undefined and the $z$-matrix does not exist. Its $ABCD$ matrix is $\begin{pmatrix}1&Z\\0&1\end{pmatrix}$ and $y$ exists. The shunt element lacks $y$ instead.}
+\sol{87}{Symmetry: $z_{11}=z_{22}$, i.e.\ $A=D$ (for a reciprocal network). $AD-BC=1$ and $h_{12}=-h_{21}$ are reciprocity conditions.}
+\sol{88}{$\begin{pmatrix}1&2\\0&1\end{pmatrix}\begin{pmatrix}1&0\\0.5&1\end{pmatrix}=\begin{pmatrix}2&2\\0.5&1\end{pmatrix}$, so $A=2$. Check $AD-BC=2-1=1$. Physically $A=V_1/V_2$ with port 2 open: a 2:1 divider.}
+\sol{89}{Reciprocity: $z_{12}=z_{21}$, $y_{12}=y_{21}$, $h_{12}=-h_{21}$, $AD-BC=1$. Option (b) is the symmetry condition.}
+\sol{90}{Series at both ports means the same currents and added voltages, so $z$ adds. Parallel--parallel adds $y$; series--parallel adds $h$.}
+\sol{91}{$Z_0=\sqrt{B/C}=\sqrt3=1.73\,\Omega$. Check reciprocity: $AD-BC=4-3=1$.}
+\sol{92}{$h_{21}=-z_{21}/z_{22}=-5/10=-0.5$ (port 2 shorted: $I_2=-0.5I_1$). Note $h_{12}=+0.5=-h_{21}$, as reciprocity requires.}
+\end{solutions}
