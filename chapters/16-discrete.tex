@@ -138,7 +138,7 @@ Direct & assume $p$, derive $q$ & sum of two even numbers is even\\
 Contrapositive (indirect) & assume $\neg q$, derive $\neg p$ & if $n^2$ is even then $n$ is even\\
 Contradiction & assume $p\wedge\neg q$ (or $\neg$ statement), derive a falsehood & $\sqrt2$ irrational; infinitely many primes\\
 Cases (exhaustive) & split into cases that cover all possibilities & $|xy|=|x||y|$\\
-Existence (constructive / non-constructive) & exhibit a witness, or show one must exist & there is an irrational $a^b$ that is rational\\
+Existence (constructive / non-constructive) & exhibit a witness, or show one must exist & there are irrational $a,b$ with $a^b$ rational\\
 Counterexample & one instance disproves a $\forall$ claim & ``every prime is odd'' fails at 2\\
 Mathematical induction & base case $P(n_0)$ + $P(k)\to P(k+1)$ & sums, divisibility, inequalities\\
 Strong induction & base(s) + $P(n_0)\wedge\dots\wedge P(k)\to P(k+1)$ & prime factorisation, postage\\
@@ -945,7 +945,7 @@ There are several shortest paths from $S$ to $T$ in the directed graph below. Wh
 \sol{7}{(b) Contrapositive of $p\to q$ is $\neg q\to\neg p$ (equivalent). ``Wet $\Rightarrow$ rains'' is the converse, ``not rain $\Rightarrow$ not wet'' the inverse; the last option is the negation.}
 \sol{8}{(c) Only when $p=$T and $q\vee r=$F, i.e.\ $q=r=$F: one row out of 8 (7 is the number of \emph{true} rows).}
 \sol{9}{(d) Push $\neg$ inward, flipping each quantifier: $\neg\forall x\exists y P\equiv\exists x\neg\exists yP\equiv\exists x\forall y\neg P$.}
-\sol{10}{(b) $p\wedge\neg q\equiv\neg(p\to q)$, so the first is $A\wedge\neg A$: always false. The second and third are tautologies; $p\to(p\wedge q)$ is a contingency (false only at $p=$T, $q=$F).}
+\sol{10}{(b) $p\wedge\neg q\equiv\neg(p\to q)$, so option (b) is $A\wedge\neg A$: always false. Options (a) and (c) are tautologies; $p\to(p\wedge q)$ is a contingency (false only at $p=$T, $q=$F).}
 \sol{11}{(c) Form $p\to q,\ q\ \therefore p$: affirming the consequent, invalid ($p=$F, $q=$T makes premises true, conclusion false). Modus ponens needs $p$ as the premise.}
 \sol{12}{(a) ``$p$ unless $q$'' means ``if not $q$ then $p$'': $\neg q\to p\equiv q\vee p$. $q\to p$ and $\neg p\to\neg q$ are equivalent to each other (contrapositives) but not to $p\vee q$: at $p=q=$F they are true while $p\vee q$ is false.}
 \sol{13}{(d) $2^3=8$ rows, each row T or F: $2^{2^3}=2^8=256$. 8 is the number of rows.}

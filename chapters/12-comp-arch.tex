@@ -652,7 +652,9 @@ instructions (e.g.\ IF, ID, EX, MEM, WB). Ideal CPI $=1$. \textbf{Hazards}:
   \item \textbf{Interrupt-driven:} the device interrupts; the CPU finishes the current
         instruction, saves PC/flags, runs the ISR, returns. Vectored interrupts supply the ISR
         address; polled/daisy-chained schemes share one request line among many devices
-        (priority by position). A single INTR/INTA pair supports many devices but not vectoring.
+        (priority by position). A single INTR/INTA pair supports many devices \emph{and} vectoring: the
+        daisy-chained grant reaches the highest-priority requester, which puts its vector
+        (or RST code) on the data bus.
   \item \textbf{DMA:} the DMA controller takes the buses (HOLD/HLDA) and moves data directly
         between the I/O device and memory; the CPU is bypassed or held. Modes: burst (block),
         cycle stealing (one word per stolen cycle), transparent (only when the CPU is not using
@@ -929,7 +931,7 @@ to memory for execution.
 \mcqlong{\tagpractice}{Which ADC is the fastest?}{Successive approximation}{Dual-slope integrating}{Flash (parallel comparator)}{Counter ramp}
 \mcqlong{\tagpractice}{Digital voltmeters usually use a dual-slope ADC mainly because it}{is the fastest type}{rejects noise and mains hum by integration}{needs $2^n-1$ comparators}{needs no clock}
 \mcqlong{\tagpractice}{The main advantage of an R--2R ladder DAC over a binary-weighted resistor DAC is that it}{needs only two resistor values}{needs no reference voltage}{has no settling time}{uses fewer resistors}
-\mcq{\tagpractice}{An 8-bit ADC has a full-scale range of 0--10.24\,V (step $=V_{FS}/2^n$). The maximum quantisation error is}{40\,mV}{10\,mV}{80\,mV}{20\,mV}
+\mcq{\tagpractice}{An 8-bit ADC has a full-scale range of 0--10.24\,V (step $=V_{FS}/2^n$). With rounding to the nearest level, the maximum quantisation error is}{40\,mV}{10\,mV}{80\,mV}{20\,mV}
 \mcq{\tagpractice}{The ideal signal-to-quantisation-noise ratio of a 12-bit ADC for a full-scale sine input is about}{72\,dB}{60\,dB}{74\,dB}{84\,dB}
 \mcq{\tagpractice}{An 8-bit counter-ramp ADC is clocked at 1\,MHz. The worst-case conversion time is about}{8\,$\mu$s}{255\,$\mu$s}{128\,$\mu$s}{1\,$\mu$s}
 \mcq{\tagpractice}{In a 4-bit binary-weighted resistor DAC the MSB resistor is $R$. The LSB resistor is}{$8R$}{$4R$}{$16R$}{$2R$}
@@ -976,12 +978,12 @@ to memory for execution.
 \mcq{\tagext{NEC Licence}{ec2_nec_actemodel}}{During a DMA transfer, the CPU is}{completely shut down}{actively involved in data transfer}{bypassed or put on hold}{reset}
 \mcq{\tagext{NEC Licence}{ec2_nec_actemodel}}{In DMA, the data transfer is directly between}{CPU and memory}{CPU and I/O}{I/O device and memory}{cache and registers}
 \mcqlong{\tagext{NEC Licence (AExE model)}{ec2_scribd_necec}}{During DMA transfer, the DMA controller transfers data}{directly between memory and registers}{directly between the I/O module and main memory}{directly from memory to CPU}{directly from CPU to memory}
-\mcq{\tagext{NEC Licence}{ec2_nec_actemodel}}{Which of the following is not a type of DMA transfer mode?}{Burst mode}{Cycle-stealing mode}{Interrupt mode}{Instruction mode}
+\mcq{\tagext{NEC Licence}{ec2_nec_actemodel}}{Which of the following is not a type of DMA transfer mode?}{Burst mode}{Cycle-stealing mode}{Transparent mode}{Instruction mode}
 \mcqlong{\tagext{NEC Licence (AExE model)}{ec2_scribd_necec}}{The cycle-stealing method is used in}{data transfer based on interrupts}{data transfer based on polling}{bus arbitration only}{DMA-based data transfer}
 \mcq{\tagext{GATE CS 2005}{ec2_mywbut_cs2005}}{A device with a data-transfer rate of 10\,KB/s is connected to a CPU. Data are transferred byte-wise. The interrupt overhead is 4\,$\mu$s and the byte transfer time between the device interface register and CPU or memory is negligible. The minimum performance gain of interrupt mode over program-controlled mode is}{15}{25}{35}{45}
 \mcq{\tagext{GATE CS 2005}{ec2_mywbut_cs2005}}{A disk has 16 surfaces, 512 tracks/surface, 512 sectors/track, 1\,KB/sector and rotates at 3000\,rpm. It works in cycle-stealing mode, sending one 4-byte word to memory per DMA cycle. The memory cycle time is 40\,ns. The maximum percentage of time the CPU is blocked during DMA is about}{10}{25}{40}{50}
 \mcq{\tagext{NEC Licence 2080 (recall)}{ec2_yashi_scribd}}{How many interrupts does the 8085 microprocessor have (hardware and software together)?}{5}{8}{10}{13}
-\mcq{\tagext{NEC prep bank}{ec2_gitbook_coa3}}{The maximum number of I/O devices (ports) that can be addressed by the Intel 8085 is}{65,536}{512}{255}{256}
+\mcq{\tagext{NEC prep bank}{ec2_gitbook_coa3}}{The maximum number of I/O devices (ports) that can be addressed by the Intel 8085 is}{65,536}{128}{255}{256}
 \mcq{\tagext{NEC prep bank}{ec2_gitbook_coa3}}{Which 8085 instruction clears the accumulator (A $=00$H) irrespective of its initial value?}{\code{CLR A}}{\code{SUB A}}{\code{ORA A}}{\code{MOV A, 00h}}
 \mcq{\tagpractice}{A 4-stage pipeline with equal stages executes 100 instructions. The speed-up over a non-pipelined processor is about}{4.00}{3.00}{3.88}{2.50}
 \mcq{\tagpractice}{A 5-stage pipeline has stage delays 50, 60, 70, 80 and 50\,ns, and each inter-stage latch adds 10\,ns. The pipeline clock period is}{80\,ns}{90\,ns}{62\,ns}{310\,ns}
@@ -1022,7 +1024,7 @@ to memory for execution.
 \mcq{\tagpractice}{The Banker's algorithm is used for deadlock}{prevention}{detection}{recovery}{avoidance}
 
 \subsection*{Computer Applications and System Software}
-\mcq{\tagext{NEC prep bank}{ec2_gitbook_coa3}}{An assembler that runs on one machine but produces machine code for another machine is called a}{simulator}{cross-compiler}{emulator}{bootstrap loader}
+\mcq{\tagext{NEC prep bank}{ec2_gitbook_coa3}}{A compiler that runs on one machine but produces machine code for another machine is called a}{simulator}{cross-compiler}{emulator}{bootstrap loader}
 \mcq{\tagpractice}{The program that combines object modules and resolves references to library functions is the}{loader}{assembler}{linker}{interpreter}
 \mcq{\tagpractice}{The small program in ROM that loads the operating system at power-on is the}{bootstrap loader}{linker}{device driver}{compiler}
 \mcqlong{\tagpractice}{Compared with a compiler, an interpreter}{produces faster-running object code}{reports all errors only after translating the whole program}{is used only for assembly language}{translates and executes one statement at a time and produces no object file}
@@ -1167,7 +1169,7 @@ to memory for execution.
 \ans{129}{c}
 \ans{130}{c}
 \ans{131}{c}
-\ans{132}{b}
+\ans{132}{c}
 \ans{133}{a}
 \ans{134}{c}
 \ans{135}{c}
@@ -1272,14 +1274,14 @@ to memory for execution.
 \sol{42}{$AB+C=(A+C)(B+C)=\overline{\overline{A+C}+\overline{B+C}}$: NOR$(A,C)$, NOR$(B,C)$, then NOR of the two outputs. 3 gates.}
 \sol{43}{$A+\bar AB=(A+\bar A)(A+B)=A+B$ (absorption, second form). Answering $A$ confuses it with $A+AB=A$.}
 \sol{44}{Cells 5,7,13,15 form the quad $BD$; corners 0,2,8,10 form the quad $\bar B\bar D$. So $F=BD+\bar B\bar D=\overline{B\oplus D}$ (XNOR, not XOR). Verified with sympy SOPform.}
-\sol{45}{Quad $CD$ covers 3,7,11,15; using don't-cares 0 and 2 gives the quad $\bar A\bar B$ (0,1,2,3), which covers $m_1$: 4 literals (sympy SOPform agrees; $CD+\bar AD$ is an equally small alternative). (b) wrongly covers the 0-cells 4 and 6; (c) misses 11 and 15; (d) is valid but has 5 literals, so it is not minimal.}
+\sol{45}{Quad $CD$ covers 3,7,11,15; using don't-cares 0 and 2 gives the quad $\bar A\bar B$ (0,1,2,3), which covers $m_1$: 4 literals (sympy SOPform agrees; $CD+\bar AD$ is an equally small alternative). (a) wrongly covers the 0-cells 4 and 6; (b) misses 11 and 15; (c) is valid but has 5 literals, so it is not minimal.}
 \sol{46}{Duality swaps $+\leftrightarrow\cdot$ and $0\leftrightarrow1$ but does not complement the variables. Complementing them as well gives the complement (De Morgan), option (b).}
-\sol{47}{The maxterm list is the complement of the minterm list in $\{0,\dots,7\}$: $\{0,2,4,6,7\}$. (b) lists the same indices and is the complement function.}
+\sol{47}{The maxterm list is the complement of the minterm list in $\{0,\dots,7\}$: $\{0,2,4,6,7\}$. (a) lists the same indices and is the complement function.}
 \sol{48}{Standard 4-NAND XOR: $N_1=\overline{AB}$, $N_2=\overline{AN_1}$, $N_3=\overline{BN_1}$, $Y=\overline{N_2N_3}$. Five NANDs are needed for XNOR (or for the naive SOP form).}
 \sol{49}{$BC$ is the consensus of $AB$ and $\bar AC$ and is redundant: $F=AB+\bar AC$ (verified with sympy).}
 \sol{50}{Multi-input XOR is the odd-parity function. ``Exactly one'' is true only for 2 inputs.}
 \sol{51}{Second distributive law: $(A+B)(A+C)=A+AC+AB+BC=A+BC$.}
-\sol{52}{$NM_H=V_{OH}-V_{IH}=0.7$\,V; $NM_L=V_{IL}-V_{OL}=0.4$\,V. Swapping them gives (b).}
+\sol{52}{$NM_H=V_{OH}-V_{IH}=0.7$\,V; $NM_L=V_{IL}-V_{OL}=0.4$\,V. Swapping them gives (a).}
 \sol{53}{A static CMOS gate draws almost no current except while switching. ECL is the fastest but has the highest power.}
 \sol{54}{De Morgan: $\overline{\bar A\bar B}=A+B$. A bubbled-input NAND is an OR.}
 \sol{55}{Combinational circuits have no memory, so they are built only from gates; flip-flops are the building block of sequential circuits. (No official key; our answer.)}
@@ -1294,7 +1296,7 @@ to memory for execution.
 \sol{64}{The carry ripples through all 8 stages: $8\times10=80$\,ns. A carry look-ahead adder would make this nearly constant.}
 \sol{65}{A stage generates a carry when both bits are 1 and propagates an incoming carry when exactly one is 1; $C_{i+1}=G_i+P_iC_i$. (b) swaps them.}
 \sol{66}{PAL: programmable AND, fixed OR. A PROM has fixed AND (full decoder) and programmable OR; a PLA has both programmable.}
-\sol{67}{$S=A\oplus B$, $C=AB$. Two half adders plus an OR make a full adder, which is where option (c)'s parts come from.}
+\sol{67}{$S=A\oplus B$, $C=AB$. Two half adders plus an OR make a full adder, which is where option (b)'s parts come from.}
 \sol{68}{When $A=C=1$ and $B$ switches, the 1 moves from $A\bar B$ to $BC$; the consensus term $AC$ covers this transition and holds the output at 1.}
 \sol{69}{$x_i=\overline{A_i\oplus B_i}=1$ exactly when the bits are equal; $A=B$ is the AND of all $x_i$.}
 \sol{70}{Synchronous sequential circuits are clock driven: state changes only at clock edges or levels. Asynchronous circuits are event driven. (No official key; our answer.)}
@@ -1359,17 +1361,17 @@ to memory for execution.
 \sol{129}{Renaming removes WAR and WAW (name) hazards. Register windows, not renaming, speed up parameter passing.}
 \sol{130}{The CPU checks for interrupts at the end of each instruction cycle, completes the current instruction, saves the PC and then jumps to the ISR. (No official key; our answer.)}
 \sol{131}{Handling simultaneous requests (by priority or nesting) is called multiple interrupt processing. (No official key; our answer.)}
-\sol{132}{Many devices can share the line (wired-OR request, daisy-chained grant) with the CPU polling to identify the source; a single grant path cannot carry a per-device vector in this model. (Key B.)}
+\sol{132}{Many devices share the request line (wired-OR), and the single grant line is daisy-chained: the first requesting device in the chain takes the grant and places its own vector (or RST code) on the data bus. So both vectored interrupts and multiple devices are possible (8085 INTR/INTA works this way). The research source keyed (B); the accepted GATE answer is (C).}
 \sol{133}{The OS maps device registers into pages that user processes cannot access; protection comes from OS-managed memory protection.}
 \sol{134}{The DMA controller takes the buses (HOLD/HLDA); the CPU is held off the bus (or continues internal work) but is not reset. (No official key; our answer.)}
 \sol{135}{That is the point of DMA: data bypass the CPU. (No official key; our answer.)}
 \sol{136}{Same principle: I/O module $\leftrightarrow$ main memory, without passing through CPU registers. (No official key; our answer.)}
-\sol{137}{The standard DMA modes are burst (block), cycle stealing and transparent. ``Instruction mode'' is not a DMA mode at all. Note: ``interrupt mode'' is not standard either; the item is ambiguous, but (d) is the intended answer. (No official key.)}
+\sol{137}{The standard DMA modes are burst (block), cycle stealing and transparent. ``Instruction mode'' is not a DMA mode at all. (The source listed ``interrupt mode'' as option (c), which is not a DMA mode either and made the item two-answer; we replaced it with transparent mode. No official key.)}
 \sol{138}{In cycle-stealing DMA the controller borrows one bus cycle at a time from the CPU. (No official key; our answer.)}
 \sol{139}{One byte every $1/10^4$\,s $=100\,\mu$s. Programmed I/O keeps the CPU busy for all 100\,$\mu$s; interrupt mode costs 4\,$\mu$s per byte. Gain $=100/4=25$.}
 \sol{140}{One track (512\,KB) passes per revolution of 20\,ms, so one 4-byte word every $20\,\text{ms}/131072\approx153$\,ns. Blocked fraction $=40/153\approx26\%\approx25\%$.}
 \sol{141}{5 hardware (TRAP, RST 7.5, 6.5, 5.5, INTR) + 8 software (RST 0--7) $=13$. 5 counts only hardware.}
-\sol{142}{IN/OUT use an 8-bit port address: $2^8=256$ ports (256 input and 256 output, hence 512 in some texts). 65,536 is the memory space. We keep the source key 256.}
+\sol{142}{IN/OUT use an 8-bit port address: $2^8=256$ ports (256 input and 256 output, hence 512 in some texts). 65,536 is the memory space; 128 would be a 7-bit port address. We keep the source key 256. (The source also offered 512 as option (b), which is defensible when input and output ports are counted separately; we replaced it with 128 so only one option is correct.)}
 \sol{143}{$A-A=0$. \code{CLR A} is not an 8085 instruction; \code{ORA A} leaves A unchanged; the move-immediate is \code{MVI}, not \code{MOV}.}
 \sol{144}{$S=nk/(k+n-1)=400/103=3.88$. 4 is the limit for very large $n$.}
 \sol{145}{$\tau=\max(\text{stage})+\text{latch}=80+10=90$\,ns. 62\,ns is the average of the stages plus latch; 310\,ns is the total.}
@@ -1406,7 +1408,7 @@ to memory for execution.
 \sol{176}{Simulation: LRU 9, FIFO 10, OPT 7.}
 \sol{177}{Preemption by the timer returns it to the ready queue. An I/O request sends it to waiting.}
 \sol{178}{It grants a request only if the resulting state is safe: avoidance. Prevention breaks one of the four conditions.}
-\sol{179}{A tool that runs on a host and generates code for a different target is a cross tool; the strictly correct term is cross-assembler, but among the options cross-compiler is intended.}
+\sol{179}{A compiler that runs on a host and generates code for a different target is a cross-compiler. A simulator/emulator imitates another machine; a bootstrap loader starts the OS. (The source said ``assembler'', for which the exact term is cross-assembler; we changed the stem to ``compiler'' so the keyed option is exactly right.)}
 \sol{180}{Linker: resolves external symbols and merges modules. Loader: places the executable in memory and relocates it.}
 \sol{181}{The bootstrap (boot) loader in firmware starts the OS loading process.}
 \sol{182}{Interpreters execute line by line (easy debugging, slower execution); compilers produce an object program.}

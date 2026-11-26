@@ -1030,7 +1030,7 @@ PLL synthesizer: $f_o=Nf_{ref}$
 \subsection*{Op-Amp Ideal Model and Linear Circuits}
 \mcqlong{\tagext{GATE EC 2004}{ec1_gfg_opamp}}{An ideal op-amp is an ideal}{voltage-controlled current source}{voltage-controlled voltage source}{current-controlled current source}{current-controlled voltage source}
 \mcq{\tagext{GATE EC 2001}{ec1_gfg_opamp}}{The ideal op-amp has the following characteristics:}{$R_i=\infty$, $A=\infty$, $R_o=0$}{$R_i=0$, $A=\infty$, $R_o=0$}{$R_i=\infty$, $A=\infty$, $R_o=\infty$}{$R_i=0$, $A=\infty$, $R_o=\infty$}
-\mcqlong{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{For an ideal op-amp in a closed-loop configuration with negative feedback, which statement is true?}{The input impedance is zero and the output impedance is infinite.}{The output voltage is determined by the input impedance and the load resistance.}{The voltage difference between the inverting and non-inverting inputs is zero.}{The current into the inverting input equals the current into the non-inverting input.}
+\mcqlong{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{For an ideal op-amp in a closed-loop configuration with negative feedback, which statement is true?}{The input impedance is zero and the output impedance is infinite.}{The output voltage is determined by the input impedance and the load resistance.}{The voltage difference between the inverting and non-inverting inputs is zero.}{The inverting input draws the entire current flowing in the input resistor.}
 \mcqlong{\tagext{GATE EC 2000}{ec1_gfg_opamp}}{The amplifier most commonly used in sample-and-hold circuits is}{a unity-gain inverting amplifier}{a unity-gain non-inverting amplifier}{an inverting amplifier with a gain of 10}{an inverting amplifier with a gain of 100}
 \mcq{\tagpractice}{A non-inverting amplifier has $R_1=2$\,k$\Omega$ and $R_f=18$\,k$\Omega$. For $v_i=0.4$\,V the output is}{$-3.6$\,V}{3.6\,V}{4.4\,V}{4.0\,V}
 \mcq{\tagpractice}{An inverting amplifier uses $R_1=4.7$\,k$\Omega$ and $R_f=47$\,k$\Omega$. The input impedance seen by the source is}{47\,k$\Omega$}{4.7\,k$\Omega$}{51.7\,k$\Omega$}{infinite}
@@ -1074,7 +1074,7 @@ PLL synthesizer: $f_o=Nf_{ref}$
 
 \subsection*{Power Supplies and Regulators}
 \mcq{\tagext{NEC Licence (ECIE model)}{ec1_scribd_ecie}}{If the line frequency is 60\,Hz, the output (ripple) frequency of a bridge rectifier is}{30\,Hz}{60\,Hz}{120\,Hz}{240\,Hz}
-\mcq{\tagext{NTC Level 7 (model)}{ec1_engghall_ntcmodel}}{A 1\,k$\Omega$, 1\,W resistor can safely carry a current of}{20\,mA}{30\,mA}{40\,mA}{50\,mA}
+\mcq{\tagext{NTC Level 7 (model)}{ec1_engghall_ntcmodel}}{The maximum current a 1\,k$\Omega$, 1\,W resistor can safely carry is closest to}{20\,mA}{30\,mA}{40\,mA}{50\,mA}
 \mcq{\tagpractice}{A bridge rectifier with silicon diodes ($0.7$\,V each) is fed from a 12\,V (rms) secondary. The peak load voltage is about}{16.3\,V}{17.0\,V}{15.6\,V}{10.8\,V}
 \mcq{\tagpractice}{In a centre-tap full-wave rectifier each half of the secondary gives 12\,V (rms). The PIV rating needed per diode is about}{17.0\,V}{24\,V}{12\,V}{33.9\,V}
 \mcq{\tagpractice}{A half-wave rectifier with a 500\,$\mu$F capacitor filter supplies 50\,mA from 50\,Hz mains. The peak-to-peak ripple is about}{2\,V}{1\,V}{4\,V}{0.5\,V}
@@ -1276,7 +1276,7 @@ PLL synthesizer: $f_o=Nf_{ref}$
 \sol{45}{At critical coupling ($kQ=1$) the response is flat-topped and falls off faster outside the band. A double hump appears only when over-coupled.}
 \sol{46}{Infinite input resistance (input is a voltage) and zero output resistance (output is a voltage): VCVS. (Quiz shows no key; our answer B.)}
 \sol{47}{Infinite input resistance draws no current; zero output resistance drives any load. (Our answer A.)}
-\sol{48}{Virtual short: with finite output and $A\to\infty$, $v_+-v_-=v_o/A\to0$. (d) is trivially true for an ideal op-amp only because both currents are zero; the defining property the source keys is (c). Source key: C.}
+\sol{48}{Virtual short: with finite output and $A\to\infty$, $v_+-v_-=v_o/A\to0$. (d) is false: an ideal input draws zero current, so the input-resistor current flows on through $R_f$. (The recalled option (d) read `the inverting-input current equals the non-inverting-input current', which is also true for an ideal op-amp since both are zero; it was reworded so only (c) is correct.) Source key: C.}
 \sol{49}{The hold capacitor is buffered by a voltage follower (unity-gain non-inverting): very high input resistance so it does not discharge the capacitor. (Our answer B.)}
 \sol{50}{$A=1+18/2=10$, $v_o=4$\,V. $-3.6$\,V is the inverting result.}
 \sol{51}{The inverting input is a virtual ground, so the source sees $R_1$ alone. Infinite input impedance belongs to the non-inverting configuration.}
@@ -1302,7 +1302,7 @@ PLL synthesizer: $f_o=Nf_{ref}$
 \sol{71}{$T=2RC\ln\frac{1+\beta}{1-\beta}=2(1\text{ ms})\ln3=2.197$\,ms, $f=455$\,Hz. 500\,Hz assumes $T=2RC$.}
 \sol{72}{$\ln v_1-\ln v_2=\ln(v_1/v_2)$, so subtract then take the antilog. Summing would multiply.}
 \sol{73}{Full-wave rectification produces two output pulses per input cycle: $2\times60=120$\,Hz. (No source key; our answer.)}
-\sol{74}{$I_{max}=\sqrt{P/R}=\sqrt{10^{-3}}=31.6$\,mA. 40 and 50\,mA exceed the rating; 30\,mA is the largest safe option (20\,mA is safe but not the intended answer). (No source key; our answer.)}
+\sol{74}{$I_{max}=\sqrt{P/R}=\sqrt{10^{-3}}=31.6$\,mA. 40 and 50\,mA exceed the rating; the closest option is 30\,mA. (Stem reworded to ask for the maximum safe current, because 20\,mA is also safe; no source key; our answer.)}
 \sol{75}{$V_m=12\sqrt2=16.97$\,V; two diodes conduct in series, so $V_{L,peak}=16.97-1.4=15.6$\,V. 16.3\,V subtracts only one drop.}
 \sol{76}{PIV $=2V_m=2\times12\sqrt2=33.9$\,V: the reverse-biased diode sees both half-windings. 17\,V is the bridge value.}
 \sol{77}{$V_r=I_{dc}/(fC)=0.05/(50\times5\times10^{-4})=2$\,V (half-wave ripple frequency $=f$). 1\,V uses $2f$ (full-wave).}

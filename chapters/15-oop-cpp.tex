@@ -717,7 +717,7 @@ the count is 4, not 3. Always loop on the extraction itself: \code{while(f >> x)
 \begin{examplebox}
 File contains \code{HELLOWORLD}. \code{f.seekg(3); f.get(c);} gives \code{c = 'L'} (index 3)
 and \code{tellg()} then returns 4. \code{f.seekg(-2, ios::end); f.get(c);} gives index $10-2=8$,
-\code{'L'}. Printing \code{c << tellg() << c} shows \textbf{L4L}.
+\code{'L'}. Printing the first \code{c}, the \code{tellg()} value taken right after it, and the second \code{c} shows \textbf{L4L}.
 \end{examplebox}
 
 % ==================================================================

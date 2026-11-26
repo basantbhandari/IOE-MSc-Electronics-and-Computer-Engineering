@@ -784,7 +784,7 @@ a bandwidth ratio; in dB use $10\log_{10}$, not $20\log_{10}$.
 \sol{8}{$\Gamma=(150-50)/(150+50)=0.5$, VSWR $=(1+0.5)/(1-0.5)=3$. For a resistive load VSWR is simply $150/50$. Option (a) is $|\Gamma|$, not VSWR.}
 \sol{9}{$d\approx4.12(\sqrt{100}+\sqrt{16})=4.12\times14=57.7$ km. Using only the transmitter gives 41 km.}
 \sol{10}{$P=1\text{ mW}\times10^{20/10}=100$ mW. 30 dBm would be 1 W.}
-\sol{11}{$m=A_m/A_c=2/10=0.2$. \textbf{Stem corrected:} the source says ``peak-to-peak amplitude of 2 V, which strictly gives $A_m=1$ V and $m=0.1$ (not an option). The setter clearly meant 2 V peak, so the intended key is (a).}
+\sol{11}{$m=A_m/A_c=2/10=0.2$. \textbf{Stem corrected:} the source says ``peak-to-peak amplitude of 2 V'', which strictly gives $A_m=1$ V and $m=0.1$ (not an option). The setter clearly meant 2 V peak, so the intended key is (a).}
 \sol{12}{At $m=1$, $P_t=1.5P_c$. Suppressing the carrier saves $P_c/P_t=1/1.5=66.7\%$. 33.3\% would be the power left in the sidebands. (Options reordered from the source.) The source gives no key; this is our answer.}
 \sol{13}{$m=(V_{max}-V_{min})/(V_{max}+V_{min})=(3-1)/(3+1)=0.5$. (GATE numerical answer type, converted to MCQ.)}
 \sol{14}{$P_{SB}/P_c=m^2/2$, so doubling $m$ multiplies the ratio by $2^2=4$. Site key: 4. (GATE numerical answer type, converted to MCQ.)}
@@ -796,7 +796,7 @@ a bandwidth ratio; in dB use $10\log_{10}$, not $20\log_{10}$.
 \sol{20}{DSB occupies $f_c-3.4$ kHz to $f_c+3.4$ kHz, i.e.\ $2f_{max}=6.8$ kHz (the gap near $f_c$ does not reduce the span). SSB would need about 3.1 kHz.}
 \sol{21}{With no carrier, the envelope is $|m(t)|$, not $m(t)$, so an envelope detector fails. A locally regenerated, phase-locked carrier (e.g.\ a Costas loop) is needed. Its bandwidth equals standard AM, $2f_m$.}
 \sol{22}{Video is wideband with significant low-frequency content, so SSB filtering is impractical and DSB wastes bandwidth. VSB passes one sideband plus a vestige of the other.}
-\sol{23}{$RC\le\sqrt{1-m^2}/(m\omega_m)=0.866/(0.5\times2\pi\times5000)=55.1\ \mu$s. Option (d) drops the factor $m$ in the denominator.}
+\sol{23}{$RC\le\sqrt{1-m^2}/(m\omega_m)=0.866/(0.5\times2\pi\times5000)=55.1\ \mu$s. Option (d) uses $m^2$ instead of $m$ in the denominator; (b) is just $1/\omega_m$.}
 \sol{24}{FM carries the message in frequency, so a limiter strips amplitude noise, and wideband FM gives an SNR gain of about $3\beta^2$. PM is also constant-envelope, but FM is the standard high-fidelity broadcast choice. The source gives no key; this is our answer.}
 \sol{25}{Classic analog terrestrial microwave and satellite links used FM (FDM-FM). The item is ambiguous today, since digital microwave radios use QAM/PSK, but among these options FM is the textbook answer. The source gives no key; this is our answer.}
 \sol{26}{$f_i-f_c=\beta_1f_1\cos2\pi f_1t+\beta_2f_2\cos2\pi f_2t$, whose maximum (both cosines at 1, e.g.\ $t=0$) is $\beta_1f_1+\beta_2f_2$. (Options reordered from the source.)}
@@ -845,7 +845,7 @@ a bandwidth ratio; in dB use $10\log_{10}$, not $20\log_{10}$.
 \sol{69}{PSK keeps one carrier frequency and changes only its phase. BFSK is the scheme with 2 frequencies. The source gives no key; this is our answer.}
 \sol{70}{Morse telegraphy keys the carrier on and off (CW/OOK). Radio-teletype used FSK, so some keys give (c), but classic telegraphy is OOK. The source gives no key; this is our answer.}
 \sol{71}{$R_s=R_b/k=5000/4=1250$ symbols/s. The source gives no key; this is our answer.}
-\sol{72}{$C=2B\log_2M=2\times10\times3=60$ Mbps. \textbf{Stem corrected:} the source adds ``each level representing 2 bits, which contradicts 8 levels (3 bits); taken literally it would give 40 Mbps. We drop the inconsistent phrase. The source gives no key; this is our answer.}
+\sol{72}{$C=2B\log_2M=2\times10\times3=60$ Mbps. \textbf{Stem corrected:} the source adds ``each level representing 2 bits'', which contradicts 8 levels (3 bits); taken literally it would give 40 Mbps. We drop the inconsistent phrase. The source gives no key; this is our answer.}
 \sol{73}{16-QAM carries $\log_216=4$ bits/symbol: $9600/4=2400$ baud.}
 \sol{74}{$R_s=30/6=5$ Mbaud; $B=R_s(1+\alpha)=5\times1.2=6$ MHz. 3 MHz uses the baseband formula.}
 \sol{75}{$B\approx|f_1-f_2|+2R_b=100+20=120$ kHz.}
@@ -855,7 +855,7 @@ a bandwidth ratio; in dB use $10\log_{10}$, not $20\log_{10}$.
 \sol{79}{QAM places points on a grid in the I--Q plane, so both amplitude and phase change. QPSK and MSK are constant-envelope.}
 \sol{80}{Source coding (Huffman, Lempel--Ziv) removes redundancy to approach the entropy. Fighting channel noise is channel coding. The source gives no key; this is our answer.}
 \sol{81}{A checksum only detects errors. The other three correct them. The source gives no key; this is our answer.}
-\sol{82}{Block codes studied in the course are linear (the sum of codewords is a codeword) and may be systematic and cyclic. ``Non-linearity is the odd one out. The source gives no key; this is our answer.}
+\sol{82}{Block codes studied in the course are linear (the sum of codewords is a codeword) and may be systematic and cyclic. ``Non-linearity'' is the odd one out. The source gives no key; this is our answer.}
 \sol{83}{$C=3000\log_2(1+1000)=29.9$ kbps. Using 30 instead of 1000 gives about 15 kbps.}
 \sol{84}{$H=\log_28=3$ bits/symbol; $R=2000\times3=6000$ bits/s.}
 \sol{85}{$\log_2(1+S/N)=2$ gives $S/N=3$, i.e.\ $10\log_{10}3=4.77$ dB.}
