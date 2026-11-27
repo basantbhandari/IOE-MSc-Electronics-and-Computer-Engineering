@@ -6,6 +6,9 @@ vector algebra (dot/cross products, box product, vector triple product, reciproc
 calculus (gradient, divergence, curl, and the Green/Stokes/Gauss theorems). Almost every item reduces to one
 identity or one theorem, so learn the identities and the theorems before practising long integrations.
 The only coaching mock found has 4 vector-algebra and 3 vector-calculus items~\cite{m1_promod_bea2074}.
+The recalled past papers are easy, one-identity items: $\nabla\cdot\vec r$ and $\int\vec r\cdot d\vec r$ (2079),
+$\nabla\times\nabla(xyz)$ (2076), the scalar potential of $yz\hat i+zx\hat j+xy\hat k$, Stokes' theorem, curl and the
+parallelogram area~\cite{yt_avalon_Kw36dmNOg68,yt_pradipbudhachhetri_65PLJWk4PA8}. They open the practice set.
 
 Notation: $\vec r=x\hat i+y\hat j+z\hat k$ is the position vector, $r=|\vec r|$, and
 $[\vec a\,\vec b\,\vec c]=\vec a\cdot(\vec b\times\vec c)$ is the box (scalar triple) product.
@@ -21,7 +24,11 @@ algebraically, so it is a scalar; finite rotations do not commute, so they are n
   $l^2+m^2+n^2=1$. Direction \emph{ratios} are any multiple of $(a_1,a_2,a_3)$.
 \item Position vector of the point dividing $AB$ in ratio $m:n$ internally: $\dfrac{m\vec b+n\vec a}{m+n}$;
   centroid of a triangle: $(\vec a+\vec b+\vec c)/3$.
-\item Collinear: $\vec a=\lambda\vec b$ $\iff$ $\vec a\times\vec b=\vec 0$. Points $A,B,C$ collinear $\iff \vec{AB}\times\vec{AC}=\vec 0$.
+\item Collinear: $\vec a=\lambda\vec b$ $\iff$ $\vec a\times\vec b=\vec 0$. Points $A,B,C$ collinear $\iff \vec{AB}\times\vec{AC}=\vec 0$
+  (in the plane: $\tfrac12\begin{vmatrix}x_1&y_1&1\\x_2&y_2&1\\x_3&y_3&1\end{vmatrix}=0$).
+\item Position-vector test~\cite{yt_avalon_c20}: if $x\vec a+y\vec b+z\vec c=\vec 0$ with $x+y+z=0$ (not all zero), the points
+  $A,B,C$ are collinear, because $\vec c=\dfrac{x\vec a+y\vec b}{x+y}$ is a section-formula point of $AB$.
+  If the coefficients do not sum to zero (e.g.\ $\vec a+\vec b+\vec c=\vec 0$), the three \emph{vectors} are only coplanar.
 \end{itemize}
 
 \begin{center}
@@ -160,6 +167,8 @@ perpendicular to $\vec a$. The cross product is \emph{not} associative: $\vec a\
   online keys print it as correct.
 \item $[\vec a\times\vec b,\ \vec b\times\vec c,\ \vec c\times\vec a]$ is the \emph{square} of the box product, not the box product itself.
 \item The tetrahedron needs the $\tfrac16$, and the edges must start from the \emph{same} vertex.
+\item Check that a product is meaningful before computing~\cite{yt_avalon_c21}: $\vec a\times\vec b\cdot\vec c$ is fine
+  (vector $\cdot$ vector), but $(\vec a\cdot\vec b)\cdot\vec c$ and $(\vec a\times\vec b)\cdot(\vec c\cdot\vec d)$ dot a scalar with a vector and are undefined.
 \end{itemize}
 \end{trapbox}
 
@@ -185,6 +194,7 @@ For what $\lambda$ are $(1,2,3)$, $(2,\lambda,1)$, $(3,1,2)$ coplanar?\\
 \item Vector product of four vectors (two equivalent forms):
 \[(\vec a\times\vec b)\times(\vec c\times\vec d)=[\vec a\,\vec b\,\vec d]\,\vec c-[\vec a\,\vec b\,\vec c]\,\vec d=[\vec a\,\vec c\,\vec d]\,\vec b-[\vec b\,\vec c\,\vec d]\,\vec a.\]
 \item It lies along the line of intersection of the plane of $\vec a,\vec b$ and the plane of $\vec c,\vec d$.
+  Special case (a common model-set item): $(\vec a\times\vec b)\times(\vec a\times\vec c)=[\vec a\,\vec b\,\vec c]\,\vec a$.
 \item Cyclic identity: $(\vec b\times\vec c)\cdot(\vec a\times\vec d)+(\vec c\times\vec a)\cdot(\vec b\times\vec d)+(\vec a\times\vec b)\cdot(\vec c\times\vec d)=0$.
 \item Any $\vec r$ in terms of three non-coplanar vectors:
   $[\vec a\,\vec b\,\vec c]\,\vec r=[\vec r\,\vec b\,\vec c]\vec a+[\vec a\,\vec r\,\vec c]\vec b+[\vec a\,\vec b\,\vec r]\vec c$.
@@ -219,7 +229,8 @@ Expansion & $\vec r=(\vec r\cdot\vec a')\vec a+(\vec r\cdot\vec b')\vec b+(\vec 
 \begin{tipbox}
 \begin{itemize}[nosep,leftmargin=1.2em]
 \item Any expression like $(\vec a+\vec b)\cdot\vec a'+(\vec b+\vec c)\cdot\vec b'+\dots$: keep only the ``matching'' pairs
-  ($\vec x\cdot\vec x'=1$) and drop the rest (0). Count the matches.
+  ($\vec x\cdot\vec x'=1$) and drop the rest (0). Count the matches. So $\vec a\cdot\vec a'+\vec b\cdot\vec b'+\vec c\cdot\vec c'=3$
+  (a scalar), while $\vec a\times\vec a'+\vec b\times\vec b'+\vec c\times\vec c'=\vec 0$ (a vector)~\cite{yt_avalon_c25}.
 \item The four-vector scalar product is a $2\times2$ determinant of dot products: ``first-with-first times second-with-second minus the cross pairs''.
 \item With $\vec c=\vec a$, $\vec d=\vec b$ it reduces to the Lagrange identity: a quick self-check.
 \end{itemize}
@@ -370,6 +381,7 @@ Cartesian result above), $\nabla\cdot\hat a_r=2/r$. Volume elements: $\rho\,d\rh
 \item A field whose $i$-th component depends only on the $i$-th variable, e.g.\ $(x^2,y^2,z^2)$, always has zero curl.
 \item Any question ``$\nabla\cdot(\nabla\times\vec F)$'' or ``$\nabla\times(\nabla\phi)$'' is $0$ without calculation. ($\nabla\times(\nabla\cdot\vec F)$ is meaningless; do not pick it.)
 \item Scalar potential: integrate $F_1$ w.r.t.\ $x$, then add only the new terms found from $F_2$ and $F_3$.
+  For $yz\hat i+zx\hat j+xy\hat k$: $\int yz\,dx=xyz$ and nothing new appears, so $\phi=xyz+c$ (2079 recall).
 \end{itemize}
 \end{tipbox}
 
@@ -419,6 +431,11 @@ changes the sign.
 \begin{tipbox}
 \begin{itemize}[nosep,leftmargin=1.2em]
 \item Before parametrising, test the curl. If it is zero, find $\phi$ and subtract end values; if the path is closed, the answer is $0$.
+  Example (asked in 2079): $\int\vec r\cdot d\vec r$ from $O$ to $(1,1,1)$ $=\big[\tfrac12r^2\big]=\tfrac32$ on every path.
+\item A closed curve made of pieces~\cite{yt_avalon_c24}: $\oint_C=\int_{C_1}+\int_{C_2}$. On each piece substitute the curve
+  ($y=x^2\Rightarrow dy=2x\,dx$) and take the limits in the direction of travel (the return piece runs from $1$ to $0$).
+\item $d\vec r/ds=\hat t$ (unit tangent), so $\int_C\vec F\cdot d\vec r$ adds the tangential component of $\vec F$: work done.
+  Of the three forms $\int\phi\,d\vec r$, $\int\vec F\cdot d\vec r$, $\int\vec F\times d\vec r$, only the middle one is asked.
 \item If the curl is non-zero and the curve is closed and planar, use Green or Stokes instead of parametrising.
 \end{itemize}
 \end{tipbox}
@@ -479,6 +496,9 @@ with $C$; in Gauss, $\hat n$ is the outward normal. Green's theorem is Stokes's 
 \item Closed curve + circulation $\Rightarrow$ Stokes/Green. Constant curl $\Rightarrow$ answer $=(\nabla\times\vec F)\cdot\hat n\times$ area.
 \item On a cube $[0,1]^3$, a term linear in a variable averages to $\tfrac12$: $\iiint(4z-y)\,dV=4\cdot\tfrac12-\tfrac12=\tfrac32$.
 \item The flux of a constant vector field through any closed surface is $0$.
+\item Green shortcut~\cite{yt_avalon_c26}: $\oint_C(\alpha y\,dx+\beta x\,dy)=(\beta-\alpha)\times(\text{area inside }C)$.
+  E.g.\ $\oint(y\,dx+2x\,dy)$ round $x^2+y^2=9$ is $1\cdot9\pi$; $\oint(2y\,dx-3x\,dy)$ round the triangle $(0,0),(3,0),(0,2)$ is $-5\cdot3=-15$.
+\item Gauss shortcuts: $\oiint(ax\hat i+by\hat j+cz\hat k)\cdot\hat n\,dS=(a+b+c)V$;\quad $\oiint\nabla r^2\cdot\hat n\,dS=\iiint\nabla^2r^2\,dV=6V$.
 \end{itemize}
 \end{tipbox}
 
@@ -518,17 +538,26 @@ Direct check: $\oint y\,dx=\int_0^{2\pi}a\sin t(-a\sin t)\,dt=-\pi a^2$.
 
 \section{Practice Questions}\label{ch:vector:sec:mcq}
 \begin{mcqs}
+\mcq{\tagpast{Past 2079, recalled topic}{yt_avalon_Kw36dmNOg68}}{If $\vec F=x\hat i+y\hat j+z\hat k$, then $\int_C\vec F\cdot d\vec r$ along a path $C$ from $(0,0,0)$ to $(1,1,1)$ is}{$1$}{$\frac32$}{$3$}{$0$}
+\mcq{\tagpast{Past 2079, recalled topic}{yt_avalon_Kw36dmNOg68}}{The divergence of $\vec F=x\hat i+y\hat j+z\hat k$ is}{$0$}{$1$}{$3$}{$x+y+z$}
+\mcq{\tagpast{Past 2079, memory-based}{yt_pradipbudhachhetri_65PLJWk4PA8}}{If $\vec F=yz\,\hat i+zx\,\hat j+xy\,\hat k$, then a scalar potential $\phi$ with $\vec F=\nabla\phi$ is}{$xy+yz+zx+c$}{$\frac12xyz+c$}{$x^2y^2z^2+c$}{$xyz+c$}
+\mcq{\tagpast{Past 2076}{yt_avalon_Kw36dmNOg68}}{If $\phi=xyz$, then $\nabla\times(\nabla\phi)$ is}{$3$}{$0$}{$xyz$}{$x+y+z$}
+\mcq{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{Stokes' theorem states that $\oint_C\vec F\cdot d\vec r$ equals}{$\iint_S(\nabla\times\vec F)\cdot\hat n\,dS$}{$\iiint_V\nabla\cdot\vec F\,dV$}{$\iint_S\vec F\cdot\hat n\,dS$}{$0$}
+\mcq{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{The area of the parallelogram with adjacent sides $\vec a$ and $\vec b$ is}{$\vec a\cdot\vec b$}{$|\vec a\times\vec b|$}{$\frac12|\vec a\times\vec b|$}{$|\vec a||\vec b|$}
+\mcq{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{The curl of $\vec F=x\hat i+y\hat j+z\hat k$ is}{$\vec 0$}{$3$}{$\hat i+\hat j+\hat k$}{$x+y+z$}
 \mcq{\tagext{Online MCQ compilation}{m1_scribd_sectiona}}{A unit vector in the direction of $3\hat i-6\hat j+2\hat k$ is}{$\frac35\hat i-\frac65\hat j+\frac25\hat k$}{$\frac27\hat i-\frac37\hat j+\frac17\hat k$}{$\frac37\hat i-\frac67\hat j+\frac27\hat k$}{$\hat i-2\hat j+\hat k$}
 \mcq{\tagext{Online MCQ compilation}{m1_scribd_sectiona}}{The direction cosines of the vector $\hat i+2\hat j+2\hat k$ are}{$\left(\frac13,\frac23,\frac23\right)$}{$\left(\frac{\sqrt3}{3},\frac{\sqrt3}{3},\frac{\sqrt3}{3}\right)$}{$\left(\frac15,\frac25,\frac25\right)$}{$\left(\frac17,\frac27,\frac27\right)$}
 \mcq{\tagext{GATE CS 2017}{v5_gatecs2017s1q30}}{Let $u$ and $v$ be two vectors in $\R^2$ whose Euclidean norms satisfy $\|u\|=2\|v\|$. The value of $\alpha$ such that $w=u+\alpha v$ bisects the angle between $u$ and $v$ is}{$\frac12$}{$2$}{$-\frac12$}{$1$}
 \mcq{\tagpractice}{Which of the following is a scalar quantity?}{Displacement}{Electric current}{Torque}{Area of a plane surface}
 \mcq{\tagpractice}{The scalar projection of $\vec a=2\hat i+3\hat j-\hat k$ on $\vec b=\hat i+2\hat j+2\hat k$ is}{$\frac{6}{\sqrt{14}}$}{$6$}{$\frac23$}{$2$}
-\mcq{\tagpractice}{If $\hat a$ and $\hat b$ are unit vectors with $|\hat a+\hat b|=\sqrt3$, then $|\hat a-\hat b|$ equals}{$2$}{$1$}{$\sqrt2$}{$\sqrt3$}
+\mcq{\tagpractice}{If $|\vec a|=3$, $|\vec b|=4$ and $|\vec a+\vec b|=5$, then $|\vec a-\vec b|$ is}{$1$}{$7$}{$5$}{$\sqrt7$}
 \mcq{\tagpractice}{The area of the triangle with vertices $A(1,1,1)$, $B(1,2,3)$ and $C(2,3,1)$ is}{$\frac{\sqrt{29}}{2}$}{$\frac{\sqrt{21}}{2}$}{$\frac{21}{2}$}{$\sqrt{21}$}
 \mcq{\tagpractice}{If $|\vec a|=2$, $|\vec b|=5$ and $\vec a\cdot\vec b=8$, then $|\vec a\times\vec b|$ is}{$36$}{$\sqrt{164}$}{$6$}{$2$}
 \mcq{\tagpractice}{A constant force $\vec F=2\hat i+3\hat j+\hat k$ moves a particle from $(1,0,2)$ to $(3,4,1)$. The work done is}{$19$}{$\sqrt{15}$}{$17$}{$15$}
 \mcq{\tagpractice}{For what value of $\lambda$ are $2\hat i+\lambda\hat j+\hat k$ and $\hat i-2\hat j+3\hat k$ perpendicular?}{$\frac52$}{$2$}{$\frac12$}{$-\frac52$}
 \mcq{\tagpractice}{If $\vec a+\vec b+\vec c=\vec 0$ with $|\vec a|=3$, $|\vec b|=5$, $|\vec c|=7$, the angle between $\vec a$ and $\vec b$ is}{$45^\circ$}{$30^\circ$}{$60^\circ$}{$120^\circ$}
+\mcqlong{\tagpractice}{If $2\vec a+3\vec b-5\vec c=\vec 0$, the points $A,B,C$ with position vectors $\vec a,\vec b,\vec c$ are}{collinear, and $C$ divides $AB$ internally in the ratio $3:2$}{collinear, and $C$ divides $AB$ internally in the ratio $2:3$}{not collinear but coplanar}{the vertices of a right-angled triangle}
+\mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{If $\vec a$ and $\vec b$ are the diagonals of a parallelogram, its vector area is}{$\frac12(\vec a\times\vec b)$}{$\frac12|\vec a\times\vec b|$}{$\vec a\times\vec b$}{$\frac14(\vec a\times\vec b)$}
 \mcq{\tagmodel{m1_promod_bea2074}}{If $\vec a$ and $\vec b$ are unit vectors such that $[\vec a\ \vec b\ \vec a\times\vec b]=\frac14$, the angle between $\vec a$ and $\vec b$ is}{$\frac\pi3$}{$\frac\pi4$}{$\frac\pi6$}{$\frac\pi2$}
 \mcq{\tagmodel{m1_promod_bea2074}}{$\hat i\times(\vec a\times\hat i)+\hat j\times(\vec a\times\hat j)+\hat k\times(\vec a\times\hat k)$ equals}{$2\vec a$}{$\vec a$}{$-2\vec a$}{$3\vec a$}
 \mcq{\tagext{Online MCQ compilation}{m1_scribd_sectiona}}{$\vec A\times(\vec B\times\vec C)$ equals}{$(\vec A\cdot\vec B)\vec C-(\vec A\cdot\vec C)\vec B$}{a scalar}{$\vec 0$}{$(\vec A\cdot\vec C)\vec B-(\vec A\cdot\vec B)\vec C$}
@@ -543,19 +572,19 @@ Direct check: $\oint y\,dx=\int_0^{2\pi}a\sin t(-a\sin t)\,dt=-\pi a^2$.
 \mcq{\tagext{Online MCQ compilation}{m1_scribd_sectiona}}{For non-coplanar vectors $\vec a,\vec b,\vec c$, the reciprocal vector $\vec a'$ is}{$\dfrac{\vec a\times\vec b}{\vec b\cdot\vec c}$}{$\dfrac{\vec b\times\vec c}{\vec a\cdot(\vec b\times\vec c)}$}{$\dfrac{\vec b\times\vec c}{|\vec b\times\vec c|}$}{$\dfrac{\vec a\times\vec c}{\vec b\cdot(\vec a\times\vec c)}$}
 \mcq{\tagpractice}{The value of $(\hat i\times\hat j)\cdot\big((\hat i+\hat j)\times(\hat j+\hat k)\big)$ is}{$0$}{$1$}{$-1$}{$2$}
 \mcqlong{\tagpractice}{$(\vec a\times\vec b)\times(\vec c\times\vec d)$ equals}{$[\vec a\,\vec b\,\vec d]\,\vec c-[\vec a\,\vec b\,\vec c]\,\vec d$}{$(\vec a\cdot\vec c)(\vec b\cdot\vec d)-(\vec a\cdot\vec d)(\vec b\cdot\vec c)$}{$[\vec a\,\vec b\,\vec c]\,\vec d-[\vec a\,\vec b\,\vec d]\,\vec c$}{$[\vec a\,\vec b\,\vec c]\,\vec c-[\vec a\,\vec b\,\vec d]\,\vec d$}
+\mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{$(\vec a\times\vec b)\times(\vec a\times\vec c)$ equals}{$[\vec a\,\vec b\,\vec c]$}{$0$}{$[\vec a\,\vec b\,\vec c]\,\vec a$}{$[\vec a\,\vec b\,\vec c]^2$}
 \mcq{\tagpractice}{For $\vec a=\hat i+\hat j$, $\vec b=\hat j+\hat k$, $\vec c=\hat k+\hat i$, the reciprocal vector $\vec a'$ is}{$\frac12(\hat i+\hat j-\hat k)$}{$\frac12(-\hat i+\hat j+\hat k)$}{$\frac12(\hat i-\hat j+\hat k)$}{$\hat i+\hat j-\hat k$}
 \mcq{\tagpractice}{If $[\vec a\,\vec b\,\vec c]=4$ and $\vec a',\vec b',\vec c'$ is the reciprocal system, then $[\vec a'\,\vec b'\,\vec c']$ is}{$\frac1{16}$}{$4$}{$16$}{$\frac14$}
-\mcq{\tagpractice}{For any vectors $\vec a,\vec b,\vec c,\vec d$, $(\vec b\times\vec c)\cdot(\vec a\times\vec d)+(\vec c\times\vec a)\cdot(\vec b\times\vec d)+(\vec a\times\vec b)\cdot(\vec c\times\vec d)$ equals}{$(\vec a\cdot\vec d)(\vec b\cdot\vec c)$}{$0$}{$2[\vec a\,\vec b\,\vec d]$}{$[\vec a\,\vec b\,\vec c]$}
-\mcq{\tagpractice}{For a reciprocal system, $\vec a\times\vec a'+\vec b\times\vec b'+\vec c\times\vec c'$ equals}{$3$}{$\vec a+\vec b+\vec c$}{$[\vec a\,\vec b\,\vec c]\,(\vec a+\vec b+\vec c)$}{$\vec 0$}
+\mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{For a reciprocal system, $\vec a\times\vec a'+\vec b\times\vec b'+\vec c\times\vec c'$ equals}{$3$}{$\vec a+\vec b+\vec c$}{$[\vec a\,\vec b\,\vec c]\,(\vec a+\vec b+\vec c)$}{$\vec 0$}
 \mcq{\tagpractice}{The maximum rate of change of $\phi=x^2y+yz$ at the point $(1,1,1)$ is}{$\sqrt5$}{$9$}{$3$}{$5$}
 \mcq{\tagpractice}{The directional derivative of $\phi=xy^2+yz^3$ at $(2,-1,1)$ in the direction of $\hat i+2\hat j+2\hat k$ is}{$-\frac{13}{3}$}{$-11$}{$\frac{11}{3}$}{$-\frac{11}{3}$}
-\mcq{\tagpractice}{The unit outward normal to the sphere $x^2+y^2+z^2=9$ at $(1,2,2)$ is}{$2\hat i+4\hat j+4\hat k$}{$\frac13(\hat i+2\hat j+2\hat k)$}{$\frac19(\hat i+2\hat j+2\hat k)$}{$\frac13(2\hat i+\hat j+2\hat k)$}
+\mcq{\tagpractice}{A unit vector normal to the surface $xy^3z^2=4$ at $(-1,-1,2)$ is}{$-4\hat i-12\hat j+4\hat k$}{$\frac{1}{\sqrt{11}}(\hat i+3\hat j+\hat k)$}{$\frac{1}{\sqrt6}(-\hat i-2\hat j+\hat k)$}{$\frac{1}{\sqrt{11}}(-\hat i-3\hat j+\hat k)$}
 \mcq{\tagpractice}{The angle $\theta$ between the surfaces $x^2+y^2+z^2=9$ and $z=x^2+y^2-3$ at $(2,-1,2)$ satisfies $\cos\theta=$}{$\frac{2}{\sqrt{21}}$}{$\frac{8}{\sqrt{21}}$}{$\frac{8}{3\sqrt{21}}$}{$\frac{4}{3\sqrt{21}}$}
 \mcq{\tagpractice}{For $r=|\vec r|\ne0$, $\nabla\!\left(\dfrac1r\right)$ equals}{$-\dfrac{1}{r^2}$}{$-\dfrac{\vec r}{r^3}$}{$-\dfrac{\vec r}{r^2}$}{$\dfrac{\vec r}{r^3}$}
 \mcq{\tagpractice}{If a differentiable vector function $\vec a(t)$ has constant magnitude, then}{$\left|\dfrac{d\vec a}{dt}\right|=|\vec a|$}{$\vec a\times\dfrac{d\vec a}{dt}=\vec 0$}{$\vec a\cdot\dfrac{d\vec a}{dt}=0$}{$\dfrac{d\vec a}{dt}=\vec 0$}
 \mcq{\tagpractice}{$\nabla^2(x^3+y^3+z^3-3xyz)$ equals}{$6(x+y+z)$}{$3(x+y+z)$}{$0$}{$6(x+y+z)-3$}
 \mcq{\tagmodel{m1_promod_bea2074}}{If $\vec v=(x+3y)\hat i+(y-2z)\hat j+(x+az)\hat k$ is solenoidal, then $a=$}{$0$}{$2$}{$1$}{$-2$}
-\mcq{\tagext{GATE EC 2013}{m1_examside_ecevc}}{The divergence of the vector field $\vec A=x\hat a_x+y\hat a_y+z\hat a_z$ is}{$\frac13$}{$1$}{$0$}{$3$}
+\mcq{\tagpractice}{For $\vec r=x\hat i+y\hat j+z\hat k$ and $r=|\vec r|$, $\nabla\cdot\hat r=\nabla\cdot\left(\dfrac{\vec r}{r}\right)$ equals}{$\dfrac3r$}{$\dfrac2r$}{$0$}{$\dfrac1{r^2}$}
 \mcq{\tagmodel{m1_promod_bea2074}}{If $\vec F=(x+y+1)\hat j+(x-y)\hat k$, then $\divg(\curl\vec F)$ equals}{$2$}{$1$}{$0$}{$-1$}
 \mcq{\tagext{GATE EC 2005}{m1_examside_ecevc}}{For a vector field $\vec P$, $\nabla\times(\nabla\times\vec P)$ equals}{$\nabla^2\vec P+\nabla\times\vec P$}{$\nabla(\nabla\cdot\vec P)-\nabla^2\vec P$}{$\nabla^2\vec P-\nabla(\nabla\cdot\vec P)$}{$\nabla^2\vec P+\nabla(\nabla\cdot\vec P)$}
 \mcq{\tagext{GATE EC 2017}{m1_examside_ecevc}}{If $\vec F=\hat a_x(3y-k_1z)+\hat a_y(k_2x-2z)-\hat a_z(k_3y+z)$ is irrotational, then $(k_1,k_2,k_3)$ respectively are}{$0,\ 3,\ 2$}{$4,\ 3,\ 2$}{$0.3,\ 0.33,\ 0.5$}{$0.3,\ -2.5,\ 0.5$}
@@ -564,158 +593,176 @@ Direct check: $\oint y\,dx=\int_0^{2\pi}a\sin t(-a\sin t)\,dt=-\pi a^2$.
 \mcq{\tagext{Online MCQ compilation}{m1_scribd_sectiona}}{A vector field with $\nabla\times\vec F\ne\vec 0$ and $\nabla\cdot\vec F=0$ is}{conservative}{rotational and divergent}{rotational and solenoidal}{irrotational and solenoidal}
 \mcq{\tagext{Online MCQ compilation}{m1_scribd_sectiona}}{If $\vec F=x^2\hat i+y^2\hat j+z^2\hat k$, then $\nabla\times\vec F$ is}{$\hat i+\hat j+\hat k$}{$2x\hat i+2y\hat j+2z\hat k$}{$\hat i-\hat j+\hat k$}{$\vec 0$}
 \mcq{\tagpractice}{In spherical coordinates, the divergence of $\vec A=r^2\,\hat a_r$ is}{$4r$}{$3r$}{$2r$}{$4r^2$}
-\mcq{\tagpractice}{In cylindrical coordinates, the divergence of $\vec F=\rho\,\hat a_\rho+z\,\hat a_z$ is}{$3$}{$2$}{$1$}{$4$}
 \mcq{\tagpractice}{For a rigid body rotating with constant angular velocity $\vec\omega$, the velocity field is $\vec v=\vec\omega\times\vec r$. Then $\nabla\times\vec v$ equals}{$3\vec\omega$}{$\vec\omega$}{$2\vec\omega$}{$\vec 0$}
 \mcq{\tagpractice}{For $r=|\vec r|$, $\nabla\cdot(r\,\vec r)$ equals}{$3r$}{$4$}{$r$}{$4r$}
-\mcq{\tagpractice}{A scalar potential $\phi$ with $\nabla\phi=(y+z)\hat i+(z+x)\hat j+(x+y)\hat k$ is}{$xy+yz+zx$}{$xyz$}{$\frac12(x^2+y^2+z^2)$}{$2(xy+yz+zx)$}
 \mcq{\tagpractice}{A vector field $\vec F=\nabla\phi$ is both solenoidal and irrotational. Then $\phi$ must satisfy}{$\nabla\times\nabla\phi\ne\vec 0$}{$\nabla^2\phi=0$}{$\phi=0$}{$\nabla\phi=\vec 0$}
 \mcq{\tagpractice}{The work done by $\vec F=(2xy+z^3)\hat i+x^2\hat j+3xz^2\hat k$ in moving a particle from $(1,-2,1)$ to $(3,1,4)$ along any path is}{$201$}{$200$}{$202$}{depends on the path}
 \mcq{\tagpractice}{$\oint_C\vec F\cdot d\vec r$ for $\vec F=-y\hat i+x\hat j$ around the circle $x^2+y^2=1$ traversed anticlockwise is}{$2\pi$}{$-2\pi$}{$0$}{$\pi$}
-\mcq{\tagpractice}{$\int_C(x^2\,dx+xy\,dy)$ along the line $y=x$ from $(0,0)$ to $(1,1)$ equals}{$\frac56$}{$\frac13$}{$1$}{$\frac23$}
+\mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{The value of $\int_C\vec F\cdot d\vec r$ for $\vec F=x^2\hat i+y^3\hat j$, where $C$ is the arc of the parabola $y=x^2$ from $(0,0)$ to $(1,1)$, is}{$\frac75$}{$\frac{7}{12}$}{$\frac35$}{$\frac34$}
+\mcq{\tagpractice}{For $\vec F=(x-y)\hat i+(x+y)\hat j$, $\oint_C\vec F\cdot d\vec r$ anticlockwise round the closed curve formed by $y=x^2$ and $y^2=x$ is}{$\frac13$}{$\frac43$}{$\frac23$}{$0$}
 \mcq{\tagmodel{m1_promod_bea2074}}{If $\vec F=x\hat i+y\hat j+z\hat k$ and $S$ is the surface of the sphere $x^2+y^2+z^2=9$, then $\iint_S\vec F\cdot\hat n\,dS$ is}{$\pi$}{$9\pi$}{$108\pi$}{$36\pi$}
 \mcq{\tagext{GATE EC 2011}{m1_examside_ecevc}}{$S$ is a closed surface enclosing a volume $V$, $\vec r$ is the position vector and $\hat n$ the unit outward normal. $\oiint_S5\,\vec r\cdot\hat n\,dS$ equals}{$3V$}{$5V$}{$10V$}{$15V$}
-\mcq{\tagpractice}{By Green's theorem, the area enclosed by the astroid $x^{2/3}+y^{2/3}=a^{2/3}$ is}{$\frac{3}{16}\pi a^2$}{$\frac34\pi a^2$}{$\frac38\pi a^2$}{$\pi a^2$}
+\mcq{\tagpractice}{$\oint_C(y\,dx+2x\,dy)$, where $C$ is the circle $x^2+y^2=9$ traversed anticlockwise, equals}{$18\pi$}{$0$}{$3\pi$}{$9\pi$}
 \mcq{\tagpractice}{Using Green's theorem, $\oint_C(xy\,dx+x^2\,dy)$, where $C$ is the triangle $(0,0)\to(1,0)\to(1,1)\to(0,0)$, equals}{$\frac13$}{$\frac16$}{$-\frac13$}{$\frac23$}
 \mcq{\tagpractice}{The flux of $\vec F=4xz\,\hat i-y^2\hat j+yz\,\hat k$ out of the surface of the cube $0\le x,y,z\le1$ is}{$\frac12$}{$2$}{$\frac32$}{$\frac52$}
+\mcq{\tagpractice}{The outward flux of $\vec F=2x\hat i+3y\hat j-4z\hat k$ through the surface of the cube $0\le x,y,z\le2$ is}{$1$}{$8$}{$72$}{$16$}
+\mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{If $V$ is the volume enclosed by a closed surface $S$, then $\oiint_S\nabla r^2\cdot\hat n\,dS$ is}{$4V$}{$V$}{$5V$}{$6V$}
+\mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{$\oiint_S(ax\hat i+by\hat j+cz\hat k)\cdot\hat n\,dS$, where $S$ is the sphere $x^2+y^2+z^2=1$, equals}{$\frac{4\pi}{3}(a+b+c)$}{$\frac{\pi}{3}(a+b+c)$}{$a+b+c$}{$\frac{2\pi}{3}(a+b+c)$}
 \mcq{\tagpractice}{By Stokes' theorem, $\oint_C\vec F\cdot d\vec r$ for $\vec F=y\hat i+z\hat j+x\hat k$, where $C$ is $x^2+y^2=a^2$, $z=0$, traversed anticlockwise (seen from $+z$), is}{$-\pi a^2$}{$-3\pi a^2$}{$0$}{$\pi a^2$}
-\mcq{\tagpractice}{For $\vec F=x^3\hat i+y^3\hat j+z^3\hat k$, the outward flux through the sphere $x^2+y^2+z^2=a^2$ is}{$\frac45\pi a^5$}{$\frac{12}{5}\pi a^5$}{$4\pi a^5$}{$\frac{12}{5}\pi a^3$}
 \mcqlong{\tagpractice}{For any $C^2$ vector field $\vec F$ and any closed surface $S$, $\oiint_S(\nabla\times\vec F)\cdot\hat n\,dS$ equals}{the volume enclosed by $S$}{$0$}{$\oint\vec F\cdot d\vec r$ around the equator of $S$}{$\iiint_V\nabla^2\vec F\,dV$}
 \mcq{\tagpractice}{For $\vec F=\vec r/r^3$ and a closed surface $S$ that encloses the origin, $\oiint_S\vec F\cdot\hat n\,dS$ equals}{$4\pi$}{$4\pi a^2$}{$2\pi$}{$0$}
-\mcq{\tagpractice}{The outward flux of $\vec F=2x\hat i-y\hat j+z\hat k$ through the closed cylinder $x^2+y^2\le4$, $0\le z\le3$ is}{$12\pi$}{$24\pi$}{$36\pi$}{$48\pi$}
 \end{mcqs}
 
 \section{Answer Key}
 \begin{answerkey}
-\ans{1}{c}
-\ans{2}{a}
-\ans{3}{b}
+\ans{1}{b}
+\ans{2}{c}
+\ans{3}{d}
 \ans{4}{b}
-\ans{5}{d}
+\ans{5}{a}
 \ans{6}{b}
-\ans{7}{b}
+\ans{7}{a}
 \ans{8}{c}
-\ans{9}{d}
-\ans{10}{a}
-\ans{11}{c}
-\ans{12}{c}
-\ans{13}{a}
-\ans{14}{d}
-\ans{15}{a}
-\ans{16}{b}
-\ans{17}{b}
+\ans{9}{a}
+\ans{10}{b}
+\ans{11}{b}
+\ans{12}{d}
+\ans{13}{c}
+\ans{14}{b}
+\ans{15}{c}
+\ans{16}{d}
+\ans{17}{a}
 \ans{18}{c}
 \ans{19}{a}
-\ans{20}{c}
-\ans{21}{d}
-\ans{22}{d}
-\ans{23}{b}
-\ans{24}{b}
-\ans{25}{a}
-\ans{26}{a}
-\ans{27}{d}
-\ans{28}{b}
-\ans{29}{d}
-\ans{30}{c}
+\ans{20}{a}
+\ans{21}{c}
+\ans{22}{a}
+\ans{23}{d}
+\ans{24}{a}
+\ans{25}{b}
+\ans{26}{b}
+\ans{27}{c}
+\ans{28}{a}
+\ans{29}{c}
+\ans{30}{d}
 \ans{31}{d}
 \ans{32}{b}
-\ans{33}{c}
-\ans{34}{b}
+\ans{33}{b}
+\ans{34}{a}
 \ans{35}{c}
 \ans{36}{a}
 \ans{37}{d}
 \ans{38}{d}
 \ans{39}{c}
-\ans{40}{b}
-\ans{41}{a}
-\ans{42}{d}
-\ans{43}{d}
+\ans{40}{d}
+\ans{41}{d}
+\ans{42}{c}
+\ans{43}{b}
 \ans{44}{c}
-\ans{45}{d}
-\ans{46}{a}
-\ans{47}{a}
+\ans{45}{a}
+\ans{46}{d}
+\ans{47}{b}
 \ans{48}{c}
-\ans{49}{d}
+\ans{49}{b}
 \ans{50}{a}
-\ans{51}{b}
-\ans{52}{c}
-\ans{53}{a}
+\ans{51}{d}
+\ans{52}{d}
+\ans{53}{c}
 \ans{54}{d}
-\ans{55}{c}
-\ans{56}{d}
-\ans{57}{c}
-\ans{58}{a}
+\ans{55}{a}
+\ans{56}{c}
+\ans{57}{d}
+\ans{58}{b}
 \ans{59}{c}
 \ans{60}{a}
 \ans{61}{b}
-\ans{62}{b}
-\ans{63}{a}
-\ans{64}{b}
+\ans{62}{c}
+\ans{63}{c}
+\ans{64}{d}
+\ans{65}{d}
+\ans{66}{a}
+\ans{67}{c}
+\ans{68}{b}
+\ans{69}{d}
+\ans{70}{a}
+\ans{71}{a}
+\ans{72}{b}
+\ans{73}{a}
 \end{answerkey}
 
 \section{Solutions}
 \begin{solutions}
-\sol{1}{$|\vec a|=\sqrt{9+36+4}=7$; divide each component by 7. Only this option has unit length.}
-\sol{2}{$|\vec a|=\sqrt{1+4+4}=3$, so $(l,m,n)=(1,2,2)/3$. Check: $\frac19+\frac49+\frac49=1$; the other triples fail $l^2+m^2+n^2=1$ or have the wrong ratios.}
-\sol{3}{The bisector is along $\hat u+\hat v=\frac{u}{2\|v\|}+\frac{v}{\|v\|}=\frac{u+2v}{2\|v\|}$, so $\alpha=2$ (official key). $\alpha=\frac12$ comes from inverting the ratio.}
-\sol{4}{Current has a sense along the wire but adds algebraically (it does not obey the parallelogram law), so it is a scalar. Torque $\vec r\times\vec F$, displacement and the area vector $\vec a\times\vec b$ are vectors.}
-\sol{5}{$\vec a\cdot\vec b=2+6-2=6$, $|\vec b|=3$; projection $=6/3=2$. $\frac23$ divides by $|\vec b|^2$ (that is the coefficient of the vector projection); $6/\sqrt{14}$ is the projection of $\vec b$ on $\vec a$.}
-\sol{6}{$|\hat a+\hat b|^2+|\hat a-\hat b|^2=2(1+1)=4$, so $|\hat a-\hat b|^2=4-3=1$. (The angle is $60^\circ$.)}
-\sol{7}{$\vec{AB}\times\vec{AC}=(0,1,2)\times(1,2,0)=(-4,2,-1)$, magnitude $\sqrt{21}$; triangle area $=\tfrac12\sqrt{21}$. $\sqrt{21}$ is the parallelogram.}
-\sol{8}{Lagrange: $|\vec a\times\vec b|^2=|\vec a|^2|\vec b|^2-(\vec a\cdot\vec b)^2=100-64=36$, so $6$. $36$ forgets the square root; $\sqrt{164}$ adds instead of subtracting.}
-\sol{9}{$\vec d=(3-1,4-0,1-2)=(2,4,-1)$; $W=\vec F\cdot\vec d=4+12-1=15$. $17$ drops the minus sign of the $z$-displacement; $19$ dots $\vec F$ with the final position vector instead of the displacement.}
-\sol{10}{Dot product $=2-2\lambda+3=0\Rightarrow\lambda=\frac52$. The sign slip on $-2\lambda$ gives $-\frac52$.}
-\sol{11}{$|\vec c|^2=|\vec a+\vec b|^2$: $49=9+25+2\vec a\cdot\vec b\Rightarrow\vec a\cdot\vec b=7.5$, $\cos\theta=7.5/15=\frac12$, $\theta=60^\circ$. $120^\circ$ is the interior angle of the triangle formed by the vectors, not the angle between $\vec a$ and $\vec b$.}
-\sol{12}{$[\vec a\ \vec b\ \vec a\times\vec b]=(\vec a\times\vec b)\cdot(\vec a\times\vec b)=\sin^2\theta=\frac14$, so $\sin\theta=\frac12$, $\theta=\frac\pi6$. (The mock's stem omits the words ``the angle between''; restored here.) $\frac\pi3$ comes from using $\cos^2\theta$.}
-\sol{13}{$\hat i\times(\vec a\times\hat i)=(\hat i\cdot\hat i)\vec a-(\hat i\cdot\vec a)\hat i=\vec a-a_1\hat i$. Summing: $3\vec a-(a_1\hat i+a_2\hat j+a_3\hat k)=2\vec a$.}
-\sol{14}{BAC$-$CAB: $\vec A\times(\vec B\times\vec C)=\vec B(\vec A\cdot\vec C)-\vec C(\vec A\cdot\vec B)$. The source's answer key (p.84) marks the reversed form, which is wrong (it is the negative); the same compilation gives the correct form on p.73.}
-\sol{15}{$\vec B\times\vec C=(1\cdot2-3\cdot0,\ 3(-1)-2\cdot2,\ 2\cdot0-1(-1))=(2,-7,1)$; $\vec A\cdot(2,-7,1)=2+14+1=17$. The source's options were $0,8,-8,6$ with key $-8$; none is correct, so the option set has been corrected here.}
-\sol{16}{$\begin{vmatrix}1&2&3\\2&\lambda&1\\3&1&2\end{vmatrix}=(2\lambda-1)-2(4-3)+3(2-3\lambda)=3-7\lambda=0\Rightarrow\lambda=\frac37$.}
-\sol{17}{$\begin{vmatrix}1&1&0\\0&1&1\\1&0&1\end{vmatrix}=1(1)-1(0-1)+0=2$. $\frac13$ would be a tetrahedron-type factor applied wrongly ($\frac16\cdot2$).}
-\sol{18}{Coefficient determinant $\begin{vmatrix}1&1&0\\0&1&1\\1&0&1\end{vmatrix}=2$, so the value is $2\times3=6$. $0$ is the answer for $[\vec a-\vec b,\vec b-\vec c,\vec c-\vec a]$.}
-\sol{19}{$[\vec a\times\vec b,\vec b\times\vec c,\vec c\times\vec a]=[\vec a\,\vec b\,\vec c]^2=4$. $8$ cubes instead of squaring.}
-\sol{20}{$\frac16[\vec a\,\vec b\,\vec c]=\frac16(2\cdot3\cdot4)=4$. $24$ is the parallelepiped; $8$ and $12$ use factors $\frac13$ and $\frac12$.}
-\sol{21}{It equals $(\vec a\cdot\vec c)\vec b-(\vec a\cdot\vec b)\vec c$, a combination of $\vec b$ and $\vec c$. It is perpendicular to $\vec b\times\vec c$ and to $\vec a$, so the last two options are wrong.}
-\sol{22}{$\vec a\cdot\vec a'=\vec b\cdot\vec b'=1$ and mixed products vanish: $(1+0)+(1+0)+(0+1)=3$. (Stem as printed in the mock; the last bracket also contains $\vec a\cdot\vec a'=1$.)}
-\sol{23}{By definition $\vec a'=\vec b\times\vec c/[\vec a\,\vec b\,\vec c]$, which gives $\vec a\cdot\vec a'=1$, $\vec b\cdot\vec a'=\vec c\cdot\vec a'=0$. The last option is $\frac{\vec a\times\vec c}{[\vec b\,\vec a\,\vec c]}=\frac{\vec c\times\vec a}{[\vec a\,\vec b\,\vec c]}=\vec b'$, not $\vec a'$; the third (a unit vector) has the wrong normalisation. (Source option D ``None'' replaced by a unit-normal distractor.)}
-\sol{24}{$(\vec a\cdot\vec c)(\vec b\cdot\vec d)-(\vec a\cdot\vec d)(\vec b\cdot\vec c)=(1)(1)-(0)(1)=1$. Direct check: $\hat k\cdot(1,-1,1)=1$.}
-\sol{25}{Treat $\vec u=\vec a\times\vec b$: $\vec u\times(\vec c\times\vec d)=(\vec u\cdot\vec d)\vec c-(\vec u\cdot\vec c)\vec d$. The third option is the negative; the second is the \emph{scalar} product of the two cross products; the last puts the wrong vectors outside the brackets.}
-\sol{26}{$[\vec a\,\vec b\,\vec c]=2$, $\vec b\times\vec c=(1,1,-1)$, so $\vec a'=\frac12(1,1,-1)$. Check $\vec a\cdot\vec a'=1$, $\vec b\cdot\vec a'=0$. The second and third options are $\vec b'$ and $\vec c'$; the last forgets the division by 2.}
-\sol{27}{$[\vec a'\,\vec b'\,\vec c']=\frac{[\vec b\times\vec c,\ \vec c\times\vec a,\ \vec a\times\vec b]}{[\vec a\,\vec b\,\vec c]^3}=\frac{[\ ]^2}{[\ ]^3}=\frac1{[\vec a\,\vec b\,\vec c]}=\frac14$.}
-\sol{28}{Expand each term with Binet--Cauchy: $(\vec b\cdot\vec a)(\vec c\cdot\vec d)-(\vec b\cdot\vec d)(\vec c\cdot\vec a)+(\vec c\cdot\vec b)(\vec a\cdot\vec d)-(\vec c\cdot\vec d)(\vec a\cdot\vec b)+(\vec a\cdot\vec c)(\vec b\cdot\vec d)-(\vec a\cdot\vec d)(\vec b\cdot\vec c)=0$ (verified symbolically).}
-\sol{29}{$\vec a\times(\vec b\times\vec c)+\vec b\times(\vec c\times\vec a)+\vec c\times(\vec a\times\vec b)=\vec 0$ (Jacobi identity), divided by $[\vec a\,\vec b\,\vec c]$. ``3'' is the sum of the \emph{dot} products $\vec a\cdot\vec a'+\dots$, and is a scalar anyway.}
-\sol{30}{$\nabla\phi=(2xy,\ x^2+z,\ y)=(2,2,1)$ at $(1,1,1)$; maximum rate $=|\nabla\phi|=\sqrt{4+4+1}=3$. $5$ adds the components; $9$ forgets the square root.}
-\sol{31}{$\nabla\phi=(y^2,\ 2xy+z^3,\ 3yz^2)=(1,-3,-3)$. $D=\frac{(1,-3,-3)\cdot(1,2,2)}{3}=\frac{-11}{3}$. $-11$ forgets to normalise the direction.}
-\sol{32}{$\nabla\phi=(2x,2y,2z)=(2,4,4)$, magnitude $6$; $\hat n=(2,4,4)/6=\frac13(1,2,2)$. The first option is the (unnormalised) gradient.}
-\sol{33}{$\nabla\phi_1=(4,-2,4)$ ($|\,|=6$); with $\phi_2=x^2+y^2-z$, $\nabla\phi_2=(4,-2,-1)$ ($|\,|=\sqrt{21}$). $\cos\theta=\frac{16+4-4}{6\sqrt{21}}=\frac{8}{3\sqrt{21}}$. Taking the $z$-component of $\nabla\phi_2$ as $+1$ gives $\frac{24}{6\sqrt{21}}$, a wrong value.}
-\sol{34}{$\nabla r^n=nr^{n-2}\vec r$ with $n=-1$: $-r^{-3}\vec r$. $-\vec r/r^2$ uses $nr^{n-1}\vec r$; $-1/r^2$ is a scalar, so it cannot be a gradient.}
-\sol{35}{$\frac{d}{dt}(\vec a\cdot\vec a)=2\vec a\cdot\dot{\vec a}=0$. $\vec a\times\dot{\vec a}=\vec 0$ is the condition for constant \emph{direction}; a rotating vector of fixed length has $\dot{\vec a}\ne\vec 0$.}
-\sol{36}{$\phi_{xx}=6x$, $\phi_{yy}=6y$, $\phi_{zz}=6z$; the $xyz$ term has zero second derivatives in each single variable. (A recurring IOE B.E. board item~\cite{m1_sjmathtube_em2pq}.)}
-\sol{37}{$\nabla\cdot\vec v=1+1+a=0\Rightarrow a=-2$. Only diagonal derivatives enter; $3y$, $-2z$, $x$ contribute nothing.}
-\sol{38}{$\nabla\cdot\vec r=1+1+1=3$. $0$ is the curl of $\vec r$ (in magnitude).}
-\sol{39}{$\nabla\cdot(\nabla\times\vec F)=0$ for every $C^2$ field. (Here $\nabla\times\vec F=(-1,-1,1)$, constant, whose divergence is $0$.)}
-\sol{40}{``BAC$-$CAB'' with $\nabla$: $\nabla\times(\nabla\times\vec P)=\nabla(\nabla\cdot\vec P)-(\nabla\cdot\nabla)\vec P$. The source rendering shows ``$\to$'' for a minus sign; options are rewritten cleanly. The last option has the right terms with the wrong sign.}
-\sol{41}{$(\nabla\times\vec F)_x=-k_3+2=0$, $(\nabla\times\vec F)_y=-k_1-0=0$, $(\nabla\times\vec F)_z=k_2-3=0$: $(0,3,2)$.}
-\sol{42}{$\nabla\cdot\vec P=3x^2y-2x^2y-x^2y=0$ (solenoidal). $(\nabla\times\vec P)_z=-2xy^2-x^3\ne0$ (not irrotational).}
-\sol{43}{$\vec A=Kr^{n-1}\vec r$, so $\nabla\cdot\vec A=K(n-1+3)r^{n-1}=K(n+2)r^{n-1}=0\Rightarrow n=-2$ (inverse-square field). $n=-3$ would be the answer if one wrote $\vec A=Kr^n\vec r$ by mistake; it is not offered.}
-\sol{44}{Non-zero curl = rotational; zero divergence = solenoidal. A conservative field must have zero curl.}
-\sol{45}{Each component depends only on its own variable, so every off-diagonal derivative is $0$. ($2x+2y+2z$ is the divergence, and $(2x,2y,2z)$ is a distractor built from it.)}
-\sol{46}{$\nabla\cdot\vec A=\frac1{r^2}\frac{d}{dr}(r^2\cdot r^2)=\frac{4r^3}{r^2}=4r$. $2r$ is the Cartesian-style $\frac{d}{dr}(r^2)$, which ignores the spreading of $\hat a_r$. (Check with $\nabla\cdot(r^n\hat a_r)=(n+2)r^{n-1}$, $n=2$.)}
-\sol{47}{$\frac1\rho\frac{\partial}{\partial\rho}(\rho\cdot\rho)+\frac{\partial z}{\partial z}=2+1=3$. (In Cartesian form $\vec F=x\hat i+y\hat j+z\hat k=\vec r$, so $3$ is expected.) $2$ treats $\hat a_\rho$ as a Cartesian unit vector.}
-\sol{48}{$\nabla\times(\vec\omega\times\vec r)=\vec\omega(\nabla\cdot\vec r)-(\vec\omega\cdot\nabla)\vec r=3\vec\omega-\vec\omega=2\vec\omega$. Hence angular velocity $=\frac12\curl\vec v$.}
-\sol{49}{$\nabla\cdot(r^n\vec r)=(n+3)r^n$ with $n=1$: $4r$. $3r$ forgets the $\nabla r\cdot\vec r=r$ term.}
-\sol{50}{$\partial_x(xy+yz+zx)=y+z$, and similarly for $y,z$. $\nabla(xyz)=(yz,zx,xy)$, which is different.}
-\sol{51}{Irrotational is automatic for a gradient; solenoidal gives $\nabla\cdot\nabla\phi=\nabla^2\phi=0$ (Laplace's equation, $\phi$ harmonic). $\nabla\phi=\vec 0$ is sufficient but not necessary.}
-\sol{52}{$\nabla\times\vec F=\vec 0$; $\phi=x^2y+xz^3$. Work $=\phi(3,1,4)-\phi(1,-2,1)=201-(-1)=202$. $201$ forgets that $\phi(A)=-1$ is negative; ``depends on the path'' is false for a conservative field.}
-\sol{53}{With $x=\cos t$, $y=\sin t$: integrand $\sin^2t+\cos^2t=1$, so $\oint=2\pi$. Green: $N_x-M_y=2$, times area $\pi$. $0$ assumes the field is conservative (its curl is $2\hat k$).}
-\sol{54}{$x=y=t$: $\int_0^1(t^2+t^2)\,dt=\frac23$. $\frac13$ keeps only one term.}
-\sol{55}{Gauss: $\iiint\nabla\cdot\vec F\,dV=3\cdot\frac43\pi(3)^3=108\pi$. $36\pi$ is the volume alone (forgets $\nabla\cdot\vec r=3$).}
-\sol{56}{$\nabla\cdot(5\vec r)=15$, so the flux is $15V$. $5V$ forgets $\nabla\cdot\vec r=3$; $3V$ forgets the 5.}
-\sol{57}{$x=a\cos^3t$, $y=a\sin^3t$; $\frac12\oint(x\,dy-y\,dx)=\frac{3a^2}{2}\int_0^{2\pi}\sin^2t\cos^2t\,dt=\frac{3a^2}{2}\cdot\frac{\pi}{4}=\frac38\pi a^2$. $\frac34\pi a^2$ drops the $\frac12$.}
-\sol{58}{$N_x-M_y=2x-x=x$; $\int_0^1\!\int_0^xx\,dy\,dx=\int_0^1x^2dx=\frac13$ (anticlockwise orientation, so positive). Using $M_y-N_x$ gives $-\frac13$; direct evaluation of the three edges also gives $0+1-\frac23=\frac13$.}
-\sol{59}{$\nabla\cdot\vec F=4z-2y+y=4z-y$; $\iiint=4\cdot\frac12-\frac12=\frac32$. Dropping the $-2y$ term (i.e.\ $\nabla\cdot\vec F=4z+y$) gives $\frac52$; keeping only $4z$ gives $2$.}
-\sol{60}{$\nabla\times\vec F=(-1,-1,-1)$, $\hat n=\hat k$: circulation $=-1\cdot\pi a^2$. $-3\pi a^2$ adds all three curl components instead of taking the normal one.}
-\sol{61}{$\nabla\cdot\vec F=3(x^2+y^2+z^2)=3r^2$; $\iiint3r^2\,dV=3\int_0^a r^2\cdot4\pi r^2\,dr=\frac{12}{5}\pi a^5$. $\frac45\pi a^5$ omits the factor 3; $4\pi a^5$ multiplies $3a^2$ by the volume.}
-\sol{62}{Gauss: $\iiint\nabla\cdot(\nabla\times\vec F)\,dV=0$. (Equivalently, a closed surface has no boundary curve for Stokes.)}
-\sol{63}{$\nabla\cdot(\vec r/r^3)=0$ away from the origin, so the flux is the same as through a small sphere of radius $\epsilon$: $\frac{1}{\epsilon^2}\cdot4\pi\epsilon^2=4\pi$. Answer $0$ applies Gauss blindly across the singularity.}
-\sol{64}{$\nabla\cdot\vec F=2-1+1=2$, $V=\pi\cdot4\cdot3=12\pi$; flux $=24\pi$. $48\pi$ uses $\partial_y(-y)=+1$; $36\pi$ treats the field as $\vec r$.}
+\sol{1}{Wording reconstructed from the recalled topic ``line integral of $\vec F\cdot d\vec r$, $\vec F=x\hat i+y\hat j+z\hat k$, $(0,0,0)$ to $(1,1,1)$''. $\nabla\times\vec r=\vec 0$ and $\vec r=\nabla\big(\tfrac12r^2\big)$, so the integral is path independent: $\tfrac12(1+1+1)-0=\tfrac32$ (sympy: same value on the straight line and on $(t,t^2,t^3)$). $3$ forgets the $\tfrac12$; $0$ is the closed-path answer.}
+\sol{2}{Wording reconstructed from the recalled topic ``divergence of a function''; the position vector is the most likely field (GATE EC 2013 asked the same item~\cite{m1_examside_ecevc}). $\nabla\cdot\vec r=\partial_xx+\partial_yy+\partial_zz=3$. $0$ is the curl; $x+y+z$ adds the components instead of differentiating them.}
+\sol{3}{Stem from a candidate's memory-based 2079 sheet; the options are ours. $\nabla(xyz)=(yz,\,zx,\,xy)=\vec F$, so $\phi=xyz+c$. $\nabla(xy+yz+zx)=(y+z,\,z+x,\,x+y)$, a different field; $\tfrac12xyz$ gives half of $\vec F$.}
+\sol{4}{Curl of a gradient is always zero: $\nabla\phi=(yz,zx,xy)$ and, e.g., the $\hat i$-component of the curl is $\partial_y(xy)-\partial_z(zx)=x-x=0$. Strictly the result is the zero vector $\vec 0$; the options are as printed in the source. $3$ is a divergence-type answer.}
+\sol{5}{Wording reconstructed from the recalled topic ``Stokes' theorem''. Circulation round $C$ $=$ flux of the curl through any surface $S$ bounded by $C$. The volume integral of the divergence is Gauss's theorem (it equals the closed-surface flux, option c); $0$ holds only for conservative fields.}
+\sol{6}{Wording reconstructed from the recalled topic. Area $=|\vec a||\vec b|\sin\theta=|\vec a\times\vec b|$. $\frac12|\vec a\times\vec b|$ is the triangle (or the parallelogram whose \emph{diagonals} are $\vec a,\vec b$); $|\vec a||\vec b|$ holds only for a rectangle.}
+\sol{7}{Wording reconstructed from the recalled topic ``find the curl of the vector''. Each component depends only on its own variable, so every cross derivative is $0$: $\nabla\times\vec r=\vec 0$ ($\vec r$ is irrotational). $3$ is $\nabla\cdot\vec r$; a curl is a vector, so $3$ and $x+y+z$ cannot be right.}
+\sol{8}{$|\vec a|=\sqrt{9+36+4}=7$; divide each component by 7. Only this option has unit length.}
+\sol{9}{$|\vec a|=\sqrt{1+4+4}=3$, so $(l,m,n)=(1,2,2)/3$. Check: $\frac19+\frac49+\frac49=1$; the other triples fail $l^2+m^2+n^2=1$ or have the wrong ratios.}
+\sol{10}{The bisector is along $\hat u+\hat v=\frac{u}{2\|v\|}+\frac{v}{\|v\|}=\frac{u+2v}{2\|v\|}$, so $\alpha=2$ (official key). $\alpha=\frac12$ comes from inverting the ratio.}
+\sol{11}{Current has a sense along the wire but adds algebraically (it does not obey the parallelogram law), so it is a scalar. Torque $\vec r\times\vec F$, displacement and the area vector $\vec a\times\vec b$ are vectors.}
+\sol{12}{$\vec a\cdot\vec b=2+6-2=6$, $|\vec b|=3$; projection $=6/3=2$. $\frac23$ divides by $|\vec b|^2$ (that is the coefficient of the vector projection); $6/\sqrt{14}$ is the projection of $\vec b$ on $\vec a$.}
+\sol{13}{$25=9+16+2\,\vec a\cdot\vec b\Rightarrow\vec a\cdot\vec b=0$, so $|\vec a-\vec b|^2=9+16-0=25$ and $|\vec a-\vec b|=5$ (perpendicular vectors: both diagonals equal). $1$ and $7$ treat the magnitudes as collinear. (Class example~\cite{yt_avalon_c21}.)}
+\sol{14}{$\vec{AB}\times\vec{AC}=(0,1,2)\times(1,2,0)=(-4,2,-1)$, magnitude $\sqrt{21}$; triangle area $=\tfrac12\sqrt{21}$. $\sqrt{21}$ is the parallelogram.}
+\sol{15}{Lagrange: $|\vec a\times\vec b|^2=|\vec a|^2|\vec b|^2-(\vec a\cdot\vec b)^2=100-64=36$, so $6$. $36$ forgets the square root; $\sqrt{164}$ adds instead of subtracting.}
+\sol{16}{$\vec d=(3-1,4-0,1-2)=(2,4,-1)$; $W=\vec F\cdot\vec d=4+12-1=15$. $17$ drops the minus sign of the $z$-displacement; $19$ dots $\vec F$ with the final position vector instead of the displacement.}
+\sol{17}{Dot product $=2-2\lambda+3=0\Rightarrow\lambda=\frac52$. The sign slip on $-2\lambda$ gives $-\frac52$.}
+\sol{18}{$|\vec c|^2=|\vec a+\vec b|^2$: $49=9+25+2\vec a\cdot\vec b\Rightarrow\vec a\cdot\vec b=7.5$, $\cos\theta=7.5/15=\frac12$, $\theta=60^\circ$. $120^\circ$ is the interior angle of the triangle formed by the vectors, not the angle between $\vec a$ and $\vec b$.}
+\sol{19}{Coefficients $2+3-5=0$, so the points are collinear, with $\vec c=\frac{2\vec a+3\vec b}{5}=\vec a+\tfrac35(\vec b-\vec a)$. Hence $AC:CB=3:2$ (section formula $\frac{m\vec b+n\vec a}{m+n}$ with $m=3$, $n=2$). Reading the ratio off the coefficients of $\vec a,\vec b$ in order gives the wrong $2:3$. (Class example~\cite{yt_avalon_c20}.)}
+\sol{20}{Sides $\vec p,\vec q$ give diagonals $\vec a=\vec p+\vec q$, $\vec b=\vec q-\vec p$, and $\vec a\times\vec b=2\,\vec p\times\vec q$; so the vector area $\vec p\times\vec q=\tfrac12(\vec a\times\vec b)$. Option b is its magnitude, a scalar, not a vector area; $\vec a\times\vec b$ is the formula for adjacent sides.}
+\sol{21}{$[\vec a\ \vec b\ \vec a\times\vec b]=(\vec a\times\vec b)\cdot(\vec a\times\vec b)=\sin^2\theta=\frac14$, so $\sin\theta=\frac12$, $\theta=\frac\pi6$. (The mock's stem omits the words ``the angle between''; restored here.) $\frac\pi3$ comes from using $\cos^2\theta$.}
+\sol{22}{$\hat i\times(\vec a\times\hat i)=(\hat i\cdot\hat i)\vec a-(\hat i\cdot\vec a)\hat i=\vec a-a_1\hat i$. Summing: $3\vec a-(a_1\hat i+a_2\hat j+a_3\hat k)=2\vec a$.}
+\sol{23}{BAC$-$CAB: $\vec A\times(\vec B\times\vec C)=\vec B(\vec A\cdot\vec C)-\vec C(\vec A\cdot\vec B)$. The source's answer key (p.84) marks the reversed form, which is wrong (it is the negative); the same compilation gives the correct form on p.73.}
+\sol{24}{$\vec B\times\vec C=(1\cdot2-3\cdot0,\ 3(-1)-2\cdot2,\ 2\cdot0-1(-1))=(2,-7,1)$; $\vec A\cdot(2,-7,1)=2+14+1=17$. The source's options were $0,8,-8,6$ with key $-8$; none is correct, so the option set has been corrected here.}
+\sol{25}{$\begin{vmatrix}1&2&3\\2&\lambda&1\\3&1&2\end{vmatrix}=(2\lambda-1)-2(4-3)+3(2-3\lambda)=3-7\lambda=0\Rightarrow\lambda=\frac37$.}
+\sol{26}{$\begin{vmatrix}1&1&0\\0&1&1\\1&0&1\end{vmatrix}=1(1)-1(0-1)+0=2$. $\frac13$ would be a tetrahedron-type factor applied wrongly ($\frac16\cdot2$).}
+\sol{27}{Coefficient determinant $\begin{vmatrix}1&1&0\\0&1&1\\1&0&1\end{vmatrix}=2$, so the value is $2\times3=6$. $0$ is the answer for $[\vec a-\vec b,\vec b-\vec c,\vec c-\vec a]$.}
+\sol{28}{$[\vec a\times\vec b,\vec b\times\vec c,\vec c\times\vec a]=[\vec a\,\vec b\,\vec c]^2=4$. $8$ cubes instead of squaring.}
+\sol{29}{$\frac16[\vec a\,\vec b\,\vec c]=\frac16(2\cdot3\cdot4)=4$. $24$ is the parallelepiped; $8$ and $12$ use factors $\frac13$ and $\frac12$.}
+\sol{30}{It equals $(\vec a\cdot\vec c)\vec b-(\vec a\cdot\vec b)\vec c$, a combination of $\vec b$ and $\vec c$. It is perpendicular to $\vec b\times\vec c$ and to $\vec a$, so the last two options are wrong.}
+\sol{31}{$\vec a\cdot\vec a'=\vec b\cdot\vec b'=1$ and mixed products vanish: $(1+0)+(1+0)+(0+1)=3$. (Stem as printed in the mock; the last bracket also contains $\vec a\cdot\vec a'=1$.)}
+\sol{32}{By definition $\vec a'=\vec b\times\vec c/[\vec a\,\vec b\,\vec c]$, which gives $\vec a\cdot\vec a'=1$, $\vec b\cdot\vec a'=\vec c\cdot\vec a'=0$. The last option is $\frac{\vec a\times\vec c}{[\vec b\,\vec a\,\vec c]}=\frac{\vec c\times\vec a}{[\vec a\,\vec b\,\vec c]}=\vec b'$, not $\vec a'$; the third (a unit vector) has the wrong normalisation. (Source option D ``None'' replaced by a unit-normal distractor.)}
+\sol{33}{$(\vec a\cdot\vec c)(\vec b\cdot\vec d)-(\vec a\cdot\vec d)(\vec b\cdot\vec c)=(1)(1)-(0)(1)=1$. Direct check: $\hat k\cdot(1,-1,1)=1$.}
+\sol{34}{Treat $\vec u=\vec a\times\vec b$: $\vec u\times(\vec c\times\vec d)=(\vec u\cdot\vec d)\vec c-(\vec u\cdot\vec c)\vec d$. The third option is the negative; the second is the \emph{scalar} product of the two cross products; the last puts the wrong vectors outside the brackets.}
+\sol{35}{Four-vector formula with $\vec u=\vec a\times\vec b$: $(\vec a\times\vec b)\times(\vec a\times\vec c)=[\vec a\,\vec b\,\vec c]\,\vec a-[\vec a\,\vec b\,\vec a]\,\vec c=[\vec a\,\vec b\,\vec c]\,\vec a$ (numerically checked). Options a and d are scalars, so they cannot equal a cross product.}
+\sol{36}{$[\vec a\,\vec b\,\vec c]=2$, $\vec b\times\vec c=(1,1,-1)$, so $\vec a'=\frac12(1,1,-1)$. Check $\vec a\cdot\vec a'=1$, $\vec b\cdot\vec a'=0$. The second and third options are $\vec b'$ and $\vec c'$; the last forgets the division by 2.}
+\sol{37}{$[\vec a'\,\vec b'\,\vec c']=\frac{[\vec b\times\vec c,\ \vec c\times\vec a,\ \vec a\times\vec b]}{[\vec a\,\vec b\,\vec c]^3}=\frac{[\ ]^2}{[\ ]^3}=\frac1{[\vec a\,\vec b\,\vec c]}=\frac14$.}
+\sol{38}{$\vec a\times(\vec b\times\vec c)+\vec b\times(\vec c\times\vec a)+\vec c\times(\vec a\times\vec b)=\vec 0$ (Jacobi identity), divided by $[\vec a\,\vec b\,\vec c]$. ``3'' is the sum of the \emph{dot} products $\vec a\cdot\vec a'+\dots$, and is a scalar anyway. (The 2080 model set offers $1,0,3,abc$ and keys $0$, the zero vector.)}
+\sol{39}{$\nabla\phi=(2xy,\ x^2+z,\ y)=(2,2,1)$ at $(1,1,1)$; maximum rate $=|\nabla\phi|=\sqrt{4+4+1}=3$. $5$ adds the components; $9$ forgets the square root.}
+\sol{40}{$\nabla\phi=(y^2,\ 2xy+z^3,\ 3yz^2)=(1,-3,-3)$. $D=\frac{(1,-3,-3)\cdot(1,2,2)}{3}=\frac{-11}{3}$. $-11$ forgets to normalise the direction.}
+\sol{41}{$\phi=xy^3z^2$: $\nabla\phi=(y^3z^2,\,3xy^2z^2,\,2xy^3z)=(-4,-12,4)$ at $(-1,-1,2)$, magnitude $4\sqrt{11}$. $\hat n=\frac{1}{\sqrt{11}}(-1,-3,1)$. Option a is the gradient itself (not unit); option b has the signs of $x$ and $y$ lost. (Class MCQ~\cite{yt_avalon_c25}.)}
+\sol{42}{$\nabla\phi_1=(4,-2,4)$ ($|\,|=6$); with $\phi_2=x^2+y^2-z$, $\nabla\phi_2=(4,-2,-1)$ ($|\,|=\sqrt{21}$). $\cos\theta=\frac{16+4-4}{6\sqrt{21}}=\frac{8}{3\sqrt{21}}$. Taking the $z$-component of $\nabla\phi_2$ as $+1$ gives $\frac{24}{6\sqrt{21}}$, a wrong value.}
+\sol{43}{$\nabla r^n=nr^{n-2}\vec r$ with $n=-1$: $-r^{-3}\vec r$. $-\vec r/r^2$ uses $nr^{n-1}\vec r$; $-1/r^2$ is a scalar, so it cannot be a gradient.}
+\sol{44}{$\frac{d}{dt}(\vec a\cdot\vec a)=2\vec a\cdot\dot{\vec a}=0$. $\vec a\times\dot{\vec a}=\vec 0$ is the condition for constant \emph{direction}; a rotating vector of fixed length has $\dot{\vec a}\ne\vec 0$.}
+\sol{45}{$\phi_{xx}=6x$, $\phi_{yy}=6y$, $\phi_{zz}=6z$; the $xyz$ term has zero second derivatives in each single variable. (A recurring IOE B.E. board item~\cite{m1_sjmathtube_em2pq}.)}
+\sol{46}{$\nabla\cdot\vec v=1+1+a=0\Rightarrow a=-2$. Only diagonal derivatives enter; $3y$, $-2z$, $x$ contribute nothing.}
+\sol{47}{$\nabla\cdot(r^n\vec r)=(n+3)r^n$ with $n=-1$: $2r^{-1}$. Directly, $\partial_x(x/r)=(y^2+z^2)/r^3$; summing gives $2r^2/r^3=2/r$ (sympy). $3/r$ forgets that $1/r$ also varies; $0$ is the answer for $\vec r/r^3$. (Class example~\cite{yt_avalon_c23}.)}
+\sol{48}{$\nabla\cdot(\nabla\times\vec F)=0$ for every $C^2$ field. (Here $\nabla\times\vec F=(-1,-1,1)$, constant, whose divergence is $0$.)}
+\sol{49}{``BAC$-$CAB'' with $\nabla$: $\nabla\times(\nabla\times\vec P)=\nabla(\nabla\cdot\vec P)-(\nabla\cdot\nabla)\vec P$. The source rendering shows ``$\to$'' for a minus sign; options are rewritten cleanly. The last option has the right terms with the wrong sign.}
+\sol{50}{$(\nabla\times\vec F)_x=-k_3+2=0$, $(\nabla\times\vec F)_y=-k_1-0=0$, $(\nabla\times\vec F)_z=k_2-3=0$: $(0,3,2)$.}
+\sol{51}{$\nabla\cdot\vec P=3x^2y-2x^2y-x^2y=0$ (solenoidal). $(\nabla\times\vec P)_z=-2xy^2-x^3\ne0$ (not irrotational).}
+\sol{52}{$\vec A=Kr^{n-1}\vec r$, so $\nabla\cdot\vec A=K(n-1+3)r^{n-1}=K(n+2)r^{n-1}=0\Rightarrow n=-2$ (inverse-square field). $n=-3$ would be the answer if one wrote $\vec A=Kr^n\vec r$ by mistake; it is not offered.}
+\sol{53}{Non-zero curl = rotational; zero divergence = solenoidal. A conservative field must have zero curl.}
+\sol{54}{Each component depends only on its own variable, so every off-diagonal derivative is $0$. ($2x+2y+2z$ is the divergence, and $(2x,2y,2z)$ is a distractor built from it.)}
+\sol{55}{$\nabla\cdot\vec A=\frac1{r^2}\frac{d}{dr}(r^2\cdot r^2)=\frac{4r^3}{r^2}=4r$. $2r$ is the Cartesian-style $\frac{d}{dr}(r^2)$, which ignores the spreading of $\hat a_r$. (Check with $\nabla\cdot(r^n\hat a_r)=(n+2)r^{n-1}$, $n=2$.)}
+\sol{56}{$\nabla\times(\vec\omega\times\vec r)=\vec\omega(\nabla\cdot\vec r)-(\vec\omega\cdot\nabla)\vec r=3\vec\omega-\vec\omega=2\vec\omega$. Hence angular velocity $=\frac12\curl\vec v$.}
+\sol{57}{$\nabla\cdot(r^n\vec r)=(n+3)r^n$ with $n=1$: $4r$. $3r$ forgets the $\nabla r\cdot\vec r=r$ term.}
+\sol{58}{Irrotational is automatic for a gradient; solenoidal gives $\nabla\cdot\nabla\phi=\nabla^2\phi=0$ (Laplace's equation, $\phi$ harmonic). $\nabla\phi=\vec 0$ is sufficient but not necessary.}
+\sol{59}{$\nabla\times\vec F=\vec 0$; $\phi=x^2y+xz^3$. Work $=\phi(3,1,4)-\phi(1,-2,1)=201-(-1)=202$. $201$ forgets that $\phi(A)=-1$ is negative; ``depends on the path'' is false for a conservative field.}
+\sol{60}{With $x=\cos t$, $y=\sin t$: integrand $\sin^2t+\cos^2t=1$, so $\oint=2\pi$. Green: $N_x-M_y=2$, times area $\pi$. $0$ assumes the field is conservative (its curl is $2\hat k$).}
+\sol{61}{$\vec F=\nabla\big(\tfrac{x^3}{3}+\tfrac{y^4}{4}\big)$ is conservative, so the value is $\tfrac13+\tfrac14=\tfrac7{12}$ on any path. Parametrising, $\int_0^1(x^2+2x^7)\,dx$ gives the same. $\tfrac34$ adds $\tfrac12+\tfrac14$ by integrating $x^2$ wrongly.}
+\sol{62}{Green: $N_x-M_y=1-(-1)=2$; area between the curves $=\int_0^1(\sqrt x-x^2)\,dx=\tfrac13$; answer $2\cdot\tfrac13=\tfrac23$. Directly: along $y=x^2$ ($x:0\to1$) $\tfrac43$, back along $x=y^2$ ($y:1\to0$) $-\tfrac23$ (sympy). $\tfrac43$ forgets the return piece; $\tfrac13$ is just the area. (Class example~\cite{yt_avalon_c24}.)}
+\sol{63}{Gauss: $\iiint\nabla\cdot\vec F\,dV=3\cdot\frac43\pi(3)^3=108\pi$. $36\pi$ is the volume alone (forgets $\nabla\cdot\vec r=3$).}
+\sol{64}{$\nabla\cdot(5\vec r)=15$, so the flux is $15V$. $5V$ forgets $\nabla\cdot\vec r=3$; $3V$ forgets the 5.}
+\sol{65}{Green: $N_x-M_y=2-1=1$, so the integral is the area $\pi\cdot3^2=9\pi$ (parametric check with sympy gives $9\pi$). $18\pi$ uses $N_x+M_y$ or $2\times$area; $3\pi$ uses the radius instead of $r^2$. (Class example~\cite{yt_avalon_c26}.)}
+\sol{66}{$N_x-M_y=2x-x=x$; $\int_0^1\!\int_0^xx\,dy\,dx=\int_0^1x^2dx=\frac13$ (anticlockwise orientation, so positive). Using $M_y-N_x$ gives $-\frac13$; direct evaluation of the three edges also gives $0+1-\frac23=\frac13$.}
+\sol{67}{$\nabla\cdot\vec F=4z-2y+y=4z-y$; $\iiint=4\cdot\frac12-\frac12=\frac32$. Dropping the $-2y$ term (i.e.\ $\nabla\cdot\vec F=4z+y$) gives $\frac52$; keeping only $4z$ gives $2$.}
+\sol{68}{Gauss: $\nabla\cdot\vec F=2+3-4=1$, so the flux is the volume $2^3=8$. $1$ forgets to multiply by the volume; $72=9\times8$ drops the minus sign of $-4z$. (Class example~\cite{yt_avalon_c26}.)}
+\sol{69}{Gauss: $\oiint\nabla r^2\cdot\hat n\,dS=\iiint\nabla^2r^2\,dV$, and $\nabla^2(x^2+y^2+z^2)=2+2+2=6$. Equivalently $\nabla r^2=2\vec r$ and $\nabla\cdot(2\vec r)=6$. $3V$-type slips forget the factor 2.}
+\sol{70}{Gauss: the divergence is the constant $a+b+c$, and the unit ball has volume $\tfrac43\pi$, so the flux is $\tfrac{4\pi}{3}(a+b+c)$. Option c forgets the volume.}
+\sol{71}{$\nabla\times\vec F=(-1,-1,-1)$, $\hat n=\hat k$: circulation $=-1\cdot\pi a^2$. $-3\pi a^2$ adds all three curl components instead of taking the normal one.}
+\sol{72}{Gauss: $\iiint\nabla\cdot(\nabla\times\vec F)\,dV=0$. (Equivalently, a closed surface has no boundary curve for Stokes.)}
+\sol{73}{$\nabla\cdot(\vec r/r^3)=0$ away from the origin, so the flux is the same as through a small sphere of radius $\epsilon$: $\frac{1}{\epsilon^2}\cdot4\pi\epsilon^2=4\pi$. Answer $0$ applies Gauss blindly across the singularity.}
 \end{solutions}
