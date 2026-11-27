@@ -4,7 +4,9 @@ Section B gives Communication System about 4 one-mark questions. The syllabus sa
 digital communication'', so this chapter follows the B.E. course and the NEC licence/GATE pattern.
 Expect one quick AM or FM numerical, one sampling/PCM or bandwidth numerical, and one or two recall items
 (noise, line codes, modulation names, Shannon). Learn the formula boxes first: nearly every
-numerical is a one-line substitution.
+numerical is a one-line substitution. The two items recalled from the 2079 paper (marked \emph{Past}) were
+one-line recall: what wideband FM depends on, and what a RAKE receiver uses~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
+The 2080 coaching model set asked sampling and quantization definitions~\cite{yt_avalon_wlFXlByiZro}.
 
 % ------------------------------------------------------------------
 \section{Communication Basics, Signals and Propagation}
@@ -185,6 +187,12 @@ Capture effect & the stronger of two co-channel FM signals suppresses the weaker
 \end{tabularx}
 \end{center}
 
+\begin{notebox}[NBFM vs WBFM (asked in 2079)]
+The modulation index decides the type: $\beta\ll1$ (about $\beta<0.3$) is narrowband FM, with only the carrier and
+one pair of sidebands and $B\approx2f_m$, like AM; $\beta>1$ is wideband FM, with many significant Bessel sidebands and
+$B\approx2(\beta+1)f_m$. So ``wideband FM depends on the modulation index''~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}:
+both its bandwidth and its SNR advantage ($\propto\beta^2$) grow with $\beta$.
+\end{notebox}
 \begin{tipbox}
 \begin{itemize}[nosep]
 \item For $\theta(t)=2\pi f_ct+\phi(t)$: peak phase deviation $=\max|\phi|$; peak frequency deviation $=\max|\phi'(t)|/2\pi$.
@@ -305,7 +313,8 @@ ratios before using Friis (NF 3 dB means $F=2$; gain 10 dB means $G=10$).
 $f_s\ge2f_m$ (the Nyquist rate $2f_m$; Nyquist interval $1/(2f_m)$), by low-pass filtering. If $f_s<2f_m$,
 spectral copies overlap: \textbf{aliasing}, which an anti-aliasing LPF before the sampler prevents.
 A tone $f_0$ sampled at $f_s$ appears at $|f_0-kf_s|$ for the nearest integer $k$.
-Flat-top (sample-and-hold) sampling adds the \emph{aperture effect}, a $\mathrm{sinc}$ roll-off fixed by an equaliser.
+There are three sampling methods: ideal (impulse), natural (gated) and flat-top. Flat-top sampling is what a
+\textbf{sample-and-hold} circuit does~\cite{yt_avalon_wlFXlByiZro}; it adds the \emph{aperture effect}, a $\mathrm{sinc}$ roll-off fixed by an equaliser.
 
 \textbf{PCM} = sample $\to$ quantize $\to$ encode. Quantization maps each sample to one of $L=2^n$ levels; the
 irreversible rounding error is the \textbf{quantization noise}. Companding (compress, then expand) gives weak
@@ -354,6 +363,9 @@ FDM vs TDM & FDM shares frequency (analog, guard bands); TDM shares time slots (
 \item Sampling is discretising \emph{time}; quantization is discretising \emph{amplitude}. Only quantization loses information.
 \item The Nyquist rate is $2f_m$, but the theorem needs $f_s>2f_m$ for a pure tone (sampling exactly at $2f_m$ can hit the zeros).
 \item Doubling the number of levels ($n\to n+1$) adds 6 dB; doubling the bits ($n\to2n$) adds $6n$ dB.
+\item Model-set wording~\cite{yt_avalon_wlFXlByiZro}: quantization noise is \emph{inversely} proportional to the number of
+  levels (power $\propto1/L^2$), and SQNR rises as the \emph{square} of the number of levels. Sampling theorem in
+  interval form: $T_s\le1/(2f_m)$.
 \end{itemize}
 \end{trapbox}
 \begin{examplebox}
@@ -555,6 +567,8 @@ Jamming margin & $M_J=G_p-L_{sys}-(E_b/N_0)_{req}$ (all in dB) \\
 FDMA / TDMA / CDMA & split frequency (AMPS) / time slots (GSM, with FDMA) / codes (IS-95, WCDMA) \\
 OFDM & many orthogonal subcarriers; robust to multipath; Wi-Fi, LTE, DVB \\
 Handover & hard = break-before-make (GSM); soft = make-before-break (CDMA) \\
+RAKE receiver & a bank of \emph{correlators} (``fingers''), each despreading one multipath copy with a delayed PN code;
+outputs combined by maximal-ratio combining, so multipath gives diversity gain (CDMA, asked in 2079~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}) \\
 Frequency reuse & cluster size $N=i^2+ij+j^2$ (1, 3, 4, 7, 12, \ldots); $D/R=\sqrt{3N}$ \\
 Optical fibre & total internal reflection; very high bandwidth, low loss, immune to EMI; windows 850, 1310, 1550 nm \\
 Satellite & GEO altitude about 35\,786 km, one-way delay about 0.12 s (up+down about 0.24 s) \\
@@ -574,300 +588,192 @@ a bandwidth ratio; in dB use $10\log_{10}$, not $20\log_{10}$.
 % ------------------------------------------------------------------
 \section{Practice Questions}
 \begin{mcqs}
-\mcqlong{\tagext{NTC Level-7 Model}{ec1_engghall_ntcmodel}}{\ldots\ is the type of communication in which the message or information signal to be transmitted is analog in nature.}{Analog communication}{Satellite communication}{Digital communication}{Mobile communication}
-\mcq{\tagext{NEC Licence Model (AEEE)}{ec1_utc_aeee}}{In an analog communication system, the unit impulse response of a causal system is \ldots\ for $t<0$.}{0}{1}{Infinite}{$-1$}
-\mcqlong{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{What is the effect of the Hilbert transform on a sinusoidal signal?}{It shifts the phase by $+90^\circ$ or $-90^\circ$}{It doubles the amplitude}{It converts it to a square wave}{It eliminates the signal}
+\mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{The wideband FM is dependent upon:}{modulation index}{carrier amplitude}{carrier frequency}{local oscillator frequency}
+\mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{The RAKE receivers use:}{correlators}{detectors}{limiters}{frequency discriminators}
 \mcqlong{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{What is the power spectral density of a random process?}{The Fourier transform of the probability density function}{The cross-correlation between the process and a delayed version of itself}{The Fourier transform of the autocorrelation function}{The mean value of the process}
-\mcqlong{\tagext{NEC Licence Model (ECIE)}{ec1_scribd_ecie}}{What unit is typically used to express power spectral density (PSD)?}{Watts per second (W/s)}{Watts per hertz (W/Hz)}{Hertz per watt (Hz/W)}{Watts per radian (W/rad)}
 \mcq{\tagext{NEC Licence Model (AEEE)}{ec1_utc_aeee}}{What is the purpose of impedance matching in transmission lines?}{To reduce signal reflection}{To increase signal reflection}{To reduce signal attenuation}{To increase signal attenuation}
 \mcq{\tagext{NEC Licence Model (ECIE)}{ec1_scribd_ecie}}{VHF waves travel as:}{Sky wave}{Ground wave}{Surface wave}{Space wave}
 \mcq{\tagpractice}{A $50\,\Omega$ line is terminated in a $150\,\Omega$ resistive load. The VSWR is:}{0.5}{3}{2}{4}
-\mcq{\tagpractice}{A transmitting antenna is 100 m high and the receiving antenna is 16 m high. The approximate line-of-sight range is:}{41 km}{16.5 km}{58 km}{82 km}
-\mcq{\tagpractice}{A power level of 20 dBm equals:}{100 mW}{20 mW}{1 W}{200 mW}
 \mcq{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{What is the modulation index of an AM signal with a carrier amplitude of 10 V and a modulating signal with a peak amplitude of 2 V?}{0.2}{0.4}{0.6}{0.8}
 \mcq{\tagext{NEC Licence Model (ECIE)}{ec1_scribd_ecie}}{The percentage saving in power of a 100\% modulated suppressed-carrier AM signal is:}{100\%}{50\%}{150\%}{66.66\%}
 \mcq{\tagext{GATE EC 2014 Set 2}{ec1_goec}}{Consider sinusoidal modulation in an AM system with no overmodulation. If the maximum and minimum values of the envelope are 3 V and 1 V respectively, the modulation index is:}{0.33}{0.67}{0.5}{2}
-\mcq{\tagext{GATE EC 2014 Set 4}{ec1_goec}}{In a DSB full-carrier AM system, if the modulation index is doubled, the ratio of total sideband power to carrier power increases by a factor of:}{2}{4}{$\sqrt2$}{8}
-\mcqlong{\tagext{GATE EC 2011}{ec1_goec}}{A message $m(t)=\cos2000\pi t+4\cos4000\pi t$ modulates the carrier $c(t)=\cos2\pi f_ct$, $f_c=1$ MHz, to produce an AM signal. For demodulation with an envelope detector, the time constant $RC$ should satisfy:}{$0.5\text{ ms}<RC<1\text{ ms}$}{$RC\ll1\ \mu\text{s}$}{$1\ \mu\text{s}\ll RC<0.5\text{ ms}$}{$RC\gg0.5\text{ ms}$}
 \mcq{\tagpractice}{A 500 W carrier is amplitude modulated to a depth of 60\%. The total transmitted power is:}{545 W}{680 W}{530 W}{590 W}
-\mcq{\tagpractice}{The transmission efficiency of a single-tone AM signal with $m=0.5$ is about:}{11.1\%}{25\%}{33.3\%}{20\%}
 \mcq{\tagpractice}{The antenna current of an AM transmitter is 10 A unmodulated. With 100\% sinusoidal modulation it becomes:}{14.1 A}{12.25 A}{15 A}{11.2 A}
 \mcq{\tagpractice}{A carrier is simultaneously modulated by two tones with indices 0.3 and 0.4. The effective modulation index is:}{0.7}{0.35}{0.12}{0.5}
-\mcq{\tagpractice}{A voice signal occupying 300--3400 Hz is transmitted by DSB-SC. The transmission bandwidth is:}{6.8 kHz}{3.4 kHz}{6.2 kHz}{3.1 kHz}
 \mcqlong{\tagpractice}{Which statement about DSB-SC is correct?}{It can be demodulated with a simple envelope detector}{It needs half the bandwidth of standard AM}{It requires coherent (synchronous) detection}{Its carrier carries the information}
 \mcqlong{\tagpractice}{Which AM variant is used for the video signal in analog television broadcasting?}{DSB-SC}{SSB-SC}{Standard DSB-FC}{VSB}
-\mcq{\tagpractice}{Tone-modulated AM with $m=0.5$ and $f_m=5$ kHz is demodulated by an envelope detector. To avoid diagonal clipping, $RC$ must not exceed about:}{$55\ \mu$s}{$32\ \mu$s}{$200\ \mu$s}{$110\ \mu$s}
 \mcq{\tagext{NEC Licence Model (ECIE)}{ec1_scribd_ecie}}{Which modulation technique is more resistant to amplitude noise, making it suitable for high-quality audio transmission?}{AM}{FM}{PM}{Both AM and FM}
-\mcq{\tagext{NEC Licence Model (AEEE)}{ec1_utc_aeee}}{Which modulation is used in the microwave band?}{Amplitude modulation}{Pulse modulation}{Frequency modulation}{Phase modulation}
-\mcq{\tagext{GATE EC 2014 Set 3}{ec1_goec}}{An FM signal is $f(t)=\cos[2\pi f_ct+\beta_1\sin2\pi f_1t+\beta_2\sin2\pi f_2t]$. The maximum deviation of the instantaneous frequency from $f_c$ is:}{$\beta_1+\beta_2$}{$\beta_1f_2+\beta_2f_1$}{$\beta_1f_1+\beta_2f_2$}{$f_1+f_2$}
-\mcq{\tagext{GATE EC 2002}{ec1_goec}}{An angle-modulated signal is $s(t)=\cos2\pi(2\times10^6t+30\sin150t+40\cos150t)$. The maximum frequency and phase deviations are:}{10.5 kHz, $140\pi$ rad}{6 kHz, $80\pi$ rad}{10.5 kHz, $100\pi$ rad}{7.5 kHz, $100\pi$ rad}
-\mcq{\tagext{GATE EC 2000}{ec1_goec}}{An FM carrier of 100 MHz is modulated by a 5 kHz tone; its Carson bandwidth is 1 MHz. If $y(t)=(\text{modulated wave})^3$, the bandwidth of $y(t)$ around 300 MHz and the spacing of its spectral lines are, respectively:}{3 MHz, 5 kHz}{1 MHz, 15 kHz}{3 MHz, 15 kHz}{1 MHz, 5 kHz}
 \mcq{\tagpractice}{Commercial FM broadcasting uses a maximum deviation of 75 kHz and a highest audio frequency of 15 kHz. The Carson bandwidth is:}{150 kHz}{90 kHz}{180 kHz}{200 kHz}
 \mcq{\tagpractice}{A narrowband FM signal at 10 MHz with $\Delta f=5$ kHz and $f_m=1$ kHz is passed through a $\times8$ frequency multiplier. The new modulation index is:}{5}{8}{0.625}{40}
 \mcqlong{\tagpractice}{In phase modulation by a single tone of fixed amplitude, if the modulating frequency is doubled, the peak frequency deviation:}{doubles}{stays the same}{halves}{becomes four times}
 \mcq{\tagpractice}{An FM wave $10\cos(\omega_ct+5\sin\omega_mt)$ V is applied to a $50\,\Omega$ load. The average power is:}{0.25 W}{1 W}{5 W}{2 W}
-\mcq{\tagpractice}{In wideband FM, the carrier component disappears completely for the first time when the modulation index is about:}{2.405}{1}{3.14}{5.52}
 \mcqlong{\tagpractice}{Pre-emphasis in an FM transmitter is used because:}{the output noise PSD of FM rises with frequency, hurting high audio frequencies}{it reduces the FM bandwidth}{it removes amplitude noise}{it increases the carrier power}
 \mcq{\tagext{GATE EC 2016 Set 1}{ec1_examside_analogcomm}}{A superheterodyne receiver covers 58--68 MHz, with $f_{IF}\le f_{LO}$. The IF must be chosen so that image frequencies fall outside the 58--68 MHz band. The minimum required $f_{IF}$ is:}{10 MHz}{2.5 MHz}{20 MHz}{5 MHz}
-\mcq{\tagext{GATE EC 2016 Set 3}{ec1_examside_analogcomm}}{For a superheterodyne receiver, the IF is 15 MHz and the local oscillator is 3.5 GHz. If the received signal frequency is greater than the LO frequency, the image frequency is:}{3485 MHz}{3515 MHz}{3530 MHz}{3470 MHz}
 \mcq{\tagpractice}{An AM receiver with IF 455 kHz (high-side LO) is tuned to 1200 kHz. The image frequency is:}{1655 kHz}{745 kHz}{2110 kHz}{2565 kHz}
 \mcqlong{\tagpractice}{Choosing a higher intermediate frequency in a superheterodyne receiver mainly improves:}{adjacent-channel selectivity}{image-frequency rejection}{the gain of the IF stage}{audio fidelity}
-\mcq{\tagpractice}{A receiver with IF 455 kHz (high-side LO) is tuned to 1000 kHz. Its RF stage has $Q=100$. The image rejection is about:}{22 dB}{43 dB}{33 dB}{53 dB}
 \mcq{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{Which type of noise is caused by sudden, sharp disturbances in the transmission medium?}{Thermal noise}{Impulse noise}{Cross-talk}{White noise}
 \mcq{\tagext{NEC Licence Model (AEEE)}{ec1_utc_aeee}}{Thermal noise is independent of:}{Boltzmann's constant}{Temperature}{Bandwidth}{Centre frequency}
-\mcq{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{The power spectral density of white noise:}{changes with frequency}{changes with amplitude}{changes with bandwidth}{remains constant}
 \mcq{\tagpractice}{The available thermal noise power at 290 K in a 1 MHz bandwidth is about:}{$-174$ dBm}{$-144$ dBm}{$-114$ dBm}{$-84$ dBm}
-\mcq{\tagpractice}{The open-circuit thermal noise voltage of a $1\text{ k}\Omega$ resistor at 290 K over 10 kHz is about:}{$0.2\ \mu$V}{$4\ \mu$V}{$1.3\ \mu$V}{$0.4\ \mu$V}
 \mcq{\tagpractice}{An amplifier with a noise figure of 3 dB has an equivalent noise temperature of about ($T_0=290$ K):}{290 K}{145 K}{580 K}{870 K}
 \mcq{\tagpractice}{Two amplifiers are cascaded. Stage 1: $F_1=2$, $G_1=100$. Stage 2: $F_2=11$. The overall noise factor is:}{2.1}{13}{2.11}{22}
-\mcqlong{\tagpractice}{In a receiver chain, the first stage should have:}{low gain and high noise figure}{high gain and low noise figure}{low gain and low noise figure}{any gain, because later stages dominate}
-\mcqlong{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{In ideal sampling, which condition must be satisfied to avoid aliasing and allow perfect reconstruction of the original signal?}{Sampling frequency must equal the signal frequency}{Sampling frequency must be lower than the average signal frequency}{Sampling frequency must be greater than twice the highest frequency of the signal}{Sampling must be performed only at zero crossings of the signal}
-\mcq{\tagext{NEC Licence Model (AEEE)}{ec1_utc_aeee}}{The process of converting the analog sample into discrete form is called:}{Sampling}{Quantization}{Multiplexing}{Modulation}
-\mcqlong{\tagext{NEC Licence Model (ECIE)}{ec1_scribd_ecie}}{What is the primary drawback of quantization in data communication?}{It increases data accuracy}{It improves the signal-to-noise ratio}{It has no impact on data transmission}{It introduces quantization error}
+\mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{The sampling process includes methods such as:}{filtering}{sample and hold}{amplifying}{none of the mentioned}
+\mcqlong{\tagmodel{yt_avalon_wlFXlByiZro}}{According to the sampling theorem (message band-limited to $f_m$, sampling interval $T_s$):}{$T_s>\dfrac{1}{2f_m}$}{$T_s<\dfrac{1}{2f_m}$}{$T_s=\dfrac{1}{2f_m}$}{$T_s\le\dfrac{1}{2f_m}$}
+\mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{In the quantization process, the amount of quantization noise is \ldots\ to the number of levels.}{directly proportional}{inversely proportional}{independent}{none of the mentioned}
+\mcqlong{\tagmodel{yt_avalon_wlFXlByiZro}}{Signal-to-(quantization) noise ratio increases as \ldots\ increases.}{quantization level}{square of quantization level}{square root of quantization level}{none of the mentioned}
 \mcqlong{\tagext{GATE EC 2008}{ec1_goec}}{A speech signal band-limited to 4 kHz, with peak voltage between $+5$ V and $-5$ V, is sampled at the Nyquist rate. Each sample is quantized and represented by 8 bits. Assuming the signal is uniformly distributed between its peak-to-peak values, the SNR at the quantizer output is:}{16 dB}{32 dB}{48 dB}{64 dB}
-\mcqlong{\tagext{GATE EC 2009}{ec1_goec}}{The amplitude of a random signal is uniformly distributed between $-5$ V and $5$ V. If the required signal-to-quantization-noise ratio in uniform quantization is 43.5 dB, the step size is approximately:}{0.0333 V}{0.05 V}{0.10 V}{0.0667 V}
 \mcqlong{\tagext{GATE EC 2011}{ec1_goec}}{An analog signal band-limited to 4 kHz is sampled at the Nyquist rate and quantized into 4 levels that are independent and equally probable. If we transmit two quantized samples per second, the information rate is:}{1 bit/s}{2 bits/s}{3 bits/s}{4 bits/s}
-\mcq{\tagext{NEC Licence Model (ECIE)}{ec1_scribd_ecie}}{What is the data rate of a single B-channel in Basic Rate Interface (BRI) ISDN?}{128 kbps}{64 kbps}{256 kbps}{384 kbps}
 \mcq{\tagpractice}{The Nyquist rate for $x(t)=\cos(400\pi t)\cos(600\pi t)$ is:}{600 Hz}{1000 Hz}{500 Hz}{1200 Hz}
 \mcq{\tagpractice}{A 7 kHz tone is sampled at 10 kHz without an anti-aliasing filter. After ideal reconstruction (LPF at 5 kHz), the output tone is at:}{7 kHz}{17 kHz}{3 kHz}{5 kHz}
-\mcq{\tagpractice}{Twenty-four voice channels, each band-limited to 4 kHz, are sampled at the Nyquist rate, coded with 8 bits and time-division multiplexed. Ignoring framing bits, the line bit rate is:}{1.544 Mbps}{0.768 Mbps}{1.536 Mbps}{3.072 Mbps}
 \mcq{\tagpractice}{In a PCM system the number of bits per sample is increased from 8 to 10. The SQNR improves by about:}{2 dB}{6 dB}{20 dB}{12 dB}
-\mcq{\tagpractice}{The minimum number of bits per sample for a full-scale sinusoid to give an SQNR of at least 40 dB is:}{6}{7}{8}{5}
 \mcq{\tagpractice}{The E1 primary digital carrier (used in Nepal and Europe) operates at:}{2.048 Mbps}{1.544 Mbps}{64 kbps}{8.448 Mbps}
-\mcq{\tagpractice}{The companding law used in European (and Nepalese) PCM telephony is:}{A-law}{$\mu$-law with $\mu=255$}{linear (uniform) law}{logarithmic $\mu$-law with $\mu=100$}
 \mcq{\tagpractice}{A delta modulator has step size 0.1 V and sampling rate 40 kHz. The largest amplitude of a 1 kHz sine that avoids slope overload is about:}{0.10 V}{4 V}{0.64 V}{1.27 V}
-\mcqlong{\tagpractice}{In delta modulation, granular (idle) noise is mainly caused by:}{a step size that is too small}{a step size that is too large}{a sampling rate that is too high}{aliasing in the input filter}
 \mcqlong{\tagpractice}{Which line code has no DC component and is self-clocking (a transition in the middle of every bit)?}{Unipolar NRZ}{Polar NRZ}{Bipolar AMI}{Manchester}
 \mcq{\tagpractice}{The first-null bandwidth of a 10 Mbps Manchester-coded signal is about:}{5 MHz}{20 MHz}{10 MHz}{40 MHz}
 \mcqlong{\tagpractice}{In bipolar AMI coding:}{1s are sent as alternating $+V$ and $-V$, and 0s as zero voltage}{0s are sent as alternating $+V$ and $-V$, and 1s as zero voltage}{each bit has a mid-bit transition}{1 is $+V$ and 0 is $-V$}
-\mcqlong{\tagpractice}{HDB3, used on E1 lines, improves on AMI by:}{replacing every run of four zeros with a code containing a deliberate bipolar violation}{doubling the pulse rate}{adding a parity bit after every byte}{using three amplitude levels for every bit}
+\mcqlong{\tagmodel{yt_avalon_wlFXlByiZro}}{Bits can be sent over guided and unguided media as an analog signal by:}{digital modulation}{amplitude modulation}{frequency modulation}{phase modulation}
 \mcq{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{What is the minimum bandwidth required for a 10 Mbps signal using binary phase-shift keying (BPSK)?}{5 MHz}{10 MHz}{20 MHz}{40 MHz}
-\mcq{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{How many carrier frequencies are used in PSK?}{4}{2}{1}{0}
-\mcqlong{\tagext{NEC Licence Model (AEEE)}{ec1_utc_aeee}}{\ldots\ is mostly preferred for telegraphy.}{Single-tone modulation}{On--off keying}{Frequency-shift keying}{Pulse-code modulation}
 \mcq{\tagext{NEC Licence Model (AEEE)}{ec1_utc_aeee}}{In a digital communication system the bit rate is 5000 bps and each symbol represents 4 bits. The baud rate is:}{1000 baud}{1250 baud}{2000 baud}{5000 baud}
-\mcq{\tagext{NEC Licence Model (AEEE)}{ec1_utc_aeee}}{A channel of bandwidth 10 MHz uses 8-level pulse amplitude modulation (PAM). The maximum (noiseless Nyquist) data rate is:}{20 Mbps}{40 Mbps}{50 Mbps}{60 Mbps}
 \mcq{\tagpractice}{A 9600 bps modem uses 16-QAM. The symbol (baud) rate is:}{600 baud}{4800 baud}{2400 baud}{9600 baud}
-\mcq{\tagpractice}{64-QAM carries 30 Mbps over a channel with raised-cosine pulses of roll-off 0.2. The passband bandwidth is:}{5 MHz}{6 MHz}{3 MHz}{36 MHz}
 \mcq{\tagpractice}{BFSK uses tones at 1.10 MHz and 1.00 MHz for a 10 kbps data stream. The approximate bandwidth is:}{100 kHz}{110 kHz}{120 kHz}{20 kHz}
 \mcqlong{\tagpractice}{For the same $E_b/N_0$ in AWGN, compared with coherent BPSK, coherent QPSK has:}{the same bit error probability and half the bandwidth}{a higher bit error probability and half the bandwidth}{the same bit error probability and twice the bandwidth}{a lower bit error probability and the same bandwidth}
 \mcqlong{\tagpractice}{At the same $E_b/N_0$, which scheme has the highest bit error probability?}{Coherent BPSK}{DPSK}{Coherent BFSK}{Non-coherent BFSK}
-\mcq{\tagpractice}{Coherent BPSK operates at $E_b/N_0=9.6$ dB. The bit error probability is about:}{$10^{-3}$}{$10^{-5}$}{$10^{-7}$}{$10^{-2}$}
 \mcqlong{\tagpractice}{Which digital modulation varies both the amplitude and the phase of the carrier?}{BFSK}{QAM}{QPSK}{MSK}
 \mcqlong{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{Source coding is a technique:}{to encode the information in a communication system}{to reduce the number of bits required to represent a source signal}{to reduce the noise in a communication channel}{to increase the bandwidth of a communication channel}
 \mcq{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{Which of the following is not a type of error-correction code?}{Hamming code}{Convolutional code}{Reed--Solomon code}{Checksum}
-\mcq{\tagext{NEC Licence Model (AEEE)}{ec1_utc_aeee}}{Which of the following is not a property of a block code?}{Linearity}{Systematic}{Cyclic}{Non-linearity}
 \mcq{\tagpractice}{The capacity of a 3 kHz telephone channel with an SNR of 30 dB is about:}{90 kbps}{15 kbps}{30 kbps}{60 kbps}
 \mcq{\tagpractice}{A source emits 8 equiprobable symbols at 2000 symbols/s. Its information rate is:}{2000 bits/s}{16000 bits/s}{4000 bits/s}{6000 bits/s}
-\mcq{\tagpractice}{To transmit at a rate equal to twice the channel bandwidth ($C=2B$), the minimum SNR required is about:}{3 dB}{4.8 dB}{6 dB}{9.5 dB}
 \mcq{\tagpractice}{The entropy of a binary source with $P(1)=0.1$ is about:}{0.47 bit/symbol}{0.10 bit/symbol}{1 bit/symbol}{0.33 bit/symbol}
 \mcq{\tagpractice}{The minimum number of check bits for a single-error-correcting Hamming code with 11 data bits is:}{3}{5}{4}{11}
-\mcq{\tagpractice}{A block code has minimum distance 5. It can correct up to:}{2 errors}{4 errors}{5 errors}{3 errors}
-\mcq{\tagpractice}{An AWGN channel has $S/N_0=10^4$ Hz. As the bandwidth tends to infinity, the capacity approaches:}{$10^4$ bits/s}{$\infty$}{$6.9\times10^3$ bits/s}{$1.44\times10^4$ bits/s}
 \mcqlong{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{Which of the following is a characteristic of spread spectrum signals?}{They are narrowband signals}{They have a high power density}{They have a low signal-to-noise ratio}{They are easy to intercept and jam}
 \mcq{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{A spread-spectrum signal occupies 3 MHz with a data rate of 12 kbps. The processing gain is:}{20 dB}{21 dB}{24 dB}{27 dB}
-\mcqlong{\tagext{NEC Licence Model (ECIE)}{ec1_scribd_ecie}}{During a hard handover, what happens to the connection with the old base station?}{Both connections exist simultaneously}{The new connection is established before the old one is dropped}{The old connection is dropped before the new connection is established}{The new connection is established instantly without affecting the old one}
 \mcqlong{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{What is the main advantage of using optical fibre for communication?}{Low cost}{Easy installation}{Compatibility with older systems}{High bandwidth and low signal loss}
-\mcq{\tagpractice}{A DSSS system uses a chip rate of 1.2288 Mcps for 9.6 kbps data. The processing gain is about:}{128 dB}{42 dB}{21 dB}{12.8 dB}
 \mcqlong{\tagpractice}{Which multiple-access technique lets all users transmit at the same time on the same frequency band?}{FDMA}{TDMA}{CDMA}{SDMA with one beam}
-\mcq{\tagpractice}{Which of the following is not a valid cellular cluster size $N=i^2+ij+j^2$?}{3}{4}{5}{7}
 \end{mcqs}
 
 \section{Answer Key}
 \begin{answerkey}
 \ans{1}{a}
 \ans{2}{a}
-\ans{3}{a}
-\ans{4}{c}
-\ans{5}{b}
-\ans{6}{a}
-\ans{7}{d}
-\ans{8}{b}
+\ans{3}{c}
+\ans{4}{a}
+\ans{5}{d}
+\ans{6}{b}
+\ans{7}{a}
+\ans{8}{d}
 \ans{9}{c}
-\ans{10}{a}
-\ans{11}{a}
+\ans{10}{d}
+\ans{11}{b}
 \ans{12}{d}
 \ans{13}{c}
-\ans{14}{b}
-\ans{15}{c}
-\ans{16}{d}
-\ans{17}{a}
-\ans{18}{b}
-\ans{19}{d}
+\ans{14}{d}
+\ans{15}{b}
+\ans{16}{c}
+\ans{17}{d}
+\ans{18}{a}
+\ans{19}{b}
 \ans{20}{a}
-\ans{21}{c}
-\ans{22}{d}
-\ans{23}{a}
+\ans{21}{d}
+\ans{22}{c}
+\ans{23}{b}
 \ans{24}{b}
-\ans{25}{c}
+\ans{25}{d}
 \ans{26}{c}
-\ans{27}{d}
+\ans{27}{a}
 \ans{28}{a}
-\ans{29}{c}
+\ans{29}{b}
 \ans{30}{d}
-\ans{31}{a}
+\ans{31}{b}
 \ans{32}{b}
-\ans{33}{a}
-\ans{34}{a}
-\ans{35}{d}
-\ans{36}{a}
-\ans{37}{c}
-\ans{38}{b}
-\ans{39}{b}
-\ans{40}{b}
-\ans{41}{d}
-\ans{42}{d}
-\ans{43}{c}
-\ans{44}{d}
-\ans{45}{a}
-\ans{46}{a}
-\ans{47}{b}
-\ans{48}{c}
-\ans{49}{b}
-\ans{50}{d}
-\ans{51}{c}
+\ans{33}{c}
+\ans{34}{d}
+\ans{35}{b}
+\ans{36}{c}
+\ans{37}{d}
+\ans{38}{a}
+\ans{39}{c}
+\ans{40}{d}
+\ans{41}{b}
+\ans{42}{a}
+\ans{43}{a}
+\ans{44}{b}
+\ans{45}{b}
+\ans{46}{c}
+\ans{47}{c}
+\ans{48}{a}
+\ans{49}{d}
+\ans{50}{b}
+\ans{51}{b}
 \ans{52}{d}
-\ans{53}{d}
-\ans{54}{b}
-\ans{55}{b}
+\ans{53}{c}
+\ans{54}{d}
+\ans{55}{a}
 \ans{56}{c}
 \ans{57}{c}
-\ans{58}{d}
-\ans{59}{b}
-\ans{60}{a}
-\ans{61}{a}
-\ans{62}{c}
-\ans{63}{b}
-\ans{64}{d}
-\ans{65}{b}
-\ans{66}{a}
-\ans{67}{a}
-\ans{68}{b}
-\ans{69}{c}
-\ans{70}{b}
-\ans{71}{b}
-\ans{72}{d}
-\ans{73}{c}
-\ans{74}{b}
-\ans{75}{c}
-\ans{76}{a}
-\ans{77}{d}
-\ans{78}{b}
-\ans{79}{b}
-\ans{80}{b}
-\ans{81}{d}
-\ans{82}{d}
-\ans{83}{c}
-\ans{84}{d}
-\ans{85}{b}
-\ans{86}{a}
-\ans{87}{c}
-\ans{88}{a}
-\ans{89}{d}
-\ans{90}{c}
-\ans{91}{c}
-\ans{92}{c}
-\ans{93}{d}
-\ans{94}{c}
-\ans{95}{c}
-\ans{96}{c}
+\ans{58}{c}
+\ans{59}{d}
+\ans{60}{c}
 \end{answerkey}
 
 \section{Solutions}
 \begin{solutions}
-\sol{1}{An analog message sent as a continuously varying waveform is analog communication. Satellite and mobile describe the channel, not the signal type. The source gives no key; this is our answer.}
-\sol{2}{Causality means the output cannot appear before the input, so $h(t)=0$ for $t<0$. The source gives no key; this is our answer.}
-\sol{3}{The Hilbert transformer has $H(f)=-j\,\mathrm{sgn}(f)$: unit magnitude, $-90^\circ$ for $f>0$ and $+90^\circ$ for $f<0$. So $\cos\omega t$ becomes $\sin\omega t$; the amplitude is unchanged. The source gives no key; this is our answer.}
-\sol{4}{Wiener--Khinchin theorem: $S_X(f)=\mathcal{F}\{R_X(\tau)\}$. Option (b) describes the autocorrelation itself, not its transform. (Options reordered from the source.) The source gives no key; this is our answer.}
-\sol{5}{PSD is power per unit bandwidth, so W/Hz (often dBm/Hz). Integrating it over frequency gives power. (Options reordered from the source.) The source gives no key; this is our answer.}
-\sol{6}{With $Z_L=Z_0$, $\Gamma=0$ and VSWR $=1$: no reflected wave and maximum power to the load. Attenuation is a property of the line itself, which matching does not change. The source gives no key; this is our answer.}
-\sol{7}{Above about 30 MHz the ionosphere does not reflect waves, so VHF propagates as a space (line-of-sight) wave. Sky wave is the HF mode; ground/surface wave is the MF/LF mode. (Options reordered from the source.) The source gives no key; this is our answer.}
-\sol{8}{$\Gamma=(150-50)/(150+50)=0.5$, VSWR $=(1+0.5)/(1-0.5)=3$. For a resistive load VSWR is simply $150/50$. Option (a) is $|\Gamma|$, not VSWR.}
-\sol{9}{$d\approx4.12(\sqrt{100}+\sqrt{16})=4.12\times14=57.7$ km. Using only the transmitter gives 41 km.}
-\sol{10}{$P=1\text{ mW}\times10^{20/10}=100$ mW. 30 dBm would be 1 W.}
-\sol{11}{$m=A_m/A_c=2/10=0.2$. \textbf{Stem corrected:} the source says ``peak-to-peak amplitude of 2 V'', which strictly gives $A_m=1$ V and $m=0.1$ (not an option). The setter clearly meant 2 V peak, so the intended key is (a).}
-\sol{12}{At $m=1$, $P_t=1.5P_c$. Suppressing the carrier saves $P_c/P_t=1/1.5=66.7\%$. 33.3\% would be the power left in the sidebands. (Options reordered from the source.) The source gives no key; this is our answer.}
-\sol{13}{$m=(V_{max}-V_{min})/(V_{max}+V_{min})=(3-1)/(3+1)=0.5$. (GATE numerical answer type, converted to MCQ.)}
-\sol{14}{$P_{SB}/P_c=m^2/2$, so doubling $m$ multiplies the ratio by $2^2=4$. Site key: 4. (GATE numerical answer type, converted to MCQ.)}
-\sol{15}{Need $1/f_c\ll RC\ll1/W$. $1/f_c=1\ \mu$s; the highest message frequency is $W=2$ kHz, so $1/W=0.5$ ms. (Options reordered from the source.)}
-\sol{16}{$P_t=500(1+0.6^2/2)=500\times1.18=590$ W. 680 W forgets the factor 1/2; 545 W uses $m^2/4$ (one sideband only).}
-\sol{17}{$\eta=m^2/(2+m^2)=0.25/2.25=11.1\%$. 33.3\% is the maximum, at $m=1$.}
-\sol{18}{$I_t=I_c\sqrt{1+m^2/2}=10\sqrt{1.5}=12.25$ A. 15 A wrongly scales current like power.}
-\sol{19}{$m_t=\sqrt{0.3^2+0.4^2}=0.5$. Powers add, not indices, so 0.7 is wrong.}
-\sol{20}{DSB occupies $f_c-3.4$ kHz to $f_c+3.4$ kHz, i.e.\ $2f_{max}=6.8$ kHz (the gap near $f_c$ does not reduce the span). SSB would need about 3.1 kHz.}
-\sol{21}{With no carrier, the envelope is $|m(t)|$, not $m(t)$, so an envelope detector fails. A locally regenerated, phase-locked carrier (e.g.\ a Costas loop) is needed. Its bandwidth equals standard AM, $2f_m$.}
-\sol{22}{Video is wideband with significant low-frequency content, so SSB filtering is impractical and DSB wastes bandwidth. VSB passes one sideband plus a vestige of the other.}
-\sol{23}{$RC\le\sqrt{1-m^2}/(m\omega_m)=0.866/(0.5\times2\pi\times5000)=55.1\ \mu$s. Option (d) uses $m^2$ instead of $m$ in the denominator; (b) is just $1/\omega_m$.}
-\sol{24}{FM carries the message in frequency, so a limiter strips amplitude noise, and wideband FM gives an SNR gain of about $3\beta^2$. PM is also constant-envelope, but FM is the standard high-fidelity broadcast choice. The source gives no key; this is our answer.}
-\sol{25}{Classic analog terrestrial microwave and satellite links used FM (FDM-FM). The item is ambiguous today, since digital microwave radios use QAM/PSK, but among these options FM is the textbook answer. The source gives no key; this is our answer.}
-\sol{26}{$f_i-f_c=\beta_1f_1\cos2\pi f_1t+\beta_2f_2\cos2\pi f_2t$, whose maximum (both cosines at 1, e.g.\ $t=0$) is $\beta_1f_1+\beta_2f_2$. (Options reordered from the source.)}
-\sol{27}{$\phi(t)=2\pi(30\sin150t+40\cos150t)=2\pi\cdot50\sin(150t+\theta)$, so $\Delta\phi=100\pi$ rad. $f_i-f_c=\frac{1}{2\pi}\dot\phi=50\times150\cos(\cdot)$, so $\Delta f=7.5$ kHz. Adding 30 and 40 directly gives the 70-based wrong options.}
-\sol{28}{$2(\Delta f+5)=1000$ kHz gives $\Delta f=495$ kHz. Cubing produces a 300 MHz term with phase tripled: $\Delta f=1485$ kHz, while the tone stays 5 kHz. $B=2(1485+5)=2.98\approx3$ MHz; the lines remain 5 kHz apart.}
-\sol{29}{$B=2(75+15)=180$ kHz. 150 kHz is $2\Delta f$ alone; 200 kHz is the allotted channel spacing, not Carson.}
-\sol{30}{The multiplier scales $f_c$ and $\Delta f$ by 8: $\Delta f=40$ kHz, $f_m$ still 1 kHz, so $\beta=40$.}
-\sol{31}{PM: $\Delta\phi=k_pA_m$ is fixed, and $\Delta f=\Delta\phi\,f_m$, so it doubles with $f_m$. In FM, $\Delta f=k_fA_m$ would stay the same.}
-\sol{32}{FM has a constant envelope, so $P=A_c^2/(2R)=100/100=1$ W regardless of $\beta$.}
-\sol{33}{The carrier amplitude is $A_cJ_0(\beta)$, whose first zero is at $\beta=2.405$. 5.52 is the second zero.}
-\sol{34}{After FM detection the noise PSD grows as $f^2$, so high audio frequencies have the worst SNR. Boosting them before modulation (and cutting them by de-emphasis after detection) evens out the SNR. The limiter, not pre-emphasis, removes amplitude noise.}
-\sol{35}{High-side LO: image $=f_s+2f_{IF}$. The worst case is $f_s=58$ MHz, needing $58+2f_{IF}\ge68$, so $f_{IF}\ge5$ MHz. (GATE numerical answer type, converted to MCQ.)}
-\sol{36}{Here $f_s=f_{LO}+f_{IF}=3515$ MHz, and the image lies on the other side of the LO: $f_{LO}-f_{IF}=3485$ MHz (equivalently $f_s-2f_{IF}$). (GATE numerical answer type, converted to MCQ.)}
-\sol{37}{$f_{LO}=1655$ kHz; image $=f_s+2f_{IF}=1200+910=2110$ kHz. 1655 kHz is the LO itself.}
-\sol{38}{The image is $2f_{IF}$ from the wanted signal; a larger IF moves it further away, so the RF stage attenuates it more. A lower IF gives better adjacent-channel selectivity, which is the trade-off.}
-\sol{39}{$f_{si}=1910$ kHz, $\rho=1.91-1/1.91=1.386$, $\alpha=\sqrt{1+(100\times1.386)^2}=138.6$, i.e.\ $20\log_{10}138.6=42.8$ dB.}
-\sol{40}{Impulse noise is short, high-amplitude spikes (lightning, switching transients). Thermal noise is continuous and white. The source gives no key; this is our answer.}
-\sol{41}{$P_n=kTB$ contains $k$, $T$ and $B$, but not the centre frequency: thermal noise is white. The source gives no key; this is our answer.}
-\sol{42}{White noise has a flat PSD $N_0/2$ at all frequencies (the name comes from white light). Total power grows with bandwidth, but the density does not. The source gives no key; this is our answer.}
-\sol{43}{$kTB=1.38\times10^{-23}\times290\times10^6=4\times10^{-15}$ W $=-114$ dBm. Shortcut: $-174+60=-114$ dBm. $-174$ dBm is the 1 Hz value.}
-\sol{44}{$V_n=\sqrt{4kTBR}=\sqrt{4(1.38\times10^{-23})(290)(10^4)(10^3)}=0.40\ \mu$V. Forgetting the 4 gives $0.2\ \mu$V.}
-\sol{45}{$F=10^{0.3}\approx2$, so $T_e=(F-1)T_0\approx290$ K (288.6 K exactly).}
-\sol{46}{Friis: $F=F_1+(F_2-1)/G_1=2+10/100=2.1$. Option (c) wrongly uses $F_2/G_1$; 13 just adds the factors.}
-\sol{47}{By Friis, later stages are divided by the preceding gain. A high-gain, low-NF first stage (LNA) makes the overall NF close to $F_1$.}
-\sol{48}{Nyquist criterion: $f_s>2f_{max}$; reconstruction is then by an ideal LPF. (Options reordered from the source.) The source gives no key; this is our answer.}
-\sol{49}{Sampling discretises time; quantization rounds each sample's amplitude to one of a finite set of levels. (Options reordered from the source.) The source gives no key; this is our answer.}
-\sol{50}{Rounding to discrete levels leaves an irreversible error of up to $\pm\Delta/2$ (noise power $\Delta^2/12$). (Options reordered from the source.) The source gives no key; this is our answer.}
-\sol{51}{For a uniformly distributed full-range signal, SQNR $=L^2=2^{16}$, i.e.\ $6.02\times8=48$ dB. Site key: (C).}
-\sol{52}{Signal power $=10^2/12$, noise $=\Delta^2/12$, so SQNR $=100/\Delta^2=10^{4.35}$, giving $\Delta=0.0668$ V. (Options reordered from the source.)}
-\sol{53}{Each sample carries $\log_24=2$ bits; 2 samples/s gives 4 bits/s. The 4 kHz bandwidth is a distractor, because the stem fixes the rate at 2 samples/s.}
-\sol{54}{A B (bearer) channel is one 64 kbps PCM voice channel. BRI $=2B+D=144$ kbps; 128 kbps is the two B-channels together. (Options reordered from the source.) The source gives no key; this is our answer.}
-\sol{55}{The product equals $\tfrac12[\cos(1000\pi t)+\cos(200\pi t)]$, so $f_{max}=500$ Hz and the Nyquist rate is 1000 Hz. 600 Hz uses only the larger factor (300 Hz).}
-\sol{56}{The alias lies at $|7-10|=3$ kHz, inside the 5 kHz passband. The original 7 kHz is filtered out.}
-\sol{57}{$24\times8\times8000=1.536$ Mbps. Adding one framing bit per frame (8 kbps) gives the T1 rate 1.544 Mbps, but the stem says ignore framing.}
-\sol{58}{Each bit adds about 6 dB, so 2 extra bits add 12 dB.}
-\sol{59}{$6.02n+1.76\ge40$ gives $n\ge6.35$, so $n=7$. Six bits give only 37.9 dB.}
-\sol{60}{E1 has 32 time slots of 64 kbps: $32\times64=2048$ kbps. 1.544 Mbps is T1; 8.448 Mbps is E2.}
-\sol{61}{ITU-T G.711 A-law ($A=87.6$) is used with E1 systems; $\mu$-law ($\mu=255$) is the North American/Japanese standard.}
-\sol{62}{$A_m\le\Delta f_s/(2\pi f_m)=0.1\times40000/(2\pi\times1000)=0.637$ V. 4 V forgets the $2\pi$.}
-\sol{63}{When the input is nearly flat, the staircase hunts by $\pm\Delta$ around it; a large $\Delta$ makes this granular noise large. Too small a step causes slope overload instead.}
-\sol{64}{Manchester (split-phase) places a mid-bit transition in every bit, so the clock can always be recovered and the average is zero. AMI has no DC but loses clock on long runs of zeros.}
-\sol{65}{Manchester uses half-bit pulses, so its first null is at $2R_b=20$ MHz, twice that of NRZ (10 MHz).}
-\sol{66}{AMI marks (1s) alternate in polarity, which removes DC and lets the receiver detect a single error as a bipolar violation. Option (c) is Manchester; (d) is polar NRZ.}
-\sol{67}{Long zero runs starve the clock-recovery circuit, so HDB3 substitutes 000V or B00V for each 0000. B8ZS does the same for 8 zeros on T1.}
-\sol{68}{BPSK sends 1 bit per symbol; the Nyquist minimum passband bandwidth is $B=R_s=10$ MHz. The null-to-null bandwidth is $2R_b=20$ MHz, so some keys give (c), but the stem asks for the \emph{minimum}. The source gives no key; this is our answer.}
-\sol{69}{PSK keeps one carrier frequency and changes only its phase. BFSK is the scheme with 2 frequencies. The source gives no key; this is our answer.}
-\sol{70}{Morse telegraphy keys the carrier on and off (CW/OOK). Radio-teletype used FSK, so some keys give (c), but classic telegraphy is OOK. The source gives no key; this is our answer.}
-\sol{71}{$R_s=R_b/k=5000/4=1250$ symbols/s. The source gives no key; this is our answer.}
-\sol{72}{$C=2B\log_2M=2\times10\times3=60$ Mbps. \textbf{Stem corrected:} the source adds ``each level representing 2 bits'', which contradicts 8 levels (3 bits); taken literally it would give 40 Mbps. We drop the inconsistent phrase. The source gives no key; this is our answer.}
-\sol{73}{16-QAM carries $\log_216=4$ bits/symbol: $9600/4=2400$ baud.}
-\sol{74}{$R_s=30/6=5$ Mbaud; $B=R_s(1+\alpha)=5\times1.2=6$ MHz. 3 MHz uses the baseband formula.}
-\sol{75}{$B\approx|f_1-f_2|+2R_b=100+20=120$ kHz.}
-\sol{76}{QPSK is two orthogonal BPSK streams, so $P_b=Q(\sqrt{2E_b/N_0})$ for both, while QPSK sends 2 bits/symbol and needs half the bandwidth.}
-\sol{77}{BER order (best to worst): BPSK $<$ DPSK $<$ coherent FSK $<$ non-coherent FSK ($\tfrac12e^{-E_b/2N_0}$).}
-\sol{78}{$E_b/N_0=10^{0.96}=9.12$, $P_b=\tfrac12\mathrm{erfc}(\sqrt{9.12})=Q(4.27)\approx9.7\times10^{-6}\approx10^{-5}$, the classic 9.6 dB benchmark.}
-\sol{79}{QAM places points on a grid in the I--Q plane, so both amplitude and phase change. QPSK and MSK are constant-envelope.}
-\sol{80}{Source coding (Huffman, Lempel--Ziv) removes redundancy to approach the entropy. Fighting channel noise is channel coding. The source gives no key; this is our answer.}
-\sol{81}{A checksum only detects errors. The other three correct them. The source gives no key; this is our answer.}
-\sol{82}{Block codes studied in the course are linear (the sum of codewords is a codeword) and may be systematic and cyclic. ``Non-linearity'' is the odd one out. The source gives no key; this is our answer.}
-\sol{83}{$C=3000\log_2(1+1000)=29.9$ kbps. Using 30 instead of 1000 gives about 15 kbps.}
-\sol{84}{$H=\log_28=3$ bits/symbol; $R=2000\times3=6000$ bits/s.}
-\sol{85}{$\log_2(1+S/N)=2$ gives $S/N=3$, i.e.\ $10\log_{10}3=4.77$ dB.}
-\sol{86}{$H=-0.1\log_20.1-0.9\log_20.9=0.332+0.137=0.469$. Option (d) keeps only the first term.}
-\sol{87}{Need $2^r\ge m+r+1=12+r$. $r=4$: $16\ge16$ works; $r=3$: $8<15$. This is the (15,11) code.}
-\sol{88}{$t=\lfloor(d_{min}-1)/2\rfloor=2$. It can detect up to 4.}
-\sol{89}{$C_\infty=(S/N_0)\log_2e=1.44\times10^4$ bits/s. It saturates because noise power $N_0B$ grows with $B$.}
-\sol{90}{Spreading lowers the PSD, often below the noise floor, so the in-band SNR is low before despreading. Spread spectrum is wideband and hard to intercept or jam. The source gives no key; this is our answer.}
-\sol{91}{$G_p=3\times10^6/12\times10^3=250$, i.e.\ $10\log_{10}250=24$ dB. The source gives no key; this is our answer.}
-\sol{92}{Hard handover is break-before-make (GSM). Make-before-break, option (b), is soft handover (CDMA). (Options reordered from the source.) The source gives no key; this is our answer.}
-\sol{93}{Fibre offers enormous bandwidth, attenuation of about 0.2 dB/km at 1550 nm, and immunity to EMI. Installation and splicing are harder than for copper. Source key: high bandwidth and low loss (our option d after reordering).}
-\sol{94}{$G_p=1228.8/9.6=128$, i.e.\ $10\log_{10}128=21.1$ dB. 42 dB wrongly uses $20\log_{10}$.}
-\sol{95}{In CDMA users share time and frequency and are separated by orthogonal (or PN) codes. FDMA splits frequency; TDMA splits time.}
-\sol{96}{With non-negative integers $i,j$: $N=1,3,4,7,9,12,13,\dots$ Five cannot be formed.}
+\sol{1}{(a) Wording kept from the 2079 memory sheet; only the circled answer ``modulation index'' is legible, so options (b)--(d) are reconstructed. Whether FM is narrowband or wideband, and how wide it is, depends on $\beta=\Delta f/f_m$: $\beta\ll1$ gives NBFM with $B\approx2f_m$; $\beta>1$ gives WBFM with Carson bandwidth $2(\beta+1)f_m$ and many significant Bessel sidebands. The carrier amplitude only sets the constant power $A_c^2/2R$, and the carrier (or LO) frequency only shifts the spectrum.}
+\sol{2}{(a) The 2079 sheet shows ``i) correlators ii) detectors'' with (i) underlined; options (c), (d) are added. A RAKE receiver (CDMA/DSSS) has several \emph{fingers}; each finger is a correlator that despreads with the PN code delayed to match one multipath component, and the finger outputs are time-aligned and combined (maximal-ratio combining). So multipath is turned into diversity gain. A plain ``detector'' is too vague (every receiver has one), and limiters and discriminators belong to FM receivers.}
+\sol{3}{(c) Wiener--Khinchin theorem: $S_X(f)=\mathcal{F}\{R_X(\tau)\}$. Option (b) describes the autocorrelation itself, not its transform. (Options reordered from the source.) The source gives no key; this is our answer.}
+\sol{4}{(a) With $Z_L=Z_0$, $\Gamma=0$ and VSWR $=1$: no reflected wave and maximum power to the load. Attenuation is a property of the line itself, which matching does not change. The source gives no key; this is our answer.}
+\sol{5}{(d) Above about 30 MHz the ionosphere does not reflect waves, so VHF propagates as a space (line-of-sight) wave. Sky wave is the HF mode; ground/surface wave is the MF/LF mode. (Options reordered from the source.) The source gives no key; this is our answer.}
+\sol{6}{(b) $\Gamma=(150-50)/(150+50)=0.5$, VSWR $=(1+0.5)/(1-0.5)=3$. For a resistive load VSWR is simply $150/50$. Option (a) is $|\Gamma|$, not VSWR.}
+\sol{7}{(a) $m=A_m/A_c=2/10=0.2$. \textbf{Stem corrected:} the source says ``peak-to-peak amplitude of 2 V'', which strictly gives $A_m=1$ V and $m=0.1$ (not an option). The setter clearly meant 2 V peak, so the intended key is (a).}
+\sol{8}{(d) At $m=1$, $P_t=1.5P_c$. Suppressing the carrier saves $P_c/P_t=1/1.5=66.7\%$. 33.3\% would be the power left in the sidebands. (Options reordered from the source.) The source gives no key; this is our answer.}
+\sol{9}{(c) $m=(V_{max}-V_{min})/(V_{max}+V_{min})=(3-1)/(3+1)=0.5$. (GATE numerical answer type, converted to MCQ.)}
+\sol{10}{(d) $P_t=500(1+0.6^2/2)=500\times1.18=590$ W. 680 W forgets the factor 1/2; 545 W uses $m^2/4$ (one sideband only).}
+\sol{11}{(b) $I_t=I_c\sqrt{1+m^2/2}=10\sqrt{1.5}=12.25$ A. 15 A wrongly scales current like power.}
+\sol{12}{(d) $m_t=\sqrt{0.3^2+0.4^2}=0.5$. Powers add, not indices, so 0.7 is wrong.}
+\sol{13}{(c) With no carrier, the envelope is $|m(t)|$, not $m(t)$, so an envelope detector fails. A locally regenerated, phase-locked carrier (e.g.\ a Costas loop) is needed. Its bandwidth equals standard AM, $2f_m$.}
+\sol{14}{(d) Video is wideband with significant low-frequency content, so SSB filtering is impractical and DSB wastes bandwidth. VSB passes one sideband plus a vestige of the other.}
+\sol{15}{(b) FM carries the message in frequency, so a limiter strips amplitude noise, and wideband FM gives an SNR gain of about $3\beta^2$. PM is also constant-envelope, but FM is the standard high-fidelity broadcast choice. The source gives no key; this is our answer.}
+\sol{16}{(c) $B=2(75+15)=180$ kHz. 150 kHz is $2\Delta f$ alone; 200 kHz is the allotted channel spacing, not Carson.}
+\sol{17}{(d) The multiplier scales $f_c$ and $\Delta f$ by 8: $\Delta f=40$ kHz, $f_m$ still 1 kHz, so $\beta=40$.}
+\sol{18}{(a) PM: $\Delta\phi=k_pA_m$ is fixed, and $\Delta f=\Delta\phi\,f_m$, so it doubles with $f_m$. In FM, $\Delta f=k_fA_m$ would stay the same.}
+\sol{19}{(b) FM has a constant envelope, so $P=A_c^2/(2R)=100/100=1$ W regardless of $\beta$.}
+\sol{20}{(a) After FM detection the noise PSD grows as $f^2$, so high audio frequencies have the worst SNR. Boosting them before modulation (and cutting them by de-emphasis after detection) evens out the SNR. The limiter, not pre-emphasis, removes amplitude noise.}
+\sol{21}{(d) High-side LO: image $=f_s+2f_{IF}$. The worst case is $f_s=58$ MHz, needing $58+2f_{IF}\ge68$, so $f_{IF}\ge5$ MHz. (GATE numerical answer type, converted to MCQ.)}
+\sol{22}{(c) $f_{LO}=1655$ kHz; image $=f_s+2f_{IF}=1200+910=2110$ kHz. 1655 kHz is the LO itself.}
+\sol{23}{(b) The image is $2f_{IF}$ from the wanted signal; a larger IF moves it further away, so the RF stage attenuates it more. A lower IF gives better adjacent-channel selectivity, which is the trade-off.}
+\sol{24}{(b) Impulse noise is short, high-amplitude spikes (lightning, switching transients). Thermal noise is continuous and white. The source gives no key; this is our answer.}
+\sol{25}{(d) $P_n=kTB$ contains $k$, $T$ and $B$, but not the centre frequency: thermal noise is white. The source gives no key; this is our answer.}
+\sol{26}{(c) $kTB=1.38\times10^{-23}\times290\times10^6=4\times10^{-15}$ W $=-114$ dBm. Shortcut: $-174+60=-114$ dBm. $-174$ dBm is the 1 Hz value.}
+\sol{27}{(a) $F=10^{0.3}\approx2$, so $T_e=(F-1)T_0\approx290$ K (288.6 K exactly).}
+\sol{28}{(a) Friis: $F=F_1+(F_2-1)/G_1=2+10/100=2.1$. Option (c) wrongly uses $F_2/G_1$; 13 just adds the factors.}
+\sol{29}{(b) Practical (flat-top) sampling is done by a sample-and-hold circuit; ideal (impulse) and natural sampling are the other two types. Filtering (anti-aliasing before, reconstruction after) surrounds the sampler but is not the sampling itself.}
+\sol{30}{(d) $f_s\ge2f_m$ is the same as $T_s\le1/(2f_m)$; $1/(2f_m)$ is the Nyquist interval. (a) undersamples and aliases. (b) and (c) are each only part of the condition. (For a pure tone exactly at $f_s=2f_m$ the samples can hit zeros, but the textbook statement uses $\le$.)}
+\sol{31}{(b) For a fixed range, $\Delta=2V_m/L$, so the maximum error $\Delta/2$ falls as $1/L$ and the noise power $\Delta^2/12$ falls as $1/L^2$. More levels, less noise: the model key is (b). Strictly the noise \emph{power} goes as $1/L^2$, which is why the next question has SQNR $\propto L^2$.}
+\sol{32}{(b) Noise power $=\Delta^2/12\propto1/L^2$ while signal power is fixed, so SQNR $\propto L^2$ (for a full-range uniform signal SQNR $=L^2$ exactly; $6.02n$ dB with $L=2^n$).}
+\sol{33}{(c) For a uniformly distributed full-range signal, SQNR $=L^2=2^{16}$, i.e.\ $6.02\times8=48$ dB. Site key: (C).}
+\sol{34}{(d) Each sample carries $\log_24=2$ bits; 2 samples/s gives 4 bits/s. The 4 kHz bandwidth is a distractor, because the stem fixes the rate at 2 samples/s.}
+\sol{35}{(b) The product equals $\tfrac12[\cos(1000\pi t)+\cos(200\pi t)]$, so $f_{max}=500$ Hz and the Nyquist rate is 1000 Hz. 600 Hz uses only the larger factor (300 Hz).}
+\sol{36}{(c) The alias lies at $|7-10|=3$ kHz, inside the 5 kHz passband. The original 7 kHz is filtered out.}
+\sol{37}{(d) Each bit adds about 6 dB, so 2 extra bits add 12 dB.}
+\sol{38}{(a) E1 has 32 time slots of 64 kbps: $32\times64=2048$ kbps. 1.544 Mbps is T1; 8.448 Mbps is E2.}
+\sol{39}{(c) $A_m\le\Delta f_s/(2\pi f_m)=0.1\times40000/(2\pi\times1000)=0.637$ V. 4 V forgets the $2\pi$.}
+\sol{40}{(d) Manchester (split-phase) places a mid-bit transition in every bit, so the clock can always be recovered and the average is zero. AMI has no DC but loses clock on long runs of zeros.}
+\sol{41}{(b) Manchester uses half-bit pulses, so its first null is at $2R_b=20$ MHz, twice that of NRZ (10 MHz).}
+\sol{42}{(a) AMI marks (1s) alternate in polarity, which removes DC and lets the receiver detect a single error as a bipolar violation. Option (c) is Manchester; (d) is polar NRZ.}
+\sol{43}{(a) Putting a bit stream onto a sinusoidal carrier (ASK, FSK, PSK, QAM) is called digital modulation; that is the general answer the model key gives. AM, FM and PM are the analog-modulation names for an analog message; ASK/FSK/PSK are only their keyed (digital) versions.}
+\sol{44}{(b) BPSK sends 1 bit per symbol; the Nyquist minimum passband bandwidth is $B=R_s=10$ MHz. The null-to-null bandwidth is $2R_b=20$ MHz, so some keys give (c), but the stem asks for the \emph{minimum}. The source gives no key; this is our answer.}
+\sol{45}{(b) $R_s=R_b/k=5000/4=1250$ symbols/s. The source gives no key; this is our answer.}
+\sol{46}{(c) 16-QAM carries $\log_216=4$ bits/symbol: $9600/4=2400$ baud.}
+\sol{47}{(c) $B\approx|f_1-f_2|+2R_b=100+20=120$ kHz.}
+\sol{48}{(a) QPSK is two orthogonal BPSK streams, so both have $P_b=Q\big(\sqrt{2E_b/N_0}\big)$. QPSK sends 2 bits/symbol and so needs half the bandwidth.}
+\sol{49}{(d) BER order (best to worst): BPSK $<$ DPSK $<$ coherent FSK $<$ non-coherent FSK ($\tfrac12e^{-E_b/2N_0}$).}
+\sol{50}{(b) QAM places points on a grid in the I--Q plane, so both amplitude and phase change. QPSK and MSK are constant-envelope.}
+\sol{51}{(b) Source coding (Huffman, Lempel--Ziv) removes redundancy to approach the entropy. Fighting channel noise is channel coding. The source gives no key; this is our answer.}
+\sol{52}{(d) A checksum only detects errors. The other three correct them. The source gives no key; this is our answer.}
+\sol{53}{(c) $C=3000\log_2(1+1000)=29.9$ kbps. Using 30 instead of 1000 gives about 15 kbps.}
+\sol{54}{(d) $H=\log_28=3$ bits/symbol; $R=2000\times3=6000$ bits/s.}
+\sol{55}{(a) $H=-0.1\log_20.1-0.9\log_20.9=0.332+0.137=0.469$. Option (d) keeps only the first term.}
+\sol{56}{(c) Need $2^r\ge m+r+1=12+r$. $r=4$: $16\ge16$ works; $r=3$: $8<15$. This is the (15,11) code.}
+\sol{57}{(c) Spreading lowers the PSD, often below the noise floor, so the in-band SNR is low before despreading. Spread spectrum is wideband and hard to intercept or jam. The source gives no key; this is our answer.}
+\sol{58}{(c) $G_p=3\times10^6/12\times10^3=250$, i.e.\ $10\log_{10}250=24$ dB. The source gives no key; this is our answer.}
+\sol{59}{(d) Fibre offers enormous bandwidth, attenuation of about 0.2 dB/km at 1550 nm, and immunity to EMI. Installation and splicing are harder than for copper. Source key: high bandwidth and low loss (our option d after reordering).}
+\sol{60}{(c) In CDMA users share time and frequency and are separated by orthogonal (or PN) codes. FDMA splits frequency; TDMA splits time.}
 \end{solutions}
