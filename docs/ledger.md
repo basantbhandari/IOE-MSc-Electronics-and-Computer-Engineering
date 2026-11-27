@@ -22,3 +22,5 @@ V1 complete: ch 4,6,10,11,12,14,15,16 verified (1 key fix: 12.Q132 b->c per GATE
 V2 complete: ch 1,2,3,5,7,8,9,13 verified; 0 key changes. Fixes: 13.Q33 stem (jam assumption -> 512 unique), 13 seq-bits formula, solution/theory text in 1,3,5,8. Parent: 07.Q2/Q12 'population variance'; ch1 intro marks wording. All 16 chapters verified. Full build 408pp OK. Next: Task 6 mocks.
 Task 6+7 dispatched (deleg_076f6c3b): mocks 1-4 (docs/mock-brief.md) + appendix/formula-sheets.tex. Then: blind-verify mocks, dedupe stems vs chapters, final build.
 Mocks 1-4 + appendix written (deleg_076f6c3b), check PASS. Dedupe scan: build/verify/mock-dups.json (85 fuzzy hits). Next: mock verify+dedupe per docs/mock-verify-brief.md.
+Mock verify+dedupe dispatched (deleg_e16fcffa). Book currently 508 pp incl. mocks+appendix.
+Mock verify (deleg_e16fcffa): mocks 1,2,3 complete — 0 key changes; 9/19/10 dup replacements. mock4 child interrupted (API retry) mid-replacement; RESUME dispatched (deleg_c0ecdba0).

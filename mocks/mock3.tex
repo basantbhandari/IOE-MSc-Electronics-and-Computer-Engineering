@@ -89,15 +89,15 @@ The error has a name, base-rate neglect: the striking accuracy of the test crowd
 \mcq{\tagpractice}{$X$ and $Y$ are independent with $\operatorname{Var}X=1$ and $\operatorname{Var}Y=2$. Then $\operatorname{Var}(2X-3Y+4)=$}{$-14$}{$26$}{$13$}{$22$}
 
 \paragraph*{Trigonometry and logarithm}\mbox{}\par
-\mcq{\tagpractice}{The number of solutions of $\sin 2x=\cos x$ in $[0,2\pi]$ is}{$2$}{$3$}{$4$}{$6$}
+\mcq{\tagpractice}{The number of solutions of $\tan x+\sec x=2\cos x$ in $[0,2\pi]$ is}{$3$}{$4$}{$2$}{$1$}
 \mcq{\tagpractice}{$\tan^{-1}\!\big(\tan\tfrac{3\pi}{4}\big)=$}{$-\pi/4$}{$3\pi/4$}{$\pi/4$}{$-3\pi/4$}
 \mcq{\tagpractice}{If $\log_2\!\big(\log_3(\log_4 x)\big)=0$, then $x=$}{$12$}{$64$}{$81$}{$16$}
 \mcq{\tagpractice}{In $\triangle ABC$, $A=30^\circ$, $a=1$ and $b=\sqrt3$. The number of triangles satisfying these data is}{$0$}{$1$}{$2$}{infinitely many}
 
 \paragraph*{Transforms}\mbox{}\par
-\mcq{\tagpractice}{In the Fourier series of $f(x)=x^2$ on $(-\pi,\pi)$, the coefficient $a_n$ ($n\ge 1$) is}{$\dfrac{4(-1)^n}{n^2}$}{$\dfrac{2(-1)^n}{n^2}$}{$-\dfrac{4}{n^2}$}{$\dfrac{4}{n^2}$}
+\mcq{\tagpractice}{$f(x)=x^2$ on $(0,2\pi)$ is extended periodically with period $2\pi$. In its Fourier series the coefficient $b_n$ ($n\ge 1$) is}{$-\dfrac{4\pi}{n}$}{$\dfrac{4\pi}{n}$}{$0$, because $x^2$ is an even function}{$\dfrac{4}{n^2}$}
 \mcq{\tagpractice}{$\Lap^{-1}\Big\{\dfrac{e^{-2s}}{s^2}\Big\}=$}{$t\,u(t-2)$}{$t-2$}{$t\,e^{-2t}$}{$(t-2)\,u(t-2)$}
-\mcq{\tagpractice}{$f(x)=x$ on $(-\pi,\pi)$ is extended periodically with period $2\pi$. Its Fourier series at $x=\pi$ converges to}{$\pi$}{$0$}{$-\pi$}{$\pi/2$}
+\mcq{\tagpractice}{$f(x)=0$ for $-\pi<x<0$ and $f(x)=x+1$ for $0<x<\pi$, extended with period $2\pi$. Its Fourier series at $x=\pi$ converges to}{$\pi+1$}{$\dfrac{\pi+1}{2}$}{$0$}{$\dfrac12$}
 \mcqlong{\tagpractice}{If $\Lap\{f(t)\}=F(s)=\dfrac{1}{s(s-1)}$, then $\displaystyle\lim_{t\to\infty}f(t)$}{equals $-1$}{equals $0$}{equals $1$}{does not exist, since $f(t)$ grows without bound}
 
 \subsection*{Section B: Electronics and Computer Engineering (Q51--100)}
@@ -122,9 +122,9 @@ The error has a name, base-rate neglect: the striking accuracy of the test crowd
 \mcqlong{\tagpractice}{Two identical, non-interacting single-tuned amplifier stages each have a 3\,dB bandwidth of 200\,kHz. The overall 3\,dB bandwidth of the cascade is about}{$100$\,kHz}{$128.7$\,kHz}{$141.4$\,kHz}{$200$\,kHz}
 
 \paragraph*{Computer architecture and digital logic}\mbox{}\par
-\mcqlong{\tagpractice}{In 8-bit two's complement, $01100100 + 00111100$ gives}{$10100000$, read as $+160$, no overflow}{$10100000$, read as $-96$, no overflow}{$00100000$ with carry out, no overflow}{$10100000$ with the overflow flag set (the signed result is wrong)}
+\mcqlong{\tagpractice}{In 8-bit two's complement, $10011100 + 11000100$ gives}{$01100000$, read as $+96$; the carry out is discarded and there is no overflow}{$10100000$, read as $-96$, no overflow}{$11100000$, read as $-32$, no overflow}{$01100000$ with the overflow flag set (the signed result is wrong)}
 \mcq{\tagpractice}{$F(A,B,C,D)=\sum m(0,2,5,7,8,10,13,15)$ simplifies to}{$\bar B\bar D+BD$}{$\bar BD+B\bar D$}{$\bar A\bar B\bar D+BD$}{$BD$}
-\mcq{\tagpractice}{The minimum number of 2-input NAND gates needed to realise a 2-input XOR is}{$3$}{$4$}{$5$}{$6$}
+\mcq{\tagpractice}{Using only 2-input NAND gates (inputs available uncomplemented), the minimum number of gates needed to realise $F=AB+CD$ is}{$2$}{$3$}{$4$}{$7$}
 \mcqlong{\tagpractice}{A 4-to-1 MUX has select lines $S_1S_0=AB$ and data inputs $I_0=C$, $I_1=\bar C$, $I_2=0$, $I_3=1$. Its output is $F(A,B,C)=$}{$\sum m(1,2,4,5)$}{$\sum m(0,3,6,7)$}{$\sum m(1,2,6,7)$}{$\sum m(1,2,4,7)$}
 \mcqlong{\tagpractice}{A 4-bit asynchronous up-counter ($Q_3$ = MSB) has its flip-flops cleared asynchronously by a NAND gate whose inputs are $Q_3$ and $Q_1$. The counter's modulus is}{$10$}{$11$}{$9$}{$12$}
 \mcqlong{\tagpractice}{A $16\mathrm{K}\times 16$ memory is built from $2\mathrm{K}\times 8$ chips. The number of chips and the decoder needed for chip selection are}{8 chips, 3-to-8 decoder}{16 chips, 4-to-16 decoder}{32 chips, 3-to-8 decoder}{16 chips, 3-to-8 decoder}
@@ -134,7 +134,7 @@ The error has a name, base-rate neglect: the striking accuracy of the test crowd
 \mcqlong{\tagpractice}{40\% of a program's execution time is spent in code that is made 10 times faster. The overall speed-up is about}{$4.0$}{$10$}{$1.4$}{$1.56$}
 
 \paragraph*{Computer networks}\mbox{}\par
-\mcq{\tagpractice}{The broadcast address of the subnet containing host $192.168.10.77/26$ is}{$192.168.10.255$}{$192.168.10.127$}{$192.168.10.95$}{$192.168.10.63$}
+\mcqlong{\tagpractice}{For the host $10.45.170.9/20$, the network address and the number of usable host addresses in its subnet are}{$10.45.170.0$ and $254$}{$10.45.160.0$ and $4094$}{$10.45.160.0$ and $4096$}{$10.45.168.0$ and $4094$}
 \mcqlong{\tagpractice}{The networks $10.1.4.0/24$, $10.1.5.0/24$, $10.1.6.0/24$ and $10.1.7.0/24$ are to be advertised as one route that covers exactly these four. The summary route is}{$10.1.4.0/22$}{$10.1.0.0/21$}{$10.1.4.0/23$}{$10.1.4.0/21$}
 \mcq{\tagpractice}{Data $101101$ is sent with CRC generator $1101$ ($x^3+x^2+1$). The transmitted frame is}{$101101001$}{$101101101$}{$101101010$}{$101101011$}
 \mcqlong{\tagpractice}{A 1\,Mbps link has one-way propagation delay 10\,ms and 1000-bit frames. For Go-Back-N to keep the link fully busy, the minimum number of bits in the sequence-number field is}{$4$}{$5$}{$6$}{$7$}
@@ -144,7 +144,7 @@ The error has a name, base-rate neglect: the striking accuracy of the test crowd
 \mcq{\tagpractice}{For single-tone AM with modulation index 0.6, the transmission (power) efficiency is about}{$15.3\%$}{$18\%$}{$30\%$}{$36\%$}
 \mcq{\tagpractice}{FM with peak deviation 75\,kHz and modulating frequency 15\,kHz has Carson bandwidth}{$150$\,kHz}{$90$\,kHz}{$180$\,kHz}{$30$\,kHz}
 \mcqlong{\tagpractice}{A 5\,kHz signal is sampled at 1.2 times the Nyquist rate and quantised into 128 levels. The PCM bit rate is}{$70$\,kbps}{$96$\,kbps}{$42$\,kbps}{$84$\,kbps}
-\mcq{\tagpractice}{The Shannon capacity of a 3\,kHz channel with SNR $=30$\,dB is about}{$14.9$\,kbps}{$29.9$\,kbps}{$90$\,kbps}{$60$\,kbps}
+\mcq{\tagpractice}{To send 36\,kbps over a noiseless 3\,kHz channel (Nyquist limit), the minimum number of signal levels is}{$6$}{$64$}{$12$}{$4096$}
 
 \paragraph*{Object-oriented programming in C++}\mbox{}\par
 \emph{Assume \code{\#include <iostream>} (and other needed headers) and \code{using namespace std;} in every program.}\par\smallskip
@@ -153,7 +153,7 @@ Output of the program?
 \begin{lstlisting}
 struct B { virtual void f(){ cout<<"B"; } void g(){ cout<<"b"; } };
 struct D : B { void f(){ cout<<"D"; } void g(){ cout<<"d"; } };
-int main(){ B* p = new D; p->f(); p->g(); delete p; }
+int main(){ B* p = new D; p->f(); p->g(); }
 \end{lstlisting}
 \options{\code{Db}}{\code{Dd}}{\code{Bb}}{\code{Bd}}
 \end{mcqx}
@@ -226,13 +226,13 @@ int main(){
 
 \paragraph*{Discrete structure}\mbox{}\par
 \mcq{\tagpractice}{Which of the following is a tautology?}{$(p\to q)\wedge(q\to p)$}{$(p\vee q)\to(p\wedge q)$}{$(p\to q)\vee(q\to p)$}{$p\to(p\wedge q)$}
-\mcq{\tagpractice}{The negation of $\forall x\,\exists y\;P(x,y)$ is}{$\exists x\,\forall y\;\neg P(x,y)$}{$\forall x\,\exists y\;\neg P(x,y)$}{$\exists x\,\exists y\;\neg P(x,y)$}{$\forall x\,\forall y\;\neg P(x,y)$}
+\mcqlong{\tagpractice}{The negation of $\forall x\,\big(S(x)\to P(x)\big)$ (``every student who studies passes'') is}{$\exists x\,\big(S(x)\wedge\neg P(x)\big)$}{$\forall x\,\big(S(x)\to\neg P(x)\big)$}{$\exists x\,\big(\neg S(x)\wedge P(x)\big)$}{$\exists x\,\big(S(x)\to\neg P(x)\big)$}
 \mcqlong{\tagpractice}{The least number of students that guarantees that at least three of them were born in the same calendar month is}{$24$}{$36$}{$37$}{$25$}
 \mcq{\tagpractice}{The number of relations on a 4-element set that are both reflexive and symmetric is}{$4096$}{$64$}{$15$}{$1024$}
 \mcqlong{\tagpractice}{The minimal DFA over $\{a,b\}$ accepting exactly the strings whose third symbol from the right end is $a$ has}{$3$ states}{$4$ states}{$6$ states}{$8$ states}
-\mcq{\tagpractice}{If $a_n=5a_{n-1}-6a_{n-2}$ with $a_0=1$, $a_1=4$, then $a_4=$}{$146$}{$130$}{$162$}{$65$}
+\mcq{\tagpractice}{If $a_n=4a_{n-1}-4a_{n-2}$ with $a_0=1$, $a_1=4$, then $a_5=$}{$192$}{$160$}{$96$}{$224$}
 \mcq{\tagpractice}{Which of the following graphs has an Euler circuit?}{$K_4$}{$K_{3,3}$}{$K_5$}{$K_{2,3}$}
-\mcqlong{\tagpractice}{A weighted graph on vertices $A$--$E$ has edges $AB{=}4$, $AC{=}1$, $BC{=}2$, $BD{=}5$, $CD{=}8$, $CE{=}10$, $DE{=}2$, $BE{=}6$. The weight of its minimum spanning tree is}{$9$}{$10$}{$12$}{$14$}
+\mcqlong{\tagpractice}{A weighted graph on vertices $A$--$E$ has edges $AB{=}3$, $AC{=}5$, $AD{=}7$, $BC{=}4$, $BE{=}8$, $CD{=}2$, $CE{=}6$, $DE{=}9$. The weight of its minimum spanning tree is}{$20$}{$15$}{$17$}{$14$}
 \end{mcqs}
 
 \section{Answer Key}
@@ -436,13 +436,13 @@ Discrete structure & 93--100 & & & Ch.~\ref{ch:discrete}\\
 \sol{40}{(a) Taking $3x+2y=26$ as $y$ on $x$: $b_{yx}=-3/2$; $6x+y=31$ as $x$ on $y$: $b_{xy}=-1/6$. $r^2=1/4$ and $r$ has the sign of the slopes: $-0.5$. (The other assignment gives $r^2=4>1$, impossible.) (b) ignores the sign.}
 \sol{41}{(b) $\lambda e^{-\lambda}=\lambda^2e^{-\lambda}/2\Rightarrow\lambda=2$, so $P(X=0)=e^{-2}$.}
 \sol{42}{(d) $\operatorname{Var}(aX+bY+c)=a^2\operatorname{Var}X+b^2\operatorname{Var}Y=4+18=22$. Variances add even with a minus sign; (a) subtracts them.}
-\sol{43}{(c) $\cos x(2\sin x-1)=0$: $x=\pi/2,3\pi/2$ and $x=\pi/6,5\pi/6$; four solutions. Dividing by $\cos x$ loses two of them, which gives (a).}
+\sol{43}{(c) Domain needs $\cos x\neq0$. Multiply by $\cos x$: $\sin x+1=2\cos^2x=2-2\sin^2x$, so $(2\sin x-1)(\sin x+1)=0$. $\sin x=\tfrac12$ gives $\pi/6,5\pi/6$; $\sin x=-1$ gives $3\pi/2$, where $\tan x$ and $\sec x$ are undefined, so it is extraneous. Two solutions; keeping $3\pi/2$ gives (a).}
 \sol{44}{(a) The principal value of $\tan^{-1}$ lies in $(-\pi/2,\pi/2)$; $\tan(3\pi/4)=-1$, so the answer is $-\pi/4$, not (b).}
 \sol{45}{(b) $\log_3(\log_4x)=1\Rightarrow\log_4x=3\Rightarrow x=64$.}
 \sol{46}{(c) $\sin B=b\sin A/a=\sqrt3/2$, so $B=60^\circ$ or $120^\circ$. Both work because $A+B<180^\circ$ (the ambiguous case, $b\sin A<a<b$), so there are two triangles.}
-\sol{47}{(a) $a_n=\frac{2}{\pi}\int_0^\pi x^2\cos nx\,dx=\frac{4(-1)^n}{n^2}$. (b) drops the factor 2 from the even-function shortcut.}
+\sol{47}{(a) $b_n=\frac1\pi\int_0^{2\pi}x^2\sin nx\,dx=-\frac{4\pi}{n}$ (and $a_n=4/n^2$). The periodic extension of $x^2$ from $(0,2\pi)$ is \emph{not} even, so (c) is the trap; (d) is $a_n$.}
 \sol{48}{(d) Second shifting theorem: $e^{-as}F(s)\leftrightarrow f(t-a)u(t-a)$ with $f(t)=t$. (a) shifts the step but not $t$.}
-\sol{49}{(b) At a jump the series converges to the average of the one-sided limits: $\tfrac12[\pi+(-\pi)]=0$. (a) and (c) are the two one-sided values.}
+\sol{49}{(b) At $x=\pi$ the extension jumps from $f(\pi^-)=\pi+1$ to $f(-\pi^+)=0$, so the series converges to the midpoint $(\pi+1)/2$. (a) and (c) are the one-sided values; (d) is the midpoint at $x=0$.}
 \sol{50}{(d) $F(s)=\frac{1}{s-1}-\frac1s\Rightarrow f(t)=e^t-1\to\infty$. The final value theorem would give $\lim sF(s)=-1$, i.e.\ (a), but it applies only when the poles of $sF(s)$ lie in the left half-plane; here there is a pole at $s=1$.}
 \sol{51}{(c) Thevenin: $V_{th}=12\cdot\frac{12}{16}=9$\,V, $R_{th}=4\parallel 12=3\,\Omega$; $P_{\max}=V_{th}^2/(4R_{th})=81/12=6.75$\,W. (d) forgets the factor 4; (b) uses the 12\,V source directly.}
 \sol{52}{(a) $V_{ph}=400/\sqrt3=230.9$\,V, $|Z|=10\,\Omega$, $I=23.09$\,A, $P=3I^2R=3(23.09)^2(6)=9.6$\,kW. (b) is the apparent power; (c) wrongly applies 400\,V across each phase (delta).}
@@ -459,9 +459,9 @@ Discrete structure & 93--100 & & & Ch.~\ref{ch:discrete}\\
 \sol{63}{(a) $A=(1+2R/R_G)(R_3/R_2)=(1+20)(2)=42$. (b) forgets the second stage.}
 \sol{64}{(c) Boost: $V_o=V_i/(1-D)=12/0.6=20$\,V. (a) is the buck formula $DV_i$; (d) a buck-boost-type value.}
 \sol{65}{(b) $\mathrm{BW}_n=\mathrm{BW}_1\sqrt{2^{1/n}-1}=200\sqrt{\sqrt2-1}=128.7$\,kHz. (c) wrongly divides by $\sqrt2$.}
-\sol{66}{(d) $100+60=160>127$; the sum $10100000$ has MSB 1 although both operands are positive, so the overflow flag is set and the signed result ($-96$) is wrong. (b) reports $-96$ as if it were valid.}
+\sol{66}{(d) The operands are $-100$ and $-60$; the true sum $-160<-128$. The 8-bit result is $01100000$ ($+96$) with carry out: two negatives gave a positive, so the overflow flag is set. (a) confuses the carry out with overflow.}
 \sol{67}{(a) The minterms are exactly those with $B=D$ (bits $B$ and $D$ equal, $A$ and $C$ free), so $F=\bar B\bar D+BD=B\odot D$. (b) is the XOR, the complement.}
-\sol{68}{(b) Classic 4-NAND XOR: $n_1=\overline{AB}$, then $\overline{A n_1}$, $\overline{B n_1}$, and a final NAND.}
+\sol{68}{(b) Two-level AND--OR maps directly to NAND--NAND: $F=\overline{\overline{AB}\cdot\overline{CD}}$, three gates (a brute-force search confirms that two cannot do it). (d) replaces each AND (2 NANDs) and the OR (3 NANDs) gate by gate.}
 \sol{69}{(c) $AB=00$: $F=C$ (m1); $AB=01$: $F=\bar C$ (m2); $AB=10$: 0; $AB=11$: 1 (m6, m7). So $\sum m(1,2,6,7)$.}
 \sol{70}{(a) The NAND output goes low the instant the count reaches $1010$ (10), clearing the counter at once; that state is transient, so the stable states are 0--9: mod-10. (b) counts 1010 as a valid state.}
 \sol{71}{(d) $(16\mathrm{K}/2\mathrm{K})\times(16/8)=8\times 2=16$ chips in 8 rows of 2; selecting 1 of 8 rows needs a 3-to-8 decoder. (b) decodes chips rather than rows.}
@@ -469,7 +469,7 @@ Discrete structure & 93--100 & & & Ch.~\ref{ch:discrete}\\
 \sol{73}{(c) Pipelined cycles $=5+(100-1)=104$; non-pipelined $=500$; speed-up $=500/104\approx 4.81$. (a) is the ideal limit for an infinitely long program.}
 \sol{74}{(a) Entries $=2^{32}/2^{12}=2^{20}$; size $=2^{20}\times4$\,B $=4$\,MB. (b) forgets the 4-byte entry size.}
 \sol{75}{(d) Amdahl: $S=1/(0.6+0.4/10)=1/0.64\approx1.56$. (b) applies the 10$\times$ to the whole program.}
-\sol{76}{(b) /26 blocks have size 64: $.0,.64,.128,\ldots$; host .77 lies in $.64$--$.127$, so the broadcast is $192.168.10.127$.}
+\sol{76}{(b) /20 leaves 4 network bits in the third octet: block size 16, and $170$ lies in $160$--$175$, so the network is $10.45.160.0$ with $2^{12}-2=4094$ usable hosts. (c) forgets to subtract network and broadcast; (d) uses a /21 block.}
 \sol{77}{(a) Third octets 4--7 are $000001\underline{00}$ to $000001\underline{11}$: 22 common bits, network $10.1.4.0/22$. (d) /21 would also cover 0--7, i.e.\ more than these four.}
 \sol{78}{(c) Append three zeros: $101101000\div1101$ (mod 2) leaves remainder $010$; frame $=101101\,010$. (b) appends the generator's low bits instead of the remainder.}
 \sol{79}{(b) $T_t=1$\,ms, $a=T_p/T_t=10$; window $\ge1+2a=21$. Go-Back-N needs $W\le 2^k-1$, so $2^k\ge 22$, $k=5$. (c) is the Selective-Repeat answer ($W\le 2^{k-1}$).}
@@ -477,7 +477,7 @@ Discrete structure & 93--100 & & & Ch.~\ref{ch:discrete}\\
 \sol{81}{(a) $\eta=\dfrac{m^2}{2+m^2}=\dfrac{0.36}{2.36}=15.3\%$. (b) is $m^2/2$, the sideband-to-carrier ratio, not the fraction of total power.}
 \sol{82}{(c) $B=2(\Delta f+f_m)=2(75+15)=180$\,kHz. (a) is $2\Delta f$ alone.}
 \sol{83}{(d) Nyquist rate $=10$\,kHz; $f_s=12$\,kHz; $\log_2128=7$ bits; $12\times7=84$\,kbps. (a) uses the Nyquist rate without the 1.2 factor.}
-\sol{84}{(b) $30$\,dB $=1000$; $C=3000\log_2 1001\approx 29.9$\,kbps. (a) plugs 30 in as a ratio.}
+\sol{84}{(b) Nyquist: $R=2B\log_2M\Rightarrow 36000=2(3000)\log_2M\Rightarrow\log_2M=6$, $M=64$. (a) gives bits per symbol, not levels; (d) drops the factor 2.}
 \sol{85}{(a) \code{f} is virtual, so the call goes to \code{D::f} (D); \code{g} is non-virtual and is bound by the pointer's static type \code{B*} (b). Output \code{Db}.}
 \sol{86}{(c) Construction: base \code{A}, then member \code{M}, then the body of \code{C}; destruction exactly reverses this: \code{c}, \code{m}, \code{a}. (a) builds the member before the base.}
 \sol{87}{(d) While \code{B}'s constructor runs, the object is still a \code{B}, so the virtual call resolves to \code{B::f}; inside \code{D}'s constructor it resolves to \code{D::f}. Output \code{BD}; (a) is the trap.}
@@ -487,11 +487,11 @@ Discrete structure & 93--100 & & & Ch.~\ref{ch:discrete}\\
 \sol{91}{(d) Protected inheritance makes \code{A}'s public and protected members protected in \code{B}: usable inside \code{B::g()}, but not through an object in \code{main()}. Private \code{x} is never accessible in \code{B}. (b) would be right only for public inheritance.}
 \sol{92}{(b) The third \code{ofstream} opens with the default mode \code{ios::out}, which truncates the file, so it holds just \code{E}. (c) imagines overwriting without truncation; (a) treats every open as an append.}
 \sol{93}{(c) $(p\to q)\vee(q\to p)$ is false only if both implications fail, which needs $p\wedge\neg q$ and $q\wedge\neg p$ together: impossible. (a) is the biconditional, false when $p\ne q$.}
-\sol{94}{(a) Negation flips each quantifier and negates the predicate: $\exists x\,\forall y\,\neg P(x,y)$. (b) flips nothing but the predicate.}
+\sol{94}{(a) $\neg\forall x\,(S\to P)\equiv\exists x\,\neg(S\to P)\equiv\exists x\,(S\wedge\neg P)$: some student studies and fails. (d) is true merely if someone does not study, so it is not the negation.}
 \sol{95}{(d) Generalised pigeonhole: with 12 months, $2\times12=24$ students can avoid any month having three; the 25th forces it. (b)/(c) use $3\times12$.}
 \sol{96}{(b) Reflexive fixes the 4 diagonal pairs; symmetric means the 6 unordered off-diagonal pairs are chosen in or out together: $2^6=64$. (a) $=2^{12}$ treats ordered pairs independently; (c) is the number of equivalence relations.}
 \sol{97}{(d) The DFA must remember the last three symbols: all $2^3=8$ suffix classes are distinguishable (Myhill--Nerode), so 8 states are needed and suffice.}
-\sol{98}{(a) Roots 2 and 3: $a_n=A2^n+B3^n$, $A+B=1$, $2A+3B=4\Rightarrow A=-1$, $B=2$. $a_4=-16+162=146$. Or iterate: $1,4,14,46,146$.}
+\sol{98}{(a) Characteristic root $2$ (double): $a_n=(A+Bn)2^n$, $A=1$, $2(1+B)=4\Rightarrow B=1$, so $a_n=(n+1)2^n$ and $a_5=6\cdot32=192$. Iterating: $1,4,12,32,80,192$.}
 \sol{99}{(c) An Euler circuit needs a connected graph with all degrees even. $K_5$ is 4-regular. $K_4$ and $K_{3,3}$ are 3-regular; $K_{2,3}$ has vertices of degree 3 (only an Euler path).}
-\sol{100}{(b) Kruskal: $AC(1)$, $BC(2)$, $DE(2)$; skip $AB(4)$ (cycle); $BD(5)$ joins the two parts. Total $1+2+2+5=10$. (a) wrongly adds $AB$, which closes the cycle $A$--$B$--$C$.}
+\sol{100}{(b) Kruskal: $CD(2)$, $AB(3)$, $BC(4)$; skip $AC(5)$ (cycle $A$--$B$--$C$); $CE(6)$ reaches $E$. Total $2+3+4+6=15$. (d) adds $AC$ and never reaches $E$; (c) uses $BE(8)$ instead of $CE$.}
 \end{solutions}
