@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compile ONE chapter/mock file standalone. Usage: tools/build_one.sh chapters/04-algebra.tex
+# Compile ONE chapter/mock file standalone. Usage: tools/build_one.sh chapters/03-algebra.tex
 # Exit nonzero on any LaTeX error. Output: build/single/<name>/<name>.pdf
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

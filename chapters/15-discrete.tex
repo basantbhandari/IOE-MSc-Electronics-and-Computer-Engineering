@@ -1,10 +1,9 @@
-% ================================================================
-%  Chapter 16 -- Discrete Structure (EC stream, Section B, 8 marks)
-% ================================================================
 \chapter[Discrete Structure]{Discrete Structure\quad{\normalsize\color{gray}[8 marks]}}\label{ch:discrete}
 
-Discrete Structure carries 8 one-mark questions in Section~B. Nepali papers (NEC licence,
-Lok Sewa) lean on \emph{definitions} -- automata limitations, tuples, the pumping lemma, logic
+Discrete Structure carries 8 one-mark questions in Section~B. The recalled 2079 IOE paper
+asked pure definitions: what the pumping lemma proves, the name of an edgeless graph, and whether an
+FSA can recognise palindromes~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}. Nepali papers (NEC licence,
+Lok Sewa) also lean on \emph{definitions} -- automata limitations, tuples, the pumping lemma, logic
 precedence -- while GATE-style items test quick counting: Euler's formula, the handshake lemma,
 $n^{n-2}$, $2^{n^2-n}$, onto-function counts and characteristic roots. Learn the formula boxes
 cold; most questions here are one-step and are free marks if you have the numbers memorised.
@@ -306,8 +305,9 @@ Chomsky type & Grammar & Language & Machine\\
 \begin{itemize}[nosep]
 \item NFA $\equiv$ DFA in power; subset construction turns an $n$-state NFA into at most $2^n$ DFA states.
 \item An FSA has only finitely many states, so it \textbf{cannot remember an arbitrarily large
-  amount of information} (it cannot count without bound). Hence $\{a^nb^n\}$, $\{ww^R\}$, balanced
-  parentheses and $\{a^p: p\text{ prime}\}$ are not regular. A TM is more powerful because its
+  amount of information} (it cannot count without bound). Hence $\{a^nb^n\}$, $\{ww^R\}$,
+  \textbf{palindromes}, balanced parentheses and $\{a^p: p\text{ prime}\}$ are not regular; palindromes
+  \emph{cannot} be recognised by an FSA (asked in 2079~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}) but a PDA can. A TM is more powerful because its
   unbounded tape lets it remember arbitrarily long input.
 \item \textbf{Pumping lemma} (regular): if $L$ is regular there is $p$ such that every $w\in L$,
   $|w|\ge p$, splits as $xyz$ with $|xy|\le p$, $|y|\ge1$, $xy^iz\in L\ \forall i\ge0$. It is used to
@@ -457,7 +457,15 @@ Particular solution of $a_n=3a_{n-1}+2^n$: try $A2^n$: $A2^n=3A2^{n-1}+2^n\Right
 A graph $G=(V,E)$; \emph{simple} means no loops or multi-edges. Degree $\deg v$ counts edge-ends
 (a loop counts 2). Walk, trail (no repeated edge), path (no repeated vertex), circuit/cycle.
 $G$ is \emph{connected} if every pair has a path. Special graphs: $K_n$, cycle $C_n$, wheel $W_n$
-($C_n$ + hub), $n$-cube $Q_n$, complete bipartite $K_{m,n}$.
+($C_n$ + hub), $n$-cube $Q_n$, complete bipartite $K_{m,n}$, star $K_{1,n}$.
+\begin{itemize}[nosep]
+\item \textbf{Null (empty, edgeless) graph} $N_n=\overline{K_n}$: $n$ vertices, no edges (asked in
+  2079~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}). The \textbf{trivial graph} is the special case $N_1$:
+  one vertex, no edges.
+\item \textbf{Regular graph}: every vertex has the same degree ($k$-regular). $K_n$, $C_n$, $Q_n$ and $N_n$
+  are regular; the star $K_{1,n}$ ($n\ge2$) is not (centre $n$, leaves 1)~\cite{yt_avalon_wlFXlByiZro}.
+\item \textbf{Bipartite test}: 2-colour by BFS/DFS; bipartite iff no edge joins equal colours; $O(V+E)$.
+\end{itemize}
 
 \begin{formulabox}[Counting Formulas]
 \begin{tabular}{@{}ll@{}}
@@ -505,6 +513,10 @@ edges; unique path between every pair. Every tree with $n\ge2$ has at least 2 le
 \item Full $m$-ary tree with $i$ internal vertices: $n=mi+1$, leaves $l=(m-1)i+1$.
 \item Binary tree of height $h$: at most $2^{h+1}-1$ nodes and $2^h$ leaves.
 \item Cayley: $K_n$ has $n^{n-2}$ labelled spanning trees.
+\item A tree is \textbf{maximally acyclic} (adding any edge creates exactly one cycle) and
+  \textbf{minimally connected} (removing any edge disconnects it)~\cite{yt_avalon_wlFXlByiZro}.
+\item Binary-tree traversals: preorder = root, left, right; inorder = left, root, right; postorder =
+  left, right, root. Applications: Huffman (prefix-free) codes, binary search trees, expression trees.
 \end{itemize}
 \end{formulabox}
 
@@ -564,6 +576,8 @@ Kruskal & sort edges; add if no cycle (union--find) & $O(E\log E)$\\
 \item Dijkstra's shortest-path \emph{tree} is not an MST, and vice versa.
 \item ``Homeomorphic'' (subdivision), not ``isomorphic'', and ``$K_5$ \textbf{or} $K_{3,3}$'' in Kuratowski.
 \item A $k$-regular graph with even $k$ has an Euler circuit only if it is also connected.
+\item Edgeless graph $=$ \emph{null/empty} graph; ``trivial graph'' strictly means the one-vertex graph.
+  A star $K_{1,n}$ is \emph{not} regular (a model-paper key got this wrong~\cite{yt_avalon_wlFXlByiZro}).
 \end{itemize}
 \end{trapbox}
 
@@ -584,6 +598,13 @@ A connected planar graph has 10 vertices and 6 faces. $e=v+f-2=\mathbf{14}$. Che
 % ----------------------------------------------------------------
 \section{Practice Questions}\label{ch:discrete:mcq}
 \begin{mcqs}
+\subsection*{Past IOE MSc questions}
+\mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{The pumping lemma (for regular languages) is used to show that a language is}
+  {non-regular}{regular}{context-free}{recursively enumerable}
+\mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{A graph with $n\ge2$ vertices and no edges between them is called a}
+  {complete graph}{null (empty) graph}{connected graph}{cycle graph}
+\mcqlong{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{Palindromes over the alphabet $\{a,b\}$ (strings equal to their reversal) can / cannot be recognised by a finite state automaton. Which is correct?}
+  {They can be recognised by a DFA}{They can be recognised by an NFA but not by a DFA}{They cannot be recognised by any FSA}{They can be recognised by an FSA if only even lengths are allowed}
 
 \subsection*{Logic}
 \mcq{\tagext{NEC Licence (model 2025)}{ec3_nec_actemodel}}{Which symbol is used for negation in first-order predicate logic (FOPL)?}
@@ -592,10 +613,6 @@ A connected planar graph has 10 vertices and 6 faces. $e=v+f-2=\mathbf{14}$. Che
   {Negation, AND, OR, Implication, Biconditional}{AND, Negation, OR, Implication, Biconditional}{OR, AND, Negation, Implication, Biconditional}{Biconditional, AND, OR, Implication, Negation}
 \mcqlong{\tagext{GATE CS 2021}{ec3_gateoverflow_logic}}{Let $p,q$ be propositions. $S_1:\ (\neg p\wedge(p\vee q))\rightarrow q$ and $S_2:\ q\rightarrow(\neg p\wedge(p\vee q))$. Which is correct?}
   {Both $S_1$ and $S_2$ are tautologies}{$S_1$ is not a tautology but $S_2$ is}{Neither is a tautology}{$S_1$ is a tautology but $S_2$ is not}
-\mcq{\tagext{GATE CS 2005}{ec3_gateoverflow_logic}}{Let $X$ denote $(P\vee Q)\rightarrow R$ and $Y$ denote $(P\rightarrow R)\vee(Q\rightarrow R)$. Which one is a tautology?}
-  {$X\equiv Y$}{$X\rightarrow Y$}{$Y\rightarrow X$}{$\neg Y\rightarrow X$}
-\mcqlong{\tagext{GATE CS 2020}{ec3_gateoverflow_logic}}{$W$ is a predicate formula with no free occurrence of $x$. Which equivalence is NOT logically valid?}
-  {$\forall x(p(x)\rightarrow W)\equiv\forall x\,p(x)\rightarrow W$}{$\forall x(p(x)\vee W)\equiv\forall x\,p(x)\vee W$}{$\exists x(p(x)\wedge W)\equiv\exists x\,p(x)\wedge W$}{$\exists x(p(x)\rightarrow W)\equiv\forall x\,p(x)\rightarrow W$}
 \mcqlong{\tagext{GATE CS 2005}{ec3_gfg_gatediscrete}}{Which first-order statement is equivalent to ``Every teacher is liked by some student''?}
   {$\forall x\,[\mathit{teacher}(x)\rightarrow\exists y\,[\mathit{student}(y)\rightarrow\mathit{likes}(y,x)]]$}{$\exists y\,\forall x\,[\mathit{teacher}(x)\rightarrow[\mathit{student}(y)\wedge\mathit{likes}(y,x)]]$}{$\forall x\,[\mathit{teacher}(x)\wedge\exists y\,[\mathit{student}(y)\rightarrow\mathit{likes}(y,x)]]$}{$\forall x\,[\mathit{teacher}(x)\rightarrow\exists y\,[\mathit{student}(y)\wedge\mathit{likes}(y,x)]]$}
 \mcqlong{\tagpractice}{The contrapositive of ``If it rains, then the ground is wet'' is}
@@ -608,6 +625,10 @@ A connected planar graph has 10 vertices and 6 faces. $e=v+f-2=\mathbf{14}$. Che
   {$(p\rightarrow q)\vee(q\rightarrow p)$}{$(p\rightarrow q)\wedge(p\wedge\neg q)$}{$(p\wedge q)\rightarrow p$}{$p\rightarrow(p\wedge q)$}
 \mcqlong{\tagpractice}{``If I study, I pass. I passed. Therefore I studied.'' This argument is}
   {valid by modus ponens}{valid by modus tollens}{invalid: the fallacy of affirming the consequent}{valid by hypothetical syllogism}
+\mcqlong{\tagmodel{yt_avalon_wlFXlByiZro}}{Which rule of inference is used in the argument: ``If it hails today, the local office will be closed. The local office is not closed today. Thus, it did not hail today.''}
+  {Modus tollens}{Conjunction}{Hypothetical syllogism}{Simplification}
+\mcqlong{\tagmodel{yt_avalon_wlFXlByiZro}}{Which rule of inference is used in: ``Bhavika will work in an enterprise this summer. Therefore, this summer Bhavika will work in an enterprise or will go to the beach.''}
+  {Simplification}{Conjunction}{Addition}{Disjunctive syllogism}
 \mcq{\tagpractice}{The statement ``$p$ unless $q$'' is logically equivalent to}
   {$p\vee q$}{$q\rightarrow p$}{$p\wedge\neg q$}{$\neg p\rightarrow\neg q$}
 \mcq{\tagpractice}{How many distinct Boolean functions (truth tables) of 3 propositional variables exist?}
@@ -624,25 +645,12 @@ A connected planar graph has 10 vertices and 6 faces. $e=v+f-2=\mathbf{14}$. Che
   {contraposition}{mathematical induction}{contradiction}{exhaustive cases}
 
 \subsection*{Relations and functions}
-\mcq{\tagext{GATE CS 1998}{ec3_gateoverflow_relations}}{$A$ is a finite set with $n$ elements. The number of elements (ordered pairs) in the largest equivalence relation on $A$ is}
-  {$n^2$}{$n$}{$1$}{$n+1$}
 \mcq{\tagext{GATE CS 2007}{ec3_gfg_gatediscrete}}{Let $S$ be a set of $n$ elements. The numbers of ordered pairs in the largest and the smallest equivalence relations on $S$ are}
   {$n$ and $n$}{$n^2$ and $0$}{$n$ and $1$}{$n^2$ and $n$}
 \mcq{\tagext{GATE CS 2010}{ec3_gfg_gatediscrete}}{What is the number of reflexive relations on a set of 5 elements?}
   {$2^{25}$}{$2^{20}$}{$2^{15}$}{$2^{10}$}
 \mcq{\tagext{GATE CS 2004}{ec3_gfg_gatediscrete}}{Let $S=\{(x,y)\mid y=x+1;\ x,y\in\{0,1,2,\dots\}\}$. The reflexive transitive closure of $S$ is}
   {$\{(x,y)\mid y\ge x\}$}{$\{(x,y)\mid y>x\}$}{$\{(x,y)\mid y<x\}$}{$\{(x,y)\mid y\le x\}$}
-\begin{mcqx}{\tagext{GATE CS 2017}{ec3_gateoverflow_relations}}
-$X=\{a,b,c,d,e\}$ is partially ordered by $R=\{(a,a),(a,b),(a,c),(a,d),(a,e),$ $(b,b),(b,c),(b,e),(c,c),$ $(c,e),(d,d),(d,e),(e,e)\}$, whose Hasse diagram is shown. The minimum number of ordered pairs that must be added to $R$ to make $(X,R)$ a lattice is
-\begin{center}
-\begin{tikzpicture}[every node/.style={circle,draw,inner sep=1pt,minimum size=5mm,font=\small}]
-\node (a) at (0,0) {$a$}; \node (b) at (-0.9,0.9) {$b$}; \node (c) at (-0.9,1.8) {$c$};
-\node (d) at (0.9,1.35) {$d$}; \node (e) at (0,2.7) {$e$};
-\draw (a)--(b)--(c)--(e)--(d)--(a);
-\end{tikzpicture}
-\end{center}
-\options{1}{2}{3}{0}
-\end{mcqx}
 \mcq{\tagext{GATE CS 2015}{ec3_gfg_gatediscrete}}{The number of onto (surjective) functions from $X=\{1,2,3,4\}$ to $Y=\{a,b,c\}$ is}
   {64}{36}{81}{72}
 \mcq{\tagext{GATE CS 2012}{ec3_gfg_gatediscrete}}{How many onto functions are there from an $n$-element set ($n\ge2$) to a 2-element set?}
@@ -673,18 +681,10 @@ $X=\{a,b,c,d,e\}$ is partially ordered by $R=\{(a,a),(a,b),(a,c),(a,d),(a,e),$ $
   {its tape movement is confined to one direction}{it has no finite state control}{it has a finite number of states}{it can remember arbitrarily long sequences of input symbols}
 \mcq{\tagext{NEC Licence (model 2025)}{ec3_nec_actemodel}}{In a finite state machine, the initial state is also called the}
   {final state}{start state}{idle state}{temporary state}
-\mcq{\tagext{NEC Licence 2080 (recall)}{ec3_studocu_nec2080tp}}{The pumping lemma (for regular languages) is used to show that a language is}
-  {non-regular}{regular}{context-free}{recursively enumerable}
 \mcq{\tagext{NEC Licence 2080 (recall)}{ec3_studocu_nec2080tp}}{A finite state machine \emph{with output} (Mealy or Moore machine) is formally a tuple with how many components?}
   {4}{5}{7}{6}
-\mcq{\tagmodel{ec3_studocu_pana2080}}{Which technique is used to check whether a language is regular (more precisely, to show that it is not)?}
-  {Turing test}{Pumping lemma}{Halting problem}{Church--Turing thesis}
 \mcq{\tagext{PSC}{ec3_studocu_loksewa}}{An automaton is a \rule{1.2cm}{0.4pt} device and a grammar is a \rule{1.2cm}{0.4pt} device.}
   {generative; cognitive}{generative; acceptor}{cognitive; generative}{acceptor; cognitive}
-\mcq{\tagext{PSC}{ec3_studocu_loksewa}}{A language $L$ for which some TM accepts every word in $L$ and either rejects or loops forever on every word not in $L$ is called}
-  {recursively enumerable}{recursive}{context-sensitive}{none of the above}
-\mcq{\tagext{GATE CS 2006}{ec3_gateoverflow_dfa}}{The minimum number of states in any DFA accepting $L=(111+11111)^*$ is}
-  {3}{5}{8}{9}
 \begin{mcqx}{\tagpractice}
 The DFA below (alphabet $\{a,b\}$) accepts exactly the strings that
 \begin{center}
@@ -716,16 +716,12 @@ The DFA below (alphabet $\{a,b\}$) accepts exactly the strings that
   {5}{6}{4}{10}
 \mcq{\tagpractice}{Which of the following is NOT a component of the 5-tuple of a DFA?}
   {a finite set of states $Q$}{a transition function $\delta$}{an output function $\lambda$}{a set of final states $F$}
-\mcq{\tagpractice}{Context-free languages are NOT closed under}
-  {intersection}{union}{concatenation}{Kleene star}
 \mcq{\tagpractice}{A Turing machine $(Q,\Sigma,\Gamma,\delta,q_0,B,F)$ is formally a}
   {5-tuple}{6-tuple}{8-tuple}{7-tuple}
 \mcqlong{\tagpractice}{The grammar $S\rightarrow aSb\mid\varepsilon$ generates}
   {$\{a^nb^n:n\ge0\}$, which is regular}{$\{a^nb^n:n\ge0\}$, which is context-free but not regular}{$a^*b^*$}{$\{(ab)^n:n\ge0\}$}
 
 \subsection*{Recurrence relations}
-\mcq{\tagext{GATE CS 1996}{ec3_gfg_gatediscrete}}{The recurrence $T(1)=2$, $T(n)=3T(n/4)+n$ has the solution $T(n)=$}
-  {$O(n)$}{$O(\log n)$}{$O(n^{3/4})$}{None of the above}
 \mcq{\tagpractice}{The general solution of $a_n=6a_{n-1}-9a_{n-2}$ is}
   {$\alpha3^n+\beta(-3)^n$}{$(\alpha+\beta)3^n$}{$(\alpha+\beta n)(-3)^n$}{$(\alpha+\beta n)3^n$}
 \mcq{\tagpractice}{If $a_n=a_{n-1}+2a_{n-2}$ with $a_0=2$, $a_1=7$, then $a_5=$}
@@ -762,57 +758,22 @@ The DFA below (alphabet $\{a,b\}$) accepts exactly the strings that
   {16}{15}{17}{25}
 \mcq{\tagext{GATE CS 2017}{ec3_examside_graph}}{$T$ is a tree with 10 vertices. The sum of the degrees of all vertices of $T$ is}
   {9}{20}{10}{18}
-\mcq{\tagext{GATE CS 2014}{ec3_examside_graph}}{The maximum number of edges in a bipartite graph on 12 vertices is}
-  {35}{36}{66}{32}
+\mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{The maximum number of edges in a simple bipartite graph on 14 vertices is}
+  {56}{14}{49}{87}
+\mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{In a \rule{1.2cm}{0.4pt} the degree of each and every vertex is equal.}
+  {regular graph}{point graph}{star graph}{Euler graph}
 \mcq{\tagext{GATE CS 2022}{ec3_examside_graph}}{A simple undirected graph on 10 vertices is disconnected. The maximum number of edges it can have is}
   {45}{44}{36}{40}
 \mcq{\tagext{GATE CS 2004}{ec3_examside_graph}}{The maximum number of edges in an acyclic undirected graph with $n$ vertices is}
   {$n$}{$n(n-1)/2$}{$2n-3$}{$n-1$}
 \mcq{\tagext{GATE CS 2001}{ec3_examside_graph}}{How many undirected simple graphs (not necessarily connected) can be constructed on a given vertex set $V=\{v_1,\dots,v_n\}$?}
   {$n(n-1)/2$}{$2^{n(n-1)/2}$}{$2^{n^2}$}{$n^{n-2}$}
-\mcqlong{\tagext{GATE CS 2007}{ec3_gateoverflow_euler}}{Which of the following graphs has an Eulerian circuit?}
-  {Any $k$-regular graph where $k$ is an even number}{A complete graph on 90 vertices}{The complement of a cycle on 25 vertices}{None of the above}
 \mcq{\tagext{GATE CS 2019}{ec3_gfg_gatediscrete}}{$G$ is an undirected complete graph on $n>2$ vertices. The number of different Hamiltonian cycles in $G$ is}
   {$\frac{(n-1)!}{2}$}{$n!$}{$1$}{$(n-1)!$}
 \mcq{\tagext{GATE CS 2024}{ec3_gfg_gatediscrete}}{The number of spanning trees in a complete graph on 4 vertices labelled $A,B,C,D$ is}
   {8}{12}{20}{16}
-\mcq{\tagext{GATE CS 2006}{ec3_examside_graph}}{In the weighted complete graph on $\{v_1,\dots,v_n\}$ the edge $(v_i,v_j)$ has weight $2|i-j|$. The weight of a minimum spanning tree is}
-  {$2n-2$}{$n-1$}{$n(n-1)$}{$2n$}
-\begin{mcqx}{\tagext{GATE CS 2012}{ec3_gateoverflow_dijkstra}}
-There are several shortest paths from $S$ to $T$ in the directed graph below. Which one does Dijkstra's algorithm report, if a vertex's distance is updated only when a strictly shorter path is found?
-\begin{center}
-\begin{tikzpicture}[>={Stealth[round]},shorten >=1pt,font=\small,
-  v/.style={circle,draw,minimum size=6mm,inner sep=0pt},
-  w/.style={fill=white,inner sep=1pt,font=\scriptsize}]
-  \node[v] (S) at (0,0) {$S$};
-  \node[v] (A) at (1.8,1.5) {$A$};
-  \node[v] (B) at (1.8,-1.5) {$B$};
-  \node[v] (C) at (3.8,1.5) {$C$};
-  \node[v] (D) at (3.8,-1.5) {$D$};
-  \node[v] (G) at (5.8,2.4) {$G$};
-  \node[v] (E) at (5.8,0.3) {$E$};
-  \node[v] (T) at (7.8,0.3) {$T$};
-  \node[v] (F) at (7.8,-1.5) {$F$};
-  \draw[->] (S) -- node[w] {4} (A);
-  \draw[->] (S) to[bend left=15] node[w] {3} (B);
-  \draw[->] (B) to[bend left=15] node[w] {3} (S);
-  \draw[->] (S) -- node[w,pos=0.62] {7} (D);
-  \draw[->] (A) -- node[w] {1} (C);
-  \draw[->] (B) -- node[w] {4} (D);
-  \draw[->] (C) -- node[w] {3} (D);
-  \draw[->] (C) -- node[w] {1} (E);
-  \draw[->] (C) -- node[w] {2} (G);
-  \draw[->] (G) -- node[w] {2} (E);
-  \draw[->] (G) -- node[w] {3} (T);
-  \draw[->] (D) -- node[w] {1} (E);
-  \draw[->] (D) -- node[w,pos=0.3] {3} (T);
-  \draw[->] (D) -- node[w] {5} (F);
-  \draw[->] (E) -- node[w] {4} (T);
-  \draw[->] (T) -- node[w] {5} (F);
-\end{tikzpicture}
-\end{center}
-\options{SDT}{SBDT}{SACDT}{SACET}
-\end{mcqx}
+\mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{The time complexity to test whether a graph is bipartite or not, using depth-first search, is}
+  {$O(n^3)$}{linear time, $O(V+E)$}{$O(1)$}{$O(n\log n)$}
 \mcqlong{\tagpractice}{In graph $H$ (figure in Section~\ref{ch:discrete:graph}) the vertex degrees are $A2,B3,C4,D4,E3,F2$. Which statement is true?}
   {$H$ has an Euler circuit}{$H$ has an Euler path from $B$ to $E$ but no Euler circuit}{$H$ has an Euler path from $A$ to $F$}{$H$ has neither an Euler path nor an Euler circuit}
 \mcq{\tagpractice}{Dijkstra's algorithm is run on graph $H$ from $F$. In what order are the vertices permanently labelled (finalised)?}
@@ -823,6 +784,12 @@ There are several shortest paths from $S$ to $T$ in the directed graph below. Wh
   {20}{21}{30}{31}
 \mcq{\tagpractice}{A tree has two vertices of degree 4, three vertices of degree 3, and all other vertices are leaves. The number of leaves is}
   {7}{8}{9}{10}
+\mcqlong{\tagmodel{yt_avalon_wlFXlByiZro}}{In preorder traversal of a binary tree the second step is}
+  {traverse the right subtree}{traverse the left subtree}{traverse the right subtree and visit the root}{visit the root}
+\mcqlong{\tagmodel{yt_avalon_wlFXlByiZro}}{An important application of binary trees is}
+  {Huffman coding}{stack implementation}{queue implementation}{traversing a cyclic graph}
+\mcqlong{\tagmodel{yt_avalon_wlFXlByiZro}}{A spanning tree is said to be maximally acyclic because}
+  {one additional edge makes a cycle in the tree}{two additional edges make a cycle in the tree}{removing one edge makes the tree cycle-free}{removing two edges makes the tree cycle-free}
 \mcq{\tagpractice}{What is the chromatic number of the wheel formed by a cycle on 7 vertices plus a hub joined to all of them?}
   {2}{4}{3}{7}
 \mcq{\tagpractice}{Which of the following complete bipartite graphs has a Hamiltonian cycle?}
@@ -841,190 +808,184 @@ There are several shortest paths from $S$ to $T$ in the directed graph below. Wh
 
 \section{Answer Key}
 \begin{answerkey}
-\ans{1}{c}
-\ans{2}{a}
-\ans{3}{d}
-\ans{4}{b}
+\ans{1}{a}
+\ans{2}{b}
+\ans{3}{c}
+\ans{4}{c}
 \ans{5}{a}
 \ans{6}{d}
-\ans{7}{b}
-\ans{8}{c}
-\ans{9}{d}
-\ans{10}{b}
-\ans{11}{c}
-\ans{12}{a}
-\ans{13}{d}
-\ans{14}{a}
-\ans{15}{c}
-\ans{16}{b}
-\ans{17}{c}
-\ans{18}{a}
-\ans{19}{d}
-\ans{20}{b}
-\ans{21}{a}
-\ans{22}{d}
-\ans{23}{b}
-\ans{24}{c}
-\ans{25}{d}
-\ans{26}{b}
-\ans{27}{c}
-\ans{28}{a}
-\ans{29}{d}
-\ans{30}{a}
-\ans{31}{c}
-\ans{32}{b}
-\ans{33}{c}
-\ans{34}{a}
-\ans{35}{d}
-\ans{36}{b}
-\ans{37}{a}
+\ans{7}{d}
+\ans{8}{b}
+\ans{9}{c}
+\ans{10}{d}
+\ans{11}{b}
+\ans{12}{c}
+\ans{13}{a}
+\ans{14}{c}
+\ans{15}{a}
+\ans{16}{d}
+\ans{17}{a}
+\ans{18}{c}
+\ans{19}{b}
+\ans{20}{c}
+\ans{21}{d}
+\ans{22}{b}
+\ans{23}{a}
+\ans{24}{b}
+\ans{25}{c}
+\ans{26}{d}
+\ans{27}{b}
+\ans{28}{c}
+\ans{29}{a}
+\ans{30}{d}
+\ans{31}{a}
+\ans{32}{c}
+\ans{33}{b}
+\ans{34}{c}
+\ans{35}{a}
+\ans{36}{d}
+\ans{37}{b}
 \ans{38}{d}
-\ans{39}{b}
+\ans{39}{c}
 \ans{40}{c}
-\ans{41}{a}
+\ans{41}{b}
 \ans{42}{d}
-\ans{43}{c}
-\ans{44}{b}
-\ans{45}{d}
-\ans{46}{a}
-\ans{47}{c}
+\ans{43}{a}
+\ans{44}{c}
+\ans{45}{b}
+\ans{46}{c}
+\ans{47}{d}
 \ans{48}{b}
-\ans{49}{c}
-\ans{50}{a}
-\ans{51}{d}
-\ans{52}{b}
-\ans{53}{a}
-\ans{54}{d}
-\ans{55}{b}
-\ans{56}{c}
-\ans{57}{d}
-\ans{58}{b}
-\ans{59}{c}
-\ans{60}{a}
-\ans{61}{d}
-\ans{62}{a}
-\ans{63}{c}
-\ans{64}{b}
-\ans{65}{c}
-\ans{66}{a}
-\ans{67}{d}
-\ans{68}{b}
-\ans{69}{a}
-\ans{70}{d}
-\ans{71}{b}
-\ans{72}{c}
-\ans{73}{d}
+\ans{49}{d}
+\ans{50}{b}
+\ans{51}{c}
+\ans{52}{d}
+\ans{53}{b}
+\ans{54}{c}
+\ans{55}{a}
+\ans{56}{d}
+\ans{57}{a}
+\ans{58}{c}
+\ans{59}{b}
+\ans{60}{c}
+\ans{61}{a}
+\ans{62}{d}
+\ans{63}{b}
+\ans{64}{a}
+\ans{65}{d}
+\ans{66}{c}
+\ans{67}{a}
+\ans{68}{c}
+\ans{69}{d}
+\ans{70}{b}
+\ans{71}{a}
+\ans{72}{d}
+\ans{73}{b}
 \ans{74}{b}
 \ans{75}{c}
 \ans{76}{a}
-\ans{77}{d}
-\ans{78}{a}
-\ans{79}{d}
-\ans{80}{b}
-\ans{81}{c}
-\ans{82}{a}
-\ans{83}{b}
-\ans{84}{c}
-\ans{85}{b}
+\ans{77}{b}
+\ans{78}{c}
+\ans{79}{b}
+\ans{80}{a}
+\ans{81}{a}
+\ans{82}{b}
+\ans{83}{d}
+\ans{84}{a}
+\ans{85}{c}
 \ans{86}{d}
-\ans{87}{a}
+\ans{87}{b}
 \ans{88}{c}
-\ans{89}{d}
-\ans{90}{b}
-\ans{91}{c}
 \end{answerkey}
 
 \section{Solutions}
 \begin{solutions}
-\sol{1}{(c) FOPL uses the same connectives as propositional logic; $\neg$ is negation. $\wedge$, $\vee$, $\rightarrow$ are and, or, implies. (No key in the source; this is the standard answer.)}
-\sol{2}{(a) Unary $\neg$ binds tightest, then $\wedge$, $\vee$, $\rightarrow$, $\leftrightarrow$ (mirrors arithmetic: unary minus, $\times$, $+$).}
-\sol{3}{(d) $S_1$ is disjunctive syllogism ($p\vee q,\ \neg p\vdash q$): tautology. $S_2$ fails at $p=q=$T: $q$ true but $\neg p$ false. Checked by truth table.}
-\sol{4}{(b) $X\equiv(P\to R)\wedge(Q\to R)$ and $Y\equiv(P\wedge Q)\to R$. $A\wedge B\Rightarrow A\vee B$, so $X\to Y$ is a tautology. $Y\to X$ fails at $P=$T, $Q=$F, $R=$F. $\neg Y\to X$ fails when $Y$ is false ($P=Q=$T, $R=$F), since then $X$ is false too.}
-\sol{5}{(a) $\forall x(p(x)\to W)\equiv\forall x(\neg p(x)\vee W)\equiv(\neg\exists x\,p(x))\vee W\equiv\exists x\,p(x)\to W$: the quantifier flips. Counterexample: domain $\{1,2\}$, $p(1)=$T, $p(2)=$F, $W=$F: left side false, right side true. The other three are valid (checked by brute force on small domains).}
-\sol{6}{(d) ``All teachers'' $\Rightarrow\forall x(\mathit{teacher}(x)\to\dots)$; ``some student'' $\Rightarrow\exists y(\mathit{student}(y)\wedge\dots)$. The $\exists y\,\forall x$ form says one student likes every teacher (too strong); $\exists y(S\to L)$ is true whenever a non-student exists.}
-\sol{7}{(b) Contrapositive of $p\to q$ is $\neg q\to\neg p$ (equivalent). ``Wet $\Rightarrow$ rains'' is the converse, ``not rain $\Rightarrow$ not wet'' the inverse; the last option is the negation.}
-\sol{8}{(c) Only when $p=$T and $q\vee r=$F, i.e.\ $q=r=$F: one row out of 8 (7 is the number of \emph{true} rows).}
-\sol{9}{(d) Push $\neg$ inward, flipping each quantifier: $\neg\forall x\exists y P\equiv\exists x\neg\exists yP\equiv\exists x\forall y\neg P$.}
-\sol{10}{(b) $p\wedge\neg q\equiv\neg(p\to q)$, so option (b) is $A\wedge\neg A$: always false. Options (a) and (c) are tautologies; $p\to(p\wedge q)$ is a contingency (false only at $p=$T, $q=$F).}
-\sol{11}{(c) Form $p\to q,\ q\ \therefore p$: affirming the consequent, invalid ($p=$F, $q=$T makes premises true, conclusion false). Modus ponens needs $p$ as the premise.}
-\sol{12}{(a) ``$p$ unless $q$'' means ``if not $q$ then $p$'': $\neg q\to p\equiv q\vee p$. $q\to p$ and $\neg p\to\neg q$ are equivalent to each other (contrapositives) but not to $p\vee q$: at $p=q=$F they are true while $p\vee q$ is false.}
-\sol{13}{(d) $2^3=8$ rows, each row T or F: $2^{2^3}=2^8=256$. 8 is the number of rows.}
-\sol{14}{(a) Proving $\neg q\to\neg p$ in place of $p\to q$ is proof by contraposition. A proof by contradiction would assume $n^2$ even \emph{and} $n$ odd and derive an absurdity.}
-\sol{15}{(c) Pigeonhole: $k(r-1)+1=12\cdot3+1=37$. With 36 students each month could hold exactly 3.}
-\sol{16}{(b) $n=1$: $2>1$ but $n=2$: $4>4$ fails, $n=3$: $8<9$, $n=4$: $16=16$ fails, $n=5$: $32>25$. Induction step: $2^{k+1}=2\cdot2^k>2k^2\ge(k+1)^2$ for $k\ge3$. So $n_0=5$ (1 is wrong because the claim must hold for \emph{all} $n\ge n_0$).}
-\sol{17}{(c) It assumes the negation of the claim and reaches the absurdity ``$a/b$ in lowest terms with $a,b$ both even'': proof by contradiction.}
-\sol{18}{(a) The largest equivalence relation is $A\times A$ (everything related), with $n^2$ pairs.}
-\sol{19}{(d) Largest: $S\times S$ ($n^2$). Smallest: the identity $\Delta$, which must contain all $n$ loops for reflexivity; $\varnothing$ (0 pairs) is not reflexive.}
-\sol{20}{(b) The 5 diagonal pairs are forced; the other $25-5=20$ pairs are free: $2^{n^2-n}=2^{20}$.}
-\sol{21}{(a) Transitive closure chains $x\to x+1\to\dots$, giving $y>x$; adding reflexive pairs gives $y\ge x$ (all over $\{0,1,2,\dots\}$). $y>x$ is only the transitive closure.}
-\sol{22}{(d) Every pair already has a unique lub and glb (e.g.\ $c\vee d=e$, $c\wedge d=a$, $b\vee d=e$): it is the pentagon lattice $N_5$, so 0 pairs. (GATE asked for a number; options added. Verified by computing all lubs/glbs.)}
-\sol{23}{(b) Inclusion--exclusion: $3^4-\binom31 2^4+\binom32 1^4=81-48+3=36$. $81=3^4$ counts all functions.}
-\sol{24}{(c) All $2^n$ functions minus the 2 constant ones. (The scraped options were flattened; restored as shown.)}
-\sol{25}{(d) Free choices: 3 diagonal cells $+$ 3 unordered off-diagonal pairs $=6$: $2^{n(n+1)/2}=2^6=64$. $512=2^9$ is all relations.}
-\sol{26}{(b) $2^n\cdot3^{n(n-1)/2}=2^2\cdot3=12$: 2 loops free, and for the pair $\{1,2\}$ choose none, $(1,2)$ only, or $(2,1)$ only. 16 counts all relations.}
-\sol{27}{(c) Equivalence relations $\leftrightarrow$ partitions: Bell number $B_4=1+7+6+1=15$ (partitions into 1, 2, 3, 4 blocks).}
-\sol{28}{(a) Symmetric: yes. Not reflexive (no loops). Not transitive: $(1,2),(2,1)\in R$ need $(1,1)\in R$. Hence not an equivalence relation.}
-\sol{29}{(d) The digraph is a directed 3-cycle, so every vertex reaches every vertex (itself included, round the cycle): all $3^2=9$ pairs. 6 forgets the loops.}
-\sol{30}{(a) $5\cdot4\cdot3=60$. $125=5^3$ counts all functions; $243=3^5$ reverses the roles.}
-\sol{31}{(c) $30=2\cdot3\cdot5$, so $D_{30}$ is isomorphic to the subsets of a 3-set: the Hasse diagram is the cube $Q_3$ with $3\cdot2^2=12$ edges. 19 counts all comparable pairs ($x\ne y$).}
-\sol{32}{(b) Warshall's algorithm is the Boolean form of Floyd--Warshall: $w_{ij}\leftarrow w_{ij}\vee(w_{ik}\wedge w_{kj})$ for each $k$, giving $R^+$ in $O(n^3)$.}
-\sol{33}{(c) Its only memory is the current state, and there are finitely many states, so it cannot count without bound (e.g.\ $a^nb^n$). Its transitions are fixed in $\delta$, so ``cannot remember transitions'' is meaningless. (No key in the source.)}
-\sol{34}{(a) Chomsky type 2 (CFG) $\leftrightarrow$ PDA. FA: type 3; LBA: type 1; TM: type 0. (No key in the source.)}
-\sol{35}{(d) The unbounded read/write tape is extra memory. A TM still has a finite control (so ``no finite state'' is false), and its head moves both ways. (No key in the source.)}
-\sol{36}{(b) $q_0$ is the initial or start state, marked by an incoming arrow. Final (accepting) states form $F$. (No key in the source.)}
-\sol{37}{(a) Every regular language satisfies the pumping property, so a language that violates it is not regular. Satisfying it proves nothing, so it cannot show regularity.}
+\sol{1}{(a) Every regular language satisfies the pumping property, so a language that violates it is not regular. Satisfying it proves nothing, so it cannot show regularity; ``context-free'' and ``recursively enumerable'' need other tools (the CFL pumping lemma, Turing machines). The 2079 memory sheet gives the answer ``a language is not regular''; NEC Licence 2080 recall sets asked the same item~\cite{ec3_studocu_nec2080tp}.}
+\sol{2}{(b) An edgeless graph is the null (empty) graph $N_n=\overline{K_n}$. The memory sheet wrote ``empty (or trivial graph)''; strictly, the \emph{trivial} graph is the single-vertex graph $N_1$, so ``null/empty'' is the safe answer. A complete graph has all $\binom n2$ edges; with $n\ge2$ and no edges there is no path between two vertices, so it is disconnected; a cycle $C_n$ needs $n$ edges.}
+\sol{3}{(c) The sheet's answer is ``cannot''. To check $w=w^R$ the machine must remember the whole first half, which is unbounded. Formally the strings $a^ib$ ($i\ge0$) are pairwise distinguishable (suffix $a^i$ accepts one and rejects the other), so infinitely many states would be needed; the pumping lemma on $a^pba^p$ gives the same. NFA and DFA have equal power, so (b) is false; even-length palindromes $\{ww^R\}$ are also non-regular, so (d) is false. A PDA (stack) recognises them. (Distinguishability checked by brute force for $i\le7$.)}
+\sol{4}{(c) FOPL uses the same connectives as propositional logic; $\neg$ is negation. $\wedge$, $\vee$, $\rightarrow$ are and, or, implies. (No key in the source; this is the standard answer.)}
+\sol{5}{(a) Unary $\neg$ binds tightest, then $\wedge$, $\vee$, $\rightarrow$, $\leftrightarrow$ (mirrors arithmetic: unary minus, $\times$, $+$).}
+\sol{6}{(d) $S_1$ is disjunctive syllogism ($p\vee q,\ \neg p\vdash q$): tautology. $S_2$ fails at $p=q=$T: $q$ true but $\neg p$ false. Checked by truth table.}
+\sol{7}{(d) ``All teachers'' $\Rightarrow\forall x(\mathit{teacher}(x)\to\dots)$; ``some student'' $\Rightarrow\exists y(\mathit{student}(y)\wedge\dots)$. The $\exists y\,\forall x$ form says one student likes every teacher (too strong); $\exists y(S\to L)$ is true whenever a non-student exists.}
+\sol{8}{(b) Contrapositive of $p\to q$ is $\neg q\to\neg p$ (equivalent). ``Wet $\Rightarrow$ rains'' is the converse, ``not rain $\Rightarrow$ not wet'' the inverse; the last option is the negation.}
+\sol{9}{(c) Only when $p=$T and $q\vee r=$F, i.e.\ $q=r=$F: one row out of 8 (7 is the number of \emph{true} rows).}
+\sol{10}{(d) Push $\neg$ inward, flipping each quantifier: $\neg\forall x\exists y P\equiv\exists x\neg\exists yP\equiv\exists x\forall y\neg P$.}
+\sol{11}{(b) $p\wedge\neg q\equiv\neg(p\to q)$, so option (b) is $A\wedge\neg A$: always false. Options (a) and (c) are tautologies; $p\to(p\wedge q)$ is a contingency (false only at $p=$T, $q=$F).}
+\sol{12}{(c) Form $p\to q,\ q\ \therefore p$: affirming the consequent, invalid ($p=$F, $q=$T makes premises true, conclusion false). Modus ponens needs $p$ as the premise.}
+\sol{13}{(a) Form $p\to q,\ \neg q\ \therefore\neg p$: modus tollens. Hypothetical syllogism chains two conditionals ($p\to q,\ q\to r\ \therefore p\to r$); conjunction and simplification build or break a $\wedge$.}
+\sol{14}{(c) $p\ \therefore p\vee q$ is addition. Simplification goes the other way ($p\wedge q\ \therefore p$); disjunctive syllogism needs $p\vee q$ and $\neg p$ as premises.}
+\sol{15}{(a) ``$p$ unless $q$'' means ``if not $q$ then $p$'': $\neg q\to p\equiv q\vee p$. $q\to p$ and $\neg p\to\neg q$ are equivalent to each other (contrapositives) but not to $p\vee q$: at $p=q=$F they are true while $p\vee q$ is false.}
+\sol{16}{(d) $2^3=8$ rows, each row T or F: $2^{2^3}=2^8=256$. 8 is the number of rows.}
+\sol{17}{(a) Proving $\neg q\to\neg p$ in place of $p\to q$ is proof by contraposition. A proof by contradiction would assume $n^2$ even \emph{and} $n$ odd and derive an absurdity.}
+\sol{18}{(c) Pigeonhole: $k(r-1)+1=12\cdot3+1=37$. With 36 students each month could hold exactly 3.}
+\sol{19}{(b) $n=1$: $2>1$ but $n=2$: $4>4$ fails, $n=3$: $8<9$, $n=4$: $16=16$ fails, $n=5$: $32>25$. Induction step: $2^{k+1}=2\cdot2^k>2k^2\ge(k+1)^2$ for $k\ge3$. So $n_0=5$ (1 is wrong because the claim must hold for \emph{all} $n\ge n_0$).}
+\sol{20}{(c) It assumes the negation of the claim and reaches the absurdity ``$a/b$ in lowest terms with $a,b$ both even'': proof by contradiction.}
+\sol{21}{(d) Largest: $S\times S$ ($n^2$). Smallest: the identity $\Delta$, which must contain all $n$ loops for reflexivity; $\varnothing$ (0 pairs) is not reflexive.}
+\sol{22}{(b) The 5 diagonal pairs are forced; the other $25-5=20$ pairs are free: $2^{n^2-n}=2^{20}$.}
+\sol{23}{(a) Transitive closure chains $x\to x+1\to\dots$, giving $y>x$; adding reflexive pairs gives $y\ge x$ (all over $\{0,1,2,\dots\}$). $y>x$ is only the transitive closure.}
+\sol{24}{(b) Inclusion--exclusion: $3^4-\binom31 2^4+\binom32 1^4=81-48+3=36$. $81=3^4$ counts all functions.}
+\sol{25}{(c) All $2^n$ functions minus the 2 constant ones. (The scraped options were flattened; restored as shown.)}
+\sol{26}{(d) Free choices: 3 diagonal cells $+$ 3 unordered off-diagonal pairs $=6$: $2^{n(n+1)/2}=2^6=64$. $512=2^9$ is all relations.}
+\sol{27}{(b) $2^n\cdot3^{n(n-1)/2}=2^2\cdot3=12$: 2 loops free, and for the pair $\{1,2\}$ choose none, $(1,2)$ only, or $(2,1)$ only. 16 counts all relations.}
+\sol{28}{(c) Equivalence relations $\leftrightarrow$ partitions: Bell number $B_4=1+7+6+1=15$ (partitions into 1, 2, 3, 4 blocks).}
+\sol{29}{(a) Symmetric: yes. Not reflexive (no loops). Not transitive: $(1,2),(2,1)\in R$ need $(1,1)\in R$. Hence not an equivalence relation.}
+\sol{30}{(d) The digraph is a directed 3-cycle, so every vertex reaches every vertex (itself included, round the cycle): all $3^2=9$ pairs. 6 forgets the loops.}
+\sol{31}{(a) $5\cdot4\cdot3=60$. $125=5^3$ counts all functions; $243=3^5$ reverses the roles.}
+\sol{32}{(c) $30=2\cdot3\cdot5$, so $D_{30}$ is isomorphic to the subsets of a 3-set: the Hasse diagram is the cube $Q_3$ with $3\cdot2^2=12$ edges. 19 counts all comparable pairs ($x\ne y$).}
+\sol{33}{(b) Warshall's algorithm is the Boolean form of Floyd--Warshall: $w_{ij}\leftarrow w_{ij}\vee(w_{ik}\wedge w_{kj})$ for each $k$, giving $R^+$ in $O(n^3)$.}
+\sol{34}{(c) Its only memory is the current state, and there are finitely many states, so it cannot count without bound (e.g.\ $a^nb^n$). Its transitions are fixed in $\delta$, so ``cannot remember transitions'' is meaningless. (No key in the source.)}
+\sol{35}{(a) Chomsky type 2 (CFG) $\leftrightarrow$ PDA. FA: type 3; LBA: type 1; TM: type 0. (No key in the source.)}
+\sol{36}{(d) The unbounded read/write tape is extra memory. A TM still has a finite control (so ``no finite state'' is false), and its head moves both ways. (No key in the source.)}
+\sol{37}{(b) $q_0$ is the initial or start state, marked by an incoming arrow. Final (accepting) states form $F$. (No key in the source.)}
 \sol{38}{(d) $(Q,\Sigma,\Delta,\delta,\lambda,q_0)$: 6 components. The recalled stem said only ``finite state machine''; the source key is 6, which fits a machine with output. A DFA/NFA (acceptor) is a 5-tuple. The stem has been made precise here.}
-\sol{39}{(b) Pumping lemma; as the source notes, it can only \emph{disprove} regularity. The halting problem concerns TMs; the Turing test concerns AI.}
-\sol{40}{(c) An automaton \emph{recognises} (accepts) strings: cognitive. A grammar \emph{generates} strings. (No key in the source.)}
-\sol{41}{(a) Acceptance with possible looping on non-members defines recursively enumerable. Recursive requires a TM that \emph{halts} on every input. (Option (c) was lost in the source scan and has been replaced.)}
-\sol{42}{(d) Accepted lengths are $3a+5b$: $0,3,5,6,8,9,10,\dots$ (every length $\ge8$). The DFA is a chain counting lengths $0..8$, with a self-loop on the length-8 state: 9 states. A Myhill--Nerode check by brute force gives 9 classes.}
-\sol{43}{(c) $q_1$ means ``last symbol $a$'', $q_2$ means ``last two symbols $ab$''. From $q_2$, a $b$ returns to $q_0$, so $abb$ is rejected though it \emph{contains} $ab$. Checked by simulation on all strings up to length 8.}
-\sol{44}{(b) Track the remainder $r\mapsto(2r+b)\bmod5$: 5 states, all distinguishable (5 is odd). Verified by Myhill--Nerode brute force.}
-\sol{45}{(d) States for ``length read so far'' $0,1,2,3$ plus a dead state for length $>3$: $m+2=5$.}
-\sol{46}{(a) Each DFA state is a subset of the NFA states: at most $2^4=16$ (including $\varnothing$, the dead state).}
-\sol{47}{(c) $a^nb^n$ needs an unbounded count (pumping lemma). $a^*b^*$, parity of $a$s (2 states) and length mod 3 (3 states) are regular.}
-\sol{48}{(b) A Moore machine emits on every \emph{state}, including the start state before any input: $n+1=6$. A Mealy machine would give 5.}
-\sol{49}{(c) DFA $=(Q,\Sigma,\delta,q_0,F)$. The output function belongs to Mealy/Moore machines.}
-\sol{50}{(a) $\{a^nb^nc^m\}\cap\{a^mb^nc^n\}=\{a^nb^nc^n\}$, which is not context-free. CFLs are closed under union, concatenation and star (combine grammars).}
-\sol{51}{(d) States, input alphabet, tape alphabet, transition function, start state, blank symbol, final states: 7 components. (The NEC 2080 recall sets asked this, but the options were lost.)}
-\sol{52}{(b) Each step adds one $a$ on the left and one $b$ on the right: $a^nb^n$. It is a CFL (this grammar), but not regular (pumping lemma). $a^*b^*$ would allow unequal counts.}
-\sol{53}{(a) $n^{\log_43}\approx n^{0.79}$ and $f(n)=n$ is polynomially larger; regularity holds: $3(n/4)\le\frac34n$. So Master case 3 gives $\Theta(n)$.}
-\sol{54}{(d) $r^2-6r+9=(r-3)^2$: a double root at 3, so $(\alpha+\beta n)3^n$. $(\alpha+\beta)3^n$ has only one free constant and cannot fit two initial conditions.}
-\sol{55}{(b) Roots $2,-1$: $a_n=3\cdot2^n-(-1)^n$. $a_5=96+1=97$. Direct check: $2,7,11,25,47,97$.}
-\sol{56}{(c) $H_n=2H_{n-1}+1$, $H_1=1$ $\Rightarrow H_n=2^n-1=127$.}
-\sol{57}{(d) $a_n=a_{n-1}+a_{n-2}$, $a_1=2$, $a_2=3$: $2,3,5,8,13,21$. Brute-force count confirms 21.}
-\sol{58}{(b) $n^{\log_24}=n^2$ dominates $f(n)=n$: Master case 1, $\Theta(n^2)$. $n\log n$ is the answer for $2T(n/2)+n$.}
-\sol{59}{(c) 2 is a characteristic root, so try $An2^n$: $An2^n=2A(n-1)2^{n-1}+3\cdot2^n\Rightarrow An=A(n-1)+3\Rightarrow A=3$. The guess $A2^n$ fails: it gives $0=3$.}
-\sol{60}{(a) $L_n=L_{n-1}+n$, $L_0=1$: $1+(1+2+3+4+5)=16=\frac{5\cdot6}2+1$.}
-\sol{61}{(d) $D_n=(n-1)(D_{n-1}+D_{n-2})$, $D_1=0$, $D_2=1$: $D_3=2$, $D_4=3(2+1)=9$. Also $24(1-1+\frac12-\frac16+\frac1{24})=9$.}
-\sol{62}{(a) Euler: $v-e+f=2\Rightarrow e=8+5-2=11$. (GATE NAT; options added.)}
-\sol{63}{(c) $3f=2e$ and $10-e+f=2\Rightarrow10-e+\frac{2e}3=2\Rightarrow e=24$ (the bound $3v-6$ is attained). (NAT; options added.)}
-\sol{64}{(b) $f=2-v+e=2-13+19=8$ (the outer face counts). (Options added.)}
-\sol{65}{(c) Kuratowski: no subdivision (homeomorph) of $K_5$ \emph{or} of $K_{3,3}$. ``Isomorphic'' is too weak: the Petersen graph contains neither $K_5$ nor $K_{3,3}$ as a subgraph, yet it is non-planar.}
-\sol{66}{(a) No odd cycle $\iff$ bipartite; connected with $n>2$ vertices means it has an edge, so $\chi=2$.}
-\sol{67}{(d) Four Colour Theorem; $K_4$ is planar and needs 4, so 3 is not enough. (NAT; options added.)}
-\sol{68}{(b) Connected and $n\ge2$ means degrees lie in $\{1,\dots,n-1\}$: $n-1$ values for $n$ vertices, so pigeonhole forces a repeat. A path on 4 vertices (degrees 1,2,2,1) refutes ``three equal'' and ``all equal''.}
-\sol{69}{(a) Handshake: $3n\le\sum\deg=50\Rightarrow n\le16$ (16 works with degrees $3,\dots,3,5$ or two 4s). (NAT; options added.)}
-\sol{70}{(d) A tree has $n-1=9$ edges; $\sum\deg=2e=18$. (NAT; options added.)}
-\sol{71}{(b) $K_{a,12-a}$ has $a(12-a)$ edges, maximised at $a=6$: $36=\lfloor12^2/4\rfloor$. 66 is $\binom{12}2$ (complete graph). (NAT; options added.)}
-\sol{72}{(c) Best: $K_9$ plus an isolated vertex, $\binom92=36$. 45 is $K_{10}$, which is connected. (NAT; options added.)}
-\sol{73}{(d) An acyclic graph is a forest with $n-k$ edges ($k$ components), maximised by a spanning tree: $n-1$. (Options added.)}
-\sol{74}{(b) Each of the $\binom n2$ possible edges is present or absent: $2^{\binom n2}$. $n^{n-2}$ counts labelled trees. (Options added.)}
-\sol{75}{(c) $\overline{C_{25}}$ is $22$-regular (even), and connected. All degrees even + connected $\Rightarrow$ Euler circuit. $K_{90}$ is 89-regular (odd). A $k$-regular graph may be disconnected (two disjoint $C_3$s), so ``any'' fails.}
-\sol{76}{(a) Fix a start vertex: $(n-1)!$ orderings of the rest, and each cycle is counted twice (two directions): $(n-1)!/2$.}
-\sol{77}{(d) Cayley: $n^{n-2}=4^2=16$.}
-\sol{78}{(a) The $n-1$ ``adjacent'' edges $(v_i,v_{i+1})$ each weigh 2, the minimum possible weight, and form a path (a spanning tree): $2(n-1)$. Checked with Prim for $n=5$: weight 8. (Options added.)}
-\sol{79}{(d) Fix order: $S0$, $B3$, $A4$, $C5$ (via $A$), $E6$ (via $C$), then $D7$ and $G7$. $D$ keeps its first label 7 from $S$ ($SBD$ also gives 7, not strictly less). When $E$ is fixed, $T$ gets $6+4=10$ with predecessor $E$; later $D$ ($7+3$) and $G$ ($7+3$) also give 10, not strictly less. Path $SACET$, length 10. (Figure redrawn from the GATE paper.)}
-\sol{80}{(b) $H$ is connected and has exactly two odd vertices, $B$ and $E$, so an Euler path exists and must run from $B$ to $E$. An Euler circuit would need every degree even.}
-\sol{81}{(c) $F0$; $E3$; $D5$ (via $E$: $3+2<6$); $B10$ (via $D$); $C11$ (via $B$; $E\!C$ and $D\!C$ give 13); $A13$ (via $C$; via $B$ 14). Vertices are fixed in increasing distance. Taking $D$ before $E$ ignores that $D$ is reached more cheaply through $E$.}
-\sol{82}{(a) $2^4=16$ vertices, each of degree 4: $16\cdot4/2=32=n2^{n-1}$. 16 is the number of vertices.}
-\sol{83}{(b) $n=mi+1=31$ vertices; leaves $=n-i=21=(m-1)i+1$. 31 is the total vertex count.}
-\sol{84}{(c) Let $L$ leaves: $n=5+L$, $\sum\deg=8+9+L=2(n-1)=2(4+L)\Rightarrow L=9$. Check: 14 vertices, 13 edges, degree sum 26.}
-\sol{85}{(b) The odd rim $C_7$ needs 3 colours, and the hub is adjacent to all rim vertices, so it needs a 4th. With an even rim the answer would be 3.}
-\sol{86}{(d) A cycle in a bipartite graph alternates sides, so a Hamiltonian cycle needs $m=n$ ($\ge2$). Only $K_{4,4}$ qualifies.}
-\sol{87}{(a) Simple planar $\Rightarrow e\le3v-6$. $6$ vertices allow at most 12 edges, so 13 is non-planar. $K_5$ minus an edge (9 edges), the octahedron (6, 12) and many $(8,15)$ graphs are planar.}
-\sol{88}{(c) Bellman--Ford relaxes every edge $V-1$ times and also detects negative cycles. Dijkstra's greedy fixing can fail with negative edges. Prim and Kruskal build MSTs.}
-\sol{89}{(d) $\sum_{i=0}^{4}2^i=2^{h+1}-1=31$. 15 uses height 3; 16 is the number of leaves at depth 4. (The NEC 2080 recall sets asked this, but the options were lost.)}
-\sol{90}{(b) Each vertex is enqueued once and each adjacency list is scanned once: $O(V+E)$. $O(V^2)$ applies to an adjacency matrix.}
-\sol{91}{(c) Handshake: the sum must be even, so $19+x$ is even and $x$ is odd; $x\le5$. $x=3$: the sequence $5,4,4,3,3,3$ (sum 22) is graphic (Havel--Hakimi). $x=6$ exceeds $n-1$.}
+\sol{39}{(c) An automaton \emph{recognises} (accepts) strings: cognitive. A grammar \emph{generates} strings. (No key in the source.)}
+\sol{40}{(c) $q_1$ means ``last symbol $a$'', $q_2$ means ``last two symbols $ab$''. From $q_2$, a $b$ returns to $q_0$, so $abb$ is rejected though it \emph{contains} $ab$. Checked by simulation on all strings up to length 8.}
+\sol{41}{(b) Track the remainder $r\mapsto(2r+b)\bmod5$: 5 states, all distinguishable (5 is odd). Verified by Myhill--Nerode brute force.}
+\sol{42}{(d) States for ``length read so far'' $0,1,2,3$ plus a dead state for length $>3$: $m+2=5$.}
+\sol{43}{(a) Each DFA state is a subset of the NFA states: at most $2^4=16$ (including $\varnothing$, the dead state).}
+\sol{44}{(c) $a^nb^n$ needs an unbounded count (pumping lemma). $a^*b^*$, parity of $a$s (2 states) and length mod 3 (3 states) are regular.}
+\sol{45}{(b) A Moore machine emits on every \emph{state}, including the start state before any input: $n+1=6$. A Mealy machine would give 5.}
+\sol{46}{(c) DFA $=(Q,\Sigma,\delta,q_0,F)$. The output function belongs to Mealy/Moore machines.}
+\sol{47}{(d) States, input alphabet, tape alphabet, transition function, start state, blank symbol, final states: 7 components. (The NEC 2080 recall sets asked this, but the options were lost.)}
+\sol{48}{(b) Each step adds one $a$ on the left and one $b$ on the right: $a^nb^n$. It is a CFL (this grammar), but not regular (pumping lemma). $a^*b^*$ would allow unequal counts.}
+\sol{49}{(d) $r^2-6r+9=(r-3)^2$: a double root at 3, so $(\alpha+\beta n)3^n$. $(\alpha+\beta)3^n$ has only one free constant and cannot fit two initial conditions.}
+\sol{50}{(b) Roots $2,-1$: $a_n=3\cdot2^n-(-1)^n$. $a_5=96+1=97$. Direct check: $2,7,11,25,47,97$.}
+\sol{51}{(c) $H_n=2H_{n-1}+1$, $H_1=1$ $\Rightarrow H_n=2^n-1=127$.}
+\sol{52}{(d) $a_n=a_{n-1}+a_{n-2}$, $a_1=2$, $a_2=3$: $2,3,5,8,13,21$. Brute-force count confirms 21.}
+\sol{53}{(b) $n^{\log_24}=n^2$ dominates $f(n)=n$: Master case 1, $\Theta(n^2)$. $n\log n$ is the answer for $2T(n/2)+n$.}
+\sol{54}{(c) 2 is a characteristic root, so try $An2^n$: $An2^n=2A(n-1)2^{n-1}+3\cdot2^n\Rightarrow An=A(n-1)+3\Rightarrow A=3$. The guess $A2^n$ fails: it gives $0=3$.}
+\sol{55}{(a) $L_n=L_{n-1}+n$, $L_0=1$: $1+(1+2+3+4+5)=16=\frac{5\cdot6}2+1$.}
+\sol{56}{(d) $D_n=(n-1)(D_{n-1}+D_{n-2})$, $D_1=0$, $D_2=1$: $D_3=2$, $D_4=3(2+1)=9$. Also $24(1-1+\frac12-\frac16+\frac1{24})=9$.}
+\sol{57}{(a) Euler: $v-e+f=2\Rightarrow e=8+5-2=11$. (GATE NAT; options added.)}
+\sol{58}{(c) $3f=2e$ and $10-e+f=2\Rightarrow10-e+\frac{2e}3=2\Rightarrow e=24$ (the bound $3v-6$ is attained). (NAT; options added.)}
+\sol{59}{(b) $f=2-v+e=2-13+19=8$ (the outer face counts). (Options added.)}
+\sol{60}{(c) Kuratowski: no subdivision (homeomorph) of $K_5$ \emph{or} of $K_{3,3}$. ``Isomorphic'' is too weak: the Petersen graph contains neither $K_5$ nor $K_{3,3}$ as a subgraph, yet it is non-planar.}
+\sol{61}{(a) No odd cycle $\iff$ bipartite; connected with $n>2$ vertices means it has an edge, so $\chi=2$.}
+\sol{62}{(d) Four Colour Theorem; $K_4$ is planar and needs 4, so 3 is not enough. (NAT; options added.)}
+\sol{63}{(b) Connected and $n\ge2$ means degrees lie in $\{1,\dots,n-1\}$: $n-1$ values for $n$ vertices, so pigeonhole forces a repeat. A path on 4 vertices (degrees 1,2,2,1) refutes ``three equal'' and ``all equal''.}
+\sol{64}{(a) Handshake: $3n\le\sum\deg=50\Rightarrow n\le16$ (16 works with degrees $3,\dots,3,5$ or two 4s). (NAT; options added.)}
+\sol{65}{(d) A tree has $n-1=9$ edges; $\sum\deg=2e=18$. (NAT; options added.)}
+\sol{66}{(c) $K_{a,14-a}$ has $a(14-a)$ edges, largest at $a=7$: $\lfloor14^2/4\rfloor=49$ (checked for all $a$). 56 would be $K_{4,14}$ on 18 vertices; $\binom{14}2=91$ is the complete graph.}
+\sol{67}{(a) This is the definition of a regular graph ($k$-regular: every degree $k$). The model paper's key says (c), which is wrong: in the star $K_{1,n}$ the centre has degree $n$ and every leaf degree 1. An Euler graph needs all degrees \emph{even}, not equal.}
+\sol{68}{(c) Best: $K_9$ plus an isolated vertex, $\binom92=36$. 45 is $K_{10}$, which is connected. (NAT; options added.)}
+\sol{69}{(d) An acyclic graph is a forest with $n-k$ edges ($k$ components), maximised by a spanning tree: $n-1$. (Options added.)}
+\sol{70}{(b) Each of the $\binom n2$ possible edges is present or absent: $2^{\binom n2}$. $n^{n-2}$ counts labelled trees. (Options added.)}
+\sol{71}{(a) Fix a start vertex: $(n-1)!$ orderings of the rest, and each cycle is counted twice (two directions): $(n-1)!/2$.}
+\sol{72}{(d) Cayley: $n^{n-2}=4^2=16$.}
+\sol{73}{(b) Run DFS (or BFS) and 2-colour vertices alternately; the graph is bipartite iff no edge joins two vertices of the same colour. Each vertex and edge is handled once: $O(V+E)$, linear in the input size.}
+\sol{74}{(b) $H$ is connected and has exactly two odd vertices, $B$ and $E$, so an Euler path exists and must run from $B$ to $E$. An Euler circuit would need every degree even.}
+\sol{75}{(c) $F0$; $E3$; $D5$ (via $E$: $3+2<6$); $B10$ (via $D$); $C11$ (via $B$; $E\!C$ and $D\!C$ give 13); $A13$ (via $C$; via $B$ 14). Vertices are fixed in increasing distance. Taking $D$ before $E$ ignores that $D$ is reached more cheaply through $E$.}
+\sol{76}{(a) $2^4=16$ vertices, each of degree 4: $16\cdot4/2=32=n2^{n-1}$. 16 is the number of vertices.}
+\sol{77}{(b) $n=mi+1=31$ vertices; leaves $=n-i=21=(m-1)i+1$. 31 is the total vertex count.}
+\sol{78}{(c) Let $L$ leaves: $n=5+L$, $\sum\deg=8+9+L=2(n-1)=2(4+L)\Rightarrow L=9$. Check: 14 vertices, 13 edges, degree sum 26.}
+\sol{79}{(b) Preorder is root, left, right: visit the root first, then the left subtree, then the right subtree. Inorder is left, root, right; postorder is left, right, root.}
+\sol{80}{(a) Huffman coding builds a binary tree (repeatedly merging the two least-frequent nodes); each codeword is the left/right path to a leaf, which makes the code prefix-free. Stacks and queues are linear structures (array or linked list).}
+\sol{81}{(a) A tree on $n$ vertices has $n-1$ edges; adding any one more edge between existing vertices creates exactly one cycle, so it is maximal among acyclic subgraphs. It is also \emph{minimally connected}: removing one edge disconnects it. A tree is already cycle-free, so (c) and (d) are meaningless.}
+\sol{82}{(b) The odd rim $C_7$ needs 3 colours, and the hub is adjacent to all rim vertices, so it needs a 4th. With an even rim the answer would be 3.}
+\sol{83}{(d) A cycle in a bipartite graph alternates sides, so a Hamiltonian cycle needs $m=n$ ($\ge2$). Only $K_{4,4}$ qualifies.}
+\sol{84}{(a) Simple planar $\Rightarrow e\le3v-6$. $6$ vertices allow at most 12 edges, so 13 is non-planar. $K_5$ minus an edge (9 edges), the octahedron (6, 12) and many $(8,15)$ graphs are planar.}
+\sol{85}{(c) Bellman--Ford relaxes every edge $V-1$ times and also detects negative cycles. Dijkstra's greedy fixing can fail with negative edges. Prim and Kruskal build MSTs.}
+\sol{86}{(d) $\sum_{i=0}^{4}2^i=2^{h+1}-1=31$. 15 uses height 3; 16 is the number of leaves at depth 4. (The NEC 2080 recall sets asked this, but the options were lost.)}
+\sol{87}{(b) Each vertex is enqueued once and each adjacency list is scanned once: $O(V+E)$. $O(V^2)$ applies to an adjacency matrix.}
+\sol{88}{(c) Handshake: the sum must be even, so $19+x$ is even and $x$ is odd; $x\le5$. $x=3$: the sequence $5,4,4,3,3,3$ (sum 22) is graphic (Havel--Hakimi). $x=6$ exceeds $n-1$.}
 \end{solutions}

@@ -2,9 +2,11 @@
 The OOP unit carries 8 one-mark questions in Section~B. Expect two kinds of item: \emph{definition
 items} (pillars of OOP, access specifiers, kinds of inheritance, what a template or a friend is) and
 \emph{short ``what is printed?'' snippets} (virtual dispatch, constructor/destructor order, static
-members, overloaded operators, file modes). Prioritise virtual functions and inheritance first; they
-are the most frequently asked themes in Nepali licence and service exams. Every output in this
-chapter was compiled and run with \code{clang++ -std=c++17}.
+members, overloaded operators, file modes). The one recalled IOE MSc item (2079: ``reuse concept is
+of \_\_\_'' $\to$ inheritance~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}) and the coaching model set of
+2080~\cite{yt_avalon_wlFXlByiZro} are both one-line definition questions, so learn the vocabulary
+first, then virtual functions and inheritance. Every output in this chapter was compiled and run with
+\code{clang++ -std=c++17}.
 
 % ==================================================================
 \section{Object Oriented Programming Concepts}\label{ch:oop:concepts}
@@ -56,10 +58,14 @@ Polymorphism & ``One interface, many forms'' & Overloading, templates (compile t
 
 \begin{formulabox}[Pillar $\leftrightarrow$ keyword map]
 \begin{itemize}[nosep]
-  \item ``reusability'', ``is-a'', ``extending a class'' $\Rightarrow$ \textbf{inheritance}
+  \item ``reuse'', ``reusability'', ``is-a'', ``extending a class'' $\Rightarrow$ \textbf{inheritance}
+        (asked in 2079~\cite{yt_pradipbudhachhetri_65PLJWk4PA8})
   \item ``data hiding'', ``wrapping data and functions'', ``information hiding'' $\Rightarrow$ \textbf{encapsulation}
-  \item ``only essential features, hide background details'' $\Rightarrow$ \textbf{abstraction}
-  \item ``many forms'', ``same message, different response'', ``base pointer, derived object'' $\Rightarrow$ \textbf{polymorphism}
+  \item ``only essential features, hide background details'', ``extracting the relevant attributes of
+        an object'' $\Rightarrow$ \textbf{abstraction}~\cite{yt_avalon_wlFXlByiZro}
+  \item ``many forms'', ``same message, different response'', ``same operation carried out
+        differently depending on the object'', ``base pointer, derived object'' $\Rightarrow$ \textbf{polymorphism}
+  \item ``an operator acting in special ways on new data types'' $\Rightarrow$ \textbf{operator overloading}
 \end{itemize}
 \end{formulabox}
 
@@ -105,7 +111,20 @@ int main() {
   \item \code{::} is the scope resolution operator: \code{std::cout}, \code{::x} (global \code{x}),
         \code{Account::deposit} (member defined outside the class).
   \item \code{endl} inserts a newline \emph{and} flushes; \code{'\textbackslash n'} only inserts a newline.
+  \item Variables declared outside every block are \textbf{global} (file scope, alive for the whole
+        run); those inside a block are \textbf{local}. \code{extern} only \emph{refers} to a global
+        defined elsewhere. A structure or class type defined globally can be used by every function
+        without repeating its definition.
+  \item Fundamental types (\code{int}, \code{char}, \code{double}, \code{bool}) hold one value: they are
+        \textbf{scalar} types. Arrays, structures and classes are aggregate / programmer-defined types.
 \end{itemize}
+
+\begin{tipbox}
+The OOP items of the 2080 coaching model set~\cite{yt_avalon_wlFXlByiZro} are one-line textbook
+definitions in the style of Lafore's end-of-chapter questions: global
+variables, scalar types, private access, ``overloaded'' operators, polymorphism, abstraction and the
+definition of a static data member \emph{outside} the class. Know these definitions word for word.
+\end{tipbox}
 
 \subsection{Features beyond C}
 \begin{center}
@@ -685,8 +704,8 @@ while (in >> s) { /* ... */ }       // idiomatic loop: stops when extraction fai
   \item Status: \code{is\_open()}, \code{eof()}, \code{fail()}, \code{bad()}, \code{good()};
         a stream converts to \code{false} after a failed operation.
   \item Character I/O: \code{get(ch)}, \code{put(ch)}; line I/O: \code{getline(in, s)}.
-  \item Binary I/O: \code{out.write((char*)\&obj, sizeof obj);} and
-        \code{in.read((char*)\&obj, sizeof obj);}. Writing $k$ objects of size $s$ produces
+  \item Binary I/O:\\ \code{out.write((char*)\&obj, sizeof obj);} and\\
+        \code{in.read((char*)\&obj, sizeof obj);}.\\ Writing $k$ objects of size $s$ produces
         a file of $ks$ bytes.
   \item The destructor of a stream closes the file automatically.
 \end{itemize}
@@ -726,16 +745,20 @@ Unless a stem shows its own headers, every code fragment assumes \code{\#include
 \code{using namespace std;}. Every program was compiled and run with \code{clang++ -std=c++17}.
 
 \begin{mcqs}
+% ---------------- Past questions ----------------
+\mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{The concept of code reuse in object-oriented programming is provided by}{Encapsulation}{Inheritance}{Abstraction}{Polymorphism}
 % ---------------- OOP concepts ----------------
 \mcqlong{\tagext{GATE CS 2005}{ec3_gateoverflow_2005q4}}{Which one of the following are essential features of an object-oriented programming language?
 I.~Abstraction and encapsulation \quad II.~Strictly-typedness \quad III.~Type-safe property coupled with sub-type rule \quad IV.~Polymorphism in the presence of inheritance}{I and II only}{I and IV only}{I, II and IV only}{I, III and IV only}
-\mcq{\tagext{NEC Licence}{ec3_nec_actemodel}}{Which principle of object-oriented design promotes code reusability?}{Encapsulation}{Inheritance}{Abstraction}{Polymorphism}
-\mcq{\tagext{PSC}{ec3_studocu_loksewa}}{Ability to take many forms is called}{Polymorphism}{Encapsulation}{Member function}{Inheritance}
+\mcqlong{\tagmodel{yt_avalon_wlFXlByiZro}}{The feature in object-oriented programming that allows the same operation to be carried out differently, depending on the object, is}{inheritance}{polymorphism}{over functioning}{overriding}
 \mcq{\tagext{NEC Licence 2080 (recall)}{ec3_studocu_nec2080tp}}{What concept in object-oriented programming allows objects of different classes to be treated as objects of a common base class?}{Encapsulation}{Inheritance}{Polymorphism}{Abstraction}
 \mcq{\tagpractice}{Wrapping data and the functions that operate on it into a single unit, with direct outside access restricted, is called}{Abstraction}{Inheritance}{Polymorphism}{Encapsulation}
+\mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{The process of extracting the relevant attributes of an object is known as}{polymorphism}{inheritance}{abstraction}{data hiding}
 \mcqlong{\tagpractice}{Which statement about classes and objects is correct?}{An object is an instance of a class and occupies memory}{A class declaration allocates memory for its data members}{A class can have only one object at a time}{All objects of a class must hold identical data}
 \mcqlong{\tagpractice}{Which is a characteristic of procedure-oriented rather than object-oriented programming?}{Bottom-up design starting from reliable classes}{Data hidden inside objects and reached through methods}{Top-down design with data shared through global variables}{New data types can be added without touching existing code}
 % ---------------- Introduction to C++, constructors ----------------
+\mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{Variables declared outside a block (outside every function) are called}{global}{universal}{stellar}{external}
+\mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{A fundamental type such as \code{int} or \code{double} is a}{programmer-defined type}{complex type}{non-scalar type}{scalar type}
 \mcq{\tagext{PSC}{ec3_studocu_loksewa}}{A suitable place to store class declarations is}{Their own header file}{Auxiliary .cpp file}{Main .cpp files, along with function definitions}{None of the above}
 \mcq{\tagext{NEC prep set}{ec3_studocu_ch3cpp}}{Which of the following is the correct syntax for defining a copy constructor in C++?}{\code{ClassName(ClassName* obj);}}{\code{ClassName(const ClassName\& obj);}}{\code{ClassName(ClassName obj);}}{\code{void ClassName(ClassName obj);}}
 \mcqlong{\tagext{GfG}{ec3_gfg_constructors}}{When may a copy constructor be called?}{When an object of the class is returned by value}{When an object of the class is passed (to a function) by value as an argument}{When an object is constructed based on another object of the same class}{All of the above}
@@ -794,19 +817,6 @@ int main() { f('a'); f(2.5f); f(7); }
 \end{lstlisting}
 \options{III}{CDI}{IDI}{Compile error: ambiguous call \code{f('a')}}
 \end{mcqx}
-\begin{mcqx}{\tagpractice}
-What is printed?
-\begin{lstlisting}
-class X { public:
-  X() { cout << "D"; }
-  X(const X&) { cout << "C"; }
-  X& operator=(const X&) { cout << "A"; return *this; } };
-void f(X x) { }
-X g(X& r) { return r; }
-int main() { X a; f(a); X b; b = a; X c = g(a); X d(c); }
-\end{lstlisting}
-\options{DDAAC}{DCDAAC}{DCDCCC}{DCDACC}
-\end{mcqx}
 \mcqlong{\tagpractice}{Which function declaration is \emph{invalid}?}{\code{void f(int a, int b = 2, int c = 3);}}{\code{void f(int a = 1, int b, int c = 3);}}{\code{void f(int a = 1, int b = 2, int c = 3);}}{\code{void f(int a, int b, int c = 3);}}
 \begin{mcqx}{\tagpractice}
 What is printed?
@@ -822,10 +832,11 @@ int main() { X x; }
 \options{QPX}{XPQ}{QXP}{PQX}
 \end{mcqx}
 % ---------------- Encapsulation, static, friend ----------------
-\mcq{\tagext{NEC Licence}{ec3_nec_actemodel}}{Which access specifier is used to make the members of a class accessible only within the same class?}{public}{private}{protected}{public and protected}
+\mcqlong{\tagmodel{yt_avalon_wlFXlByiZro}}{In a class specifier, data or functions designated \code{private} are accessible}{to any function in the program}{only if you know the password}{to member functions of that class}{only to public members of the class}
 \mcq{\tagext{NEC Licence 2080 (recall)}{ec3_studocu_nec2080tp}}{What is the default access specifier for data members in a C++ class?}{Public}{Protected}{Private}{None}
 \mcq{\tagext{PSC}{ec3_studocu_loksewa}}{Which of these keywords are access specifiers?}{Private and public}{Near and far}{Opened and closed}{Table and row}
 \mcqlong{\tagext{NEC Licence}{ec3_nec_actemodel}}{How is a friend function declared inside a class?}{By using the keyword \code{friend} before the function declaration}{By defining the function inside the class without the \code{friend} keyword}{By declaring the function as public}{By declaring the function as private}
+\mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{A \code{static} data member is given a value}{within the class definition}{outside the class definition}{when the program is executed}{never}
 \begin{mcqx}{\tagext{GfG}{ec3_gfg_static}}
 What is printed?
 \begin{lstlisting}
@@ -914,7 +925,7 @@ int main() { const C c; cout << c.get(); }
 \mcqlong{\tagpractice}{Which statement about a friend function of class \code{X} is TRUE?}{It is a member of \code{X} and is called with the dot operator}{It can access the private members of \code{X}, but it has no \code{this} pointer}{Friendship is inherited by classes derived from \code{X}}{It must be declared in the public section of \code{X}}
 \mcqlong{\tagpractice}{A \code{static} member function of a class}{can be called without any object, as \code{ClassName::f()}}{can access non-static data members through \code{this}}{is virtual by default}{gets a separate copy for every object}
 % ---------------- Operator overloading ----------------
-\mcqlong{\tagext{NEC Licence}{ec3_nec_actemodel}}{What is operator overloading in C++?}{Defining a new operator.}{Overriding an existing operator.}{Changing the behaviour of an existing operator.}{Changing the behaviour of new operator.}
+\mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{A normal C++ operator that acts in special ways on newly defined data types is said to be}{glorified}{encapsulated}{classified}{overloaded}
 \mcq{\tagext{NEC prep set}{ec3_studocu_ch3cpp}}{Which of the following types of operator overloading is not supported in C++?}{Unary operators}{Binary operators}{Ternary operators}{Both unary and binary operators}
 \begin{mcqx}{\tagext{GfG}{ec3_gfg_opoverload}}
 Predict the output.
@@ -1100,17 +1111,6 @@ int main() { D x; }
 \end{lstlisting}
 \options{BMDdmb}{MBDdbm}{BMDbmd}{BDMmdb}
 \end{mcqx}
-\begin{mcqx}{\tagpractice}
-Only \emph{one} of the two middle classes uses virtual inheritance. What is printed?
-\begin{lstlisting}
-struct A { A() { cout << "A"; } };
-struct B : A { B() { cout << "B"; } };
-struct C : virtual A { C() { cout << "C"; } };
-struct D : B, C { D() { cout << "D"; } };
-int main() { D d; }
-\end{lstlisting}
-\options{ABACD}{AABCD}{ABCD}{ABCAD}
-\end{mcqx}
 \mcqlong{\tagpractice}{In the diamond \code{B : A}, \code{C : A}, \code{D : B, C}, what does writing \code{class B : virtual public A} and \code{class C : virtual public A} achieve?}{All member functions of \code{A} become virtual}{\code{A} becomes an abstract class}{\code{D} contains a single shared \code{A} sub-object}{\code{D} can no longer access members of \code{A}}
 % ---------------- Polymorphism and virtual functions ----------------
 \begin{mcqx}{\tagext{NEC Licence 2080 (recall)}{ec3_studocu_nec2080tp}}
@@ -1260,25 +1260,6 @@ int main() { fun<int>(1); fun<int>(2); fun<double>(3.5); }
 \begin{mcqx}{\tagpractice}
 What is printed?
 \begin{lstlisting}
-template <class T> int size(T)   { return 1; }
-template <>        int size(char) { return 10; }
-int size(double)                  { return 100; }
-int main() { cout << size(1) + size('x') + size(2.0) + size(3.0f); }
-\end{lstlisting}
-\options{103}{211}{112}{13}
-\end{mcqx}
-\begin{mcqx}{\tagpractice}
-What is printed?
-\begin{lstlisting}
-template <int N> struct F { static const int v = N * F<N - 1>::v; };
-template <> struct F<0> { static const int v = 1; };
-int main() { cout << F<4>::v + F<2>::v; }
-\end{lstlisting}
-\options{26}{24}{120}{30}
-\end{mcqx}
-\begin{mcqx}{\tagpractice}
-What is printed?
-\begin{lstlisting}
 template <typename T> T half(T x) { return x / 2; }
 int main() { cout << half(7) << " " << half(7.0) << " " << half<int>(9.8); }
 \end{lstlisting}
@@ -1381,79 +1362,79 @@ int main() {
 \begin{answerkey}
 \ans{1}{b}
 \ans{2}{b}
-\ans{3}{a}
+\ans{3}{b}
 \ans{4}{c}
 \ans{5}{d}
-\ans{6}{a}
-\ans{7}{c}
-\ans{8}{a}
-\ans{9}{b}
+\ans{6}{c}
+\ans{7}{a}
+\ans{8}{c}
+\ans{9}{a}
 \ans{10}{d}
-\ans{11}{c}
-\ans{12}{d}
-\ans{13}{b}
-\ans{14}{a}
-\ans{15}{c}
-\ans{16}{d}
-\ans{17}{b}
-\ans{18}{d}
+\ans{11}{a}
+\ans{12}{b}
+\ans{13}{d}
+\ans{14}{c}
+\ans{15}{d}
+\ans{16}{b}
+\ans{17}{a}
+\ans{18}{c}
 \ans{19}{b}
-\ans{20}{c}
-\ans{21}{a}
-\ans{22}{a}
-\ans{23}{b}
-\ans{24}{d}
-\ans{25}{c}
-\ans{26}{d}
-\ans{27}{c}
-\ans{28}{b}
-\ans{29}{a}
+\ans{20}{d}
+\ans{21}{c}
+\ans{22}{c}
+\ans{23}{a}
+\ans{24}{a}
+\ans{25}{b}
+\ans{26}{b}
+\ans{27}{d}
+\ans{28}{c}
+\ans{29}{d}
 \ans{30}{c}
-\ans{31}{c}
-\ans{32}{b}
-\ans{33}{c}
-\ans{34}{a}
-\ans{35}{d}
-\ans{36}{a}
-\ans{37}{c}
-\ans{38}{b}
-\ans{39}{d}
-\ans{40}{a}
+\ans{31}{b}
+\ans{32}{a}
+\ans{33}{d}
+\ans{34}{c}
+\ans{35}{b}
+\ans{36}{c}
+\ans{37}{a}
+\ans{38}{d}
+\ans{39}{a}
+\ans{40}{c}
 \ans{41}{b}
-\ans{42}{b}
+\ans{42}{d}
 \ans{43}{a}
-\ans{44}{c}
-\ans{45}{d}
-\ans{46}{b}
+\ans{44}{b}
+\ans{45}{b}
+\ans{46}{a}
 \ans{47}{c}
-\ans{48}{b}
-\ans{49}{a}
-\ans{50}{d}
-\ans{51}{a}
-\ans{52}{b}
-\ans{53}{c}
-\ans{54}{b}
-\ans{55}{d}
-\ans{56}{a}
-\ans{57}{b}
-\ans{58}{d}
-\ans{59}{c}
-\ans{60}{b}
-\ans{61}{d}
-\ans{62}{a}
-\ans{63}{c}
-\ans{64}{d}
-\ans{65}{a}
+\ans{48}{d}
+\ans{49}{b}
+\ans{50}{c}
+\ans{51}{b}
+\ans{52}{a}
+\ans{53}{d}
+\ans{54}{a}
+\ans{55}{c}
+\ans{56}{b}
+\ans{57}{d}
+\ans{58}{a}
+\ans{59}{b}
+\ans{60}{d}
+\ans{61}{c}
+\ans{62}{b}
+\ans{63}{d}
+\ans{64}{a}
+\ans{65}{c}
 \ans{66}{d}
-\ans{67}{b}
+\ans{67}{a}
 \ans{68}{d}
-\ans{69}{c}
-\ans{70}{a}
+\ans{69}{b}
+\ans{70}{d}
 \ans{71}{c}
 \ans{72}{a}
-\ans{73}{d}
-\ans{74}{c}
-\ans{75}{a}
+\ans{73}{c}
+\ans{74}{a}
+\ans{75}{d}
 \ans{76}{c}
 \ans{77}{a}
 \ans{78}{a}
@@ -1471,92 +1452,92 @@ int main() {
 
 \section{Solutions}
 \begin{solutions}
-\sol{1}{Official GATE key (b). Abstraction/encapsulation and polymorphism with inheritance define an OO language; strict typing and type-safety are desirable but not essential (Smalltalk and Python are OO and dynamically typed).}
-\sol{2}{Inheritance lets a derived class reuse the members of an existing class. The source paper gives no key; (b) is the standard answer.}
-\sol{3}{Poly = many, morph = form. Source has no key.}
-\sol{4}{Treating a derived object through a base-class pointer or reference is polymorphism (one interface, many forms). Inheritance only makes it possible; it is not the name of the concept.}
-\sol{5}{Bundling plus restricted access is encapsulation (data hiding). Abstraction is about \emph{which} features to expose, not how they are bundled.}
-\sol{6}{A class is a blueprint and allocates no data memory by itself; each object is a separate instance with its own state, and a class may have any number of objects.}
-\sol{7}{Procedure-oriented design is top-down and keeps shared data in globals. The other three options are OOP properties.}
-\sol{8}{Class declarations go in a header (\code{.h}) that every user \code{\#include}s; member definitions go in a \code{.cpp}. The OCR source has no key.}
-\sol{9}{\code{X(const X\&)} is the canonical form. Option (c) is ill-formed: a by-value parameter would itself need a copy (infinite recursion). (a) takes a pointer, so it is an ordinary constructor, and (d) has a return type. \emph{Edited}: the source's option (a) was \code{ClassName(ClassName\& obj)}, which is also a legal copy constructor; it was replaced to leave one correct answer.}
-\sol{10}{All three situations create a new object from an existing one. The source also listed ``when the compiler generates a temporary object'' as a fifth option; it was dropped to keep four options without changing the key.}
-\sol{11}{\code{class} members are private by default, so \code{Point()} is private and \code{main} cannot call it: compile-time error (clang: \emph{calling a private constructor}), not a run-time error.}
-\sol{12}{Declaring the copy constructor suppresses the implicit default constructor, so \code{Point p1;} has no matching constructor: compiler error.}
-\sol{13}{\code{return i;} copies the value 3 into the return slot \emph{before} \code{ob} is destroyed at the closing brace; the destructor's \code{i = 10} comes too late. Output 3.}
-\sol{14}{\code{r} is an alias of \code{x}: \code{r++} makes \code{x} 6, then \code{x *= 2} makes 12. Both names show 12.}
-\sol{15}{\code{'a'} (char) promotes to \code{int} $\Rightarrow$ I; \code{2.5f} (float) promotes to \code{double} $\Rightarrow$ D; \code{7} is an exact \code{int} $\Rightarrow$ I. Promotions beat conversions, so nothing is ambiguous.}
-\sol{16}{\code{a}: D; \code{f(a)} by value: C; \code{b}: D; \code{b = a}: A; \code{g(a)} returns a copy of the referenced \code{a}: C (copy elision cannot apply to a reference); \code{X d(c)}: C. Output DCDACC. Verified with clang.}
-\sol{17}{Defaults must be supplied from the right: once \code{a} has a default, \code{b} and \code{c} must too. (b) gives \code{a} a default but not \code{b}, which is an error.}
-\sol{18}{Members are initialised in \emph{declaration} order (\code{p} then \code{q}), whatever the order in the initialiser list; then the body runs. Output PQX.}
-\sol{19}{\code{private} members are accessible only inside the class (and to its friends). \code{protected} also allows derived classes. Source has no key.}
-\sol{20}{Class members are private by default; \code{struct} members are public.}
-\sol{21}{\code{private}, \code{public} (and \code{protected}) are the C++ access specifiers. Source has no key.}
-\sol{22}{The prototype is placed inside the class with the keyword \code{friend}; the section (public/private) in which it appears does not matter, so (c) and (d) are wrong. Source has no key.}
-\sol{23}{\code{next\_id} is shared: the three constructors give ids 1, 2, 3.}
-\sol{24}{Each call increments the shared counter, prints it, and returns \code{*this} by reference, so the chain continues on the same object: 1 2 3 4.}
-\sol{25}{A static member exists before any object, so \code{getX()} is legal and prints 0; the array runs 5 constructors, giving 5. Output 0 5.}
-\sol{26}{\code{a}: 1; \code{new T[3]}: 4; \code{b}: 5, printed. \code{b} dies at the brace (4); \code{delete[]} runs three destructors (1). Output 5 1. Forgetting the array gives ``2 1''; forgetting that \code{delete[]} runs destructors gives ``5 4''.}
-\sol{27}{Only \code{const} member functions may be called on a \code{const} object. \code{get()} is not marked \code{const}, so the call does not compile, even though it modifies nothing.}
-\sol{28}{A friend reaches private members but is not a member, so it has no \code{this} and is called like an ordinary function. Friendship is not inherited, and the declaring section does not matter.}
-\sol{29}{A static member function belongs to the class, not to an object: it has no \code{this}, can touch only static members, and is called as \code{ClassName::f()}.}
-\sol{30}{Overloading gives an \emph{existing} operator a new meaning for class types; you cannot create new operators. ``Overriding'' is the term for virtual functions. Source has no key.}
-\sol{31}{The only ternary operator, \code{?:}, cannot be overloaded; unary and binary operators can.}
-\sol{32}{\code{new} first obtains raw memory (``new called''), then the constructor runs. \code{delete} first runs the destructor, then releases the memory (``delete called'').}
-\sol{33}{The scope resolution operator \code{::} cannot be overloaded (nor \code{.}, \code{.*}, \code{?:}, \code{sizeof}). \code{new}, \code{()} and \code{+=} all can.}
-\sol{34}{A member's left operand is the implicit \code{*this}, so a binary member takes 1 argument; a friend has no \code{this} and needs both operands, so it takes 2.}
-\sol{35}{\code{b = a++}: \code{b} gets the old 5 and \code{a} becomes 7 (this postfix adds 2). \code{c = ++a}: \code{a} becomes 8 and \code{c} is 8. Output 858. Assuming postfix adds 1 gives the trap 757.}
-\sol{36}{Overloaded operators keep built-in precedence: \code{b*a} first $=(1\cdot2-(-3)(1),\,1\cdot1+(-3)\cdot2)=(5,-5)$; then $+a$ gives $(7,-4)$. Left-to-right evaluation \code{(a+b)*a} would give $8-1i$.}
-\sol{37}{\code{Meter a = 2.567} uses the constructor; \code{int cm = a} calls \code{operator int}: $(int)256.7 = 256$ (truncation). \code{b} holds 3.0, so \code{(int)b} is 300 and $+1$ gives 301.}
-\sol{38}{\code{=}, \code{[]}, \code{()} and \code{->} must be non-static members. \code{+}, \code{==} may be members or friends; stream \code{<<} must in practice be a non-member.}
-\sol{39}{\code{3 + n}: the left operand is an \code{int}, so only the friend fits: $3\times4=12$. \code{n + 3} uses the member: $4+3=7$. Output 12 7.}
-\sol{40}{Basic $\to$ class conversion is done by a one-argument constructor in the destination class. \code{operator double()} converts the other way (class $\to$ basic).}
-\sol{41}{Single inheritance: one derived class from one base class. (a) is multiple, (c) is hierarchical.}
-\sol{42}{The base part must exist before the derived constructor body runs, so the base constructor is called first. Destructors run in the reverse order.}
-\sol{43}{Base classes are constructed in the order they are listed in the class head (\code{Base1}, then \code{Base2}), then the derived body runs. Verified with clang.}
-\sol{44}{Destruction is the exact reverse of construction (\code{Base1}, \code{Base2}, \code{Derived}): Derived's, Base2's, Base1's.}
-\sol{45}{Without virtual inheritance, \code{derived} contains two \code{base} sub-objects (via \code{b1} and \code{b2}): $2\times10\times4=80$ bytes. Clang prints 80.}
-\sol{46}{Name lookup starts in \code{R}, finds nothing, moves to \code{Q} and stops there: \code{Q::print}. There is no ambiguity because the path is single.}
-\sol{47}{Private base members exist inside \code{Derived} but cannot be named there, even with public inheritance: compile error (clang: \emph{'i' is a private member of 'Base'}). The constructor is fine because of its default arguments.}
-\sol{48}{Private inheritance turns the base's public and protected members into private members of \code{D}. (``Inaccessible'' applies only to the base's \emph{private} members.)}
-\sol{49}{\code{class D : B} defaults to \emph{private} inheritance, so \code{f} is private in \code{D} and \code{main} cannot call it. With \code{struct D : B} it would print \code{B::f}.}
-\sol{50}{\code{D::f(int)} hides every \code{B::f}, so overload resolution never sees \code{B::f(double)}. 2.5 is converted to \code{int} 2 and the output is D2. (\code{using B::f;} in \code{D} would give B2.5.)}
-\sol{51}{Construction: base \code{B}, member \code{M}, body \code{D}; destruction is the reverse: \code{d}, \code{m}, \code{b}. Output BMDdmb.}
-\sol{52}{Virtual bases are built first, by the most-derived class: the virtual \code{A} (from \code{C}). Then the direct bases in order: \code{B} builds its own non-virtual \code{A} then prints B; then \code{C} (its virtual \code{A} is already built) prints C; finally D. Output AABCD. Clang confirms; ABACD would be the answer with no virtual base at all.}
-\sol{53}{Virtual inheritance makes \code{B} and \code{C} share one \code{A} sub-object in \code{D}. This removes the ambiguity and the duplicate data; it does not make functions virtual or the class abstract.}
-\sol{54}{\code{display} is virtual, so the call through \code{A*} is bound at run time to the dynamic type \code{B}: prints B. (Note: \code{delete ptr} with a non-virtual destructor in \code{A} is technically undefined behaviour, but nothing more is printed.)}
-\sol{55}{An override replaces the base version for calls through base pointers/references; the base version does not run and there is no error. The stem was clarified with the parenthesis; the source has no key.}
-\sol{56}{The keyword \code{virtual} is written before the return type in the base class. \emph{Edited}: the source's option (b) was \code{void virtual func();}, which also compiles (declaration specifiers may appear in any order); it was replaced to leave one correct option. \code{void func() virtual;} is a syntax error.}
-\sol{57}{Run-time polymorphism needs the base method to be \code{virtual}. A private method could not even be called from outside, so ``all of the above'' is wrong. Source has no key.}
-\sol{58}{Upcasting is implicit: a base-class pointer may hold the address of a derived object; the reverse needs an explicit cast. \emph{Edited}: the OCR stem was truncated and has been reconstructed so that the order of the blanks matters.}
-\sol{59}{A pure virtual function (\code{= 0}) has to be overridden by a derived class before that class can be instantiated; otherwise the derived class stays abstract. (a) is the opposite.}
-\sol{60}{Dynamic dispatch works through a pointer \emph{and} through a reference, so both calls reach \code{Derived::show}.}
-\sol{61}{\code{bp} points first to a \code{Derived} (In Derived), then to a \code{Base} (In Base). The dynamic type decides.}
-\sol{62}{An abstract class cannot be instantiated (\code{Base b;} is an error), but declaring a pointer to it is fine.}
-\sol{63}{\code{Derived} does not override the pure virtual \code{show}, so it is abstract too, and \code{Derived q;} is a compile error. Empty derived classes are legal in general.}
-\sol{64}{Default arguments are bound \emph{statically} from the static type: \code{p->f()} takes \code{x = 1} from \code{B} but runs \code{D::f} $\Rightarrow$ D1. \code{d.f()} uses \code{D}'s default $\Rightarrow$ D2.}
-\sol{65}{Construction B then D. The destructor is virtual, so \code{delete p} runs \code{\textasciitilde D} then \code{\textasciitilde B}. Without \code{virtual}, typically only \code{\textasciitilde B} would run (formally undefined behaviour).}
-\sol{66}{\code{B b = d} slices: \code{b} is a real \code{B} $\Rightarrow$ B. \code{r} refers to \code{d} $\Rightarrow$ D. \code{p} points to the sliced \code{b} $\Rightarrow$ B. Output BDB.}
-\sol{67}{\code{f} is virtual; \code{C} inherits \code{B::f} as its final overrider $\Rightarrow$ B. \code{g} is non-virtual, so the static type \code{A*} chooses \code{A::g} $\Rightarrow$ a. Output Ba.}
-\sol{68}{Overloading and templates are resolved by the compiler (static binding). Only a virtual call through a pointer or reference is bound at run time.}
-\sol{69}{Each polymorphic class has one table of function addresses; each object carries one hidden pointer to its class's table. That pointer is why \code{sizeof} grows when a class gains its first virtual function.}
-\sol{70}{A class template is a parameterised class: \code{Stack<int>}, \code{Stack<double>} are generated from one definition. Source has no key.}
-\sol{71}{The \code{template<...>} parameter list comes first, then an ordinary class head. Writing \code{<T>} after the class name, as in (d), is only for specialisations.}
-\sol{72}{For \code{max(3, 7.0)} deduction gives \code{T = int} from one argument and \code{T = double} from the other; templates do not convert during deduction, so that line fails. The first two calls are fine. \emph{Edited}: the source writes \code{using namespace std;}, under which clang also reports the first two calls as ambiguous with \code{std::max}. Here the stem uses \code{std::} qualification so that the key is exact.}
-\sol{73}{\code{fun<int>} and \code{fun<double>} are different functions, each with its own static \code{count}: 0, 1 for the \code{int} calls, then 0 for \code{double}.}
-\sol{74}{\code{size(1)}: generic, 1. \code{size('x')}: the \code{char} specialisation, 10. \code{size(2.0)}: the non-template exact match beats the template, 100. \code{size(3.0f)}: the template deduces \code{T = float}, an exact match that beats float$\to$double promotion, giving 1. Total 112. Clang confirms.}
-\sol{75}{$F<4>=4\cdot3\cdot2\cdot1\cdot F<0>=24$ and $F<2>=2$, all computed at compile time. Sum 26.}
-\sol{76}{\code{half(7)}: \code{T = int}, integer division gives 3. \code{half(7.0)} gives 3.5. \code{half<int>(9.8)}: 9.8 is converted to 9 \emph{before} the call (explicit \code{T}), and $9/2=4$.}
-\sol{77}{A template is real code checked by the compiler, with normal argument passing (each argument evaluated once) and scope. A macro is textual substitution by the preprocessor, so (b), (c) and (d) describe macros.}
-\sol{78}{\code{ifstream} = input file stream (reads); \code{ofstream} = output file stream (writes). Source has no key.}
-\sol{79}{An uncaught exception calls \code{std::terminate()}, which aborts the program. Source has no key.}
-\sol{80}{\code{ios::app} seeks to the end before every write and keeps old data. \code{ios::ate} only starts at the end, and the pointer can be moved afterwards.}
-\sol{81}{f1 writes ABC; f2 appends: ABCDE; f3 is a plain \code{ofstream}, which truncates: X; f4 appends: XYZ. Clang run: XYZ.}
-\sol{82}{Offsets start at 0: index 2 of COMPUTER is M. \code{seekg(-3, ios::end)} goes to index $8-3=5$, which is T. After reading one character the get pointer is at 6. Output MT6.}
-\sol{83}{The three reads succeed (sum 15). The newline is still unread, so \code{eof()} is false and a 4th iteration runs: the read fails, sets eof and is not added, but \code{cnt} still increments. Output 4 15. This is the classic \code{eof()} off-by-one.}
-\sol{84}{Handlers are tried in order. \code{catch(Base\&)} matches a thrown \code{Der}, so B is printed and the \code{Der\&} handler is unreachable (clang warns). \code{throw 5} is an \code{int}; there is no conversion to \code{double} in catching, so \code{...} prints e. Output Be.}
-\sol{85}{$\text{sizeof(Rec)} = 4 + 8 = 12$. Five records give a 60-byte file. \code{seekg(2*12)} skips two records, so the third record (roll 3) is read. Output 12 60 3.}
-\sol{86}{\code{safeDiv(8,2)} prints 4. \code{safeDiv(1,0)} throws before anything is printed, so Z is skipped. The handler prints zero, and execution continues after the \code{try} block with !. Output 4zero!}
-\sol{87}{\code{fstream} derives from \code{iostream} and supports both directions (open with \code{ios::in | ios::out}). \code{istream} is not a file stream.}
-\sol{88}{The \code{g} suffix means get (input) and \code{p} means put (output). \code{seekg} moves the read pointer and \code{tellg} reports it.}
+\sol{1}{(b) Inheritance. A derived class reuses the data and functions of an existing base class instead of rewriting them (is-a relation). Encapsulation is about bundling and hiding data, abstraction about exposing only essentials, and polymorphism about one interface with many forms. \emph{Reconstructed}: the memory-based 2079 sheet records only the blank ``Reuse concept is of \_\_\_'' with the answer ``inheritance''; the options were added here.}
+\sol{2}{(b) This is the official GATE key. Abstraction/encapsulation and polymorphism with inheritance define an OO language; strict typing and type-safety are desirable but not essential (Smalltalk and Python are OO and dynamically typed).}
+\sol{3}{(b) Polymorphism: one interface (the same message), many forms (the response depends on the object). Overriding is one \emph{mechanism} for run-time polymorphism, not the name of the feature; inheritance is about reuse.}
+\sol{4}{(c) Treating a derived object through a base-class pointer or reference is polymorphism (one interface, many forms). Inheritance only makes it possible; it is not the name of the concept.}
+\sol{5}{(d) Bundling plus restricted access is encapsulation (data hiding). Abstraction is about \emph{which} features to expose, not how they are bundled.}
+\sol{6}{(c) Abstraction keeps only the attributes relevant to the problem and ignores the rest. Data hiding (d) is the encapsulation device that restricts access to those attributes; it does not choose them.}
+\sol{7}{(a) A class is a blueprint and allocates no data memory by itself; each object is a separate instance with its own state, and a class may have any number of objects.}
+\sol{8}{(c) Procedure-oriented design is top-down and keeps shared data in globals. The other three options are OOP properties.}
+\sol{9}{(a) Global variables: declared outside all blocks, visible from the point of declaration to the end of the file and alive for the whole run. ``External'' (d) is a trap: \code{extern} is a storage-class specifier used to \emph{refer} to a global defined in another file; the variables themselves are called global.}
+\sol{10}{(d) Built-in arithmetic types hold a single value, so they are scalar types. Arrays, structures and classes are aggregate (non-scalar) and classes are programmer-defined types.}
+\sol{11}{(a) Class declarations go in a header (\code{.h}) that every user \code{\#include}s; member definitions go in a \code{.cpp}. The OCR source has no key.}
+\sol{12}{(b) \code{X(const X\&)} is the canonical form. Option (c) is ill-formed: a by-value parameter would itself need a copy (infinite recursion). (a) takes a pointer, so it is an ordinary constructor, and (d) has a return type. \emph{Edited}: the source's option (a) was \code{ClassName(ClassName\& obj)}, which is also a legal copy constructor; it was replaced to leave one correct answer.}
+\sol{13}{(d) All three situations create a new object from an existing one. The source also listed ``when the compiler generates a temporary object'' as a fifth option; it was dropped to keep four options without changing the key.}
+\sol{14}{(c) \code{class} members are private by default, so \code{Point()} is private and \code{main} cannot call it: compile-time error (clang: \emph{calling a private constructor}), not a run-time error.}
+\sol{15}{(d) Declaring the copy constructor suppresses the implicit default constructor, so \code{Point p1;} has no matching constructor: compiler error.}
+\sol{16}{(b) \code{return i;} copies the value 3 into the return slot \emph{before} \code{ob} is destroyed at the closing brace; the destructor's \code{i = 10} comes too late. Output 3.}
+\sol{17}{(a) \code{r} is an alias of \code{x}: \code{r++} makes \code{x} 6, then \code{x *= 2} makes 12. Both names show 12.}
+\sol{18}{(c) \code{'a'} (char) promotes to \code{int} $\Rightarrow$ I; \code{2.5f} (float) promotes to \code{double} $\Rightarrow$ D; \code{7} is an exact \code{int} $\Rightarrow$ I. Promotions beat conversions, so nothing is ambiguous.}
+\sol{19}{(b) Defaults must be supplied from the right: once \code{a} has a default, \code{b} and \code{c} must too. (b) gives \code{a} a default but not \code{b}, which is an error.}
+\sol{20}{(d) Members are initialised in \emph{declaration} order (\code{p} then \code{q}), whatever the order in the initialiser list; then the body runs. Output PQX.}
+\sol{21}{(c) Private members can be used only by the member functions of the same class (and by its friends). (a) describes \code{public}; (d) is wrong because private members are reachable from \emph{every} member function, public or private.}
+\sol{22}{(c) Class members are private by default; \code{struct} members are public.}
+\sol{23}{(a) \code{private}, \code{public} (and \code{protected}) are the C++ access specifiers. Source has no key.}
+\sol{24}{(a) The prototype is placed inside the class with the keyword \code{friend}; the section (public/private) in which it appears does not matter, so (c) and (d) are wrong. Source has no key.}
+\sol{25}{(b) The declaration inside the class allocates no storage; the member is defined and initialised once outside the class, e.g.\ \code{int X::count = 0;}. Forgetting this definition gives a linker error. (Only \code{const} integral or, since C++17, \code{inline} static members may be initialised inside the class.)}
+\sol{26}{(b) \code{next\_id} is shared: the three constructors give ids 1, 2, 3.}
+\sol{27}{(d) Each call increments the shared counter, prints it, and returns \code{*this} by reference, so the chain continues on the same object: 1 2 3 4.}
+\sol{28}{(c) A static member exists before any object, so \code{getX()} is legal and prints 0; the array runs 5 constructors, giving 5. Output 0 5.}
+\sol{29}{(d) \code{a}: 1; \code{new T[3]}: 4; \code{b}: 5, printed. \code{b} dies at the brace (4); \code{delete[]} runs three destructors (1). Output 5 1. Forgetting the array gives ``2 1''; forgetting that \code{delete[]} runs destructors gives ``5 4''.}
+\sol{30}{(c) Only \code{const} member functions may be called on a \code{const} object. \code{get()} is not marked \code{const}, so the call does not compile, even though it modifies nothing.}
+\sol{31}{(b) A friend reaches private members but is not a member, so it has no \code{this} and is called like an ordinary function. Friendship is not inherited, and the declaring section does not matter.}
+\sol{32}{(a) A static member function belongs to the class, not to an object: it has no \code{this}, can touch only static members, and is called as \code{ClassName::f()}.}
+\sol{33}{(d) Operator overloading gives an existing operator (\code{+}, \code{<<}, \ldots) a new meaning for class types, e.g.\ \code{c1 + c2} for a \code{Complex} class. It does not create new operators.}
+\sol{34}{(c) The only ternary operator, \code{?:}, cannot be overloaded; unary and binary operators can.}
+\sol{35}{(b) \code{new} first obtains raw memory (``new called''), then the constructor runs. \code{delete} first runs the destructor, then releases the memory (``delete called'').}
+\sol{36}{(c) The scope resolution operator \code{::} cannot be overloaded (nor \code{.}, \code{.*}, \code{?:}, \code{sizeof}). \code{new}, \code{()} and \code{+=} all can.}
+\sol{37}{(a) A member's left operand is the implicit \code{*this}, so a binary member takes 1 argument; a friend has no \code{this} and needs both operands, so it takes 2.}
+\sol{38}{(d) \code{b = a++}: \code{b} gets the old 5 and \code{a} becomes 7 (this postfix adds 2). \code{c = ++a}: \code{a} becomes 8 and \code{c} is 8. Output 858. Assuming postfix adds 1 gives the trap 757.}
+\sol{39}{(a) Overloaded operators keep built-in precedence: \code{b*a} first $=(1\cdot2-(-3)(1),\,1\cdot1+(-3)\cdot2)=(5,-5)$; then $+a$ gives $(7,-4)$. Left-to-right evaluation \code{(a+b)*a} would give $8-1i$.}
+\sol{40}{(c) \code{Meter a = 2.567} uses the constructor; \code{int cm = a} calls \code{operator int}: $(int)256.7 = 256$ (truncation). \code{b} holds 3.0, so \code{(int)b} is 300 and $+1$ gives 301.}
+\sol{41}{(b) \code{=}, \code{[]}, \code{()} and \code{->} must be non-static members. \code{+}, \code{==} may be members or friends; stream \code{<<} must in practice be a non-member.}
+\sol{42}{(d) \code{3 + n}: the left operand is an \code{int}, so only the friend fits: $3\times4=12$. \code{n + 3} uses the member: $4+3=7$. Output 12 7.}
+\sol{43}{(a) Basic $\to$ class conversion is done by a one-argument constructor in the destination class. \code{operator double()} converts the other way (class $\to$ basic).}
+\sol{44}{(b) Single inheritance: one derived class from one base class. (a) is multiple, (c) is hierarchical.}
+\sol{45}{(b) The base part must exist before the derived constructor body runs, so the base constructor is called first. Destructors run in the reverse order.}
+\sol{46}{(a) Base classes are constructed in the order they are listed in the class head (\code{Base1}, then \code{Base2}), then the derived body runs. Verified with clang.}
+\sol{47}{(c) Destruction is the exact reverse of construction (\code{Base1}, \code{Base2}, \code{Derived}): Derived's, Base2's, Base1's.}
+\sol{48}{(d) Without virtual inheritance, \code{derived} contains two \code{base} sub-objects (via \code{b1} and \code{b2}): $2\times10\times4=80$ bytes. Clang prints 80.}
+\sol{49}{(b) Name lookup starts in \code{R}, finds nothing, moves to \code{Q} and stops there: \code{Q::print}. There is no ambiguity because the path is single.}
+\sol{50}{(c) Private base members exist inside \code{Derived} but cannot be named there, even with public inheritance: compile error (clang: \emph{'i' is a private member of 'Base'}). The constructor is fine because of its default arguments.}
+\sol{51}{(b) Private inheritance turns the base's public and protected members into private members of \code{D}. (``Inaccessible'' applies only to the base's \emph{private} members.)}
+\sol{52}{(a) \code{class D : B} defaults to \emph{private} inheritance, so \code{f} is private in \code{D} and \code{main} cannot call it. With \code{struct D : B} it would print \code{B::f}.}
+\sol{53}{(d) \code{D::f(int)} hides every \code{B::f}, so overload resolution never sees \code{B::f(double)}. 2.5 is converted to \code{int} 2 and the output is D2. (\code{using B::f;} in \code{D} would give B2.5.)}
+\sol{54}{(a) Construction: base \code{B}, member \code{M}, body \code{D}; destruction is the reverse: \code{d}, \code{m}, \code{b}. Output BMDdmb.}
+\sol{55}{(c) Virtual inheritance makes \code{B} and \code{C} share one \code{A} sub-object in \code{D}. This removes the ambiguity and the duplicate data; it does not make functions virtual or the class abstract.}
+\sol{56}{(b) \code{display} is virtual, so the call through \code{A*} is bound at run time to the dynamic type \code{B}: prints B. (Note: \code{delete ptr} with a non-virtual destructor in \code{A} is technically undefined behaviour, but nothing more is printed.)}
+\sol{57}{(d) An override replaces the base version for calls through base pointers/references; the base version does not run and there is no error. The stem was clarified with the parenthesis; the source has no key.}
+\sol{58}{(a) The keyword \code{virtual} is written before the return type in the base class. \emph{Edited}: the source's option (b) was \code{void virtual func();}, which also compiles (declaration specifiers may appear in any order); it was replaced to leave one correct option. \code{void func() virtual;} is a syntax error.}
+\sol{59}{(b) Run-time polymorphism needs the base method to be \code{virtual}. A private method could not even be called from outside, so ``all of the above'' is wrong. Source has no key.}
+\sol{60}{(d) Upcasting is implicit: a base-class pointer may hold the address of a derived object; the reverse needs an explicit cast. \emph{Edited}: the OCR stem was truncated and has been reconstructed so that the order of the blanks matters.}
+\sol{61}{(c) A pure virtual function (\code{= 0}) has to be overridden by a derived class before that class can be instantiated; otherwise the derived class stays abstract. (a) is the opposite.}
+\sol{62}{(b) Dynamic dispatch works through a pointer \emph{and} through a reference, so both calls reach \code{Derived::show}.}
+\sol{63}{(d) \code{bp} points first to a \code{Derived} (In Derived), then to a \code{Base} (In Base). The dynamic type decides.}
+\sol{64}{(a) An abstract class cannot be instantiated (\code{Base b;} is an error), but declaring a pointer to it is fine.}
+\sol{65}{(c) \code{Derived} does not override the pure virtual \code{show}, so it is abstract too, and \code{Derived q;} is a compile error. Empty derived classes are legal in general.}
+\sol{66}{(d) Default arguments are bound \emph{statically} from the static type: \code{p->f()} takes \code{x = 1} from \code{B} but runs \code{D::f} $\Rightarrow$ D1. \code{d.f()} uses \code{D}'s default $\Rightarrow$ D2.}
+\sol{67}{(a) Construction B then D. The destructor is virtual, so \code{delete p} runs \code{\textasciitilde D} then \code{\textasciitilde B}. Without \code{virtual}, typically only \code{\textasciitilde B} would run (formally undefined behaviour).}
+\sol{68}{(d) \code{B b = d} slices: \code{b} is a real \code{B} $\Rightarrow$ B. \code{r} refers to \code{d} $\Rightarrow$ D. \code{p} points to the sliced \code{b} $\Rightarrow$ B. Output BDB.}
+\sol{69}{(b) \code{f} is virtual; \code{C} inherits \code{B::f} as its final overrider $\Rightarrow$ B. \code{g} is non-virtual, so the static type \code{A*} chooses \code{A::g} $\Rightarrow$ a. Output Ba.}
+\sol{70}{(d) Overloading and templates are resolved by the compiler (static binding). Only a virtual call through a pointer or reference is bound at run time.}
+\sol{71}{(c) Each polymorphic class has one table of function addresses; each object carries one hidden pointer to its class's table. That pointer is why \code{sizeof} grows when a class gains its first virtual function.}
+\sol{72}{(a) A class template is a parameterised class: \code{Stack<int>}, \code{Stack<double>} are generated from one definition. Source has no key.}
+\sol{73}{(c) The \code{template<...>} parameter list comes first, then an ordinary class head. Writing \code{<T>} after the class name, as in (d), is only for specialisations.}
+\sol{74}{(a) For \code{max(3, 7.0)} deduction gives \code{T = int} from one argument and \code{T = double} from the other; templates do not convert during deduction, so that line fails. The first two calls are fine. \emph{Edited}: the source writes \code{using namespace std;}, under which clang also reports the first two calls as ambiguous with \code{std::max}. Here the stem uses \code{std::} qualification so that the key is exact.}
+\sol{75}{(d) \code{fun<int>} and \code{fun<double>} are different functions, each with its own static \code{count}: 0, 1 for the \code{int} calls, then 0 for \code{double}.}
+\sol{76}{(c) \code{half(7)}: \code{T = int}, integer division gives 3. \code{half(7.0)} gives 3.5. \code{half<int>(9.8)}: 9.8 is converted to 9 \emph{before} the call (explicit \code{T}), and $9/2=4$.}
+\sol{77}{(a) A template is real code checked by the compiler, with normal argument passing (each argument evaluated once) and scope. A macro is textual substitution by the preprocessor, so (b), (c) and (d) describe macros.}
+\sol{78}{(a) \code{ifstream} = input file stream (reads); \code{ofstream} = output file stream (writes). Source has no key.}
+\sol{79}{(c) An uncaught exception calls \code{std::terminate()}, which aborts the program. Source has no key.}
+\sol{80}{(d) \code{ios::app} seeks to the end before every write and keeps old data. \code{ios::ate} only starts at the end, and the pointer can be moved afterwards.}
+\sol{81}{(a) f1 writes ABC; f2 appends: ABCDE; f3 is a plain \code{ofstream}, which truncates: X; f4 appends: XYZ. Clang run: XYZ.}
+\sol{82}{(b) Offsets start at 0: index 2 of COMPUTER is M. \code{seekg(-3, ios::end)} goes to index $8-3=5$, which is T. After reading one character the get pointer is at 6. Output MT6.}
+\sol{83}{(c) The three reads succeed (sum 15). The newline is still unread, so \code{eof()} is false and a 4th iteration runs: the read fails, sets eof and is not added, but \code{cnt} still increments. Output 4 15. This is the classic \code{eof()} off-by-one.}
+\sol{84}{(d) Handlers are tried in order. \code{catch(Base\&)} matches a thrown \code{Der}, so B is printed and the \code{Der\&} handler is unreachable (clang warns). \code{throw 5} is an \code{int}; there is no conversion to \code{double} in catching, so \code{...} prints e. Output Be.}
+\sol{85}{(a) $\text{sizeof(Rec)} = 4 + 8 = 12$. Five records give a 60-byte file. \code{seekg(2*12)} skips two records, so the third record (roll 3) is read. Output 12 60 3.}
+\sol{86}{(c) \code{safeDiv(8,2)} prints 4. \code{safeDiv(1,0)} throws before anything is printed, so Z is skipped. The handler prints zero, and execution continues after the \code{try} block with !. Output 4zero!}
+\sol{87}{(d) \code{fstream} derives from \code{iostream} and supports both directions (open with \code{ios::in | ios::out}). \code{istream} is not a file stream.}
+\sol{88}{(b) The \code{g} suffix means get (input) and \code{p} means put (output). \code{seekg} moves the read pointer and \code{tellg} reports it.}
 \end{solutions}
