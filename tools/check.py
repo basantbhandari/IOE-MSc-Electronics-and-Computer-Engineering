@@ -6,8 +6,7 @@ Exit 0 only if every file passes:
   - #questions (\\mcq{ + \\begin{mcqx}) == #\\ans == #\\sol
   - \\ans numbers and \\sol numbers are exactly 1..N in order
   - every answer letter is a, b, c or d
-  - every key used in \\tagpast{..}{key} / \\tagmodel{key} / \\cite{key} exists in sources.bib
-  - no \\tagpast without a source key
+  - every key used in \\tagmodel{key} / \\tagext{..}{key} / \\cite{key} exists in sources.bib
 """
 import re
 import sys
@@ -32,7 +31,7 @@ def bib_keys() -> set:
     return set(re.findall(r"@\w+\s*\{\s*([^,\s]+)\s*,", bib.read_text(encoding="utf-8")))
 
 
-def check(path: Path, keys: set) -> list:
+def check(path: Path, keys: set) -> tuple:
     errs = []
     t = strip_comments(path.read_text(encoding="utf-8"))
     nq = len(re.findall(r"\\mcq(?:long)?\s*\{", t)) + len(re.findall(r"\\begin\{mcqx\}", t))
@@ -51,8 +50,7 @@ def check(path: Path, keys: set) -> list:
     for n, a in ans:
         if a.strip() not in {"a", "b", "c", "d"}:
             errs.append(f"answer {n} has invalid letter '{a}'")
-    used = set(re.findall(r"\\tagpast\{[^}]*\}\{\s*([^}]*)\}", t))
-    used |= set(re.findall(r"\\tagmodel\{\s*([^}]*)\}", t))
+    used = set(re.findall(r"\\tagmodel\{\s*([^}]*)\}", t))
     used |= set(re.findall(r"\\tagext\{[^}]*\}\{\s*([^}]*)\}", t))
     for c in re.findall(r"\\cite\{([^}]*)\}", t):
         used |= {k.strip() for k in c.split(",")}
@@ -65,7 +63,7 @@ def check(path: Path, keys: set) -> list:
     for m in re.finditer(r"\\begin\{mcqx\}(.*?)\\end\{mcqx\}", t, re.S):
         if len(re.findall(r"\\options\s*\{", m.group(1))) != 1:
             errs.append("an mcqx block lacks exactly one \\options")
-    return errs
+    return nq, errs
 
 
 def _first_bad(nums):
@@ -82,10 +80,7 @@ def main(argv):
     keys = bib_keys()
     bad = 0
     for f in argv[1:]:
-        p = Path(f)
-        errs = check(p, keys)
-        nq = len(re.findall(r"\\mcq(?:long)?\s*\{", strip_comments(p.read_text(encoding='utf-8')))) + \
-            len(re.findall(r"\\begin\{mcqx\}", strip_comments(p.read_text(encoding='utf-8'))))
+        nq, errs = check(Path(f), keys)
         if errs:
             bad += 1
             print(f"FAIL {f}")

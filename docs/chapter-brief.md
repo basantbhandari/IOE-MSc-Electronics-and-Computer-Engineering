@@ -8,7 +8,7 @@ Repo root: /Users/basantbabubhandari/Documents/Projects/IOE-MSc-Electronics-and-
 ## Inputs
 - Your research notes: `research/<block>.md` (found past/model/other-exam questions with
   sources) and `research/<block>.bib` (bib entries for those sources).
-- The macros: `preamble.tex` (read it). The example usage: `chapters/00-sample.tex`.
+- The macros: `preamble.tex` (read it). Example usage: any finished chapter, e.g. `chapters/04-algebra.tex`.
 
 ## Output
 - The file `chapters/<NN>-<name>.tex` (given in your task). It contains ONLY body content

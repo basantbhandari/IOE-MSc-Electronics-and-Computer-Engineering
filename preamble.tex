@@ -1,6 +1,6 @@
 % ================================================================
 %  preamble.tex  --  shared by main.tex and tools/build_one.sh
-%  Engine: XeLaTeX (latexmk -xelatex), bibliography: biber
+%  Engine: XeLaTeX (latexmk -xelatex), bibliography: biblatex, backend=bibtex
 % ================================================================
 \usepackage[a4paper,top=22mm,bottom=24mm,inner=24mm,outer=18mm,headheight=14pt]{geometry}
 \usepackage{fontspec}
@@ -65,10 +65,8 @@
 \newtcolorbox{examplebox}[1][Worked Example]{boxbase,colback=ioeamber!6,colframe=ioeamber!80!black,title={#1}}
 
 % ---------------- question tags ----------------
-% \tagpast{year BS}{bibkey}  -> verified past / memory-based question with public source
 % \tagmodel{bibkey}          -> official or coaching model-set question
 % \tagpractice               -> original practice question
-\newcommand{\tagpast}[2]{\textcolor{ioered}{\sffamily\scriptsize\bfseries[Past #1~\cite{#2}]}~}
 \newcommand{\tagmodel}[1]{\textcolor{ioeamber!80!black}{\sffamily\scriptsize\bfseries[Model~\cite{#1}]}~}
 \newcommand{\tagpractice}{}
 % \tagext{<exam label, e.g. GATE EC 2019>}{bibkey} -> question from another public exam
@@ -104,7 +102,6 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\C}{\mathbb{C}}
-\newcommand{\vect}[1]{\vec{#1}}
 \newcommand{\abs}[1]{\left|#1\right|}
 \newcommand{\Lap}{\mathcal{L}}
 \DeclareMathOperator{\grad}{grad}
