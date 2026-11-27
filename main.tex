@@ -1,9 +1,6 @@
 \documentclass[11pt,a4paper,twoside,openright]{book}
 \input{preamble.tex}
 
-% include a part only if it exists (lets the book build while chapters are in progress)
-\newcommand{\inc}[1]{\IfFileExists{#1.tex}{\input{#1}}{}}
-
 \title{\sffamily\bfseries\color{ioeblue}IOE M.Sc. Entrance Preparation\\[4pt]
   \Large Electronics \& Computer Engineering (EC) Stream}
 \author{Notes $\cdot$ Past \& Model Questions $\cdot$ Practice MCQs $\cdot$ Mock Tests}
@@ -11,43 +8,43 @@
 
 \begin{document}
 \frontmatter
-\inc{frontmatter/titlepage}
+\input{frontmatter/titlepage}
 \tableofcontents
-\inc{frontmatter/howto}
-\inc{frontmatter/pattern}
-\inc{frontmatter/strategy}
+\input{frontmatter/howto}
+\input{frontmatter/pattern}
+\input{frontmatter/strategy}
 
 \mainmatter
 \part{Communication English}
-\inc{chapters/01-english-reasoning}
-\inc{chapters/02-english-error-analogy}
+\input{chapters/01-english-reasoning}
+\input{chapters/02-english-error-analogy}
 
 \part{Mathematics}
-\inc{chapters/03-math-basic}
-\inc{chapters/04-algebra}
-\inc{chapters/05-vector}
-\inc{chapters/06-calculus}
-\inc{chapters/07-stats-prob}
-\inc{chapters/08-trig-log}
-\inc{chapters/09-transforms}
+\input{chapters/03-math-basic}
+\input{chapters/04-algebra}
+\input{chapters/05-vector}
+\input{chapters/06-calculus}
+\input{chapters/07-stats-prob}
+\input{chapters/08-trig-log}
+\input{chapters/09-transforms}
 
 \part{Electronics \& Computer Engineering}
-\inc{chapters/10-circuits}
-\inc{chapters/11-electronics}
-\inc{chapters/12-comp-arch}
-\inc{chapters/13-networks}
-\inc{chapters/14-communication}
-\inc{chapters/15-oop-cpp}
-\inc{chapters/16-discrete}
+\input{chapters/10-circuits}
+\input{chapters/11-electronics}
+\input{chapters/12-comp-arch}
+\input{chapters/13-networks}
+\input{chapters/14-communication}
+\input{chapters/15-oop-cpp}
+\input{chapters/16-discrete}
 
 \part{Full-Length Mock Tests}
-\inc{mocks/mock1}
-\inc{mocks/mock2}
-\inc{mocks/mock3}
-\inc{mocks/mock4}
+\input{mocks/mock1}
+\input{mocks/mock2}
+\input{mocks/mock3}
+\input{mocks/mock4}
 
 \appendix
-\inc{appendix/formula-sheets}
+\input{appendix/formula-sheets}
 
 \backmatter
 \nocite{*}

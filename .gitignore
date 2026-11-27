@@ -14,3 +14,4 @@ build/
 .superpowers/
 /main.pdf
 .venv/
+*-blx.bib

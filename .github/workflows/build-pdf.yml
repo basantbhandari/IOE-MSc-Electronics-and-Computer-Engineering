@@ -15,10 +15,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    # Full TeX Live (same toolchain as MacTeX: xelatex, latexmk, bibtex, TeX Gyre fonts)
     container: texlive/texlive:latest
     permissions:
-      contents: write   # only used to attach the PDF to a release on v* tags
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -26,7 +25,6 @@ jobs:
         run: command -v make || (apt-get update && apt-get install -y --no-install-recommends make)
 
       - name: Build book
-        # Same Makefile as local; on Linux latexmk is on PATH instead of /Library/TeX/texbin
         run: make force LATEXMK=latexmk
 
       - name: Check log

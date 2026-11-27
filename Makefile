@@ -1,10 +1,3 @@
-# Build the book with MacTeX (XeLaTeX + latexmk + bibtex). No Python.
-#   make          -> build/main.pdf
-#   make force    -> rebuild from scratch even if nothing changed
-#   make view     -> open the PDF
-#   make clean    -> remove aux files (keeps the PDF)
-#   make distclean-> remove everything in build/ and stray root aux files
-
 TEXBIN  ?= /Library/TeX/texbin
 LATEXMK := $(TEXBIN)/latexmk
 OUTDIR  := build
