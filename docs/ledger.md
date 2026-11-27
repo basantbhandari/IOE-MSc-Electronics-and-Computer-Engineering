@@ -24,3 +24,5 @@ Task 6+7 dispatched (deleg_076f6c3b): mocks 1-4 (docs/mock-brief.md) + appendix/
 Mocks 1-4 + appendix written (deleg_076f6c3b), check PASS. Dedupe scan: build/verify/mock-dups.json (85 fuzzy hits). Next: mock verify+dedupe per docs/mock-verify-brief.md.
 Mock verify+dedupe dispatched (deleg_e16fcffa). Book currently 508 pp incl. mocks+appendix.
 Mock verify (deleg_e16fcffa): mocks 1,2,3 complete — 0 key changes; 9/19/10 dup replacements. mock4 child interrupted (API retry) mid-replacement; RESUME dispatched (deleg_c0ecdba0).
+mock4 RESUME complete (deleg_c0ecdba0): 0 key changes; 46 dup replacements + 4 rewordings; check PASS. Committed.
+Build switched to Makefile (latexmk -xelatex, no Python). Cleanup: removed tools/build_book.sh, chapters/00-sample.tex, build/{verify,parts,single} scratch, root aux files, unused \tagpast/\vect macros. Final: 510 pp, 0 errors, 1,495 chapter Q + 400 mock Q.
