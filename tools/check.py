@@ -6,7 +6,7 @@ Exit 0 only if every file passes:
   - #questions (\\mcq{ + \\begin{mcqx}) == #\\ans == #\\sol
   - \\ans numbers and \\sol numbers are exactly 1..N in order
   - every answer letter is a, b, c or d
-  - every key used in \\tagmodel{key} / \\tagext{..}{key} / \\cite{key} exists in sources.bib
+  - every key used in \\tagpast{..}{key} / \\tagmodel{key} / \\tagext{..}{key} / \\cite{key} exists in sources.bib
 """
 import re
 import sys
@@ -52,6 +52,7 @@ def check(path: Path, keys: set) -> tuple:
             errs.append(f"answer {n} has invalid letter '{a}'")
     used = set(re.findall(r"\\tagmodel\{\s*([^}]*)\}", t))
     used |= set(re.findall(r"\\tagext\{[^}]*\}\{\s*([^}]*)\}", t))
+    used |= set(re.findall(r"\\tagpast\{[^}]*\}\{\s*([^}]*)\}", t))
     for c in re.findall(r"\\cite\{([^}]*)\}", t):
         used |= {k.strip() for k in c.split(",")}
     for k in sorted(used):

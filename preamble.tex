@@ -61,6 +61,8 @@
 \newtcolorbox{examplebox}[1][Worked Example]{boxbase,colback=ioeamber!6,colframe=ioeamber!80!black,title={#1}}
 
 % ---------------- question tags ----------------
+% \tagpast{<label, e.g. IOE MSc 2079>}{bibkey} -> question recalled from a real IOE MSc entrance
+\newcommand{\tagpast}[2]{\textcolor{ioered}{\sffamily\scriptsize\bfseries[#1~\cite{#2}]}~}
 % \tagmodel{bibkey}          -> official or coaching model-set question
 % \tagpractice               -> original practice question
 \newcommand{\tagmodel}[1]{\textcolor{ioeamber!80!black}{\sffamily\scriptsize\bfseries[Model~\cite{#1}]}~}
