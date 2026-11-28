@@ -1,28 +1,36 @@
 \chapter[Electrical Circuit and System]{Electrical Circuit and System\quad{\normalsize\color{gray}[5 marks]}}\label{ch:circuits}
-Section B gives Electrical Circuit and System about 5 one-mark questions. The syllabus lists
-basic laws, network theorems, AC power (1-phase and 3-phase), resonance, transients, pole-zero
-plots and two-port networks. The public NEC-licence and GATE items show the pattern: one-line
-definitions plus one-step numericals (maximum power transfer, power factor, $f_0$, star--delta, $\tau$).
-Learn the formula boxes first; each section is worth at most one question, so breadth beats depth.
-The memory-based 2079 EC sheet recalls two circuit items (maximum power transfer and the current at
-resonance); they open the practice set. Items marked \emph{Model} come from the Avalon Space 2080 model papers.
 
 % ------------------------------------------------------------------
 \section{Basic Laws and Network Analysis}
+\paragraph{Basic laws}
 \begin{itemize}[nosep]
-\item \textbf{Ohm's law}: $V=IR$ for a linear resistor at constant temperature. Conductance $G=1/R$ (siemens).
+\item \textbf{Ohm's law}: $V=IR$ for a linear resistor at constant temperature.
+\item \textbf{Conductance}: $G=1/R$, measured in siemens.
 \item \textbf{KCL}: the algebraic sum of currents at a node is zero. It expresses \emph{conservation of charge}.
 \item \textbf{KVL}: the algebraic sum of voltages round a closed loop is zero. It expresses \emph{conservation of energy}.
-  Both laws hold for any lumped circuit: linear, non-linear or time-varying \cite{yt_avalonspace_oTzC88e9Gvo}.
-  Superposition, Thevenin and Norton need linearity; Kirchhoff's laws do not.
-\item \textbf{Nodal analysis} writes KCL at $(n-1)$ non-reference nodes. \textbf{Mesh analysis} writes KVL round
-  $b-n+1$ independent meshes (planar circuits only). A voltage source between two non-reference nodes forms a
-  \emph{supernode}; a current source shared by two meshes forms a \emph{supermesh}.
-\item \textbf{Real sources}: a practical voltage source is $E$ in series with $r$, so the terminal voltage is
-  $V=E-Ir<E$ while it delivers current. A practical current source is $I_s$ in parallel with $r$. Source
-  transformation: $E=I_sr$, the same $r$.
-\item \textbf{Element types}: linear (superposition holds), bilateral (same $V$--$I$ law in both directions: R, L, C;
-  a diode is unilateral), active (sources, op-amps) vs passive (R, L, C), lumped vs distributed.
+\item Both laws hold for any lumped circuit: linear, non-linear or time-varying \cite{yt_avalonspace_oTzC88e9Gvo}.
+\item Superposition, Thevenin and Norton need linearity; Kirchhoff's laws do not.
+\end{itemize}
+\paragraph{Systematic analysis}
+\begin{itemize}[nosep]
+\item \textbf{Nodal analysis}: write KCL at the $(n-1)$ non-reference nodes.
+\item \textbf{Mesh analysis}: write KVL round the $b-n+1$ independent meshes. It applies to planar circuits only.
+\item \textbf{Supernode}: formed by a voltage source between two non-reference nodes.
+\item \textbf{Supermesh}: formed by a current source shared by two meshes.
+\end{itemize}
+\paragraph{Sources and elements}
+\begin{itemize}[nosep]
+\item \textbf{Practical voltage source}: $E$ in series with $r$.
+  While it delivers current, the terminal voltage is $V=E-Ir<E$.
+\item \textbf{Practical current source}: $I_s$ in parallel with $r$.
+\item \textbf{Source transformation}: $E=I_sr$, with the same $r$.
+\item \textbf{Element types}:
+  \begin{itemize}[nosep]
+  \item Linear: superposition holds.
+  \item Bilateral: same $V$--$I$ law in both directions (R, L, C). A diode is unilateral.
+  \item Active (sources, op-amps) vs passive (R, L, C).
+  \item Lumped vs distributed.
+  \end{itemize}
 \end{itemize}
 
 \begin{formulabox}
@@ -39,10 +47,14 @@ Series $L$ and $C$ & $L$ add like resistors; $C$ add like conductances ($C_s=C_1
 \end{tabularx}
 \end{formulabox}
 
-\textbf{Superposition}: in a linear network, any response equals the sum of the responses to each independent
-source acting alone. Turn a voltage source \emph{off} by shorting it and a current source by opening it;
-leave dependent sources in place. Superposition gives voltages and currents but \emph{not power}, because
-power is quadratic: $(I_1+I_2)^2R\neq I_1^2R+I_2^2R$.
+\paragraph{Superposition}
+\begin{itemize}[nosep]
+\item In a linear network, any response equals the sum of the responses to each independent source acting alone.
+\item Turn a voltage source \emph{off} by shorting it; turn a current source off by opening it.
+\item Leave dependent sources in place.
+\item Superposition gives voltages and currents but \emph{not power}.
+  Power is quadratic: $(I_1+I_2)^2R\neq I_1^2R+I_2^2R$.
+\end{itemize}
 
 \begin{tipbox}
 \begin{itemize}[nosep]
@@ -61,7 +73,7 @@ power is quadratic: $(I_1+I_2)^2R\neq I_1^2R+I_2^2R$.
 \begin{itemize}[nosep]
 \item Delta-to-star \emph{divides} by 3 ($3\,\Omega\to1\,\Omega$); star-to-delta \emph{multiplies} by 3. Picking 9\,$\Omega$
   for ``delta 3\,$\Omega$ to star'' is the classic slip.
-\item KCL is charge, KVL is energy. Nodal uses KCL, mesh uses KVL; options swap these.
+\item KCL is charge, KVL is energy. Nodal uses KCL, mesh uses KVL; do not swap them.
 \item Capacitors in series combine like resistors in \emph{parallel} (and vice versa).
 \end{itemize}
 \end{trapbox}
@@ -86,18 +98,27 @@ The star arm at a node uses the two delta arms that \emph{touch} that node.
 
 % ------------------------------------------------------------------
 \section{Thevenin, Norton and Maximum Power Transfer}
-Any linear two-terminal network can be replaced by $V_{th}$ in series with $Z_{th}$ (Thevenin) or by
-$I_N$ in parallel with $Z_{th}$ (Norton).
+\paragraph{Equivalent circuits}
 \begin{itemize}[nosep]
+\item Any linear two-terminal network can be replaced by an equivalent circuit:
+  \begin{itemize}[nosep]
+  \item \textbf{Thevenin}: $V_{th}$ in series with $Z_{th}$.
+  \item \textbf{Norton}: $I_N$ in parallel with $Z_{th}$.
+  \end{itemize}
 \item $V_{th}=$ open-circuit voltage $V_{oc}$; \quad $I_N=$ short-circuit current $I_{sc}$; \quad $Z_{th}=V_{oc}/I_{sc}$.
-\item With only independent sources, $Z_{th}$ is the impedance seen at the terminals with all sources off:
-  \emph{short} every voltage source and \emph{open} every current source \cite{yt_avalonspace_oTzC88e9Gvo}.
-\item With dependent sources, use $V_{oc}/I_{sc}$, or apply a test source $V_t$ and find $Z_{th}=V_t/I_t$
-  (independent sources off, dependent sources kept). $R_{th}$ may then even be negative.
-\item Other theorems: \emph{reciprocity} (the ratio excitation/response is unchanged when they swap places, in a
-  linear bilateral single-source network); \emph{Millman} (parallel sources: $V=\sum (E_i/R_i)/\sum(1/R_i)$),
-  \emph{Tellegen} ($\sum v_ki_k=0$ for any network satisfying KCL and KVL), \emph{substitution} and
-  \emph{compensation}.
+\item \textbf{Only independent sources}: $Z_{th}$ is the impedance seen at the terminals with all sources off.
+  \emph{Short} every voltage source and \emph{open} every current source \cite{yt_avalonspace_oTzC88e9Gvo}.
+\item \textbf{With dependent sources}: use $V_{oc}/I_{sc}$, or apply a test source $V_t$ and find $Z_{th}=V_t/I_t$.
+  Switch the independent sources off; keep the dependent sources.
+\item With dependent sources, $R_{th}$ may even be negative.
+\end{itemize}
+\paragraph{Other theorems}
+\begin{itemize}[nosep]
+\item \textbf{Reciprocity}: the ratio excitation/response is unchanged when they swap places.
+  It applies to a linear, bilateral, single-source network.
+\item \textbf{Millman}: for parallel sources, $V=\sum (E_i/R_i)/\sum(1/R_i)$.
+\item \textbf{Tellegen}: $\sum v_ki_k=0$ for any network satisfying KCL and KVL.
+\item \textbf{Substitution} and \textbf{compensation} theorems.
 \end{itemize}
 
 \begin{formulabox}
@@ -155,8 +176,11 @@ $|I|=10/|8+j4|=1.118$ A, $P=1.118^2\cdot5=6.25$ W. Restricting the load always c
 % ------------------------------------------------------------------
 \section{AC Circuits and Power: Single Phase and Three Phase}
 \subsection*{Sinusoids and phasors}
-$v(t)=V_m\sin(\omega t+\theta)$ with $\omega=2\pi f$ and $T=1/f$. Frequency is the number of cycles per
-second. Nameplate AC values (230 V, 5 A) are \emph{rms} values.
+\begin{itemize}[nosep]
+\item $v(t)=V_m\sin(\omega t+\theta)$, with $\omega=2\pi f$ and $T=1/f$.
+\item Frequency is the number of cycles per second.
+\item Nameplate AC values (230 V, 5 A) are \emph{rms} values.
+\end{itemize}
 
 \begin{center}
 \small
@@ -184,9 +208,12 @@ $C$ & $1/(j\omega C)$, $X_C=1/(2\pi fC)$ & leads $90^\circ$ & $X_C\propto 1/f$; 
 \bottomrule
 \end{tabular}
 \end{center}
-Series RL: $Z=R+jX_L$, $\phi=\tan^{-1}(X_L/R)$ lagging. Parallel RL: $Y=1/R-j/X_L$, current lags by
-$\tan^{-1}(R/X_L)$. In both cases $R=X_L$ gives $45^\circ$ lagging. In an RLC circuit the phase angle depends on
-$R$, $L$, $C$ \emph{and} $\omega$.
+\begin{itemize}[nosep]
+\item \textbf{Series RL}: $Z=R+jX_L$, $\phi=\tan^{-1}(X_L/R)$ lagging.
+\item \textbf{Parallel RL}: $Y=1/R-j/X_L$; the current lags by $\tan^{-1}(R/X_L)$.
+\item In both cases, $R=X_L$ gives $45^\circ$ lagging.
+\item In an RLC circuit, the phase angle depends on $R$, $L$, $C$ \emph{and} $\omega$.
+\end{itemize}
 
 \subsection*{Complex power}
 \begin{formulabox}
@@ -200,7 +227,10 @@ PF correction & $Q_C=P(\tan\phi_1-\tan\phi_2)$, \quad $C=Q_C/(\omega V^2)$ \\
 Average power, pure L or C & zero (energy only sloshes back and forth)
 \end{tabularx}
 \end{formulabox}
-\textbf{Adding loads}: add $P$ and $Q$ separately (never add apparent powers or power factors).
+\begin{itemize}[nosep]
+\item \textbf{Adding loads}: add $P$ and $Q$ separately.
+\item Never add apparent powers or power factors.
+\end{itemize}
 
 \subsection*{Balanced three-phase systems}
 \begin{formulabox}
@@ -216,7 +246,7 @@ Two-wattmeter method & $P=W_1+W_2$, \quad $Q=\sqrt3\,(W_1-W_2)$ \cite{yt_avalons
 \end{formulabox}
 \begin{tipbox}
 \begin{itemize}[nosep]
-\item 3--4--5 triangle: $Z=3+j4$ gives pf 0.6; $Z=8+j6$ gives pf 0.8. Most setters use these.
+\item 3--4--5 triangle: $Z=3+j4$ gives pf 0.6; $Z=8+j6$ gives pf 0.8.
 \item The phase angle $\phi$ in $\sqrt3V_LI_L\cos\phi$ is the angle of the \emph{phase} impedance, not the angle between
   $V_L$ and $I_L$.
 \item A balanced star with an isolated neutral carries zero neutral current.
@@ -224,7 +254,7 @@ Two-wattmeter method & $P=W_1+W_2$, \quad $Q=\sqrt3\,(W_1-W_2)$ \cite{yt_avalons
 \end{tipbox}
 \begin{trapbox}
 \begin{itemize}[nosep]
-\item Leading pf (capacitive) means $Q<0$: write $S=P-jQ$. Sign errors here are the most common wrong option.
+\item Leading pf (capacitive) means $Q<0$: write $S=P-jQ$. Sign errors here are common.
 \item ``$10$ kVA at 0.8 pf'' is $8$ kW $+$ $6$ kVAR, whereas ``$10$ kW at 0.8 pf'' is $10$ kW $+$ $7.5$ kVAR.
 \item Converting the same three impedances from star to delta on the same supply triples the power; an
   \emph{equivalent} delta ($Z_\Delta=3Z_Y$) draws the same power. Read the stem carefully.
@@ -272,7 +302,7 @@ Above $f_0$ & inductive & capacitive \\
 \begin{tipbox}
 \begin{itemize}[nosep]
 \item $R$ does not affect $f_0$ of a series circuit; it only sets $Q$ and the bandwidth. Conversely the
-  current at series resonance, $I_0=V/R$, depends on $R$ only (asked in 2079 \cite{yt_pradipbudhachhetri_65PLJWk4PA8}).
+  current at series resonance, $I_0=V/R$, depends on $R$ only \cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
 \item Nearly equal $X_L$ and $X_C$ (e.g.\ $0.628$ and $0.637\,\Omega$) means $|Z|\approx R$: take $P\approx V_{rms}^2/R$ \cite{yt_avalonspace_oTzC88e9Gvo}.
 \item Scale rules: $f_0\propto1/\sqrt{LC}$. Quadrupling $C$ halves $f_0$.
 \item Higher $Q$ means a sharper peak (better selectivity) and a narrower bandwidth.
@@ -354,29 +384,62 @@ so $|v|=24$ V, twice the supply.
 
 % ------------------------------------------------------------------
 \section{Network Functions, Poles and Zeros}
-A network function is a ratio of Laplace transforms with zero initial conditions: driving-point
-($Z_{in}(s)$, $Y_{in}(s)$, same port) or transfer ($V_2/V_1$, $I_2/I_1$, $V_2/I_1$, different ports).
-Write
-\[H(s)=K\,\frac{(s-z_1)(s-z_2)\cdots}{(s-p_1)(s-p_2)\cdots};\]
-zeros make $H=0$, poles make $H\to\infty$.
-$H(s)$ is the Laplace transform of the impulse response $h(t)$, which is zero for $t<0$ in a causal system.
+\paragraph{Definitions}
 \begin{itemize}[nosep]
-\item \textbf{Stability (BIBO)}: all poles in the open left half plane (LHP). Simple poles on the $j\omega$ axis give marginal
-  stability (sustained oscillation); repeated $j\omega$ poles or any RHP pole give instability.
-\item \textbf{Pole location and $h(t)$}: real negative pole $\to$ decaying exponential; complex LHP pair $\to$ damped
-  sinusoid; $j\omega$ pair $\to$ pure sinusoid; pole at origin $\to$ step.
+\item A network function is a ratio of Laplace transforms, taken with zero initial conditions.
+\item \textbf{Driving-point function}: both quantities at the same port ($Z_{in}(s)$, $Y_{in}(s)$).
+\item \textbf{Transfer function}: quantities at different ports ($V_2/V_1$, $I_2/I_1$, $V_2/I_1$).
+\item Factored form:
+\[H(s)=K\,\frac{(s-z_1)(s-z_2)\cdots}{(s-p_1)(s-p_2)\cdots}\]
+\item Zeros make $H=0$; poles make $H\to\infty$.
+\item $H(s)$ is the Laplace transform of the impulse response $h(t)$.
+\item In a causal system, $h(t)$ is zero for $t<0$.
+\end{itemize}
+\paragraph{Stability and pole location}
+\begin{itemize}[nosep]
+\item \textbf{Stability (BIBO)}: all poles lie in the open left half plane (LHP).
+\item Simple poles on the $j\omega$ axis give marginal stability (sustained oscillation).
+\item Repeated $j\omega$-axis poles, or any RHP pole, give instability.
+\item \textbf{Pole location and $h(t)$}:
+  \begin{itemize}[nosep]
+  \item real negative pole $\to$ decaying exponential;
+  \item complex LHP pair $\to$ damped sinusoid;
+  \item $j\omega$ pair $\to$ pure sinusoid;
+  \item pole at origin $\to$ step.
+  \end{itemize}
 \item \textbf{Minimum phase}: all poles \emph{and} zeros in the LHP. A zero in the RHP makes it non-minimum phase.
-  \textbf{All-pass}: each zero mirrors a pole across the $j\omega$ axis ($|H(j\omega)|$ constant).
-\item \textbf{Hurwitz polynomial}: all roots have $\text{Re}\le0$ (strictly Hurwitz: $<0$). Necessary: all
-  coefficients positive and none missing (unless purely even or odd). Test: the continued-fraction expansion of
-  (even part)/(odd part) gives \emph{all positive} quotients. Routh test: no sign change in the first column.
-\item \textbf{Positive real (PR) functions} (realisable driving-point impedances): real for real $s$, $\text{Re}\,Z(j\omega)\ge0$,
-  poles and zeros in the closed LHP, $j\omega$-axis poles simple with positive real residues, degrees of numerator and
-  denominator differ by at most 1.
-\item \textbf{LC (lossless) impedance}: simple poles and zeros on the $j\omega$ axis, alternating, with a pole or zero at 0
-  and at $\infty$; odd rational function. \textbf{RC impedance}: alternating simple poles/zeros on the negative real
-  axis, the critical frequency nearest the origin is a \emph{pole}, $Z(0)>Z(\infty)$. \textbf{RL impedance}: the dual
-  (nearest the origin is a \emph{zero}).
+\item \textbf{All-pass}: each zero mirrors a pole across the $j\omega$ axis, so $|H(j\omega)|$ is constant.
+\end{itemize}
+\paragraph{Hurwitz polynomials}
+\begin{itemize}[nosep]
+\item \textbf{Definition}: all roots have $\text{Re}\le0$ (strictly Hurwitz: $<0$).
+\item \textbf{Necessary condition}: all coefficients positive and none missing (unless the polynomial is purely even or odd).
+\item \textbf{Continued-fraction test}: expanding (even part)/(odd part) gives \emph{all positive} quotients.
+\item \textbf{Routh test}: no sign change in the first column.
+\end{itemize}
+\paragraph{Realisable driving-point functions}
+\begin{itemize}[nosep]
+\item \textbf{Positive real (PR) functions} are the realisable driving-point impedances. Conditions:
+  \begin{itemize}[nosep]
+  \item real for real $s$;
+  \item $\text{Re}\,Z(j\omega)\ge0$;
+  \item poles and zeros in the closed LHP;
+  \item $j\omega$-axis poles simple, with positive real residues;
+  \item degrees of numerator and denominator differ by at most 1.
+  \end{itemize}
+\item \textbf{LC (lossless) impedance}:
+  \begin{itemize}[nosep]
+  \item simple poles and zeros on the $j\omega$ axis, alternating;
+  \item a pole or zero at 0 and at $\infty$;
+  \item an odd rational function.
+  \end{itemize}
+\item \textbf{RC impedance}:
+  \begin{itemize}[nosep]
+  \item alternating simple poles and zeros on the negative real axis;
+  \item the critical frequency nearest the origin is a \emph{pole};
+  \item $Z(0)>Z(\infty)$.
+  \end{itemize}
+\item \textbf{RL impedance}: the dual of RC; the critical frequency nearest the origin is a \emph{zero}.
 \end{itemize}
 \begin{formulabox}
 \begin{tabularx}{\linewidth}{@{}l X@{}}
@@ -420,7 +483,10 @@ $h(t)=\tfrac52e^{-t}\sin2t$, a damped sinusoid at $\omega_d=2$ rad/s.
 \node at (-0.3,1) {$V_1$}; \node at (6.3,1) {$V_2$};
 \end{circuitikz}
 \end{center}
-Both currents are taken \emph{into} the network. Six parameter sets exist; the exam uses four.
+\begin{itemize}[nosep]
+\item Both currents are taken \emph{into} the network.
+\item Six parameter sets exist; the four in common use are listed below.
+\end{itemize}
 \begin{formulabox}
 \begin{tabularx}{\linewidth}{@{}l X X@{}}
 Set & Equations & Measured with \\
@@ -457,7 +523,7 @@ Terminated network & $Z_{in}=\dfrac{AZ_L+B}{CZ_L+D}$; \; image impedance (symmet
 \end{formulabox}
 \begin{tipbox}
 \begin{itemize}[nosep]
-\item Units decide many items: $h_{11}$ and $B$ are ohms, $h_{22}$ and $C$ are siemens, $h_{12}$, $h_{21}$, $A$, $D$ are pure numbers.
+\item Units identify many parameters: $h_{11}$ and $B$ are ohms, $h_{22}$ and $C$ are siemens, $h_{12}$, $h_{21}$, $A$, $D$ are pure numbers.
 \item Any passive RLC network (no dependent sources) is reciprocal. Test $AD-BC=1$ first.
 \item For BJT small-signal models, $h$-parameters are standard: $h_{ie}$ (input resistance), $h_{fe}$ ($\approx\beta$).
 \end{itemize}

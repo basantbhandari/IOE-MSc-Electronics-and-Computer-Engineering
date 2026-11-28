@@ -1,17 +1,5 @@
 \chapter[Elementary Trigonometry and Logarithm]{Elementary Trigonometry and Logarithm\quad{\normalsize\color{gray}[4 marks]}}\label{ch:trig}
 
-Mathematics~B gives \textbf{4 questions} to elementary trigonometry and logarithms; the brochure
-lists no sub-topics~\cite{m2_pcampus_brochure2081}. The only MSc-format model paper found (BEA 2074)
-asks one each on a Pythagorean identity, a general solution, a log chain and an inverse-trig
-simplification~\cite{m2_promod_bea2074}. The recalled 2079 paper asked for the general
-solution of $\sin x=\frac12$, $\sin B$ in terms of Heron's root, the value of
-$\frac{\sin A}{a}$ (it is $\frac1{2R}$) and a maximum value; older recalled papers asked for
-$\frac1{r_1}+\frac1{r_2}+\frac1{r_3}$, $\log_{16}4$ and a general solution with $\csc^2x$ and
-$\cot x$~\cite{yt_avalon_Kw36dmNOg68}. These are school-level (+2) ideas, so they are the
-cheapest marks in the paper: aim for 4/4 in under 4 minutes. Priorities: general solutions,
-properties of triangles (sine rule, Heron, $r$, $R$, ex-radii), identities and standard values,
-the laws of logarithms, and the $x=\tan\theta$ substitution for inverse functions.
-
 % ----------------------------------------------------------------
 \section{Trigonometric Ratios and Identities}\label{ch:trig:identities}
 
@@ -28,20 +16,24 @@ $\tan\theta$ & $0$ & $\frac{1}{\sqrt3}$ & $1$ & $\sqrt3$ & undefined\\
 \bottomrule
 \end{tabular}
 \end{center}
-Also useful: $\sin15^\circ=\frac{\sqrt6-\sqrt2}{4}$, $\cos15^\circ=\frac{\sqrt6+\sqrt2}{4}$,
-$\tan15^\circ=2-\sqrt3$, $\tan75^\circ=2+\sqrt3$, $\sin18^\circ=\frac{\sqrt5-1}{4}$,
-$\cos36^\circ=\frac{\sqrt5+1}{4}$.
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Other useful values:} $\sin15^\circ=\frac{\sqrt6-\sqrt2}{4}$,
+        $\cos15^\circ=\frac{\sqrt6+\sqrt2}{4}$, $\tan15^\circ=2-\sqrt3$, $\tan75^\circ=2+\sqrt3$,
+        $\sin18^\circ=\frac{\sqrt5-1}{4}$, $\cos36^\circ=\frac{\sqrt5+1}{4}$.
   \item \textbf{Signs (ASTC):} quadrant I all positive; II only $\sin,\csc$; III only
         $\tan,\cot$; IV only $\cos,\sec$.
-  \item \textbf{Allied angles:} for $\frac{n\pi}{2}\pm\theta$ with $n$ \emph{odd} the function
-        changes to its co-function ($\sin\leftrightarrow\cos$, $\tan\leftrightarrow\cot$,
-        $\sec\leftrightarrow\csc$); with $n$ \emph{even} it stays. The sign is the sign of the
-        original function in the quadrant where the angle lies (treat $\theta$ as acute).
-        E.g.\ $\cos(\frac{3\pi}{2}+\theta)=+\sin\theta$ (quadrant IV, $\cos>0$).
-        For any integer $n$: $\sin(n\pi+\theta)=(-1)^n\sin\theta$,
-        $\cos(n\pi\pm\theta)=(-1)^n\cos\theta$, $\tan(n\pi\pm\theta)=\pm\tan\theta$~\cite{yt_avalon_c55}.
+  \item \textbf{Allied angles} $\frac{n\pi}{2}\pm\theta$:
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item $n$ \emph{odd}: the function changes to its co-function ($\sin\leftrightarrow\cos$,
+                $\tan\leftrightarrow\cot$, $\sec\leftrightarrow\csc$).
+          \item $n$ \emph{even}: the function stays the same.
+          \item Sign: the sign of the original function in the quadrant where the angle lies
+                (treat $\theta$ as acute).
+          \item Example: $\cos(\frac{3\pi}{2}+\theta)=+\sin\theta$ (quadrant IV, $\cos>0$).
+          \item For any integer $n$: $\sin(n\pi+\theta)=(-1)^n\sin\theta$,
+                $\cos(n\pi\pm\theta)=(-1)^n\cos\theta$, $\tan(n\pi\pm\theta)=\pm\tan\theta$~\cite{yt_avalon_c55}.
+        \end{itemize}
   \item \textbf{Even/odd:} $\cos(-\theta)=\cos\theta$, $\sec(-\theta)=\sec\theta$; the
         other four are odd.
   \item \textbf{Periods:} $\sin,\cos,\sec,\csc$: $2\pi$; $\tan,\cot$: $\pi$;
@@ -76,13 +68,16 @@ $2\sin A\sin B=\cos(A-B)-\cos(A+B)$ & $\cos A\cos2A\cos4A\cdots\cos2^{n-1}A=\dfr
 \end{tabularx}
 \end{formulabox}
 
-\paragraph{Conditional identities.} If $A+B+C=\pi$ (angles of a triangle):
+\paragraph{Conditional identities.}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
-  \item $\tan A+\tan B+\tan C=\tan A\tan B\tan C$;
-  \item $\sin2A+\sin2B+\sin2C=4\sin A\sin B\sin C$;
-  \item $\cot\frac A2+\cot\frac B2+\cot\frac C2=\cot\frac A2\cot\frac B2\cot\frac C2$.
+  \item If $A+B+C=\pi$ (angles of a triangle):
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item $\tan A+\tan B+\tan C=\tan A\tan B\tan C$;
+          \item $\sin2A+\sin2B+\sin2C=4\sin A\sin B\sin C$;
+          \item $\cot\frac A2+\cot\frac B2+\cot\frac C2=\cot\frac A2\cot\frac B2\cot\frac C2$.
+        \end{itemize}
+  \item If $A+B=\frac\pi4$, then $(1+\tan A)(1+\tan B)=2$.
 \end{itemize}
-If $A+B=\frac\pi4$, then $(1+\tan A)(1+\tan B)=2$.
 
 \begin{tipbox}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
@@ -109,7 +104,7 @@ If $A+B=\frac\pi4$, then $(1+\tan A)(1+\tan B)=2$.
 \end{itemize}
 \end{trapbox}
 
-\begin{examplebox}[Worked Example 1 (BEA 2074 type)]
+\begin{examplebox}[Worked Example 1]
 $\dfrac{\tan^2\theta}{1+\tan^2\theta}+\dfrac{\cot^2\theta}{1+\cot^2\theta}
 =\dfrac{\tan^2\theta}{\sec^2\theta}+\dfrac{\cot^2\theta}{\csc^2\theta}
 =\sin^2\theta+\cos^2\theta=1.$
@@ -130,8 +125,11 @@ $\sin^2A-\sin^2B$ formula.)
 
 % ----------------------------------------------------------------
 \section{Trigonometric Equations}\label{ch:trig:equations}
-A trigonometric equation has infinitely many roots. The \emph{principal solution} lies in
-$[0,2\pi)$; the \emph{general solution} lists all of them with an integer $n\in\Z$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item A trigonometric equation has infinitely many roots.
+  \item \textbf{Principal solution:} a root that lies in $[0,2\pi)$.
+  \item \textbf{General solution:} lists all the roots, using an integer $n\in\Z$.
+\end{itemize}
 
 \begin{formulabox}[General solutions ($n\in\Z$)]
 \renewcommand{\arraystretch}{1.5}
@@ -150,17 +148,28 @@ $\tan\phi=\frac ba$; solvable iff $|c|\le\sqrt{a^2+b^2}$\\
 \end{tabularx}
 \end{formulabox}
 
-\noindent\textbf{Method.} (1) Reduce to one function (use $\sin^2=1-\cos^2$ etc.) or factorise.
-(2) Solve the algebraic equation for that function; discard values outside $[-1,1]$ for
-$\sin,\cos$. (3) Write the general solution for each admissible value. (4) If you divided by
-something or squared, check for lost or extra roots.
+\paragraph{Method.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item Reduce to one function (use $\sin^2=1-\cos^2$ etc.) or factorise.
+  \item Solve the algebraic equation for that function. Discard values outside $[-1,1]$ for
+        $\sin,\cos$.
+  \item Write the general solution for each admissible value.
+  \item If you divided by something or squared, check for lost or extra roots.
+\end{enumerate}
 
-\noindent\textbf{Two equations at once}~\cite{yt_avalon_c55}. For a pair such as
-$\sin\theta=\frac12$, $\cos\theta=-\frac{\sqrt3}{2}$: take the reference angle ($\frac\pi6$),
-use the signs to fix the quadrant (sine $+$, cosine $-$: quadrant II, so $\pi-\frac\pi6=\frac{5\pi}6$),
-then add $2n\pi$: $\theta=2n\pi+\frac{5\pi}{6}$. The period is $2\pi$ here, never $\pi$, because
-both signs must repeat. Quadrant angles from a reference angle $\alpha$: I $\alpha$, II $\pi-\alpha$,
-III $\pi+\alpha$, IV $2\pi-\alpha$ (written $-\alpha$ in general solutions).
+\paragraph{Two equations at once~\cite{yt_avalon_c55}.}
+Example pair: $\sin\theta=\frac12$, $\cos\theta=-\frac{\sqrt3}{2}$.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item Take the reference angle ($\frac\pi6$).
+  \item Use the signs to fix the quadrant (sine $+$, cosine $-$: quadrant II, so
+        $\pi-\frac\pi6=\frac{5\pi}6$).
+  \item Add $2n\pi$: $\theta=2n\pi+\frac{5\pi}{6}$.
+\end{enumerate}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item The period here is $2\pi$, never $\pi$, because both signs must repeat.
+  \item Quadrant angles from a reference angle $\alpha$: I $\alpha$, II $\pi-\alpha$,
+        III $\pi+\alpha$, IV $2\pi-\alpha$ (written $-\alpha$ in general solutions).
+\end{itemize}
 
 \begin{tipbox}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
@@ -211,8 +220,10 @@ $\cos(\theta-\frac\pi6)=\cos\frac\pi4$. So $\theta=2n\pi\pm\frac\pi4+\frac\pi6$.
 
 % ----------------------------------------------------------------
 \section{Inverse Trigonometric Functions}\label{ch:trig:inverse}
-The inverse functions are defined on restricted (principal) branches so that they are
-one-to-one.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Each inverse function is defined on a restricted (principal) branch.
+  \item The restriction makes the function one-to-one.
+\end{itemize}
 
 \begin{center}
 \renewcommand{\arraystretch}{1.35}
@@ -266,7 +277,7 @@ $\sin(\sin^{-1}x)=x$ always (on $[-1,1]$) & $\sin^{-1}(\sin x)=x$ only for $x\in
 \end{itemize}
 \end{trapbox}
 
-\begin{examplebox}[Worked Example 6 (BEA 2074 type)]
+\begin{examplebox}[Worked Example 6]
 Simplify $\sin\!\left[\tan^{-1}\frac{1-x^2}{2x}+\cos^{-1}\frac{1-x^2}{1+x^2}\right]$ for $0<x<1$.
 Put $x=\tan\theta$ with $0<\theta<\frac\pi4$. Then $\frac{1-x^2}{2x}=\cot2\theta$, so
 $\tan^{-1}\cot2\theta=\frac\pi2-2\theta$; and $\cos^{-1}\cos2\theta=2\theta$. The bracket is
@@ -280,8 +291,10 @@ $\tan^{-1}\frac12+\tan^{-1}\frac13=\tan^{-1}\dfrac{\frac12+\frac13}{1-\frac16}=\
 
 % ----------------------------------------------------------------
 \section{Properties of Triangles}\label{ch:trig:triangle}
-Notation: angles $A,B,C$ opposite sides $a,b,c$; semi-perimeter $s=\frac{a+b+c}{2}$;
-area $\Delta$; circumradius $R$; inradius $r$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Notation:} angles $A,B,C$ opposite sides $a,b,c$; semi-perimeter
+        $s=\frac{a+b+c}{2}$; area $\Delta$; circumradius $R$; inradius $r$.
+\end{itemize}
 
 \begin{formulabox}[Triangle formulas]
 \renewcommand{\arraystretch}{1.6}
@@ -294,12 +307,17 @@ $r=4R\sin\frac A2\sin\frac B2\sin\frac C2$ & Ex-radius $r_1=\dfrac{\Delta}{s-a}$
 \end{tabularx}
 \end{formulabox}
 
-\noindent The half-angle formulas follow a pattern: $\sin\frac A2$ has the two brackets
-\emph{without} $a$ over the two sides enclosing $A$; $\cos\frac A2$ has $s(s-a)$ over the same
-sides~\cite{yt_avalon_c54}. From $\Delta=\frac12bc\sin A$:
-$\sin A=\dfrac{2\Delta}{bc}=\dfrac{2}{bc}\sqrt{s(s-a)(s-b)(s-c)}$, and similarly
-$\sin B=\frac{2\Delta}{ca}$, $\sin C=\frac{2\Delta}{ab}$. Sides must satisfy the triangle
-inequality ($a+b>c$ etc.).
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Half-angle pattern~\cite{yt_avalon_c54}:}
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item $\sin\frac A2$: the two brackets \emph{without} $a$, over the two sides enclosing $A$.
+          \item $\cos\frac A2$: $s(s-a)$ over the same two sides.
+        \end{itemize}
+  \item \textbf{Sines from the area:} from $\Delta=\frac12bc\sin A$,
+        $\sin A=\dfrac{2\Delta}{bc}=\dfrac{2}{bc}\sqrt{s(s-a)(s-b)(s-c)}$.
+        Similarly $\sin B=\frac{2\Delta}{ca}$, $\sin C=\frac{2\Delta}{ab}$.
+  \item Sides must satisfy the triangle inequality ($a+b>c$ etc.).
+\end{itemize}
 
 \begin{formulabox}[In-radius, ex-radii and standard results~\cite{yt_avalon_c54}]
 \renewcommand{\arraystretch}{1.6}
@@ -317,11 +335,20 @@ $\tan\dfrac A2\tan\dfrac B2=\dfrac{s-c}{s}$ & $\Delta=2R^2\sin A\sin B\sin C=4Rr
   \item \textbf{Type of angle from sides:} with $a$ the largest side, $a^2<b^2+c^2$
         (acute), $=$ (right), $>$ (obtuse).
   \item \textbf{Larger side faces larger angle.} The largest angle is opposite the longest side.
-  \item \textbf{Ambiguous case (SSA):} given $a,b,A$ with $A$ acute: $a<b\sin A$ no triangle;
-        $a=b\sin A$ one (right); $b\sin A<a<b$ two; $a\ge b$ one.
-  \item \textbf{Heights and distances:} angle of elevation $\alpha$ to a top of height $h$ from
-        distance $d$: $h=d\tan\alpha$. Moving closer from elevation $\alpha$ to $\beta$ by
-        distance $d$: $h=\dfrac{d\tan\alpha\tan\beta}{\tan\beta-\tan\alpha}$.
+  \item \textbf{Ambiguous case (SSA):} given $a,b,A$ with $A$ acute:
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item $a<b\sin A$: no triangle;
+          \item $a=b\sin A$: one (right) triangle;
+          \item $b\sin A<a<b$: two triangles;
+          \item $a\ge b$: one triangle.
+        \end{itemize}
+  \item \textbf{Heights and distances:}
+        \begin{itemize}[leftmargin=*,itemsep=0pt]
+          \item Angle of elevation $\alpha$ to a top of height $h$ from distance $d$:
+                $h=d\tan\alpha$.
+          \item Moving closer by distance $d$, so the elevation changes from $\alpha$ to $\beta$:
+                $h=\dfrac{d\tan\alpha\tan\beta}{\tan\beta-\tan\alpha}$.
+        \end{itemize}
 \end{itemize}
 
 \begin{tipbox}
@@ -363,9 +390,11 @@ $\cos A=\dfrac{6+(4+2\sqrt3)-4}{2\sqrt6(\sqrt3+1)}=\dfrac{6+2\sqrt3}{2\sqrt6(\sq
 
 % ----------------------------------------------------------------
 \section{Logarithms}\label{ch:trig:log}
-For $a>0$, $a\ne1$ and $x>0$: $\log_a x=y\iff a^y=x$. The base and the argument must be
-positive and the base must not be $1$; \emph{every} log equation must be checked against these
-conditions at the end.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Definition:} for $a>0$, $a\ne1$ and $x>0$: $\log_a x=y\iff a^y=x$.
+  \item The base and the argument must be positive. The base must not be $1$.
+  \item Check \emph{every} log equation against these conditions at the end.
+\end{itemize}
 
 \begin{formulabox}[Laws of logarithms]
 \renewcommand{\arraystretch}{1.6}
@@ -378,18 +407,28 @@ $\log_{10}2\approx0.3010,\ \log_{10}3\approx0.4771$ & $\log_{10}e\approx0.4343,\
 \end{tabularx}
 \end{formulabox}
 
-\paragraph{Characteristic and number of digits.} If $\log_{10}N=k+f$ with integer $k$ and
-$0\le f<1$, $k$ is the characteristic and $f$ the mantissa. For $N\ge1$ the number of digits of
-$N$ is $\lfloor\log_{10}N\rfloor+1$. For $0<N<1$, the number of zeros between the decimal point
-and the first non-zero digit is $|k|-1$ (e.g.\ $\log_{10}0.002=\bar3.3010$).
+\paragraph{Characteristic and number of digits.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Write $\log_{10}N=k+f$ with integer $k$ and $0\le f<1$.
+        Then $k$ is the \textbf{characteristic} and $f$ the \textbf{mantissa}.
+  \item For $N\ge1$: the number of digits of $N$ is $\lfloor\log_{10}N\rfloor+1$.
+  \item For $0<N<1$: the number of zeros between the decimal point and the first non-zero
+        digit is $|k|-1$ (e.g.\ $\log_{10}0.002=\bar3.3010$).
+\end{itemize}
 
-\paragraph{Monotonicity.} $\log_ax$ is increasing if $a>1$ and decreasing if $0<a<1$. So
-$\log_{1/2}x>\log_{1/2}y\iff x<y$: an inequality \emph{flips} when the base is below 1.
+\paragraph{Monotonicity.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $\log_ax$ is increasing if $a>1$ and decreasing if $0<a<1$.
+  \item So $\log_{1/2}x>\log_{1/2}y\iff x<y$: an inequality \emph{flips} when the base is below 1.
+\end{itemize}
 
-\paragraph{Log equations: method.} (1) Write the domain conditions. (2) Use the laws to get a
-single log on each side, or substitute $t=\log_ax$. (3) Remove the log
-($\log_af=\log_ag\Rightarrow f=g$; $\log_af=k\Rightarrow f=a^k$). (4) Reject roots outside the
-domain.
+\paragraph{Log equations: method.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item Write the domain conditions.
+  \item Use the laws to get a single log on each side, or substitute $t=\log_ax$.
+  \item Remove the log: $\log_af=\log_ag\Rightarrow f=g$; $\log_af=k\Rightarrow f=a^k$.
+  \item Reject roots outside the domain.
+\end{enumerate}
 
 \begin{tipbox}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
@@ -415,7 +454,7 @@ domain.
 \end{itemize}
 \end{trapbox}
 
-\begin{examplebox}[Worked Example 10 (BEA 2074 type)]
+\begin{examplebox}[Worked Example 10]
 $x=\log_ba,\ y=\log_cb,\ z=\log_ac$. By change of base,
 $xyz=\dfrac{\ln a}{\ln b}\cdot\dfrac{\ln b}{\ln c}\cdot\dfrac{\ln c}{\ln a}=1$.
 \end{examplebox}

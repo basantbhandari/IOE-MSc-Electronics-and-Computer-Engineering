@@ -1,17 +1,5 @@
 \chapter[Elementary Statistics and Probability]{Elementary Statistics and Probability\quad{\normalsize\color{gray}[3 marks]}}\label{ch:stats}
 
-The brochure gives this unit \textbf{3 of the 40 mathematics questions} and no sub-list~\cite{m2_pcampus_brochure2081}.
-The recalled past questions are all short: a die showing more than 4 (2079), an odd number on a
-die, at least one head in five tosses, one defective ball in a draw of four, and a coefficient of
-variation~\cite{yt_avalon_Kw36dmNOg68}. The coaching model papers (2080) ask a mean after removing
-items, a red-or-blue ball, the most stable average and the nature of binomial
-trials~\cite{yt_avalon_nIsq_AU4sgs,yt_avalon_xrp2cZ6B7SM}; the older BEA 2074 model asked an ``at
-least one'' probability and a skewness-ordering item~\cite{m2_promod_bea2074}. Priorities:
-classical probability with complements and combinations, averages and their shortcuts, partition
-values and dispersion, regression-coefficient facts, conditional and total probability, and the
-mean/variance table of the binomial and Poisson distributions. Every item here is a 30--60 second
-calculation once the formula is in your head.
-
 % ----------------------------------------------------------------
 \section{Descriptive Statistics}\label{ch:stats:desc}
 
@@ -33,12 +21,14 @@ Two positive numbers & $G^2=A\cdot H$\\
 \end{tabularx}
 \end{formulabox}
 
-Minimum properties: $\sum(x_i-a)^2$ is least when $a=\bar x$; $\sum|x_i-a|$ is least when
-$a=$ median. The sum of deviations from the mean, $\sum(x_i-\bar x)$, is always zero; from any
-other value $A$, $\bar x=A+\frac{\sum(x_i-A)}{n}$ (20 deviations from 30 summing to 20 give
-$\bar x=31$)~\cite{yt_avalon_c47}. The mean is a \emph{computational} average that uses every
-observation, which makes it the most stable under sampling; median, quartiles, deciles and
-percentiles are \emph{positional} measures~\cite{yt_avalon_c48}.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Minimum properties:} $\sum(x_i-a)^2$ is least when $a=\bar x$; $\sum|x_i-a|$ is least when $a=$ median.
+  \item \textbf{Deviations from the mean:} $\sum(x_i-\bar x)$ is always zero.
+  \item \textbf{Deviations from any value $A$:} $\bar x=A+\frac{\sum(x_i-A)}{n}$. Example: 20 deviations
+        from 30 that sum to 20 give $\bar x=31$~\cite{yt_avalon_c47}.
+  \item The mean is a \emph{computational} average. It uses every observation, so it is the most stable under sampling.
+  \item Median, quartiles, deciles and percentiles are \emph{positional} measures~\cite{yt_avalon_c48}.
+\end{itemize}
 
 \begin{tipbox}
 \textbf{Sum bookkeeping}~\cite{yt_avalon_c47,yt_avalon_c48}. Whenever items are added, removed or
@@ -48,8 +38,10 @@ $\frac12$: teacher $=36(40.5)-35(40)=58$.
 \end{tipbox}
 
 \subsection{Partition values}
-Sort the data first. For $n$ ungrouped values (or $N=\sum f$ in a discrete series) the
-positions are~\cite{yt_avalon_c48}:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Sort the data first.
+  \item Use $n$ for ungrouped values, or $N=\sum f$ for a discrete series. The positions are~\cite{yt_avalon_c48}:
+\end{itemize}
 \begin{formulabox}[Quartiles, deciles, percentiles]
 \renewcommand{\arraystretch}{1.6}
 \begin{tabularx}{\linewidth}{@{}lX@{}}
@@ -62,7 +54,7 @@ Fractional position & $k.f$th item $=x_{(k)}+0.f\,\bigl(x_{(k+1)}-x_{(k)}\bigr)$
 \end{formulabox}
 
 \begin{trapbox}
-The class slides write ``Median $=Q_2=\frac{Q_1+Q_3}{2}$''. That average holds only for a
+Some notes write ``Median $=Q_2=\frac{Q_1+Q_3}{2}$''. That average holds only for a
 \emph{symmetric} distribution; in general $Q_2-Q_1\neq Q_3-Q_2$ (Bowley's skewness measures the
 difference). Do not find $Q_3$ from $Q_1$ and the median unless symmetry is given.
 \end{trapbox}
@@ -81,18 +73,21 @@ First $n$ naturals & mean $\dfrac{n+1}{2}$,\quad variance $\dfrac{n^2-1}{12}$\\
 Change of origin/scale & $y=ax+b\ \Rightarrow\ \bar y=a\bar x+b,\ \sigma_y=|a|\,\sigma_x$\\
 \end{tabularx}
 \end{formulabox}
-For normal-like data: $QD\approx\frac23\sigma$, $MD\approx\frac45\sigma$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item For normal-like data: $QD\approx\frac23\sigma$ and $MD\approx\frac45\sigma$.
+\end{itemize}
 
 \subsection{Skewness, moments and kurtosis}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
   \item \textbf{Symmetric}: mean $=$ median $=$ mode.
   \item \textbf{Positive (right) skew}, long right tail: mean $>$ median $>$ mode.
   \item \textbf{Negative (left) skew}, long left tail: mean $<$ median $<$ mode. The median always lies between the other two.
-  \item Karl Pearson: $S_k=\dfrac{\text{Mean}-\text{Mode}}{\sigma}=\dfrac{3(\text{Mean}-\text{Median})}{\sigma}$ (usually in $[-3,3]$).
-        Bowley: $S_k=\dfrac{Q_3+Q_1-2Q_2}{Q_3-Q_1}\in[-1,1]$. Both are \emph{relative} (unit-free) measures.
-  \item Central moments $\mu_r=\frac1n\sum(x_i-\bar x)^r$: $\mu_1=0$, $\mu_2=\sigma^2$.
-        $\beta_1=\mu_3^2/\mu_2^3$ (skewness), $\beta_2=\mu_4/\mu_2^2$ (kurtosis):
-        $\beta_2=3$ mesokurtic (normal), $>3$ leptokurtic (peaked), $<3$ platykurtic (flat).
+  \item \textbf{Karl Pearson:} $S_k=\dfrac{\text{Mean}-\text{Mode}}{\sigma}=\dfrac{3(\text{Mean}-\text{Median})}{\sigma}$ (usually in $[-3,3]$).
+  \item \textbf{Bowley:} $S_k=\dfrac{Q_3+Q_1-2Q_2}{Q_3-Q_1}\in[-1,1]$.
+  \item Both Pearson's and Bowley's coefficients are \emph{relative} (unit-free) measures.
+  \item \textbf{Central moments:} $\mu_r=\frac1n\sum(x_i-\bar x)^r$, with $\mu_1=0$ and $\mu_2=\sigma^2$.
+  \item \textbf{Shape coefficients:} $\beta_1=\mu_3^2/\mu_2^3$ (skewness), $\beta_2=\mu_4/\mu_2^2$ (kurtosis).
+  \item \textbf{Kurtosis:} $\beta_2=3$ mesokurtic (normal), $>3$ leptokurtic (peaked), $<3$ platykurtic (flat).
 \end{itemize}
 
 \begin{tipbox}
@@ -174,26 +169,32 @@ $=\tfrac14\le1$, valid, so $r=-\tfrac12$. (The other assignment gives product $4
 \section{Probability: Rules, Conditional Probability and Bayes}\label{ch:stats:prob}
 
 \subsection{Basic terms}
-The class drills test these definitions directly~\cite{yt_avalon_c49,yt_avalon_c50}:
 \begin{itemize}[leftmargin=*,itemsep=1pt]
   \item \textbf{Random experiment}: the outcome is unknown but comes from a \emph{known} set of outcomes
-        (rolling a die). Deterministic: the outcome is sure, probability 1 (finding $g$ in a lab).
-        A \textbf{trial} is one performance: ``roll a die 5 times'' is one experiment of 5 trials.
-  \item \textbf{Sample space} $S$: the set of all possible outcomes. An \textbf{event} is \emph{any} subset
-        of $S$, including $\varnothing$ and $S$; so $n(S)=m$ gives $2^m$ events (two coin tosses: $2^4=16$).
+        (rolling a die)~\cite{yt_avalon_c49,yt_avalon_c50}.
+  \item \textbf{Deterministic experiment}: the outcome is sure, probability 1 (finding $g$ in a lab).
+  \item \textbf{Trial}: one performance of the experiment. ``Roll a die 5 times'' is one experiment of 5 trials.
+  \item \textbf{Sample space} $S$: the set of all possible outcomes.
+  \item \textbf{Event}: \emph{any} subset of $S$, including $\varnothing$ and $S$. So $n(S)=m$ gives $2^m$
+        events (two coin tosses: $2^4=16$).
   \item Repeating an experiment with $n$ outcomes $r$ times gives $n^r$ exhaustive cases ($6^3=216$ for three dice).
-  \item \textbf{Exhaustive}: $A_1\cup\dots\cup A_n=S$. \textbf{Mutually exclusive}: $A\cap B=\varnothing$
-        (a single-trial idea). \textbf{Independent}: one does not affect the other (a multiple-trial
-        idea). \textbf{Equally likely}: $P(A)=P(B)$, even across different sample spaces.
-        \textbf{Complementary}: $A\cup B=S$ \emph{and} $A\cap B=\varnothing$.
-  \item Successive draws (one at a time) use products of fractions; a ``random draw'' of several items
+  \item \textbf{Exhaustive}: $A_1\cup\dots\cup A_n=S$.
+  \item \textbf{Mutually exclusive}: $A\cap B=\varnothing$ (a single-trial idea).
+  \item \textbf{Independent}: one does not affect the other (a multiple-trial idea).
+  \item \textbf{Equally likely}: $P(A)=P(B)$, even across different sample spaces.
+  \item \textbf{Complementary}: $A\cup B=S$ \emph{and} $A\cap B=\varnothing$.
+  \item Successive draws (one at a time) use products of fractions. A ``random draw'' of several items
         at once uses combinations.
 \end{itemize}
 
-Classical definition (equally likely outcomes): $P(A)=\dfrac{n(A)}{n(S)}$. Frequency (empirical)
-definition: $P(A)=\lim_{n\to\infty}\frac{m}{n}$ over $n$ repeated trials. Axioms:
-$0\le P(A)\le1$, $P(S)=1$, and additivity for disjoint events. \textbf{Odds} in favour $a:b$ means
-$P(A)=\frac{a}{a+b}$; odds against $a:b$ means $P(A)=\frac{b}{a+b}$~\cite{yt_avalon_c51}.
+\paragraph{Definitions of probability}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Classical} (equally likely outcomes): $P(A)=\dfrac{n(A)}{n(S)}$.
+  \item \textbf{Frequency (empirical)}: $P(A)=\lim_{n\to\infty}\frac{m}{n}$ over $n$ repeated trials.
+  \item \textbf{Axioms}: $0\le P(A)\le1$, $P(S)=1$, and additivity for disjoint events.
+  \item \textbf{Odds} in favour $a:b$ means $P(A)=\frac{a}{a+b}$. Odds against $a:b$ means
+        $P(A)=\frac{b}{a+b}$~\cite{yt_avalon_c51}.
+\end{itemize}
 
 \begin{formulabox}[Probability rules]
 \renewcommand{\arraystretch}{1.6}
@@ -225,7 +226,7 @@ Drawing $r$ from $n$ & $\binom{n}{r}$ (without replacement, order ignored)\\
 \begin{tipbox}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
   \item ``At least one'' $\Rightarrow$ always go through the complement.
-  \item Bayes in 20 seconds: build a two-column table of \emph{joint} probabilities
+  \item Bayes quickly: build a two-column table of \emph{joint} probabilities
         $P(A_i)P(B\mid A_i)$; the answer is the required cell divided by the column total.
   \item Two-step chains (``today/tomorrow/day after''): add the probabilities of all paths.
   \item \textbf{Counting multiples}~\cite{yt_avalon_c51}: $1..N$ has $\lfloor N/k\rfloor$ multiples of $k$;
@@ -263,19 +264,21 @@ $P(C\mid\text{def})=\frac{0.008}{0.027}=\frac{8}{27}$.
 % ----------------------------------------------------------------
 \section{Random Variables and Expectation}\label{ch:stats:rv}
 
-A random variable $X$ assigns a number to each outcome. Discrete: probability mass function
-$p(x)$ with $\sum p(x)=1$. Continuous: density $f(x)\ge0$ with $\int f=1$ and
-$P(a<X<b)=\int_a^b f(x)\,dx$ (so $P(X=a)=0$). The CDF is $F(x)=P(X\le x)$, non-decreasing,
-from 0 to 1, with $f=F'$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item A \textbf{random variable} $X$ assigns a number to each outcome.
+  \item \textbf{Discrete}: probability mass function $p(x)$ with $\sum p(x)=1$.
+  \item \textbf{Continuous}: density $f(x)\ge0$ with $\int f=1$ and $P(a<X<b)=\int_a^b f(x)\,dx$ (so $P(X=a)=0$).
+  \item \textbf{CDF}: $F(x)=P(X\le x)$. It is non-decreasing, rises from 0 to 1, and $f=F'$.
+\end{itemize}
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
   \item \textbf{Discrete or continuous?}~\cite{yt_avalon_c52} Counted quantities (defectives, calls,
-        pads sold, attendance) are discrete; measured quantities (time, weight, height, pressure,
-        volume) are continuous.
-  \item \textbf{Legitimate pmf}: every $p(x_i)\ge0$ \emph{and} $\sum p(x_i)=1$. If the table contains
-        an unknown $k$, set the sum to 1 and reject any root that makes a probability negative
-        (e.g.\ $10k^2+9k=1$ gives $k=\frac1{10}$, not $-1$). $f(x)=\frac{5-x^2}{6}$ on $x=0,1,2,3$ sums to 1
-        but fails because $f(3)<0$.
+        pads sold, attendance) are discrete.
+  \item Measured quantities (time, weight, height, pressure, volume) are continuous.
+  \item \textbf{Legitimate pmf}: every $p(x_i)\ge0$ \emph{and} $\sum p(x_i)=1$.
+  \item If the table contains an unknown $k$, set the sum to 1. Reject any root that makes a probability
+        negative (e.g.\ $10k^2+9k=1$ gives $k=\frac1{10}$, not $-1$).
+  \item $f(x)=\frac{5-x^2}{6}$ on $x=0,1,2,3$ sums to 1 but is not a pmf, because $f(3)<0$.
 \end{itemize}
 
 \begin{formulabox}[Expectation and variance]
@@ -334,25 +337,30 @@ Normal $N(\mu,\sigma^2)$ & $\dfrac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}
 
 \subsection{Binomial and Poisson}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
-  \item Binomial: $n$ independent trials, constant $p$. Since $q<1$, \emph{variance $<$ mean} always.
-        From mean $m$ and variance $v$: $q=v/m$, $p=1-q$, $n=m/p$. Given $n$ and the sum $m+v$
-        instead, solve the quadratic $np(2-p)=m+v$ and keep the root $p\le1$~\cite{yt_avalon_c53}.
-  \item Use the binomial when $n$ is moderate and $p$ is not tiny; use the Poisson when $n$ is large and
-        $p$ small ($p\to0$, $n\to\infty$, $np=\lambda$ finite). Typical Poisson counts: calls per minute at a
-        switchboard, misprints per page, defectives in a box of pins or bulbs~\cite{yt_avalon_c53}.
+  \item \textbf{Binomial}: $n$ independent trials with constant $p$.
+  \item Since $q<1$, \emph{variance $<$ mean} always.
+  \item From mean $m$ and variance $v$: $q=v/m$, $p=1-q$, $n=m/p$.
+  \item Given $n$ and the sum $m+v$ instead: solve the quadratic $np(2-p)=m+v$ and keep the root $p\le1$~\cite{yt_avalon_c53}.
+  \item Use the binomial when $n$ is moderate and $p$ is not tiny.
+  \item Use the Poisson when $n$ is large and $p$ small ($p\to0$, $n\to\infty$, $np=\lambda$ finite).
+  \item Typical Poisson counts: calls per minute at a switchboard, misprints per page, defectives in a
+        box of pins or bulbs~\cite{yt_avalon_c53}.
   \item ``At least one'' $=1-P(0)$; ``more than 2'' $=1-[P(0)+P(1)+P(2)]$.
   \item Mode of binomial: integer part of $(n+1)p$.
-  \item Poisson: counts of rare events in a fixed interval; mean $=$ variance $=\lambda$.
-        $\lambda$ scales with the interval: 20 per hour $\Rightarrow$ 15 per 45 minutes.
+  \item \textbf{Poisson}: counts of rare events in a fixed interval; mean $=$ variance $=\lambda$.
+  \item $\lambda$ scales with the interval: 20 per hour $\Rightarrow$ 15 per 45 minutes.
   \item Poisson limit of binomial: $n\to\infty$, $p\to0$, $np=\lambda$ fixed.
   \item Recurrence: $P(r+1)=\dfrac{\lambda}{r+1}P(r)$; so $P(X=1)=P(X=2)\Rightarrow\lambda=2$.
-  \item Poisson arrivals $\Leftrightarrow$ exponential inter-arrival times; the exponential is
-        \emph{memoryless}: $P(X>s+t\mid X>s)=P(X>t)=e^{-\lambda t}$.
+  \item Poisson arrivals $\Leftrightarrow$ exponential inter-arrival times.
+  \item The exponential is \emph{memoryless}: $P(X>s+t\mid X>s)=P(X>t)=e^{-\lambda t}$.
 \end{itemize}
 
 \subsection{Normal distribution}
-Standardise with $Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)$; the curve is symmetric about $\mu$ (mean $=$ median $=$ mode),
-points of inflection at $\mu\pm\sigma$, total area 1, $\beta_2=3$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Standardise with $Z=\dfrac{X-\mu}{\sigma}\sim N(0,1)$.
+  \item The curve is symmetric about $\mu$ (mean $=$ median $=$ mode).
+  \item Points of inflection at $\mu\pm\sigma$; total area 1; $\beta_2=3$.
+\end{itemize}
 
 \begin{center}
 \begin{tikzpicture}
@@ -377,7 +385,10 @@ $P(|Z|\le z)$ & 0.6827 & 0.8664 & 0.90 & 0.95 & 0.9545 & 0.9973\\
 \end{tabular}
 
 \smallskip
-Use $\Phi(-z)=1-\Phi(z)$ and $P(a<X<b)=\Phi\!\left(\frac{b-\mu}{\sigma}\right)-\Phi\!\left(\frac{a-\mu}{\sigma}\right)$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Use $\Phi(-z)=1-\Phi(z)$.
+  \item Use $P(a<X<b)=\Phi\!\left(\frac{b-\mu}{\sigma}\right)-\Phi\!\left(\frac{a-\mu}{\sigma}\right)$.
+\end{itemize}
 
 \begin{tipbox}
 \begin{itemize}[leftmargin=*,itemsep=1pt]

@@ -1,28 +1,17 @@
 \chapter[Transforms: Laplace Transform and Fourier Series]{Transforms: Laplace Transform and Fourier Series\quad{\normalsize\color{gray}[4 marks]}}\label{ch:transforms}
 
-Unit~7 of Mathematics~B, ``Transforms: Laplace transform, Fourier series'', carries
-\textbf{4 of the 40 mathematics questions}~\cite{m2_pcampus_brochure2081}. The depth is that of IOE
-Engineering Mathematics~II (Laplace) and~III (Fourier)~\cite{m2_sjmath_em2pq,m2_subesh_em3}. The
-BEA 2074 model paper spent five items here: a pulse transform, an inverse transform needing a
-shift, the Fourier series of $x$, a half-range coefficient and $\Lap\{t^ne^{at}\}$~\cite{m2_promod_bea2074}.
-Expect roughly 2--3 Laplace items (table + shifting, inverse by partial fractions, IVT/FVT) and
-1--2 Fourier items (parity, coefficients of $x$, $x^2$, $|x|$, half-range, value at a jump).
-The real MSc entrance items seen so far are pure table lookups: 2076 asked $\Lap\{t^2\}$ and
-$\Lap\{e^{3t}-e^{-3t}\}$, and an undated old paper asked $\Lap^{-1}\bigl\{\frac{s}{s^2+a^2}\bigr\}$~\cite{yt_avalon_Kw36dmNOg68}.
-The 2080 coaching model papers add a first shift with $t$-multiplication, $\Lap\{\frac{\sin t}{t}\}$, a two-pole
-partial fraction and the coefficient $a_0$ of $|x|$ and of $x$ on $(0,2\pi)$~\cite{yt_avalon_xrp2cZ6B7SM,yt_avalon_nIsq_AU4sgs}.
-These are formula-recall marks: memorise the two tables in this chapter and you can answer most
-items in under a minute.
-
 % ----------------------------------------------------------------
 \section{Laplace Transform: Definition, Existence and Table}\label{ch:transforms:lap}
 
-For $f(t)$ defined for $t\ge0$,
-\[
-\Lap\{f(t)\}=F(s)=\int_0^\infty e^{-st}f(t)\,dt ,
-\]
-whenever the integral converges. $\Lap$ is \textbf{linear}: $\Lap\{af+bg\}=aF+bG$. The inverse
-transform $\Lap^{-1}\{F\}=f$ is unique for continuous $f$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Definition:} for $f(t)$ defined for $t\ge0$,
+        \[
+        \Lap\{f(t)\}=F(s)=\int_0^\infty e^{-st}f(t)\,dt ,
+        \]
+        whenever the integral converges.
+  \item \textbf{Linearity:} $\Lap\{af+bg\}=aF+bG$.
+  \item \textbf{Uniqueness:} the inverse transform $\Lap^{-1}\{F\}=f$ is unique for continuous $f$.
+\end{itemize}
 
 \textbf{Existence (sufficient, not necessary).} $\Lap\{f\}$ exists for $\operatorname{Re}s>\alpha$ if
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
@@ -62,7 +51,7 @@ u(t-a) & \dfrac{e^{-as}}{s} & \delta(t-a) & e^{-as}\\
   \item Products of $\sin$ and $\cos$: convert first, e.g.\ $\sin^2 bt=\tfrac12(1-\cos2bt)\Rightarrow
         \Lap=\tfrac12\bigl(\tfrac1s-\tfrac{s}{s^2+4b^2}\bigr)=\dfrac{2b^2}{s(s^2+4b^2)}$;
         $\sin at\cos bt=\tfrac12[\sin(a+b)t+\sin(a-b)t]$.
-  \item Quick sanity check: $sF(s)\to f(0^+)$ as $s\to\infty$. For $\cos bt$, $s\cdot\frac{s}{s^2+b^2}\to1=\cos0$. Use it to kill options.
+  \item Quick sanity check: $sF(s)\to f(0^+)$ as $s\to\infty$. For $\cos bt$, $s\cdot\frac{s}{s^2+b^2}\to1=\cos0$. Use it to eliminate options.
   \item \textbf{Simplify $f$ before transforming}~\cite{yt_avalon_c56}: $\Lap\{\sin^2t\}+\Lap\{\cos^2t\}=\Lap\{1\}=\frac1s$ by linearity;
         $e^{2\ln t}=t^2\Rightarrow\Lap=\frac{2}{s^3}$; $e^{3t}-e^{-3t}=2\sinh3t\Rightarrow\frac{6}{s^2-9}$.
   \item Gamma form: $\Lap\{t^n\}=\dfrac{\Gamma(n+1)}{s^{n+1}}$, so $\Lap\{t^2\}=\frac{\Gamma(3)}{s^3}=\frac2{s^3}$. An option $\frac{\Gamma(2)}{s^3}$ is the $\Gamma(n)$ slip.
@@ -75,9 +64,8 @@ $u(t-a)=\begin{cases}0,&t<a\\1,&t>a\end{cases}$ (a jump of height 1 at $t=a$; $u
 \Lap\{u(t-a)\}=\frac{e^{-as}}{s},\qquad \Lap\{u(t)\}=\frac1s,\qquad
 \Lap\{f(t-a)u(t-a)\}=e^{-as}F(s)\quad\text{\cite{yt_avalon_c56}}.
 \]
-A pulse of height $k$ on $(a,b)$ is $k[u(t-a)-u(t-b)]$. The 2079 recall list has an item noted only as
-``unit set function''~\cite{yt_avalon_Kw36dmNOg68}. It is treated as the \emph{unit (singleton) set} in the sets chapter, but it may
-have meant this unit \emph{step} function, so know both.
+A pulse of height $k$ on $(a,b)$ is $k[u(t-a)-u(t-b)]$. Do not confuse the unit \emph{step} function
+with the \emph{unit (singleton) set} of the sets chapter.
 \end{formulabox}
 
 \begin{trapbox}
@@ -90,7 +78,7 @@ have meant this unit \emph{step} function, so know both.
 \end{trapbox}
 
 \begin{examplebox}
-\textbf{(BEA model type)} Find $\Lap\{f\}$ for the pulse $f(t)=k$ on $0<t<c$ and $0$ for $t\ge c$.
+Find $\Lap\{f\}$ for the pulse $f(t)=k$ on $0<t<c$ and $0$ for $t\ge c$.
 
 \textbf{Solution.} Directly, $\displaystyle\int_0^c ke^{-st}dt=\frac ks\bigl(1-e^{-cs}\bigr)$. Or write
 $f=k[u(t)-u(t-c)]$ and use the table. Answer: $\dfrac ks(1-e^{-cs})$. Check: as $c\to\infty$ it becomes
@@ -129,14 +117,14 @@ Integral of $f/t$ & \displaystyle\int_0^\infty\frac{f(t)}{t}\,dt=\int_0^\infty F
 \end{tabularx}
 \end{formulabox}
 
-\subsection{How the theorems are tested}
+\subsection{Applying the theorems}
 \begin{itemize}[leftmargin=*,itemsep=2pt]
   \item \textbf{First shift}: replace $s$ by $s-a$ everywhere. $\Lap\{e^{-2t}\cos3t\}=\dfrac{s+2}{(s+2)^2+9}$.
         Both the numerator $s$ and the denominator shift.
   \item \textbf{Multiply by $t$}: differentiate $F$ and change the sign.
-        $\Lap\{t\sin3t\}=-\dfrac{d}{ds}\dfrac{3}{s^2+9}=\dfrac{6s}{(s^2+9)^2}$ (IOE B.E.\ 2082).
+        $\Lap\{t\sin3t\}=-\dfrac{d}{ds}\dfrac{3}{s^2+9}=\dfrac{6s}{(s^2+9)^2}$.
   \item \textbf{Divide by $t$}: integrate $F$ from $s$ to $\infty$. Usually the answer is a log or $\cot^{-1}$:
-        $\Lap\Bigl\{\dfrac{1-e^t}{t}\Bigr\}=\displaystyle\int_s^\infty\Bigl(\frac1u-\frac1{u-1}\Bigr)du=\ln\frac{s-1}{s}$ (IOE B.E.\ 2081, 2083);
+        $\Lap\Bigl\{\dfrac{1-e^t}{t}\Bigr\}=\displaystyle\int_s^\infty\Bigl(\frac1u-\frac1{u-1}\Bigr)du=\ln\frac{s-1}{s}$;
         $\Lap\Bigl\{\dfrac{\sin t}{t}\Bigr\}=\dfrac\pi2-\tan^{-1}s=\cot^{-1}s$, hence $\displaystyle\int_0^\infty\frac{\sin t}{t}dt=\frac\pi2$.
   \item \textbf{Unit step}: a pulse of height $k$ on $(a,b)$ is $k[u(t-a)-u(t-b)]\to\dfrac ks(e^{-as}-e^{-bs})$.
         For $g(t)u(t-a)$, rewrite $g$ in terms of $(t-a)$ first: $t\,u(t-1)=[(t-1)+1]u(t-1)\to e^{-s}\bigl(\frac1{s^2}+\frac1s\bigr)$.
@@ -166,7 +154,7 @@ Integral of $f/t$ & \displaystyle\int_0^\infty\frac{f(t)}{t}\,dt=\int_0^\infty F
 \end{trapbox}
 
 \begin{examplebox}
-\textbf{(GATE EC 2026 type)} $\Lap\{u(t-2)*t\,u(t)\}=\,$?
+$\Lap\{u(t-2)*t\,u(t)\}=\,$?
 
 \textbf{Solution.} Convolution $\to$ product: $\dfrac{e^{-2s}}{s}\cdot\dfrac1{s^2}=\dfrac{e^{-2s}}{s^3}$.
 \end{examplebox}
@@ -213,12 +201,14 @@ Heaviside expansion: $\Lap^{-1}\Bigl\{\dfrac{P(s)}{Q(s)}\Bigr\}=\displaystyle\su
   \item Solve the algebraic equation for $Y(s)$.
   \item Invert by partial fractions. Initial conditions are built in, so no constants remain.
 \end{enumerate}
-The denominator of $Y(s)$ is (characteristic polynomial)$\times$(denominator of the forcing transform).
-For a pure MCQ, often only one step is needed: identify $Y(s)$, or check which option satisfies
-the initial conditions.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item The denominator of $Y(s)$ is (characteristic polynomial)$\times$(denominator of the forcing transform).
+  \item For an MCQ, often only one step is needed: identify $Y(s)$, or check which option satisfies
+        the initial conditions.
+\end{itemize}
 
 \begin{examplebox}
-\textbf{(IOE B.E.\ 2083 type)} Solve $y''+4y'+4y=e^{-t}$, $y(0)=0$, $y'(0)=-1$.
+Solve $y''+4y'+4y=e^{-t}$, $y(0)=0$, $y'(0)=-1$.
 
 \textbf{Solution.} $(s^2+4s+4)Y+1=\dfrac1{s+1}$, so $Y=\dfrac{1}{(s+1)(s+2)^2}-\dfrac{1}{(s+2)^2}
 =\dfrac{-s}{(s+1)(s+2)^2}$. Partial fractions: $\dfrac{1}{s+1}-\dfrac{1}{s+2}-\dfrac{2}{(s+2)^2}$, so
@@ -245,11 +235,13 @@ $y=e^{-t}-(1+2t)e^{-2t}$. Check: $y(0)=1-1=0$, $y'(0)=-1+2-2=-1$. \checkmark
 % ----------------------------------------------------------------
 \section{Fourier Series: Euler Formulas and Convergence}\label{ch:transforms:fs}
 
-A periodic function $f$ of period $2l$ (that is, defined on $(-l,l)$ or $(c,c+2l)$ and repeated) is
-written as
-\[
-f(x)=\frac{a_0}{2}+\sum_{n=1}^{\infty}\Bigl(a_n\cos\frac{n\pi x}{l}+b_n\sin\frac{n\pi x}{l}\Bigr).
-\]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item A periodic function $f$ of period $2l$ is defined on $(-l,l)$ or $(c,c+2l)$ and repeated.
+  \item Its Fourier series is
+        \[
+        f(x)=\frac{a_0}{2}+\sum_{n=1}^{\infty}\Bigl(a_n\cos\frac{n\pi x}{l}+b_n\sin\frac{n\pi x}{l}\Bigr).
+        \]
+\end{itemize}
 
 \begin{formulabox}[Euler Formulas]
 \renewcommand{\arraystretch}{1.8}
@@ -265,34 +257,41 @@ For $(0,2\pi)$ the same formulas hold with limits $0$ to $2\pi$. The constant te
 $a_0=\frac1{2\pi}\int f$; the constant term itself is the same.)
 \end{formulabox}
 
-\textbf{Useful integrals} ($n$ a positive integer): $\sin n\pi=0$, $\cos n\pi=(-1)^n$,
-$\displaystyle\int_{-\pi}^{\pi}\cos mx\cos nx\,dx=\pi\delta_{mn}$ (orthogonality), and
-\[
-\int x\cos nx\,dx=\frac{x\sin nx}{n}+\frac{\cos nx}{n^2},\qquad
-\int x\sin nx\,dx=-\frac{x\cos nx}{n}+\frac{\sin nx}{n^2}.
-\]
-For $x^k\times$trig use the \emph{Bernoulli} (tabular) rule: $\int uv=uv_1-u'v_2+u''v_3-\cdots$.
+\paragraph{Useful integrals ($n$ a positive integer).}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $\sin n\pi=0$ and $\cos n\pi=(-1)^n$.
+  \item Orthogonality: $\displaystyle\int_{-\pi}^{\pi}\cos mx\cos nx\,dx=\pi\delta_{mn}$.
+  \item By parts:
+        \[
+        \int x\cos nx\,dx=\frac{x\sin nx}{n}+\frac{\cos nx}{n^2},\qquad
+        \int x\sin nx\,dx=-\frac{x\cos nx}{n}+\frac{\sin nx}{n^2}.
+        \]
+  \item For $x^k\times$trig use the \emph{Bernoulli} (tabular) rule: $\int uv=uv_1-u'v_2+u''v_3-\cdots$.
+\end{itemize}
 
 \subsection{Periodic functions}
-$f$ is periodic with period $T>0$ if $f(x+T)=f(x)$ for all $x$~\cite{yt_avalon_c57}.
 \begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Definition:} $f$ is periodic with period $T>0$ if $f(x+T)=f(x)$ for all $x$~\cite{yt_avalon_c57}.
   \item $\sin ax$, $\cos ax$: period $\dfrac{2\pi}{|a|}$; \ $\tan ax$, $\cot ax$: period $\dfrac{\pi}{|a|}$. A phase shift does not change the period: $\sin(3x\pm2)$ has period $\frac{2\pi}3$.
   \item Modulus halves the period of $\sin$ and $\cos$: $|\sin x|$ has period $\pi$, $|\sin ax|$ has period $\frac{\pi}{|a|}$.
   \item A sum has period equal to the LCM of the periods: $\sin x+\cot x\to\mathrm{LCM}(2\pi,\pi)=2\pi$; $\cos\frac x2$ has period $4\pi$.
 \end{itemize}
 
 \subsection{Dirichlet conditions and convergence}
-If on one period $f$ is single-valued, bounded, and has a \emph{finite} number of maxima, minima and
-discontinuities (equivalently, piecewise smooth), then the Fourier series converges
 \begin{itemize}[leftmargin=*,itemsep=1pt]
-  \item to $f(x)$ at every point of continuity;
-  \item to $\dfrac{f(x^+)+f(x^-)}{2}$ at a jump (the average of the left and right limits);
-  \item at the end points $\pm l$ of the basic interval, to $\dfrac{f(-l^+)+f(l^-)}{2}$ (the periodic extension may jump there).
+  \item \textbf{Conditions:} on one period, $f$ is single-valued, bounded, and has a \emph{finite} number
+        of maxima, minima and discontinuities (equivalently, piecewise smooth).
+  \item \textbf{Result:} if these hold, the Fourier series converges
+  \begin{itemize}[itemsep=1pt]
+    \item to $f(x)$ at every point of continuity;
+    \item to $\dfrac{f(x^+)+f(x^-)}{2}$ at a jump (the average of the left and right limits);
+    \item at the end points $\pm l$ of the basic interval, to $\dfrac{f(-l^+)+f(l^-)}{2}$ (the periodic extension may jump there).
+  \end{itemize}
+  \item The conditions are sufficient, not necessary.
+  \item On $(-\pi,\pi)$, $\sin\frac1x$ (infinitely many oscillations) and $\frac1x$ (unbounded) fail them.
+  \item \textbf{Gibbs phenomenon:} near a jump, partial sums overshoot by about 9\% of the jump.
+        The overshoot does not vanish as more terms are added.
 \end{itemize}
-The conditions are sufficient, not necessary. Functions like $\sin\frac1x$ (infinitely many
-oscillations) or $\frac1x$ (unbounded) on $(-\pi,\pi)$ fail them.
-Near a jump, partial sums overshoot by about 9\% of the jump (the \textbf{Gibbs phenomenon});
-the overshoot does not vanish as more terms are added.
 
 \subsection{Even and odd functions}
 \begin{formulabox}[Parity Shortcuts on $(-l,l)$]
@@ -347,7 +346,7 @@ $1+\dfrac1{3^4}+\dfrac1{5^4}+\cdots=\dfrac{\pi^4}{96}$ (Parseval on $|x|$)\\
 \begin{trapbox}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
   \item Forgetting the $\frac12$ on $a_0$: the constant term is $\frac{a_0}2$, not $a_0$, with the formulas above.
-        Model papers ask for $a_0$ itself: for $|x|$ on $(-\pi,\pi)$, $a_0=\pi$ but the constant term is $\frac\pi2$;
+        Questions may ask for $a_0$ itself: for $|x|$ on $(-\pi,\pi)$, $a_0=\pi$ but the constant term is $\frac\pi2$;
         for $x$ on $(0,2\pi)$, $a_0=2\pi$ and the constant term is $\pi$~\cite{yt_avalon_xrp2cZ6B7SM,yt_avalon_nIsq_AU4sgs}.
   \item At a jump the series does \emph{not} converge to $f(x_0)$ even if $f(x_0)$ is defined; it converges to the midpoint.
   \item $x$ on $(-\pi,\pi)$ extended periodically jumps from $\pi$ to $-\pi$ at $x=\pi$, so the series equals $0$ there, not $\pi$.
@@ -356,7 +355,7 @@ $1+\dfrac1{3^4}+\dfrac1{5^4}+\cdots=\dfrac{\pi^4}{96}$ (Parseval on $|x|$)\\
 \end{trapbox}
 
 \begin{examplebox}
-\textbf{(BEA model type)} The Fourier series of $f(x)=x$, $-\pi<x<\pi$.
+The Fourier series of $f(x)=x$, $-\pi<x<\pi$.
 
 \textbf{Solution.} $f$ is odd, so $a_0=a_n=0$ and
 $b_n=\dfrac2\pi\displaystyle\int_0^\pi x\sin nx\,dx=\dfrac2\pi\Bigl[-\dfrac{x\cos nx}{n}\Bigr]_0^\pi=-\dfrac{2\cos n\pi}{n}=\dfrac{2(-1)^{n+1}}{n}$.
@@ -375,8 +374,11 @@ At $x=0$ (a jump from 0 to 1) the series gives $\frac{0+1}{2}=\frac12$.
 \section{Half-Range Series, Parseval's Identity and Complex Form}\label{ch:transforms:half}
 
 \subsection{Half-range expansions}
-A function given only on $(0,l)$ may be extended as an \textbf{even} function (giving a cosine
-series) or an \textbf{odd} function (giving a sine series) on $(-l,l)$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item A function given only on $(0,l)$ can be extended to $(-l,l)$ in two ways.
+  \item \textbf{Even} extension: gives a cosine series.
+  \item \textbf{Odd} extension: gives a sine series.
+\end{itemize}
 \begin{formulabox}[Half-Range Series on $(0,l)$]
 \renewcommand{\arraystretch}{1.8}
 \begin{tabularx}{\linewidth}{@{}XX@{}}
@@ -402,14 +404,16 @@ f=\cos x\ (0,\pi),\ \text{sine} & $b_1=0$, $b_n=\dfrac{2n(1+(-1)^n)}{\pi(n^2-1)}
 \end{formulabox}
 
 \subsection{Parseval's identity}
-For $f$ on $(-l,l)$ with Fourier coefficients $a_n,b_n$:
-\[
-\frac1l\int_{-l}^{l}f^2\,dx=\frac{a_0^2}{2}+\sum_{n=1}^{\infty}\bigl(a_n^2+b_n^2\bigr).
-\]
-Physically: the mean-square (power) of $f$ equals the sum of the powers of its harmonics,
-$\frac{1}{2l}\int f^2=\bigl(\tfrac{a_0}{2}\bigr)^2+\tfrac12\sum(a_n^2+b_n^2)$.
-For a half-range series on $(0,l)$: $\frac2l\int_0^lf^2=\frac{a_0^2}2+\sum a_n^2$ (cosine) or $\sum b_n^2$ (sine).
-\textbf{RMS value}: $f_{\text{rms}}^2=\frac{1}{2l}\int_{-l}^{l}f^2$; for $x$ on $(-\pi,\pi)$, $f_{\text{rms}}=\frac{\pi}{\sqrt3}$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item For $f$ on $(-l,l)$ with Fourier coefficients $a_n,b_n$:
+        \[
+        \frac1l\int_{-l}^{l}f^2\,dx=\frac{a_0^2}{2}+\sum_{n=1}^{\infty}\bigl(a_n^2+b_n^2\bigr).
+        \]
+  \item \textbf{Meaning:} the mean-square (power) of $f$ equals the sum of the powers of its harmonics,
+        $\frac{1}{2l}\int f^2=\bigl(\tfrac{a_0}{2}\bigr)^2+\tfrac12\sum(a_n^2+b_n^2)$.
+  \item \textbf{Half-range series on $(0,l)$:} $\frac2l\int_0^lf^2=\frac{a_0^2}2+\sum a_n^2$ (cosine) or $\sum b_n^2$ (sine).
+  \item \textbf{RMS value:} $f_{\text{rms}}^2=\frac{1}{2l}\int_{-l}^{l}f^2$. For $x$ on $(-\pi,\pi)$, $f_{\text{rms}}=\frac{\pi}{\sqrt3}$.
+\end{itemize}
 
 \begin{examplebox}
 Apply Parseval to $x=2\sum(-1)^{n+1}\frac{\sin nx}{n}$ on $(-\pi,\pi)$.
@@ -419,12 +423,15 @@ $\sum\frac1{n^2}=\frac{\pi^2}{6}$.
 \end{examplebox}
 
 \subsection{Complex form}
-\[
-f(x)=\sum_{n=-\infty}^{\infty}c_n e^{in\pi x/l},\qquad c_n=\frac1{2l}\int_{-l}^{l}f(x)e^{-in\pi x/l}\,dx,
-\]
-with $c_0=\frac{a_0}{2}$, $c_n=\frac{a_n-ib_n}{2}$, $c_{-n}=\overline{c_n}$ for real $f$.
-Parseval: $\frac1{2l}\int|f|^2=\sum|c_n|^2$.
-For $f=e^{x}$ on $(-\pi,\pi)$: $c_n=\dfrac{(-1)^n\sinh\pi}{\pi(1-in)}$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item The series and its coefficients:
+        \[
+        f(x)=\sum_{n=-\infty}^{\infty}c_n e^{in\pi x/l},\qquad c_n=\frac1{2l}\int_{-l}^{l}f(x)e^{-in\pi x/l}\,dx.
+        \]
+  \item Link to the real form: $c_0=\frac{a_0}{2}$, $c_n=\frac{a_n-ib_n}{2}$, and $c_{-n}=\overline{c_n}$ for real $f$.
+  \item Parseval: $\frac1{2l}\int|f|^2=\sum|c_n|^2$.
+  \item Example: for $f=e^{x}$ on $(-\pi,\pi)$, $c_n=\dfrac{(-1)^n\sinh\pi}{\pi(1-in)}$.
+\end{itemize}
 
 \begin{tipbox}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
@@ -447,7 +454,7 @@ For $f=e^{x}$ on $(-\pi,\pi)$: $c_n=\dfrac{(-1)^n\sinh\pi}{\pi(1-in)}$.
 \end{trapbox}
 
 \begin{examplebox}
-\textbf{(BEA model type)} For $f(x)=x^2$, $0\le x\le1$, find $a_n$ of the half-range cosine series.
+For $f(x)=x^2$, $0\le x\le1$, find $a_n$ of the half-range cosine series.
 
 \textbf{Solution.} $a_n=2\int_0^1x^2\cos n\pi x\,dx$. Tabular integration:
 $\bigl[\frac{x^2\sin n\pi x}{n\pi}+\frac{2x\cos n\pi x}{n^2\pi^2}-\frac{2\sin n\pi x}{n^3\pi^3}\bigr]_0^1=\frac{2(-1)^n}{n^2\pi^2}$,
