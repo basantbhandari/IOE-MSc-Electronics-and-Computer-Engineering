@@ -1,20 +1,15 @@
 \chapter[Algebra]{Algebra\quad{\normalsize\color{gray}[8 marks]}}\label{ch:algebra}
-Algebra carries \textbf{8 one-mark questions}, the second-largest share of Mathematics~B after calculus.
-The syllabus has eight items: polynomials, complex numbers, sequences and series, permutations and combinations,
-equations and inequalities, matrices and determinants, eigenvalues and diagonalization, and linear programming.
-Expect roughly one question per item. The highest-yield areas are \emph{eigenvalue shortcuts} and
-\emph{determinant properties} (about 2--3 questions), then counting, $\omega$ tricks and telescoping series.
-Almost every item can be done in under a minute with the right identity, so learn the shortcuts in the boxes.
-Recalled past papers asked: the roots of $|2x-3|=x$, arrangements of APPLE and a singular-matrix value (2079);
-an equal-roots condition, a money-ratio equation, an AP/GP chain and an LP feasible region (2079, memory-based);
-an $\omega$ determinant, the Cayley--Hamilton statement and $a^x=b^y=c^z$ in HP (2076). These open the practice set.
 
 % ============================================================
 \section{Polynomials and Equations}\label{ch:algebra:poly}
 \subsection{Roots and coefficients (Vieta)}
 For $a_nx^n+a_{n-1}x^{n-1}+\dots+a_0=0$ with roots $\alpha_1,\dots,\alpha_n$:
-the sum of roots is $-a_{n-1}/a_n$, the sum of products two at a time is $+a_{n-2}/a_n$, and so on with
-alternating signs; the product of all roots is $(-1)^na_0/a_n$.
+\begin{itemize}[nosep]
+\item Sum of the roots: $-a_{n-1}/a_n$.
+\item Sum of products two at a time: $+a_{n-2}/a_n$.
+\item Continue in the same way with alternating signs.
+\item Product of all the roots: $(-1)^na_0/a_n$.
+\end{itemize}
 
 \begin{formulabox}[Vieta and symmetric functions]
 \begin{tabularx}{\linewidth}{@{}lX@{}}
@@ -46,21 +41,25 @@ $b=0$ & roots are equal and opposite\\
 \bottomrule
 \end{tabular}
 \end{center}
-Two quadratics $a_1x^2+b_1x+c_1=0$ and $a_2x^2+b_2x+c_2=0$ have a \emph{common root} when
-$(c_1a_2-c_2a_1)^2=(a_1b_2-a_2b_1)(b_1c_2-b_2c_1)$; both roots are common when
-$a_1/a_2=b_1/b_2=c_1/c_2$.
+\paragraph{Common roots of two quadratics} For $a_1x^2+b_1x+c_1=0$ and $a_2x^2+b_2x+c_2=0$:
+\begin{itemize}[nosep]
+\item One common root when $(c_1a_2-c_2a_1)^2=(a_1b_2-a_2b_1)(b_1c_2-b_2c_1)$.
+\item Both roots common when $a_1/a_2=b_1/b_2=c_1/c_2$.
+\end{itemize}
 
 \subsection{Remainder and factor theorems; counting real roots}
 \begin{itemize}[nosep]
 \item \textbf{Remainder theorem:} $P(x)\div(x-a)$ leaves remainder $P(a)$; $P(x)\div(ax-b)$ leaves $P(b/a)$.
 \item \textbf{Factor theorem:} $(x-a)$ divides $P(x)$ iff $P(a)=0$.
 \item Division by a quadratic leaves a \emph{linear} remainder $Ax+B$. Fit $A,B$ from the values at the two roots of the divisor.
-\item A real polynomial of odd degree has at least one real root; complex roots occur in conjugate pairs;
-irrational roots $p\pm\sqrt q$ occur in pairs if the coefficients are rational.
-\item \textbf{Descartes' rule of signs:} the number of positive real roots is at most the number of sign changes in $P(x)$
-(and differs from it by an even number); for negative roots, use $P(-x)$.
+\item A real polynomial of odd degree has at least one real root.
+\item Complex roots occur in conjugate pairs.
+\item Irrational roots $p\pm\sqrt q$ occur in pairs if the coefficients are rational.
+\item \textbf{Descartes' rule of signs:} the number of positive real roots is at most the number of sign changes in $P(x)$, and differs from it by an even number.
+For negative roots, use $P(-x)$.
 \item \textbf{Intermediate value:} a sign change of $P$ between $x=a$ and $x=b$ means a root lies in $(a,b)$.
-For a cubic, check signs at a few integers or use the turning points ($P'(x)=0$): if the local max and local min have opposite signs, there are three real roots.
+\item \textbf{Real roots of a cubic:} check signs at a few integers, or use the turning points ($P'(x)=0$).
+If the local max and local min have opposite signs, there are three real roots.
 \end{itemize}
 
 \begin{tipbox}
@@ -68,7 +67,7 @@ For a cubic, check signs at a few integers or use the turning points ($P'(x)=0$)
 \item ``One root is the square of the other'' with equal outer coefficients ($a=c$): the product of roots is $\alpha^3=1$, so try $\alpha=\omega$; the roots are $\omega,\omega^2$ and the sum is $-1$.
 \item $x^n\bmod(x^2-1)$: substitute $x=\pm1$. Even $n$ gives remainder $1$, odd $n$ gives $x$.
 \item To test a root option, substitute it; do not solve the equation in full.
-\item \textbf{Equal-roots pattern (asked in 2079):} for $(a^2+b^2)x^2-2(ac+bd)x+(c^2+d^2)=0$, $\Delta/4=-(ad-bc)^2$, so equal roots force $ad=bc$ (and otherwise the roots are never real).
+\item \textbf{Equal-roots pattern:} for $(a^2+b^2)x^2-2(ac+bd)x+(c^2+d^2)=0$, $\Delta/4=-(ad-bc)^2$, so equal roots force $ad=bc$ (and otherwise the roots are never real).
 \item Roots in ratio $m:n$: write them as $m t$ and $n t$, then use the sum and product.
 \end{itemize}
 \end{tipbox}
@@ -103,14 +102,15 @@ Minimum of $px+q/x$ & $2\sqrt{pq}$ at $x=\sqrt{q/p}$ ($p,q,x>0$)\\
 \end{formulabox}
 
 \begin{tipbox}
-\textbf{Nested modulus} $\big||x-a|-b\big|\le c$: peel from the outside. $-c\le|x-a|-b\le c$ gives
+\begin{itemize}[nosep]
+\item \textbf{Nested modulus} $\big||x-a|-b\big|\le c$: peel from the outside. $-c\le|x-a|-b\le c$ gives
 $b-c\le|x-a|\le b+c$. If $b-c\le0$ the left part is automatically true, leaving one interval.
-\textbf{Option testing} is often fastest: plug in the endpoints and a middle point of each candidate interval.
-
-\textbf{Equations with a modulus,} e.g.\ $|2x-3|=x$ (2079): the right side must be $\ge0$; solve both cases $2x-3=\pm x$ and keep the roots with $x\ge0$ (here $x=1,3$).
-\textbf{Rational inequality} $\frac{x-7}{x+3}>2$: bring everything to one side, $\frac{-(x+13)}{x+3}>0$, and read the sign chart; never cross-multiply.
-\textbf{Sign questions} (``if $x<y<-1$, which is positive?''): plug in a pair such as $x=-3$, $y=-2$.
-\textbf{Word problems} (``A has double B's money; after A gives Rs~50 the ratio flips''): write one linear equation per sentence and check the answer against the story.
+\item \textbf{Option testing} is often fastest: plug in the endpoints and a middle point of each candidate interval.
+\item \textbf{Equations with a modulus,} e.g.\ $|2x-3|=x$: the right side must be $\ge0$; solve both cases $2x-3=\pm x$ and keep the roots with $x\ge0$ (here $x=1,3$).
+\item \textbf{Rational inequality} $\frac{x-7}{x+3}>2$: bring everything to one side, $\frac{-(x+13)}{x+3}>0$, and read the sign chart; never cross-multiply.
+\item \textbf{Sign questions} (``if $x<y<-1$, which is positive?''): plug in a pair such as $x=-3$, $y=-2$.
+\item \textbf{Word problems} (``A has double B's money; after A gives Rs~50 the ratio flips''): write one linear equation per sentence and check the answer against the story.
+\end{itemize}
 \end{tipbox}
 
 \begin{trapbox}
@@ -134,9 +134,12 @@ $b-c\le|x-a|\le b+c$. If $b-c\le0$ the left part is automatically true, leaving 
 
 % ============================================================
 \section{Complex Numbers}\label{ch:algebra:complex}
-A complex number $z=x+iy=r(\cos\theta+i\sin\theta)=re^{i\theta}$, with modulus $r=|z|=\sqrt{x^2+y^2}$ and argument
-$\theta=\arg z$. The \emph{principal} argument lies in $(-\pi,\pi]$; find the reference angle
-$\tan^{-1}|y/x|$ and then place it by quadrant.
+\begin{itemize}[nosep]
+\item A complex number is $z=x+iy=r(\cos\theta+i\sin\theta)=re^{i\theta}$.
+\item Modulus: $r=|z|=\sqrt{x^2+y^2}$. Argument: $\theta=\arg z$.
+\item The \emph{principal} argument lies in $(-\pi,\pi]$.
+\item To find it, take the reference angle $\tan^{-1}|y/x|$, then place it by quadrant.
+\end{itemize}
 
 \begin{formulabox}[Complex number toolkit]
 \begin{tabularx}{\linewidth}{@{}lX@{}}
@@ -169,7 +172,11 @@ $\operatorname{Re}z=0$ / $\operatorname{Im}z=0$ & imaginary / real axis\\
 \bottomrule
 \end{tabularx}
 \end{center}
-Distance between $z_1,z_2$ is $|z_1-z_2|$. Multiplying by $e^{i\alpha}$ rotates a point by $\alpha$ about the origin; multiplying by $i$ rotates by $90^\circ$.
+\begin{itemize}[nosep]
+\item The distance between $z_1$ and $z_2$ is $|z_1-z_2|$.
+\item Multiplying by $e^{i\alpha}$ rotates a point by $\alpha$ about the origin.
+\item Multiplying by $i$ rotates a point by $90^\circ$.
+\end{itemize}
 
 \begin{tipbox}[Shortcut / Exam Trick: the $\omega$ toolkit]
 \begin{itemize}[nosep]
@@ -178,7 +185,7 @@ Distance between $z_1,z_2$ is $|z_1-z_2|$. Multiplying by $e^{i\alpha}$ rotates 
 \item Use $1+\omega=-\omega^2$, $1+\omega^2=-\omega$, $\omega+\omega^2=-1$ to collapse brackets.
 \item $x^2+x+1=(x-\omega)(x-\omega^2)$ and $a^3+b^3+c^3-3abc=(a+b+c)(a+b\omega+c\omega^2)(a+b\omega^2+c\omega)$.
 \item ``$\alpha,\beta$ are the imaginary cube roots of unity'': put $\alpha=\omega$, $\beta=\omega^2$; then $\alpha\beta=1$, $\alpha^2=\beta$, $\alpha^{-1}=\beta$ \cite{yt_avalon_c8}.
-\item Determinant whose rows each contain $1,\omega,\omega^2$ in some order: add all columns; the first column becomes $0$, so the value is $0$ (asked in 2076).
+\item Determinant whose rows each contain $1,\omega,\omega^2$ in some order: add all columns; the first column becomes $0$, so the value is $0$.
 \item Moduli of products and quotients need no simplification: $\left|\frac{1+i}{3+4i}\right|^2=\frac{2}{25}$ \cite{yt_avalon_c7}.
 \end{itemize}
 \end{tipbox}
@@ -223,11 +230,13 @@ Standard series & $e^x=\sum\dfrac{x^n}{n!}$;\ \ $\ln(1+x)=x-\dfrac{x^2}2+\dfrac{
 \begin{itemize}[nosep]
 \item If $a,b,c$ are in AP then $2b=a+c$; in GP then $b^2=ac$; in HP then $b=\dfrac{2ac}{a+c}$.
 \item If $a,b,c$ are in GP (positive), then $\log a,\log b,\log c$ are in AP.
-\item Adding a constant to every term of an AP keeps it an AP; multiplying every term of a GP by a constant keeps it a GP.
-\item Three numbers in AP: take $a-d,a,a+d$; in GP: take $a/r,a,ar$ (the middle term is then easy to find from the sum/product).
-\item $t_n=S_n-S_{n-1}$. If $S_n$ is quadratic in $n$ with no constant term, the series is an AP.
-\item If $a,b,c$ are in GP and $a^x=b^y=c^z$, then $x,y,z$ are in HP (take logs: $\frac2y=\frac1x+\frac1z$; asked in 2076).
-\item If $a,b,c$ are in AP and $a,x,b$ and $b,y,c$ are in GP, then $x^2,b^2,y^2$ are in AP ($x^2+y^2=b(a+c)=2b^2$; asked in 2079).
+\item Adding a constant to every term of an AP keeps it an AP.
+\item Multiplying every term of a GP by a constant keeps it a GP.
+\item Three numbers in AP: take $a-d,a,a+d$. Three numbers in GP: take $a/r,a,ar$. The middle term is then easy to find from the sum or product.
+\item $t_n=S_n-S_{n-1}$.
+\item If $S_n$ is quadratic in $n$ with no constant term, the series is an AP.
+\item If $a,b,c$ are in GP and $a^x=b^y=c^z$, then $x,y,z$ are in HP (take logs: $\frac2y=\frac1x+\frac1z$).
+\item If $a,b,c$ are in AP and $a,x,b$ and $b,y,c$ are in GP, then $x^2,b^2,y^2$ are in AP ($x^2+y^2=b(a+c)=2b^2$).
 \end{itemize}
 
 \begin{formulabox}[AP and GP results worth memorising \cite{yt_avalon_c6}]
@@ -247,12 +256,16 @@ Differences in AP & e.g.\ $3,7,14,24,37$ (differences $4,7,10,\dots$): $t_n$ is 
 \end{formulabox}
 
 \subsection{Telescoping (method of differences)}
-Split the general term into a difference $f(k)-f(k+1)$ so that intermediate terms cancel:
+\begin{itemize}[nosep]
+\item Split the general term into a difference $f(k)-f(k+1)$.
+\item The intermediate terms then cancel.
+\item Two factors in AP:
 \[
 \frac{1}{(a+kd)(a+(k+1)d)}=\frac1d\left(\frac{1}{a+kd}-\frac{1}{a+(k+1)d}\right),\qquad
 \sum_{k=1}^{n}\frac1{k(k+1)}=1-\frac1{n+1}=\frac{n}{n+1}.
 \]
-For three factors, $\dfrac{1}{k(k+1)(k+2)}=\dfrac12\left(\dfrac1{k(k+1)}-\dfrac1{(k+1)(k+2)}\right)$.
+\item Three factors: $\dfrac{1}{k(k+1)(k+2)}=\dfrac12\left(\dfrac1{k(k+1)}-\dfrac1{(k+1)(k+2)}\right)$.
+\end{itemize}
 
 \begin{tipbox}
 \begin{itemize}[nosep]
@@ -376,9 +389,14 @@ Periodic & $A^{k+1}=A$ & period $=$ least such $k$ \cite{yt_avalon_c15}\\
 \bottomrule
 \end{tabularx}
 \end{center}
-Every square matrix splits uniquely as $A=\tfrac12(A+A^T)+\tfrac12(A-A^T)$ (symmetric + skew-symmetric).
-For complex matrices, $A=\tfrac12(A+A^\ast)+\tfrac12(A-A^\ast)$ (Hermitian + skew-Hermitian).
-The product $A_{m\times n}B_{n\times p}$ is $m\times p$; in general $AB\ne BA$, and $(AB)^T=B^TA^T$, $(AB)^{-1}=B^{-1}A^{-1}$.
+\paragraph{Decompositions and products}
+\begin{itemize}[nosep]
+\item Every square matrix splits uniquely as $A=\tfrac12(A+A^T)+\tfrac12(A-A^T)$ (symmetric + skew-symmetric).
+\item For complex matrices, $A=\tfrac12(A+A^\ast)+\tfrac12(A-A^\ast)$ (Hermitian + skew-Hermitian).
+\item The product $A_{m\times n}B_{n\times p}$ is $m\times p$.
+\item In general $AB\ne BA$.
+\item $(AB)^T=B^TA^T$ and $(AB)^{-1}=B^{-1}A^{-1}$.
+\end{itemize}
 
 \subsection{Determinant properties}
 \begin{formulabox}[Determinants ($A$ of order $n$)]
@@ -400,8 +418,19 @@ Circulant & $\begin{vmatrix}a&b&c\\b&c&a\\c&a&b\end{vmatrix}=-(a^3+b^3+c^3-3abc)
 \end{formulabox}
 
 \subsection{Rank and linear systems}
-The \textbf{rank} $\rho(A)$ is the number of non-zero rows in an echelon form, i.e.\ the largest order of a non-vanishing minor, i.e.\ the number of linearly independent rows (= columns). $\rho(A)\le\min(m,n)$; a non-zero matrix has $1\le\rho(A)\le\min(m,n)$; $\rho(O)=0$; $\rho(A^T)=\rho(A)$; a non-singular $n\times n$ matrix (e.g.\ $I_n$) has rank $n$ \cite{yt_avalon_c15}.
-For $AX=B$ with $n$ unknowns, form the augmented matrix $[A\,|\,B]$:
+\paragraph{Rank} The \textbf{rank} $\rho(A)$ can be read in three equivalent ways:
+\begin{itemize}[nosep]
+\item the number of non-zero rows in an echelon form;
+\item the largest order of a non-vanishing minor;
+\item the number of linearly independent rows (= columns).
+\end{itemize}
+Properties \cite{yt_avalon_c15}:
+\begin{itemize}[nosep]
+\item $\rho(A)\le\min(m,n)$; a non-zero matrix has $1\le\rho(A)\le\min(m,n)$.
+\item $\rho(O)=0$ and $\rho(A^T)=\rho(A)$.
+\item A non-singular $n\times n$ matrix (e.g.\ $I_n$) has rank $n$.
+\end{itemize}
+\paragraph{Linear systems} For $AX=B$ with $n$ unknowns, form the augmented matrix $[A\,|\,B]$:
 \begin{center}
 \begin{tabular}{@{}ll@{}}
 \toprule
@@ -413,8 +442,11 @@ Homogeneous $AX=0$, square $A$ & always consistent; non-trivial solution iff $\d
 \bottomrule
 \end{tabular}
 \end{center}
-For a square system, \textbf{Cramer's rule} gives $x_i=\Delta_i/\Delta$ when $\Delta\ne0$. If $\Delta=0$, the system has either no solution or infinitely many: check consistency.
-An over-determined system (more equations than unknowns) can still have a unique solution if the ranks agree and equal $n$.
+\begin{itemize}[nosep]
+\item \textbf{Cramer's rule} (square system): $x_i=\Delta_i/\Delta$ when $\Delta\ne0$.
+\item If $\Delta=0$, the system has either no solution or infinitely many. Check consistency.
+\item An over-determined system (more equations than unknowns) can still have a unique solution if the ranks agree and equal $n$.
+\end{itemize}
 
 \begin{tipbox}
 \begin{itemize}[nosep]
@@ -446,10 +478,13 @@ An over-determined system (more equations than unknowns) can still have a unique
 
 % ============================================================
 \section{Eigenvalues, Eigenvectors and Diagonalization}\label{ch:algebra:eigen}
-A non-zero vector $v$ with $Av=\lambda v$ is an eigenvector and $\lambda$ the eigenvalue.
-The eigenvalues are the roots of the \textbf{characteristic equation} $\det(A-\lambda I)=0$; the eigenvectors for $\lambda$ span the null space of $A-\lambda I$.
-For a $2\times2$ matrix the equation is simply $\lambda^2-(\operatorname{tr}A)\lambda+\det A=0$.
-For a $3\times3$ matrix it is $\lambda^3-(\operatorname{tr}A)\lambda^2+S_2\lambda-\det A=0$, where $S_2$ is the sum of the principal $2\times2$ minors.
+\begin{itemize}[nosep]
+\item A non-zero vector $v$ with $Av=\lambda v$ is an eigenvector, and $\lambda$ is the eigenvalue.
+\item The eigenvalues are the roots of the \textbf{characteristic equation} $\det(A-\lambda I)=0$.
+\item The eigenvectors for $\lambda$ span the null space of $A-\lambda I$.
+\item $2\times2$ matrix: the equation is $\lambda^2-(\operatorname{tr}A)\lambda+\det A=0$.
+\item $3\times3$ matrix: the equation is $\lambda^3-(\operatorname{tr}A)\lambda^2+S_2\lambda-\det A=0$, where $S_2$ is the sum of the principal $2\times2$ minors.
+\end{itemize}
 
 \begin{formulabox}[Eigenvalue shortcuts]
 \begin{tabularx}{\linewidth}{@{}lX@{}}
@@ -468,8 +503,11 @@ Multiplicity & algebraic multiplicity of any eigenvalue is at most $n$; geometri
 \end{formulabox}
 
 \subsection{Cayley--Hamilton theorem}
-Every square matrix satisfies its own characteristic equation. For $2\times2$:
-$A^2-(\operatorname{tr}A)A+(\det A)I=0$. Uses:
+\begin{itemize}[nosep]
+\item Every square matrix satisfies its own characteristic equation.
+\item For $2\times2$: $A^2-(\operatorname{tr}A)A+(\det A)I=0$.
+\end{itemize}
+Uses:
 \begin{itemize}[nosep]
 \item \textbf{Inverse:} from $A^2-tA+dI=0$, $A^{-1}=\dfrac{tI-A}{d}$.
 \item \textbf{High powers:} reduce $A^n$ to a linear combination of $I$ and $A$ (or of $I,A,A^2$ for $3\times3$).
@@ -478,8 +516,10 @@ $A^2-(\operatorname{tr}A)A+(\det A)I=0$. Uses:
 \end{itemize}
 
 \subsection{Diagonalization}
-$A$ ($n\times n$) is diagonalizable, $A=PDP^{-1}$, iff it has $n$ linearly independent eigenvectors; then the columns of $P$ are eigenvectors and $D=\operatorname{diag}(\lambda_i)$ in the same order. Then $A^k=PD^kP^{-1}$.
 \begin{itemize}[nosep]
+\item $A$ ($n\times n$) is diagonalizable, $A=PDP^{-1}$, iff it has $n$ linearly independent eigenvectors.
+\item The columns of $P$ are the eigenvectors, and $D=\operatorname{diag}(\lambda_i)$ in the same order.
+\item Then $A^k=PD^kP^{-1}$.
 \item Distinct eigenvalues $\Rightarrow$ diagonalizable (sufficient, not necessary; $I$ is diagonal with a repeated eigenvalue).
 \item Real symmetric $\Rightarrow$ always diagonalizable by an \emph{orthogonal} $P$ ($P^{-1}=P^T$); eigenvectors for different eigenvalues are orthogonal (dot product $0$).
 \item A repeated eigenvalue whose geometric multiplicity is smaller than its algebraic multiplicity (e.g.\ $\begin{bmatrix}1&1\\0&1\end{bmatrix}$) makes $A$ \emph{defective}, i.e.\ not diagonalizable.
@@ -521,8 +561,11 @@ $A$ ($n\times n$) is diagonalizable, $A=PDP^{-1}$, iff it has $n$ linearly indep
 
 % ============================================================
 \section{Linear Programming}\label{ch:algebra:lp}
-A linear programming problem (LPP) optimizes a linear objective $Z=c_1x+c_2y$ subject to linear constraints and $x,y\ge0$.
-The \textbf{feasible region} is the set of points satisfying every constraint; it is always \emph{convex}.
+\begin{itemize}[nosep]
+\item A linear programming problem (LPP) optimizes a linear objective $Z=c_1x+c_2y$ subject to linear constraints and $x,y\ge0$.
+\item The \textbf{feasible region} is the set of points satisfying every constraint.
+\item The feasible region is always \emph{convex}.
+\end{itemize}
 
 \begin{formulabox}[LP essentials]
 \begin{itemize}[nosep]
@@ -537,8 +580,11 @@ The \textbf{feasible region} is the set of points satisfying every constraint; i
 \end{formulabox}
 
 \begin{tipbox}
-In a two-variable problem with options given, plug each option point into \emph{all} constraints first (discard the infeasible ones), then compare $Z$. Iso-profit lines: the optimum is the last vertex touched as the line $c_1x+c_2y=k$ slides outward.
-A region defined only by $\ge$ constraints away from the origin (e.g.\ $x+3y\ge3$, $x,y\ge0$, asked in 2079) is \emph{unbounded}.
+\begin{itemize}[nosep]
+\item In a two-variable problem with options given, plug each option point into \emph{all} constraints first (discard the infeasible ones), then compare $Z$.
+\item Iso-profit lines: the optimum is the last vertex touched as the line $c_1x+c_2y=k$ slides outward.
+\item A region defined only by $\ge$ constraints away from the origin (e.g.\ $x+3y\ge3$, $x,y\ge0$) is \emph{unbounded}.
+\end{itemize}
 \end{tipbox}
 
 \begin{notebox}[LP and simplex vocabulary \cite{yt_avalon_c17,yt_avalon_c18}]

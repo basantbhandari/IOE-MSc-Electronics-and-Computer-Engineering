@@ -1,23 +1,28 @@
 \chapter[Basic Mathematics: Sets, Functions, Coordinate Geometry]{Basic Mathematics: Sets, Functions, Coordinate Geometry\quad{\normalsize\color{gray}[3 marks]}}\label{ch:mathbasic}
-Basic Mathematics carries \textbf{3 one-mark questions}: expect about one on sets and functions, one on plane
-(2-D) coordinate geometry, and one on solid (3-D) coordinate geometry. The recalled past papers fit this
-pattern: 2076 asked a set complement $(B\cup C)'$, 2079 asked a ``unit set'' item and the direction-cosine
-identity $\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1$, and an undated old paper asked when an equation is a circle
-\cite{yt_avalon_Kw36dmNOg68}. The BEA Thapathali mock (2074 BS) asked one set-algebra simplification, one conic
-eccentricity and one 3-D angle (cube diagonals). Every item here is a 30--60 second question if you know the standard forms, so the payoff per hour of study is high.
-Priorities: set identities and counting, domain/range/inverse, distance and line formulas,
-circle and conic standard forms (eccentricity, foci, latus rectum), direction cosines, plane distance, and the sphere.
 
 % ============================================================
 \section{Sets}\label{ch:mathbasic:sets}
 \subsection{Notation and laws}
-A set is a well-defined collection; $|A|$ or $n(A)$ is its cardinality. $A\subseteq B$ means every element of $A$ is in $B$;
-$A'$ (or $A^c$) is the complement relative to the universal set $U$; $A-B=A\cap B'$; the symmetric difference is
-$A\triangle B=(A-B)\cup(B-A)$. The power set $\mathcal P(A)$ is the set of all subsets of $A$.
-Names of sets that are asked directly: the \emph{empty} (null, void) set $\varnothing$ has no element; a
-\emph{unit} (singleton) set has exactly one element, e.g.\ $\{0\}$ or $\{\varnothing\}$; the \emph{universal} set $U$
-contains every set under discussion; \emph{equal} sets have the same elements, \emph{equivalent} sets the same
-number of elements; \emph{disjoint} sets have $A\cap B=\varnothing$.
+\paragraph{Notation}
+\begin{itemize}[nosep]
+\item A set is a well-defined collection of objects.
+\item $|A|$ or $n(A)$ is the cardinality (number of elements) of $A$.
+\item $A\subseteq B$ means every element of $A$ is in $B$.
+\item $A'$ (or $A^c$) is the complement of $A$ relative to the universal set $U$.
+\item Difference: $A-B=A\cap B'$.
+\item Symmetric difference: $A\triangle B=(A-B)\cup(B-A)$.
+\item The power set $\mathcal P(A)$ is the set of all subsets of $A$.
+\end{itemize}
+
+\paragraph{Named sets}
+\begin{itemize}[nosep]
+\item \textbf{Empty (null, void) set} $\varnothing$: has no element.
+\item \textbf{Unit (singleton) set}: has exactly one element, e.g.\ $\{0\}$ or $\{\varnothing\}$.
+\item \textbf{Universal set} $U$: contains every set under discussion.
+\item \textbf{Equal sets}: have the same elements.
+\item \textbf{Equivalent sets}: have the same number of elements.
+\item \textbf{Disjoint sets}: $A\cap B=\varnothing$.
+\end{itemize}
 
 \begin{formulabox}[Set algebra]
 \begin{tabularx}{\linewidth}{@{}lX@{}}
@@ -75,15 +80,26 @@ $n(A)+n(B)-n(U)\le n(A\cap B)\le\min(n(A),n(B))$.
 % ============================================================
 \section{Relations and Functions}\label{ch:mathbasic:func}
 \subsection{Relations}
-A relation from $A$ to $B$ is a subset of $A\times B$. A relation $R$ on $A$ is \emph{reflexive} if $(a,a)\in R$ for all $a$,
-\emph{symmetric} if $(a,b)\in R\Rightarrow(b,a)\in R$, \emph{transitive} if $(a,b),(b,c)\in R\Rightarrow(a,c)\in R$, and an
-\emph{equivalence relation} if all three hold. (Relations are treated fully in the Discrete Structure chapter.)
+\begin{itemize}[nosep]
+\item A relation from $A$ to $B$ is a subset of $A\times B$.
+\item A relation $R$ on $A$ is:
+  \begin{itemize}[nosep]
+  \item \textbf{reflexive} if $(a,a)\in R$ for all $a$;
+  \item \textbf{symmetric} if $(a,b)\in R\Rightarrow(b,a)\in R$;
+  \item \textbf{transitive} if $(a,b),(b,c)\in R\Rightarrow(a,c)\in R$;
+  \item an \textbf{equivalence relation} if all three hold.
+  \end{itemize}
+\item Relations are treated fully in the Discrete Structure chapter.
+\end{itemize}
 
 \subsection{Functions: domain, range, types}
-A function $f:A\to B$ assigns to each $a\in A$ exactly one $f(a)\in B$. $A$ is the domain, $B$ the codomain, and
-$f(A)$ the range. In an arrow diagram a relation from $A$ to $B$ is a function only if \emph{every} element of $A$
-sends out \emph{exactly one} arrow: an element with two images, or with none, breaks it. Several elements of $A$
-may share one image (a many-one function) \cite{yt_avalon_c6}.
+\begin{itemize}[nosep]
+\item A function $f:A\to B$ assigns to each $a\in A$ exactly one $f(a)\in B$.
+\item $A$ is the domain, $B$ the codomain, and $f(A)$ the range.
+\item In an arrow diagram, a relation from $A$ to $B$ is a function only if \emph{every} element of $A$ sends out \emph{exactly one} arrow.
+\item An element with two images, or with none, means the relation is not a function.
+\item Several elements of $A$ may share one image (a many-one function) \cite{yt_avalon_c6}.
+\end{itemize}
 \begin{center}
 \begin{tabularx}{\linewidth}{@{}llX@{}}
 \toprule
@@ -172,10 +188,12 @@ Angle bisectors & $\dfrac{a_1x+b_1y+c_1}{\sqrt{a_1^2+b_1^2}}=\pm\dfrac{a_2x+b_2y
 \item $ax^2+2hxy+by^2=0$ is a pair of lines through the origin with $m_1+m_2=-2h/b$, $m_1m_2=a/b$ and
 $\tan\theta=\dfrac{2\sqrt{h^2-ab}}{\abs{a+b}}$. Perpendicular iff $a+b=0$; coincident iff $h^2=ab$.
 \item $ax^2+2hxy+by^2+2gx+2fy+c=0$ is a pair of lines iff
-$\Delta=\begin{vmatrix}a&h&g\\h&b&f\\g&f&c\end{vmatrix}=abc+2fgh-af^2-bg^2-ch^2=0$. If $\Delta\ne0$ it is a conic: circle ($a=b$, $h=0$), parabola ($h^2=ab$), ellipse ($h^2<ab$), hyperbola ($h^2>ab$; rectangular if $a+b=0$) \cite{yt_avalon_c1}.
-Check $\Delta$ \emph{first}: $6x^2-7xy-3y^2$ factors as $(3x+y)(2x-3y)$, yet the full equation with linear terms is a pair of lines only if $\Delta=0$.
-\item Shift of origin to $(h,k)$: $x=X+h$, $y=Y+k$. Rotation by $\theta$: $x=X\cos\theta-Y\sin\theta$,
-$y=X\sin\theta+Y\cos\theta$. The $xy$ term disappears when $\tan2\theta=\dfrac{2h}{a-b}$ ($\theta=45^\circ$ if $a=b$).
+$\Delta=\begin{vmatrix}a&h&g\\h&b&f\\g&f&c\end{vmatrix}=abc+2fgh-af^2-bg^2-ch^2=0$.
+\item If $\Delta\ne0$ it is a conic: circle ($a=b$, $h=0$), parabola ($h^2=ab$), ellipse ($h^2<ab$), hyperbola ($h^2>ab$; rectangular if $a+b=0$) \cite{yt_avalon_c1}.
+\item Check $\Delta$ \emph{first}: $6x^2-7xy-3y^2$ factors as $(3x+y)(2x-3y)$, yet the full equation with linear terms is a pair of lines only if $\Delta=0$.
+\item Shift of origin to $(h,k)$: $x=X+h$, $y=Y+k$.
+\item Rotation by $\theta$: $x=X\cos\theta-Y\sin\theta$, $y=X\sin\theta+Y\cos\theta$.
+\item The $xy$ term disappears when $\tan2\theta=\dfrac{2h}{a-b}$ ($\theta=45^\circ$ if $a=b$).
 \item Under rotation, $a+b$ and $ab-h^2$ are invariant.
 \end{itemize}
 
@@ -236,9 +254,15 @@ the common coefficient \emph{before} reading $g,f,c$: $2x^2+2y^2-4x+8y-2=0$ has 
 
 % ============================================================
 \section{Conic Sections}\label{ch:mathbasic:conic}
-A conic is the locus of points $P$ whose distance from a focus $S$ is $e$ times the distance $PM$ from a directrix
-($PS/PM=e$): parabola $e=1$, ellipse $e<1$, hyperbola $e>1$; the circle is the limit $e=0$ and the rectangular
-hyperbola has $e=\sqrt2$ \cite{yt_avalon_c1}.
+\begin{itemize}[nosep]
+\item A conic is the locus of points $P$ whose distance from a focus $S$ is $e$ times the distance $PM$ from a directrix ($PS/PM=e$).
+\item The eccentricity $e$ fixes the type \cite{yt_avalon_c1}:
+  \begin{itemize}[nosep]
+  \item parabola $e=1$; ellipse $e<1$; hyperbola $e>1$;
+  \item the circle is the limit $e=0$;
+  \item the rectangular hyperbola has $e=\sqrt2$.
+  \end{itemize}
+\end{itemize}
 
 \begin{formulabox}[Standard conics]
 \renewcommand{\arraystretch}{1.25}

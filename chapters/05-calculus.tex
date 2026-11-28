@@ -1,31 +1,18 @@
 \chapter[Calculus]{Calculus\quad{\normalsize\color{gray}[12 marks]}}\label{ch:calculus}
 
-Calculus is the single heaviest unit of Mathematics~B: \textbf{12 of the 40 mathematics questions}
-(about 12\% of the whole paper) come from limits and continuity, ordinary and partial
-differentiation, indefinite and definite integration, applications of derivatives and integrals,
-and ordinary differential equations~\cite{m2_pcampus_brochure2081}. The depth is that of IOE
-Engineering Mathematics~I and~II~\cite{m2_subesh_em1,m2_sjmath_em2pq}. The only MSc-format model
-paper found (BEA 2074) spends 2 questions on limits, 3 on derivatives, 1 on Euler's theorem, 4 on
-integration and 2 on ODEs~\cite{m2_promod_bea2074}. Priorities: standard limits and
-L'H\^opital, Euler's theorem, odd/even and Wallis definite integrals, maxima/minima with
-endpoints, integrating factor and the auxiliary equation. These are fast marks; do not drop them.
-
-The recalled IOE MSc papers confirm this mix. The 2079 paper asked a rationalised indefinite
-integral, a particular integral by $D^2\to-a^2$, a King's-rule definite integral, a maximum value
-and a point of discontinuity~\cite{yt_avalon_Kw36dmNOg68}; the 2076 paper asked a variable-separable
-ODE and an even-function definite integral; the undated old lists add a $\tfrac00$ limit, a rate of
-change, Euler's theorem with $\tan^{-1}$, a linear ODE and an area between curves. All of them
-open the practice set (Section~\ref{ch:calculus:practice}).
-
 % ----------------------------------------------------------------
 \section{Limits and Continuity}\label{ch:calculus:limits}
 
 \subsection{Limits: definition and evaluation order}
-$\lim_{x\to a} f(x)=L$ means $f(x)$ can be made as close to $L$ as we like by taking $x$ close
-to (but not equal to) $a$. The limit exists iff the left-hand limit (LHL) and the right-hand
-limit (RHL) both exist and are equal. The value $f(a)$ itself plays no role.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Definition:} $\lim_{x\to a} f(x)=L$ means $f(x)$ can be made as close to $L$ as we
+        like by taking $x$ close to (but not equal to) $a$.
+  \item The limit exists iff the left-hand limit (LHL) and the right-hand limit (RHL) both exist
+        and are equal.
+  \item The value $f(a)$ itself plays no role.
+\end{itemize}
 
-Work through this checklist in order; stop at the first step that works:
+\paragraph{Evaluation order.} Work through these steps in order; stop at the first one that works.
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
   \item \textbf{Direct substitution.} If $f(a)$ is a finite number, that is the limit.
   \item \textbf{Identify the indeterminate form}: $\tfrac00$, $\tfrac{\infty}{\infty}$,
@@ -60,8 +47,8 @@ $\displaystyle\lim_{x\to0^+}x^x=1$ & $\displaystyle\lim_{x\to0}x\sin\tfrac1x=0$ 
         Example: $(1-x)\tan\frac{\pi x}{2}=\dfrac{1-x}{\cot(\pi x/2)}\to\dfrac{-1}{-\frac\pi2\csc^2(\pi/2)}=\dfrac2\pi$.
   \item \textbf{$\infty-\infty$}: take an LCM or rationalise:
         $\sqrt{x^2+x}-x=\dfrac{x}{\sqrt{x^2+x}+x}\to\dfrac12$.
-  \item \textbf{$1^\infty$}: $\lim f^{\,g}=e^{\lim g\,(f-1)}$. This one rule kills almost every
-        $1^\infty$ question in one line.
+  \item \textbf{$1^\infty$}: $\lim f^{\,g}=e^{\lim g\,(f-1)}$. This one rule solves almost every
+        $1^\infty$ limit in one line.
   \item \textbf{$0^0$, $\infty^0$}: put $y=f^g$, take $\ln y=g\ln f$, find its limit $L$; the answer is $e^{L}$.
   \item \textbf{Rational functions at $\infty$}: compare degrees. Equal degree gives the ratio of
         leading coefficients; numerator lower gives 0; numerator higher gives $\pm\infty$.
@@ -92,22 +79,29 @@ $f$ is continuous at $x=a$ iff
         $\frac{|x|}{x}$ at 0).
   \item \textbf{Infinite/oscillatory}: $\frac1x$ at 0; $\sin\frac1x$ at 0 (limit does not exist).
   \item Polynomials, $e^x$, $\sin x$, $\cos x$ are continuous everywhere; rational functions,
-        $\tan x$ and $\ln x$ are continuous on their domains. Sums, products, quotients (denominator
-        $\neq0$) and compositions of continuous functions are continuous.
+        $\tan x$ and $\ln x$ are continuous on their domains.
+  \item Sums, products, quotients (denominator $\neq0$) and compositions of continuous functions
+        are continuous.
+  \item \textbf{Piecewise function with unknowns:} equate the two one-sided expressions at the
+        joint (one equation per joint).
 \end{itemize}
-For a piecewise function with unknowns, equate the two one-sided expressions at the joint
-(one equation per joint).
 
-\textbf{Finding the points of discontinuity} (a favourite one-liner~\cite{yt_avalon_c30}): a rational
-function breaks where its denominator vanishes, including a cancelling factor:
-$\frac{x-2}{x^2-5x+6}$ is discontinuous at both $x=2$ and $x=3$. With $|x|$:
-$x^2-5|x|+6=0\Rightarrow x=\pm2,\pm3$, while $x^2+7|x|+12>0$ never vanishes (no discontinuity).
-$\csc x$ breaks at $x=n\pi$, $\sec x$ and $\tan x$ at $x=(2n+1)\frac\pi2$, $\lfloor x\rfloor$ at every
-integer; $\sin x$, $|x|+1$ and $\frac{1}{x^2+1}$ are continuous everywhere.
+\paragraph{Finding the points of discontinuity.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item A rational function breaks where its denominator vanishes, including at a cancelling
+        factor~\cite{yt_avalon_c30}.
+  \item Example: $\frac{x-2}{x^2-5x+6}$ is discontinuous at both $x=2$ and $x=3$.
+  \item With $|x|$: $x^2-5|x|+6=0\Rightarrow x=\pm2,\pm3$. But $x^2+7|x|+12>0$ never vanishes
+        (no discontinuity).
+  \item $\csc x$ breaks at $x=n\pi$; $\sec x$ and $\tan x$ at $x=(2n+1)\frac\pi2$; $\lfloor x\rfloor$
+        at every integer.
+  \item $\sin x$, $|x|+1$ and $\frac{1}{x^2+1}$ are continuous everywhere.
+\end{itemize}
 
 \subsection{Differentiability}
-$f'(a)$ exists iff the left derivative $\displaystyle Lf'(a)=\lim_{h\to0^-}\frac{f(a+h)-f(a)}{h}$ equals the right derivative $Rf'(a)$.
 \begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $f'(a)$ exists iff the left derivative $\displaystyle Lf'(a)=\lim_{h\to0^-}\frac{f(a+h)-f(a)}{h}$
+        equals the right derivative $Rf'(a)$.
   \item Differentiable $\Rightarrow$ continuous. The converse fails: $|x|$ is continuous at 0 but
         $Lf'(0)=-1\neq Rf'(0)=1$ (a corner).
   \item $x|x|$ and $x^2\sin\frac1x$ (with $f(0)=0$) \emph{are} differentiable at 0.
@@ -142,7 +136,7 @@ $f'(a)$ exists iff the left derivative $\displaystyle Lf'(a)=\lim_{h\to0^-}\frac
 \end{itemize}
 \end{tipbox}
 
-\begin{formulabox}[Ready Results from the Coaching Classes]
+\begin{formulabox}[Ready Results]
 \begin{itemize}[leftmargin=*,itemsep=1pt]
   \item Products of linear factors at $\infty$ (equal total degree): only the coefficients of $x$ matter,
         e.g.\ $\dfrac{(2x+3)^6(3x+2)^7}{(3x+5)^5(2x+5)^8}\to\dfrac{2^6\,3^7}{3^5\,2^8}=\dfrac94$.
@@ -197,9 +191,12 @@ $f(x)=ax+b$ for $x<1$ and $x^3+x^2+1$ for $x\ge1$ is differentiable everywhere. 
 % ----------------------------------------------------------------
 \section{Ordinary Differentiation}\label{ch:calculus:diff}
 
-$\displaystyle f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}$ is the slope of the tangent and the
-instantaneous rate of change. Exam questions test the derivative table, the chain rule in all its
-disguises, and a few special techniques.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Definition:} $\displaystyle f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}$.
+  \item $f'(x)$ is the slope of the tangent and the instantaneous rate of change.
+  \item Key skills: the derivative table, the chain rule in all its forms, and a few special
+        techniques.
+\end{itemize}
 
 \begin{formulabox}[Derivative Table]
 \renewcommand{\arraystretch}{1.5}
@@ -250,11 +247,14 @@ $D^n\sin(ax+b)=a^n\sin\!\bigl(ax+b+\tfrac{n\pi}{2}\bigr)$ & $D^n\cos(ax+b)=a^n\c
 =u_nv+nu_{n-1}v_1+\binom n2u_{n-2}v_2+\cdots+uv_n$}\\
 \end{tabularx}
 \end{formulabox}
-Choose $v$ = the polynomial factor so that the series stops early: $D^3(x^2e^x)=e^x(x^2+3\cdot2x+3\cdot2)=e^x(x^2+6x+6)$.
-
-A classic: if $y=e^{a\sin^{-1}x}$ then $y_1\sqrt{1-x^2}=ay$; squaring and differentiating again gives
-$(1-x^2)y_2-xy_1=a^2y$. Leibniz on this then yields the recurrence
-$(1-x^2)y_{n+2}-(2n+1)xy_{n+1}-(n^2+a^2)y_n=0$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Using Leibniz:} choose $v$ = the polynomial factor so that the series stops early.
+        Example: $D^3(x^2e^x)=e^x(x^2+3\cdot2x+3\cdot2)=e^x(x^2+6x+6)$.
+  \item \textbf{Classic case:} if $y=e^{a\sin^{-1}x}$ then $y_1\sqrt{1-x^2}=ay$.
+  \item Squaring and differentiating again gives $(1-x^2)y_2-xy_1=a^2y$.
+  \item Applying Leibniz to this gives the recurrence
+        $(1-x^2)y_{n+2}-(2n+1)xy_{n+1}-(n^2+a^2)y_n=0$.
+\end{itemize}
 
 \begin{tipbox}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
@@ -286,8 +286,10 @@ $x^2+xy+y^2=7$ at $(1,2)$: $2x+y+xy'+2yy'=0\Rightarrow y'=-\dfrac{2x+y}{x+2y}=-\
 % ----------------------------------------------------------------
 \section{Partial Differentiation}\label{ch:calculus:partial}
 
-For $u=f(x,y)$, $u_x=\frac{\partial u}{\partial x}$ is the derivative with $y$ held constant.
-For smooth functions the mixed partials are equal: $u_{xy}=u_{yx}$ (Schwarz/Clairaut).
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item For $u=f(x,y)$, $u_x=\frac{\partial u}{\partial x}$ is the derivative with $y$ held constant.
+  \item For smooth functions the mixed partials are equal: $u_{xy}=u_{yx}$ (Schwarz/Clairaut).
+\end{itemize}
 
 \subsection{Chain rule and total derivative}
 \begin{formulabox}[Total Derivative and Implicit Functions]
@@ -301,11 +303,14 @@ For smooth functions the mixed partials are equal: $u_{xy}=u_{yx}$ (Schwarz/Clai
 \end{formulabox}
 
 \subsection{Homogeneous functions and Euler's theorem}
-$u(x,y)$ is homogeneous of degree $n$ if $u(tx,ty)=t^nu(x,y)$; equivalently $u=x^n\phi(y/x)$.
-Examples: $\frac{x^2+y^2}{x+y}$ (degree 1), $\frac{x^3+y^3}{x-y}$ (degree 2), $\sqrt x+\sqrt y$ (degree $\frac12$),
-$\frac{x}{y}$ (degree 0), $\sin\frac xy$ (degree 0).
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Definition:} $u(x,y)$ is homogeneous of degree $n$ if $u(tx,ty)=t^nu(x,y)$;
+        equivalently $u=x^n\phi(y/x)$.
+  \item \textbf{Examples:} $\frac{x^2+y^2}{x+y}$ (degree 1), $\frac{x^3+y^3}{x-y}$ (degree 2),
+        $\sqrt x+\sqrt y$ (degree $\frac12$), $\frac{x}{y}$ (degree 0), $\sin\frac xy$ (degree 0).
+\end{itemize}
 
-\begin{formulabox}[Euler's Theorem --- set every year in IOE B.E. papers]
+\begin{formulabox}[Euler's Theorem]
 \begin{itemize}[leftmargin=*,itemsep=2pt]
   \item $u$ homogeneous of degree $n$: \quad $xu_x+yu_y=nu$.
   \item Second order: \quad $x^2u_{xx}+2xyu_{xy}+y^2u_{yy}=n(n-1)u$.
@@ -333,8 +338,8 @@ $e^{H_n}$ or $\ln u=H_n$ & $\ln u$ & $nu\ln u$\\
 \end{formulabox}
 
 \subsection{Jacobians}
-$\displaystyle J=\frac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}u_x&u_y\\v_x&v_y\end{vmatrix}$.
 \begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Definition:} $\displaystyle J=\frac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}u_x&u_y\\v_x&v_y\end{vmatrix}$.
   \item Polar: $\frac{\partial(x,y)}{\partial(r,\theta)}=r$; cylindrical: $r$; spherical: $\frac{\partial(x,y,z)}{\partial(r,\theta,\phi)}=r^2\sin\theta$.
   \item $JJ'=1$ where $J'=\frac{\partial(x,y)}{\partial(u,v)}$; chain rule
         $\frac{\partial(u,v)}{\partial(r,s)}=\frac{\partial(u,v)}{\partial(x,y)}\cdot\frac{\partial(x,y)}{\partial(r,s)}$.
@@ -414,7 +419,7 @@ $u=x^4+x^2y^2+y^4$ (degree 4): $x^2u_{xx}+2xyu_{xy}+y^2u_{yy}=4\cdot3\,u=12u$.
 \begin{itemize}[leftmargin=*,itemsep=1pt]
   \item $f=ax^3+bx^2+cx+d$ has one local max and one local min iff $b^2>3ac$ (two real critical points); else it is monotonic.
   \item Fixed perimeter: the square has maximum area. Fixed area: the square has minimum perimeter.
-  \item $a\sin x+b\cos x$ ranges over $[-\sqrt{a^2+b^2},\,\sqrt{a^2+b^2}]$ (2079 recalled ``maximum value'' question);
+  \item $a\sin x+b\cos x$ ranges over $[-\sqrt{a^2+b^2},\,\sqrt{a^2+b^2}]$;
         $\sin x\cos x\in[-\frac12,\frac12]$; $\sin^4x+\cos^4x=1-\frac12\sin^22x\in[\frac12,1]$~\cite{yt_avalon_c45}.
   \item On $[a,b]$, if $f'>0$ throughout then $\min=f(a)$ and $\max=f(b)$ (no calculus beyond the sign).
   \item $x+\frac1x\ge2$ for $x>0$ (AM--GM); $xy$ with $x+y=k$ is largest at $x=y=\frac k2$.
@@ -422,7 +427,10 @@ $u=x^4+x^2y^2+y^4$ (degree 4): $x^2u_{xx}+2xyu_{xy}+y^2u_{yy}=4\cdot3\,u=12u$.
 \end{formulabox}
 
 \subsection{Extrema of $f(x,y)$ and Lagrange multipliers}
-Solve $f_x=f_y=0$. With $r=f_{xx}$, $s=f_{xy}$, $t=f_{yy}$ at that point:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Solve $f_x=f_y=0$ to find the stationary points.
+  \item At each point take $r=f_{xx}$, $s=f_{xy}$, $t=f_{yy}$ and use the table below.
+\end{itemize}
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
 \begin{tabular}{ll}
@@ -436,12 +444,18 @@ $rt-s^2=0$ & doubtful (further study)\\
 \bottomrule
 \end{tabular}
 \end{center}
-\textbf{Constrained extremum} of $f$ subject to $g=0$: solve $\nabla f=\lambda\nabla g$, $g=0$.
-For two variables you can usually substitute the constraint and do a one-variable problem instead.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Constrained extremum} of $f$ subject to $g=0$: solve $\nabla f=\lambda\nabla g$, $g=0$.
+  \item For two variables you can usually substitute the constraint and solve a one-variable
+        problem instead.
+\end{itemize}
 
 \subsection{Taylor and Maclaurin series}
-$\displaystyle f(x)=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n$. The coefficient of $(x-a)^k$ is $\dfrac{f^{(k)}(a)}{k!}$.
-Maclaurin is the case $a=0$ (see the series box in Section~\ref{ch:calculus:limits}).
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Taylor series:} $\displaystyle f(x)=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n$.
+  \item The coefficient of $(x-a)^k$ is $\dfrac{f^{(k)}(a)}{k!}$.
+  \item Maclaurin is the case $a=0$ (see the series box in Section~\ref{ch:calculus:limits}).
+\end{itemize}
 
 \subsection{Curvature and asymptotes}
 \begin{formulabox}[Curvature and Asymptotes]
@@ -459,7 +473,7 @@ Maclaurin is the case $a=0$ (see the series box in Section~\ref{ch:calculus:limi
 \begin{tipbox}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
   \item ``Maximum on $[a,b]$'': tabulate $f$ at critical points and endpoints --- 30 seconds on a calculator.
-        GATE likes cases where the endpoint wins.
+        The endpoint often gives the answer.
   \item The coefficient of $(x-a)^2$ in a Taylor series is $f''(a)/2$, not $f''(a)$.
   \item For the nature of $f(x,y)$ at a point, first check $rt-s^2$; the sign of $r$ is needed only if it is positive.
 \end{itemize}
@@ -493,8 +507,11 @@ Minimise $x^2+y^2$ subject to $x+y=1$. $2x=\lambda$, $2y=\lambda\Rightarrow x=y=
 % ----------------------------------------------------------------
 \section{Indefinite Integration}\label{ch:calculus:indef}
 
-$\int f(x)\,dx=F(x)+C$ means $F'=f$. Every indefinite-integral MCQ can be checked by
-\emph{differentiating the options} --- often faster than integrating.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Definition:} $\int f(x)\,dx=F(x)+C$ means $F'=f$.
+  \item Any indefinite integral can be checked by \emph{differentiating the answer}; with options,
+        this is often faster than integrating.
+\end{itemize}
 
 \begin{formulabox}[Integral Table]
 \renewcommand{\arraystretch}{1.6}
@@ -527,10 +544,10 @@ $\int e^x[f(x)+f'(x)]\,dx=e^xf(x)$ & $\int\dfrac{f'(x)}{f(x)}dx=\ln|f(x)|$, $\in
         $\sin^2x=\frac{1-\cos2x}{2}$, $\cos^2x=\frac{1+\cos2x}{2}$.
   \item \textbf{$\int\frac{dx}{a+b\cos x}$ type}: $t=\tan\frac x2$, $\cos x=\frac{1-t^2}{1+t^2}$, $dx=\frac{2dt}{1+t^2}$.
   \item \textbf{Trig substitution}: $\sqrt{a^2-x^2}$: $x=a\sin\theta$; $\sqrt{a^2+x^2}$: $x=a\tan\theta$; $\sqrt{x^2-a^2}$: $x=a\sec\theta$.
-  \item \textbf{Rationalise surds}: $\int\frac{dx}{\sqrt{x-1}+\sqrt x}=\int(\sqrt x-\sqrt{x-1})\,dx$ (2079 past question).
+  \item \textbf{Rationalise surds}: $\int\frac{dx}{\sqrt{x-1}+\sqrt x}=\int(\sqrt x-\sqrt{x-1})\,dx$.
 \end{itemize}
 
-\begin{formulabox}[Recognition Patterns from the Coaching Classes]
+\begin{formulabox}[Recognition Patterns]
 \renewcommand{\arraystretch}{1.5}
 \begin{tabularx}{\linewidth}{@{}XX@{}}
 $\int[f(x)]^nf'(x)\,dx=\dfrac{[f(x)]^{n+1}}{n+1}$ & $\int e^{f(x)}f'(x)\,dx=e^{f(x)}$,\ \ $\int a^{f(x)}f'(x)\,dx=\dfrac{a^{f(x)}}{\ln a}$\\
@@ -550,8 +567,8 @@ $\int(\tan^3x+\tan^5x)\,dx=\dfrac{\tan^4x}{4}$ (factor $\sec^2x$) & $\int\dfrac{
 \begin{tipbox}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
   \item Differentiate each option instead of integrating. If two options differ only by a constant,
-        they are both correct --- so the setter will not do that; look for the sign or factor difference.
-  \item $\frac{1}{\ln a}=\log_ae$: options written with $\log_a e$ are a favourite disguise.
+        they are both correct, so valid options usually differ by a sign or factor; look for that.
+  \item $\frac{1}{\ln a}=\log_ae$: options written with $\log_a e$ are a common disguise.
   \item $\int e^x(\ldots)dx$: split the bracket into $f+f'$; e.g.\ $\frac1x-\frac1{x^2}$ gives $\frac{e^x}{x}$.
 \end{itemize}
 \end{tipbox}
@@ -577,8 +594,11 @@ $\displaystyle\int\frac{dx}{x(x+1)}=\int\Bigl(\frac1x-\frac1{x+1}\Bigr)dx=\ln\le
 % ----------------------------------------------------------------
 \section{Definite Integration}\label{ch:calculus:def}
 
-$\int_a^b f(x)\,dx=F(b)-F(a)$ (Fundamental Theorem). MCQs are almost always designed to be
-killed by a \emph{property}, not by finding the antiderivative.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Fundamental Theorem:} $\int_a^b f(x)\,dx=F(b)-F(a)$.
+  \item Most definite-integral MCQs are solved fastest with a \emph{property}, not by finding the
+        antiderivative.
+\end{itemize}
 
 \begin{formulabox}[Properties of Definite Integrals]
 \begin{enumerate}[leftmargin=*,itemsep=2pt,label=P\arabic*.]
@@ -593,12 +613,16 @@ killed by a \emph{property}, not by finding the antiderivative.
   \item \textbf{Limit of a sum}: $\displaystyle\lim_{n\to\infty}\frac1n\sum_{r=1}^{n}f\!\left(\frac rn\right)=\int_0^1f(x)\,dx$.
         Divide by the highest power of $n$, replace $\frac rn$ by $x$ and $\frac1n$ by $dx$~\cite{yt_avalon_nIsq_AU4sgs}.
 \end{enumerate}
-\textbf{Parity checks}~\cite{yt_avalon_c38}: odd $\times$ even $=$ odd, odd $\times$ odd $=$ even
-($\sin^2x\tan^5x$ and $x^3\sin^4x$ are odd); $\ln\frac{1+x}{1-x}$ is odd. For $|ax+b|$ split at
-$x=-\frac ba$; $|2x+1|$ on $[-2,2]$ is neither even nor odd, so the symmetric shortcuts do not apply.
-King's rule kills every $\int_0^{\pi/2}\frac{g(\sin x)}{g(\sin x)+g(\cos x)}dx=\frac\pi4$, including the
-disguises $\frac{\sqrt{\tan x}}{1+\sqrt{\tan x}}$, $\frac{1}{1+\sqrt{\cot x}}$ and the 2079 past question
-$\int_0^{\pi/2}\frac{a\sin x+b\cos x}{\sin x+\cos x}dx=\frac{(a+b)\pi}{4}$.
+\textbf{Parity and symmetry checks}~\cite{yt_avalon_c38}:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item odd $\times$ even $=$ odd; odd $\times$ odd $=$ even. So $\sin^2x\tan^5x$ and $x^3\sin^4x$ are odd.
+  \item $\ln\frac{1+x}{1-x}$ is odd.
+  \item For $|ax+b|$ split at $x=-\frac ba$. $|2x+1|$ on $[-2,2]$ is neither even nor odd, so the
+        symmetric shortcuts do not apply.
+  \item King's rule gives $\int_0^{\pi/2}\frac{g(\sin x)}{g(\sin x)+g(\cos x)}dx=\frac\pi4$ for every $g$,
+        including the disguises $\frac{\sqrt{\tan x}}{1+\sqrt{\tan x}}$ and $\frac{1}{1+\sqrt{\cot x}}$.
+  \item Likewise $\int_0^{\pi/2}\frac{a\sin x+b\cos x}{\sin x+\cos x}dx=\frac{(a+b)\pi}{4}$.
+\end{itemize}
 \end{formulabox}
 
 \subsection{Reduction (Wallis) formulas}
@@ -631,9 +655,10 @@ For $\int_0^{\pi}$ double the $\int_0^{\pi/2}$ value when the integrand is symme
 \end{formulabox}
 
 \subsection{Improper integrals}
-An integral with an infinite limit or an unbounded integrand is defined as a limit; it
-\emph{converges} if the limit is finite.
 \begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Definition:} an integral with an infinite limit or an unbounded integrand is defined
+        as a limit.
+  \item It \emph{converges} if the limit is finite.
   \item $\int_1^\infty\frac{dx}{x^p}$ converges iff $p>1$ (value $\frac1{p-1}$).
   \item $\int_0^1\frac{dx}{x^p}$ converges iff $p<1$ (value $\frac1{1-p}$). So $\int_0^1\frac{dx}{\sqrt{1-x}}=2$ converges.
   \item $\int_0^\infty e^{-ax}dx=\frac1a$ $(a>0)$; $\int_{-\infty}^\infty\frac{dx}{1+x^2}=\pi$.
@@ -716,13 +741,16 @@ Mean value of $f$ on $[a,b]$ & $\frac{1}{b-a}\int_a^bf\,dx$; RMS $=\sqrt{\frac{1
 \end{formulabox}
 
 \begin{tipbox}
-For a volume of revolution, check the answer against a known solid: a straight line through the origin
-gives a cone, $\frac13\pi(\text{radius})^2(\text{height})$. The radius is the \emph{$y$-value} at the far end.
-
-For areas, sketch first~\cite{yt_avalon_c40}: use horizontal strips $\int_c^dx\,dy$ when the bounds are lines
-$y=c$, $y=d$ (e.g.\ $y=\ln x$, $x=0$, $y=1$, $y=2$: $\int_1^2e^y\,dy=e^2-e$). Many answers are pure geometry:
-$|x|+|y|=1$ encloses a square of area 2; $y=|x-1|$ and $y=1$ a triangle of area 1; $y=\sqrt{4-x^2}$ over
-$[0,2]$ a quarter circle of area $\pi$; $x^2+y^2=4$ cut by $x+y=2$ leaves a minor segment of $\pi-2$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item For a volume of revolution, check the answer against a known solid. A straight line
+        through the origin gives a cone, $\frac13\pi(\text{radius})^2(\text{height})$.
+        The radius is the \emph{$y$-value} at the far end.
+  \item For areas, sketch first~\cite{yt_avalon_c40}. Use horizontal strips $\int_c^dx\,dy$ when the
+        bounds are lines $y=c$, $y=d$ (e.g.\ $y=\ln x$, $x=0$, $y=1$, $y=2$: $\int_1^2e^y\,dy=e^2-e$).
+  \item Many answers are pure geometry: $|x|+|y|=1$ encloses a square of area 2; $y=|x-1|$ and
+        $y=1$ a triangle of area 1; $y=\sqrt{4-x^2}$ over $[0,2]$ a quarter circle of area $\pi$;
+        $x^2+y^2=4$ cut by $x+y=2$ leaves a minor segment of $\pi-2$.
+\end{itemize}
 \end{tipbox}
 
 \begin{trapbox}
@@ -778,30 +806,56 @@ Clairaut & $y=px+f(p)$, $p=y'$: general solution $y=cx+f(c)$; singular solution 
 \end{tabularx}
 \end{formulabox}
 
-\textbf{Common integrating factors}: $P=\frac1x\Rightarrow\text{IF}=x$; $P=-\frac1x\Rightarrow\frac1x$; $P=\frac nx\Rightarrow x^n$;
-$P=\cot x\Rightarrow\sin x$; $P=\tan x\Rightarrow\sec x$; $P=k\Rightarrow e^{kx}$; $P=\frac{2x}{1+x^2}\Rightarrow1+x^2$.
+\paragraph{Common integrating factors.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $P=\frac1x\Rightarrow\text{IF}=x$; $P=-\frac1x\Rightarrow\frac1x$; $P=\frac nx\Rightarrow x^n$.
+  \item $P=\cot x\Rightarrow\sin x$; $P=\tan x\Rightarrow\sec x$; $P=k\Rightarrow e^{kx}$;
+        $P=\frac{2x}{1+x^2}\Rightarrow1+x^2$.
+\end{itemize}
 
-\textbf{Exact combinations} worth recognising: $x\,dy+y\,dx=d(xy)$, $\frac{x\,dy-y\,dx}{x^2}=d\!\left(\frac yx\right)$,
-$\frac{x\,dy-y\,dx}{x^2+y^2}=d\!\left(\tan^{-1}\frac yx\right)$, $x\,dx+y\,dy=\frac12d(x^2+y^2)$,
-$\frac{y\,dx-x\,dy}{y^2}=d\!\left(\frac xy\right)$, $\frac{y\,dx-x\,dy}{xy}=d\!\left(\ln\frac xy\right)$. Example:
-$y(1+xy)\,dx-x\,dy=0$; divide by $y^2$: $d\!\left(\frac xy\right)+d\!\left(\frac{x^2}{2}\right)=0$, so $\frac xy+\frac{x^2}{2}=c$~\cite{yt_avalon_c42}.
+\paragraph{Exact combinations worth recognising.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $x\,dy+y\,dx=d(xy)$; $\frac{x\,dy-y\,dx}{x^2}=d\!\left(\frac yx\right)$;
+        $\frac{x\,dy-y\,dx}{x^2+y^2}=d\!\left(\tan^{-1}\frac yx\right)$.
+  \item $x\,dx+y\,dy=\frac12d(x^2+y^2)$; $\frac{y\,dx-x\,dy}{y^2}=d\!\left(\frac xy\right)$;
+        $\frac{y\,dx-x\,dy}{xy}=d\!\left(\ln\frac xy\right)$.
+  \item Example: $y(1+xy)\,dx-x\,dy=0$. Divide by $y^2$: $d\!\left(\frac xy\right)+d\!\left(\frac{x^2}{2}\right)=0$,
+        so $\frac xy+\frac{x^2}{2}=c$~\cite{yt_avalon_c42}.
+\end{itemize}
 
-\textbf{Variable separable with trig}: $\tan x\,dx+\tan y\,dy=0$ gives $\cos x\cos y=c$ (2076 past question), but
-$\tan y\,dx+\tan x\,dy=0$ (divide by $\tan x\tan y$) gives $\sin x\sin y=c$; $\sec^2x\tan y\,dx+\sec^2y\tan x\,dy=0$
-gives $\tan x\tan y=c$. Read which function multiplies which differential.
+\paragraph{Variable separable with trig.} Read which function multiplies which differential.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $\tan x\,dx+\tan y\,dy=0$ gives $\cos x\cos y=c$.
+  \item $\tan y\,dx+\tan x\,dy=0$ (divide by $\tan x\tan y$) gives $\sin x\sin y=c$.
+  \item $\sec^2x\tan y\,dx+\sec^2y\tan x\,dy=0$ gives $\tan x\tan y=c$.
+\end{itemize}
 
-\textbf{Geometry of simple equations}: $x\,dx+y\,dy=0\Rightarrow x^2+y^2=c$ (circles);
-$x\,dx-y\,dy=0\Rightarrow x^2-y^2=c$ (rectangular hyperbolas); $x\,dy-y\,dx=0\Rightarrow y=cx$ (lines);
-$\frac{dx}{x}+\frac{dy}{y}=0\Rightarrow xy=c$.
+\paragraph{Geometry of simple equations.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $x\,dx+y\,dy=0\Rightarrow x^2+y^2=c$ (circles).
+  \item $x\,dx-y\,dy=0\Rightarrow x^2-y^2=c$ (rectangular hyperbolas).
+  \item $x\,dy-y\,dx=0\Rightarrow y=cx$ (lines); $\frac{dx}{x}+\frac{dy}{y}=0\Rightarrow xy=c$.
+\end{itemize}
 
-\textbf{Orthogonal trajectories}: form the ODE of the family (eliminate $c$), replace $y'$ by $-\frac1{y'}$, solve.
-For $y=cx^2$: $y'=\frac{2y}x\to-\frac{1}{y'}=\frac{2y}{x}$, giving $x^2+2y^2=k$ (ellipses).
+\paragraph{Orthogonal trajectories.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item Form the ODE of the family (eliminate $c$).
+  \item Replace $y'$ by $-\frac1{y'}$.
+  \item Solve. Example: for $y=cx^2$, $y'=\frac{2y}x\to-\frac{1}{y'}=\frac{2y}{x}$, giving $x^2+2y^2=k$ (ellipses).
+\end{enumerate}
 
-\textbf{Applications}: growth/decay $\frac{dN}{dt}=kN\Rightarrow N=N_0e^{kt}$ (doubling time $\frac{\ln2}{k}$);
-Newton's cooling $\frac{dT}{dt}=-k(T-T_s)$; RC charging $v_C=V(1-e^{-t/RC})$; RL current $i=\frac VR(1-e^{-Rt/L})$.
+\paragraph{Applications.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Growth/decay: $\frac{dN}{dt}=kN\Rightarrow N=N_0e^{kt}$ (doubling time $\frac{\ln2}{k}$).
+  \item Newton's cooling: $\frac{dT}{dt}=-k(T-T_s)$.
+  \item RC charging: $v_C=V(1-e^{-t/RC})$; RL current: $i=\frac VR(1-e^{-Rt/L})$.
+\end{itemize}
 
 \subsection{Higher-order linear equations with constant coefficients}
-Write $f(D)y=X$ with $D=\frac{d}{dx}$. General solution $y=\text{CF}+\text{PI}$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Write $f(D)y=X$ with $D=\frac{d}{dx}$.
+  \item General solution: $y=\text{CF}+\text{PI}$.
+\end{itemize}
 
 \begin{formulabox}[Complementary Function from the Auxiliary Equation $f(m)=0$]
 \renewcommand{\arraystretch}{1.4}
@@ -815,7 +869,7 @@ Complex $\alpha\pm i\beta$ & $e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$\\
 Repeated complex pair & $e^{\alpha x}[(c_1+c_2x)\cos\beta x+(c_3+c_4x)\sin\beta x]$\\
 \bottomrule
 \end{tabularx}
-Reverse direction (GATE favourite): from the CF read off the roots and rebuild
+Reverse direction: from the CF read off the roots and rebuild
 $f(m)=(m-m_1)(m-m_2)$. E.g.\ $(At+B)e^{-2t}\Rightarrow(m+2)^2=m^2+4m+4$.
 \end{formulabox}
 
@@ -841,16 +895,22 @@ $xV$ & $x\frac{1}{f(D)}V-\frac{f'(D)}{[f(D)]^2}V$\\
   \item Odd powers of $D$ left after $D^2\to-a^2$: multiply by the conjugate to bring back $D^2$:
         $\frac{1}{D-3}\sin2x=\frac{D+3}{D^2-9}\sin2x=\frac{D+3}{-13}\sin2x=-\frac{1}{13}(2\cos2x+3\sin2x)$.
   \item Failure case for $\sin$: $\frac{1}{D^2+a^2}\sin ax=x\cdot\frac{1}{2D}\sin ax=-\frac{x}{2a}\cos ax$ ($\frac1D$ means integrate).
-  \item Higher even powers work the same way: $(D^4-6D^2+10)y=\sin2x$ (2079 past question): $D^2\to-4$,
+  \item Higher even powers work the same way: $(D^4-6D^2+10)y=\sin2x$: $D^2\to-4$,
         $D^4\to16$, PI $=\frac{\sin2x}{50}$.
 \end{itemize}
 
-\textbf{Cauchy--Euler equation} $x^2y''+a\,xy'+by=X$: put $x=e^z$, $xD=\theta$, $x^2D^2=\theta(\theta-1)$.
-The auxiliary equation becomes $m(m-1)+am+b=0$ and solutions are powers $x^{m}$:
-real distinct roots give $c_1x^{m_1}+c_2x^{m_2}$; a repeated root gives $(c_1+c_2\ln x)x^m$.
+\paragraph{Cauchy--Euler equation} $x^2y''+a\,xy'+by=X$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item Put $x=e^z$, $xD=\theta$, $x^2D^2=\theta(\theta-1)$.
+  \item The auxiliary equation becomes $m(m-1)+am+b=0$, and the solutions are powers $x^{m}$.
+  \item Real distinct roots give $c_1x^{m_1}+c_2x^{m_2}$; a repeated root gives $(c_1+c_2\ln x)x^m$.
+\end{itemize}
 
-\textbf{Wronskian} of $y_1,y_2$: $W=y_1y_2'-y_2y_1'$; $W\neq0$ $\Leftrightarrow$ linearly independent.
-$W(e^{m_1x},e^{m_2x})=(m_2-m_1)e^{(m_1+m_2)x}$.
+\paragraph{Wronskian} of $y_1,y_2$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $W=y_1y_2'-y_2y_1'$; $W\neq0$ $\Leftrightarrow$ $y_1,y_2$ are linearly independent.
+  \item $W(e^{m_1x},e^{m_2x})=(m_2-m_1)e^{(m_1+m_2)x}$.
+\end{itemize}
 
 \begin{tipbox}
 \begin{itemize}[leftmargin=*,itemsep=1pt]

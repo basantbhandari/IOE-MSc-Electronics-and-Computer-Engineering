@@ -1,22 +1,19 @@
 \providecommand{\oiint}{\mathop{\mathchoice{\ooalign{$\displaystyle\iint$\cr\hidewidth$\displaystyle\bigcirc$\hidewidth\cr}}{\ooalign{$\textstyle\iint$\cr\hidewidth$\scriptstyle\bigcirc$\hidewidth\cr}}{\ooalign{$\scriptstyle\iint$\cr\hidewidth$\scriptscriptstyle\bigcirc$\hidewidth\cr}}{\ooalign{$\scriptscriptstyle\iint$\cr\hidewidth$\scriptscriptstyle\circ$\hidewidth\cr}}}\nolimits}
 \chapter[Vector Analysis]{Vector Analysis\quad{\normalsize\color{gray}[6 marks]}}\label{ch:vector}
-Vector Analysis carries 6 one-mark questions in Mathematics~B~\cite{m1_tu_brochure2081}: expect about three on
-vector algebra (dot/cross products, box product, vector triple product, reciprocal system) and three on vector
-calculus (gradient, divergence, curl, and the Green/Stokes/Gauss theorems). Almost every item reduces to one
-identity or one theorem, so learn the identities and the theorems before practising long integrations.
-The only coaching mock found has 4 vector-algebra and 3 vector-calculus items~\cite{m1_promod_bea2074}.
-The recalled past papers are easy, one-identity items: $\nabla\cdot\vec r$ and $\int\vec r\cdot d\vec r$ (2079),
-$\nabla\times\nabla(xyz)$ (2076), the scalar potential of $yz\hat i+zx\hat j+xy\hat k$, Stokes' theorem, curl and the
-parallelogram area~\cite{yt_avalon_Kw36dmNOg68,yt_pradipbudhachhetri_65PLJWk4PA8}. They open the practice set.
-
-Notation: $\vec r=x\hat i+y\hat j+z\hat k$ is the position vector, $r=|\vec r|$, and
-$[\vec a\,\vec b\,\vec c]=\vec a\cdot(\vec b\times\vec c)$ is the box (scalar triple) product.
+\paragraph{Notation.}
+\begin{itemize}[nosep]
+\item $\vec r=x\hat i+y\hat j+z\hat k$ is the position vector, and $r=|\vec r|$.
+\item $[\vec a\,\vec b\,\vec c]=\vec a\cdot(\vec b\times\vec c)$ is the box (scalar triple) product.
+\end{itemize}
 
 % ------------------------------------------------------------------
 \section{Scalars, Vectors and Products of Two Vectors}\label{ch:vector:sec:two}
-A \textbf{scalar} has magnitude only (mass, work, potential, flux). A \textbf{vector} has magnitude and
-direction and obeys the parallelogram law (force, velocity, $\vec E$, area vector). Current has a direction but adds
-algebraically, so it is a scalar; finite rotations do not commute, so they are not vectors.
+\begin{itemize}[nosep]
+\item \textbf{Scalar:} has magnitude only (mass, work, potential, flux).
+\item \textbf{Vector:} has magnitude and direction, and obeys the parallelogram law (force, velocity, $\vec E$, area vector).
+\item Current has a direction but adds algebraically, so it is a scalar.
+\item Finite rotations do not commute, so they are not vectors.
+\end{itemize}
 
 \begin{itemize}[nosep]
 \item Unit vector: $\hat a=\vec a/|\vec a|$. Direction cosines of $\vec a=(a_1,a_2,a_3)$: $(l,m,n)=(a_1,a_2,a_3)/|\vec a|$ with
@@ -101,8 +98,10 @@ no angle needed).
 \[
 [\vec a\,\vec b\,\vec c]=\vec a\cdot(\vec b\times\vec c)=\begin{vmatrix}a_1&a_2&a_3\\b_1&b_2&b_3\\c_1&c_2&c_3\end{vmatrix}.
 \]
-Geometrically it is the signed volume of the parallelepiped with coterminous edges $\vec a,\vec b,\vec c$
-(positive for a right-handed triple).
+\begin{itemize}[nosep]
+\item Geometrically, it is the signed volume of the parallelepiped with coterminous edges $\vec a,\vec b,\vec c$.
+\item It is positive for a right-handed triple.
+\end{itemize}
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9,>=Stealth]
@@ -133,8 +132,11 @@ Properties:
 \[
 (\vec a\times\vec b)\times\vec c=(\vec a\cdot\vec c)\,\vec b-(\vec b\cdot\vec c)\,\vec a .
 \]
-$\vec a\times(\vec b\times\vec c)$ lies in the plane of $\vec b$ and $\vec c$ (the vectors inside the bracket) and is
-perpendicular to $\vec a$. The cross product is \emph{not} associative: $\vec a\times(\vec b\times\vec c)\ne(\vec a\times\vec b)\times\vec c$ in general.
+\begin{itemize}[nosep]
+\item $\vec a\times(\vec b\times\vec c)$ lies in the plane of $\vec b$ and $\vec c$ (the vectors inside the bracket).
+\item It is perpendicular to $\vec a$.
+\item The cross product is \emph{not} associative: $\vec a\times(\vec b\times\vec c)\ne(\vec a\times\vec b)\times\vec c$ in general.
+\end{itemize}
 
 \begin{formulabox}
 \begin{itemize}[nosep,leftmargin=1.2em]
@@ -193,7 +195,7 @@ For what $\lambda$ are $(1,2,3)$, $(2,\lambda,1)$, $(3,1,2)$ coplanar?\\
 \item Vector product of four vectors (two equivalent forms):
 \[(\vec a\times\vec b)\times(\vec c\times\vec d)=[\vec a\,\vec b\,\vec d]\,\vec c-[\vec a\,\vec b\,\vec c]\,\vec d=[\vec a\,\vec c\,\vec d]\,\vec b-[\vec b\,\vec c\,\vec d]\,\vec a.\]
 \item It lies along the line of intersection of the plane of $\vec a,\vec b$ and the plane of $\vec c,\vec d$.
-  Special case (a common model-set item): $(\vec a\times\vec b)\times(\vec a\times\vec c)=[\vec a\,\vec b\,\vec c]\,\vec a$.
+  Special case: $(\vec a\times\vec b)\times(\vec a\times\vec c)=[\vec a\,\vec b\,\vec c]\,\vec a$.
 \item Cyclic identity: $(\vec b\times\vec c)\cdot(\vec a\times\vec d)+(\vec c\times\vec a)\cdot(\vec b\times\vec d)+(\vec a\times\vec b)\cdot(\vec c\times\vec d)=0$.
 \item Any $\vec r$ in terms of three non-coplanar vectors:
   $[\vec a\,\vec b\,\vec c]\,\vec r=[\vec r\,\vec b\,\vec c]\vec a+[\vec a\,\vec r\,\vec c]\vec b+[\vec a\,\vec b\,\vec r]\vec c$.
@@ -201,13 +203,19 @@ For what $\lambda$ are $(1,2,3)$, $(2,\lambda,1)$, $(3,1,2)$ coplanar?\\
 \end{formulabox}
 
 \subsection{Reciprocal system of vectors}
-If $\vec a,\vec b,\vec c$ are non-coplanar ($[\vec a\,\vec b\,\vec c]\ne0$), the reciprocal system is
+\begin{itemize}[nosep]
+\item Condition: $\vec a,\vec b,\vec c$ are non-coplanar, i.e.\ $[\vec a\,\vec b\,\vec c]\ne0$.
+\item The reciprocal system is then:
+\end{itemize}
 \[
 \vec a'=\frac{\vec b\times\vec c}{[\vec a\,\vec b\,\vec c]},\qquad
 \vec b'=\frac{\vec c\times\vec a}{[\vec a\,\vec b\,\vec c]},\qquad
 \vec c'=\frac{\vec a\times\vec b}{[\vec a\,\vec b\,\vec c]}.
 \]
-It is the dual basis: crystallography (reciprocal lattice) and oblique coordinate systems use it.
+\begin{itemize}[nosep]
+\item It is the dual basis.
+\item Uses: crystallography (reciprocal lattice) and oblique coordinate systems.
+\end{itemize}
 
 \begin{center}
 \renewcommand{\arraystretch}{1.25}
@@ -256,19 +264,26 @@ $(\hat i\times\hat j)\cdot\big((\hat i+\hat j)\times(\hat j+\hat k)\big)=(\hat i
 
 % ------------------------------------------------------------------
 \section{Vector Differentiation and the Gradient}\label{ch:vector:sec:grad}
-For $\vec a(t)=a_1(t)\hat i+a_2(t)\hat j+a_3(t)\hat k$, differentiate componentwise. Product rules hold with the order of
-cross products preserved: $\frac{d}{dt}(\vec a\times\vec b)=\dot{\vec a}\times\vec b+\vec a\times\dot{\vec b}$.
 \begin{itemize}[nosep]
+\item For $\vec a(t)=a_1(t)\hat i+a_2(t)\hat j+a_3(t)\hat k$, differentiate componentwise.
+\item Product rules hold, with the order of cross products preserved:
+  $\frac{d}{dt}(\vec a\times\vec b)=\dot{\vec a}\times\vec b+\vec a\times\dot{\vec b}$.
 \item $|\vec a|$ constant $\iff\vec a\cdot\dot{\vec a}=0$ (derivative is perpendicular to the vector).
 \item Direction of $\vec a$ constant $\iff\vec a\times\dot{\vec a}=\vec 0$.
 \item For a curve $\vec r(t)$: velocity $\dot{\vec r}$ is tangent; for $\vec r=a\cos\omega t\,\hat i+a\sin\omega t\,\hat j$, $\ddot{\vec r}=-\omega^2\vec r$.
 \end{itemize}
 
-The operator del is $\nabla=\hat i\,\partial_x+\hat j\,\partial_y+\hat k\,\partial_z$. For a scalar field $\phi$,
+\begin{itemize}[nosep]
+\item The operator del is $\nabla=\hat i\,\partial_x+\hat j\,\partial_y+\hat k\,\partial_z$.
+\item The gradient of a scalar field $\phi$ is:
+\end{itemize}
 \[
 \nabla\phi=\grad\phi=\frac{\partial\phi}{\partial x}\hat i+\frac{\partial\phi}{\partial y}\hat j+\frac{\partial\phi}{\partial z}\hat k .
 \]
-$\nabla\phi$ is normal to the level surface $\phi=c$ and points in the direction of fastest increase.
+\begin{itemize}[nosep]
+\item $\nabla\phi$ is normal to the level surface $\phi=c$.
+\item $\nabla\phi$ points in the direction of fastest increase.
+\end{itemize}
 
 \begin{formulabox}
 \begin{itemize}[nosep,leftmargin=1.2em]
@@ -312,13 +327,18 @@ $\cos\theta=\frac{16+4-4}{6\sqrt{21}}=\frac{8}{3\sqrt{21}}$.
 
 % ------------------------------------------------------------------
 \section{Divergence, Curl and Vector Identities}\label{ch:vector:sec:divcurl}
-For $\vec F=F_1\hat i+F_2\hat j+F_3\hat k$:
+\begin{itemize}[nosep]
+\item For $\vec F=F_1\hat i+F_2\hat j+F_3\hat k$, divergence and curl are:
+\end{itemize}
 \[
 \nabla\cdot\vec F=\frac{\partial F_1}{\partial x}+\frac{\partial F_2}{\partial y}+\frac{\partial F_3}{\partial z},\qquad
 \nabla\times\vec F=\begin{vmatrix}\hat i&\hat j&\hat k\\\partial_x&\partial_y&\partial_z\\F_1&F_2&F_3\end{vmatrix}.
 \]
-Divergence is a scalar: net outward flux per unit volume (source density). Curl is a vector: circulation per unit
-area, twice the local angular velocity of a fluid ($\vec\omega=\tfrac12\nabla\times\vec v$).
+\begin{itemize}[nosep]
+\item \textbf{Divergence} is a scalar: net outward flux per unit volume (source density).
+\item \textbf{Curl} is a vector: circulation per unit area.
+\item Curl is twice the local angular velocity of a fluid: $\vec\omega=\tfrac12\nabla\times\vec v$.
+\end{itemize}
 
 \begin{center}
 \renewcommand{\arraystretch}{1.25}
@@ -358,7 +378,7 @@ In particular a radial field $|\vec A|=Kr^n$ (i.e.\ $\vec A=Kr^{n-1}\vec r$) has
 \end{formulabox}
 
 \begin{notebox}[Cylindrical and spherical forms (EM-style items)]
-Electronics questions often state fields with unit vectors $\hat a_\rho,\hat a_\phi,\hat a_z$ or $\hat a_r,\hat a_\theta,\hat a_\phi$.
+Electromagnetics problems often state fields with unit vectors $\hat a_\rho,\hat a_\phi,\hat a_z$ or $\hat a_r,\hat a_\theta,\hat a_\phi$.
 Never differentiate them as if they were Cartesian components.
 \begin{center}
 \renewcommand{\arraystretch}{1.5}
@@ -380,7 +400,7 @@ Cartesian result above), $\nabla\cdot\hat a_r=2/r$. Volume elements: $\rho\,d\rh
 \item A field whose $i$-th component depends only on the $i$-th variable, e.g.\ $(x^2,y^2,z^2)$, always has zero curl.
 \item Any question ``$\nabla\cdot(\nabla\times\vec F)$'' or ``$\nabla\times(\nabla\phi)$'' is $0$ without calculation. ($\nabla\times(\nabla\cdot\vec F)$ is meaningless; do not pick it.)
 \item Scalar potential: integrate $F_1$ w.r.t.\ $x$, then add only the new terms found from $F_2$ and $F_3$.
-  For $yz\hat i+zx\hat j+xy\hat k$: $\int yz\,dx=xyz$ and nothing new appears, so $\phi=xyz+c$ (2079 recall).
+  For $yz\hat i+zx\hat j+xy\hat k$: $\int yz\,dx=xyz$ and nothing new appears, so $\phi=xyz+c$.
 \end{itemize}
 \end{tipbox}
 
@@ -410,12 +430,17 @@ $\nabla^2(x^3+y^3+z^3-3xyz)=6x+6y+6z=6(x+y+z)$ (the $-3xyz$ term contributes not
 
 % ------------------------------------------------------------------
 \section{Line Integrals and Conservative Fields}\label{ch:vector:sec:line}
-For a curve $C:\vec r(t)$, $a\le t\le b$,
+\begin{itemize}[nosep]
+\item For a curve $C:\vec r(t)$, $a\le t\le b$, the line integral is:
+\end{itemize}
 \[
 \int_C\vec F\cdot d\vec r=\int_a^b\vec F(\vec r(t))\cdot\vec r\,'(t)\,dt=\int_C(F_1\,dx+F_2\,dy+F_3\,dz).
 \]
-It represents work done by a force, or circulation when $C$ is closed ($\oint_C$). Reversing the direction of $C$
-changes the sign.
+\begin{itemize}[nosep]
+\item It represents the work done by a force.
+\item When $C$ is closed ($\oint_C$), it represents circulation.
+\item Reversing the direction of $C$ changes the sign.
+\end{itemize}
 
 \begin{formulabox}
 \begin{itemize}[nosep,leftmargin=1.2em]
@@ -430,11 +455,11 @@ changes the sign.
 \begin{tipbox}
 \begin{itemize}[nosep,leftmargin=1.2em]
 \item Before parametrising, test the curl. If it is zero, find $\phi$ and subtract end values; if the path is closed, the answer is $0$.
-  Example (asked in 2079): $\int\vec r\cdot d\vec r$ from $O$ to $(1,1,1)$ $=\big[\tfrac12r^2\big]=\tfrac32$ on every path.
+  Example: $\int\vec r\cdot d\vec r$ from $O$ to $(1,1,1)$ $=\big[\tfrac12r^2\big]=\tfrac32$ on every path.
 \item A closed curve made of pieces~\cite{yt_avalon_c24}: $\oint_C=\int_{C_1}+\int_{C_2}$. On each piece substitute the curve
   ($y=x^2\Rightarrow dy=2x\,dx$) and take the limits in the direction of travel (the return piece runs from $1$ to $0$).
 \item $d\vec r/ds=\hat t$ (unit tangent), so $\int_C\vec F\cdot d\vec r$ adds the tangential component of $\vec F$: work done.
-  Of the three forms $\int\phi\,d\vec r$, $\int\vec F\cdot d\vec r$, $\int\vec F\times d\vec r$, only the middle one is asked.
+  Of the three forms $\int\phi\,d\vec r$, $\int\vec F\cdot d\vec r$, $\int\vec F\times d\vec r$, the middle one is the standard (work) integral.
 \item If the curl is non-zero and the curve is closed and planar, use Green or Stokes instead of parametrising.
 \end{itemize}
 \end{tipbox}
@@ -457,9 +482,11 @@ $\int_C(x^2\,dx+xy\,dy)$ along $y=x$ from $(0,0)$ to $(1,1)$: put $x=y=t$: $\int
 
 % ------------------------------------------------------------------
 \section{Surface and Volume Integrals; Green, Stokes and Gauss}\label{ch:vector:sec:theorems}
-\textbf{Flux} of $\vec F$ through a surface $S$ with unit normal $\hat n$: $\iint_S\vec F\cdot\hat n\,dS$. For a surface
-$z=f(x,y)$ projected on the $xy$-plane, $dS=\dfrac{dx\,dy}{|\hat n\cdot\hat k|}$. A \textbf{volume integral}
-$\iiint_V\phi\,dV$ is an ordinary triple integral.
+\begin{itemize}[nosep]
+\item \textbf{Flux} of $\vec F$ through a surface $S$ with unit normal $\hat n$: $\iint_S\vec F\cdot\hat n\,dS$.
+\item For a surface $z=f(x,y)$ projected on the $xy$-plane: $dS=\dfrac{dx\,dy}{|\hat n\cdot\hat k|}$.
+\item A \textbf{volume integral} $\iiint_V\phi\,dV$ is an ordinary triple integral.
+\end{itemize}
 
 \begin{center}
 \renewcommand{\arraystretch}{1.35}
@@ -473,8 +500,13 @@ Gauss (divergence) & $\displaystyle\oiint_S\vec F\cdot\hat n\,dS=\iiint_V\nabla\
 \bottomrule
 \end{tabular}
 \end{center}
-Orientation: $C$ is traversed anticlockwise (region on the left) and, in Stokes, $\hat n$ follows the right-hand rule
-with $C$; in Gauss, $\hat n$ is the outward normal. Green's theorem is Stokes's theorem for a flat surface in the $xy$-plane.
+\paragraph{Orientation.}
+\begin{itemize}[nosep]
+\item $C$ is traversed anticlockwise (region on the left).
+\item In Stokes, $\hat n$ follows the right-hand rule with $C$.
+\item In Gauss, $\hat n$ is the outward normal.
+\item Green's theorem is Stokes's theorem for a flat surface in the $xy$-plane.
+\end{itemize}
 
 \begin{formulabox}
 \begin{itemize}[nosep,leftmargin=1.2em]
@@ -526,9 +558,9 @@ Stokes: $\vec F=y\hat i+z\hat j+x\hat k$ around $x^2+y^2=a^2$, $z=0$ (anticlockw
 Direct check: $\oint y\,dx=\int_0^{2\pi}a\sin t(-a\sin t)\,dt=-\pi a^2$.
 \end{examplebox}
 
-\begin{notebox}[Exam strategy for this chapter]
+\begin{notebox}[Solving strategy]
 \begin{itemize}[nosep,leftmargin=1.2em]
-\item Vector algebra items are 30--60 second questions: recall the identity, plug in. Do them first.
+\item Vector algebra items: recall the identity, then plug in.
 \item For calculus items, ask in order: (1) Is it an identity ($\nabla\cdot\nabla\times=0$, $\nabla\times\nabla=0$)? (2) Is the
   field conservative? (3) Closed curve or closed surface, so Stokes/Green/Gauss? Only then parametrise.
 \item When options differ by a factor (2, 3, $\tfrac12$, $\pi$), the question is testing a specific constant: re-check that factor.
