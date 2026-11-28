@@ -6,11 +6,6 @@ build/
 *.xdv
 *.toc
 *.out
-*.bbl
-*.blg
-*.bcf
-*.run.xml
+*.pqs
 *.synctex.gz
-.superpowers/
 /main.pdf
-*-blx.bib
