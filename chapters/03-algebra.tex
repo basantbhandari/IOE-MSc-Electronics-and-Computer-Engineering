@@ -20,7 +20,7 @@ Power sums & $\alpha^2+\beta^2=(\alpha+\beta)^2-2\alpha\beta$;\ \ $\alpha^3+\bet
  & $\sum\alpha^2=(\sum\alpha)^2-2\sum\alpha\beta$ (any degree)\\
  & $|\alpha-\beta|=\sqrt{\Delta}/|a|$;\ \ $\dfrac1\alpha+\dfrac1\beta=\dfrac{\alpha+\beta}{\alpha\beta}=-\dfrac bc$\\[2pt]
 From roots & $x^2-(\text{sum})x+(\text{product})=0$\\
-New roots & roots $k\alpha$: replace $x\to x/k$ \cite{yt_avalon_c6};\ roots $1/\alpha$: reverse the coefficients;\ roots $\alpha+h$: replace $x\to x-h$\\
+New roots & roots $k\alpha$: replace $x\to x/k$;\ roots $1/\alpha$: reverse the coefficients;\ roots $\alpha+h$: replace $x\to x-h$\\
 \bottomrule
 \end{tabularx}
 \end{formulabox}
@@ -184,9 +184,9 @@ $\operatorname{Re}z=0$ / $\operatorname{Im}z=0$ & imaginary / real axis\\
 \item Reduce powers mod 3: $\omega^{n}=\omega^{n\bmod 3}$. Example: $2026=3\cdot675+1$, so $\omega^{2026}=\omega$.
 \item Use $1+\omega=-\omega^2$, $1+\omega^2=-\omega$, $\omega+\omega^2=-1$ to collapse brackets.
 \item $x^2+x+1=(x-\omega)(x-\omega^2)$ and $a^3+b^3+c^3-3abc=(a+b+c)(a+b\omega+c\omega^2)(a+b\omega^2+c\omega)$.
-\item ``$\alpha,\beta$ are the imaginary cube roots of unity'': put $\alpha=\omega$, $\beta=\omega^2$; then $\alpha\beta=1$, $\alpha^2=\beta$, $\alpha^{-1}=\beta$ \cite{yt_avalon_c8}.
+\item ``$\alpha,\beta$ are the imaginary cube roots of unity'': put $\alpha=\omega$, $\beta=\omega^2$; then $\alpha\beta=1$, $\alpha^2=\beta$, $\alpha^{-1}=\beta$.
 \item Determinant whose rows each contain $1,\omega,\omega^2$ in some order: add all columns; the first column becomes $0$, so the value is $0$.
-\item Moduli of products and quotients need no simplification: $\left|\frac{1+i}{3+4i}\right|^2=\frac{2}{25}$ \cite{yt_avalon_c7}.
+\item Moduli of products and quotients need no simplification: $\left|\frac{1+i}{3+4i}\right|^2=\frac{2}{25}$.
 \end{itemize}
 \end{tipbox}
 
@@ -239,7 +239,7 @@ Standard series & $e^x=\sum\dfrac{x^n}{n!}$;\ \ $\ln(1+x)=x-\dfrac{x^2}2+\dfrac{
 \item If $a,b,c$ are in AP and $a,x,b$ and $b,y,c$ are in GP, then $x^2,b^2,y^2$ are in AP ($x^2+y^2=b(a+c)=2b^2$).
 \end{itemize}
 
-\begin{formulabox}[AP and GP results worth memorising \cite{yt_avalon_c6}]
+\begin{formulabox}[AP and GP results worth memorising]
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule
 AP: $t_p=q$, $t_q=p$ & $d=-1$, $t_r=p+q-r$, so $t_{p+q}=0$\\
@@ -323,7 +323,7 @@ Derangements & $D_n=n!\sum_{k=0}^n\dfrac{(-1)^k}{k!}$;\ $D_1..D_5=0,1,2,9,44$\\
 \item \textbf{Digits:} the first digit cannot be $0$. Four-digit numbers with distinct digits: $9\cdot9\cdot8\cdot7=4536$.
 \end{itemize}
 
-\begin{formulabox}[Counting rules \cite{yt_avalon_c9,yt_avalon_c10,yt_avalon_c11,yt_avalon_c12,yt_avalon_c13}]
+\begin{formulabox}[Counting rules]
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule
 Fill order & fill the restricted places first (most restricted first); if restrictions clash, use total $-$ complement (e.g.\ divisible by 5 $=$ total $-$ not divisible)\\
@@ -385,7 +385,7 @@ Unitary & $AA^\ast=I$ & $|\det A|=1$; $|\lambda|=1$\\
 Idempotent & $A^2=A$ & eigenvalues $0,1$; $(I-A)$ is also idempotent\\
 Involutory & $A^2=I$ & $A^{-1}=A$; eigenvalues $\pm1$\\
 Nilpotent & $A^k=0$ & all eigenvalues $0$; $\det A=0$; index $=$ least such $k$. A $2\times2$ with trace $0$ and $\det 0$ has $A^2=O$\\
-Periodic & $A^{k+1}=A$ & period $=$ least such $k$ \cite{yt_avalon_c15}\\
+Periodic & $A^{k+1}=A$ & period $=$ least such $k$\\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -405,7 +405,7 @@ Periodic & $A^{k+1}=A$ & period $=$ least such $k$ \cite{yt_avalon_c15}\\
 Scaling & $\det(kA)=k^n\det A$ (each of the $n$ rows picks up a $k$)\\
 Products & $\det(AB)=\det A\det B$;\ \ $\det A^T=\det A$;\ \ $\det A^{-1}=1/\det A$;\ \ $\det A^m=(\det A)^m$\\
 Adjoint & $A\,\operatorname{adj}A=(\operatorname{adj}A)A=(\det A)I$;\ \ $\det(\operatorname{adj}A)=(\det A)^{n-1}$;\ \ $\operatorname{adj}(\operatorname{adj}A)=(\det A)^{n-2}A$\\
- & $\operatorname{adj}(kA)=k^{n-1}\operatorname{adj}A$;\ \ $\operatorname{adj}(AB)=\operatorname{adj}B\,\operatorname{adj}A$;\ \ $\det\operatorname{adj}(\operatorname{adj}A)=(\det A)^{(n-1)^2}$ \cite{yt_avalon_c14}\\
+ & $\operatorname{adj}(kA)=k^{n-1}\operatorname{adj}A$;\ \ $\operatorname{adj}(AB)=\operatorname{adj}B\,\operatorname{adj}A$;\ \ $\det\operatorname{adj}(\operatorname{adj}A)=(\det A)^{(n-1)^2}$\\
 Cofactors & $\det A=\sum_j a_{ij}A_{ij}$ (same row); a row times the cofactors of a \emph{different} row gives $0$\\
 Row operations & swap two rows: sign flips;\ multiply a row by $k$: $\det\times k$;\ add a multiple of one row to another: unchanged\\
 Zero determinant & two equal/proportional rows, a zero row, or rank-1 matrix $uv^T$ of size $n\ge2$\\
@@ -424,7 +424,7 @@ Circulant & $\begin{vmatrix}a&b&c\\b&c&a\\c&a&b\end{vmatrix}=-(a^3+b^3+c^3-3abc)
 \item the largest order of a non-vanishing minor;
 \item the number of linearly independent rows (= columns).
 \end{itemize}
-Properties \cite{yt_avalon_c15}:
+Properties:
 \begin{itemize}[nosep]
 \item $\rho(A)\le\min(m,n)$; a non-zero matrix has $1\le\rho(A)\le\min(m,n)$.
 \item $\rho(O)=0$ and $\rho(A^T)=\rho(A)$.
@@ -511,7 +511,7 @@ Uses:
 \begin{itemize}[nosep]
 \item \textbf{Inverse:} from $A^2-tA+dI=0$, $A^{-1}=\dfrac{tI-A}{d}$.
 \item \textbf{High powers:} reduce $A^n$ to a linear combination of $I$ and $A$ (or of $I,A,A^2$ for $3\times3$).
-\item \textbf{From the eigenvalues:} eigenvalues $1,2,3$ give $(\lambda-1)(\lambda-2)(\lambda-3)=\lambda^3-6\lambda^2+11\lambda-6$, so $A^3-6A^2+11A-6I=O$ \cite{yt_avalon_c16}.
+\item \textbf{From the eigenvalues:} eigenvalues $1,2,3$ give $(\lambda-1)(\lambda-2)(\lambda-3)=\lambda^3-6\lambda^2+11\lambda-6$, so $A^3-6A^2+11A-6I=O$.
 \item Example: $A=\begin{bmatrix}1&1\\1&-1\end{bmatrix}$ has $\operatorname{tr}=0$, $\det=-2$, so $A^2=2I$; hence $A^{2k+1}=2^kA$ and its eigenvalues are $\pm2^k\sqrt2$.
 \end{itemize}
 
@@ -587,7 +587,7 @@ Uses:
 \end{itemize}
 \end{tipbox}
 
-\begin{notebox}[LP and simplex vocabulary \cite{yt_avalon_c17,yt_avalon_c18}]
+\begin{notebox}[LP and simplex vocabulary]
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 Decision variables & the unknowns $x,y$ to be found; the objective function is written in them\\
 Constraints & the limitations; a $\le$ constraint expresses the maximum capacity of a resource; ``mixed'' constraints mix $\le$ and $\ge$\\
@@ -673,7 +673,7 @@ Basic variable & coefficient $1$ in one equation and $0$ in the others\\
 \qans{a}{$P(-2)=-1$, $P(0)=1$, $P(1)=-1$, $P(2)=3$: three sign changes, so a root in each of $(-2,0)$, $(0,1)$, $(1,2)$. A cubic has at most 3, so exactly 3.}
 \mcq{\tagpractice}{The equation whose roots are three times the roots of $5x^2-2x+3=0$ is}
   {$5x^2-6x+3=0$}{$15x^2-6x+9=0$}{$5x^2-6x+27=0$}{$45x^2-6x+1=0$}
-\qans{c}{Roots $k\alpha$: replace $x$ by $x/k$. $5(x/3)^2-2(x/3)+3=0$, times 9: $5x^2-6x+27=0$ \cite{yt_avalon_c6}. Check: sum $6/5=3\cdot\tfrac25$, product $27/5=9\cdot\tfrac35$. Option (b) is the original equation times 3 (same roots).}
+\qans{c}{Roots $k\alpha$: replace $x$ by $x/k$. $5(x/3)^2-2(x/3)+3=0$, times 9: $5x^2-6x+27=0$. Check: sum $6/5=3\cdot\tfrac25$, product $27/5=9\cdot\tfrac35$. Option (b) is the original equation times 3 (same roots).}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{For what value of $p$ is the difference of the roots of $x^2-px+8=0$ equal to $2$?}
   {$\pm2$}{$\pm4$}{$\pm6$}{$\pm8$}
 \qans{c}{$(\alpha-\beta)^2=(\alpha+\beta)^2-4\alpha\beta=p^2-32=4$, so $p=\pm6$ (roots $2,4$ or $-2,-4$).}
@@ -730,7 +730,7 @@ Basic variable & coefficient $1$ in one equation and $0$ in the others\\
 \qans{a}{$|z|=13$: real part $\sqrt{(13+5)/2}=3$, imaginary part $\sqrt{(13-5)/2}=2$, same sign as $b>0$. Check: $(3+2i)^2=5+12i$.}
 \mcq{\tagpractice}{The locus of $z$ satisfying $\left|\dfrac{z-1}{z+1}\right|=1$ is}
   {the imaginary axis}{the unit circle}{the real axis}{the line $y=x$}
-\qans{a}{$|z-1|=|z+1|$: the points equidistant from $1$ and $-1$, i.e.\ the perpendicular bisector $\operatorname{Re}z=0$. Algebraically, $(x-1)^2+y^2=(x+1)^2+y^2\Rightarrow x=0$ \cite{yt_avalon_c8}. It is a line, not the unit circle (that would be $|z|=1$).}
+\qans{a}{$|z-1|=|z+1|$: the points equidistant from $1$ and $-1$, i.e.\ the perpendicular bisector $\operatorname{Re}z=0$. Algebraically, $(x-1)^2+y^2=(x+1)^2+y^2\Rightarrow x=0$. It is a line, not the unit circle (that would be $|z|=1$).}
 \mcq{\tagpractice}{If $\omega$ is a non-real cube root of unity, then $(1-\omega+\omega^2)^5+(1+\omega-\omega^2)^5=$}
   {$-32$}{$0$}{$64$}{$32$}
 \qans{d}{$1+\omega^2=-\omega$ so $1-\omega+\omega^2=-2\omega$; similarly $1+\omega-\omega^2=-2\omega^2$. Sum $=-32(\omega^5+\omega^{10})=-32(\omega^2+\omega)=32$.}
@@ -742,13 +742,13 @@ Basic variable & coefficient $1$ in one equation and $0$ in the others\\
 \qans{d}{$\dfrac1{(4k-1)(4k+3)}=\dfrac14\left(\dfrac1{4k-1}-\dfrac1{4k+3}\right)$; telescoping leaves $\frac14\cdot\frac13=\frac1{12}$. $\frac13$ forgets the factor $\frac14$.}
 \mcq{\tagpractice}{If the 7th term of an AP is $\frac14$ and its 4th term is $\frac17$, then its 28th term is}
   {$1$}{$3$}{$11$}{$28$}
-\qans{a}{$3d=\tfrac14-\tfrac17=\tfrac3{28}$, so $d=\tfrac1{28}=a$ and $t_{28}=28\cdot\tfrac1{28}=1$ \cite{yt_avalon_c6}. Shortcut: $t_p=\tfrac1q$, $t_q=\tfrac1p\Rightarrow t_{pq}=1$.}
+\qans{a}{$3d=\tfrac14-\tfrac17=\tfrac3{28}$, so $d=\tfrac1{28}=a$ and $t_{28}=28\cdot\tfrac1{28}=1$. Shortcut: $t_p=\tfrac1q$, $t_q=\tfrac1p\Rightarrow t_{pq}=1$.}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{The $p$th term of an AP is $q$ and its $q$th term is $p$ ($p\ne q$). Its $r$th term is}
   {$p+q-r$}{$pqr$}{$p+q+r$}{$(p+q)r$}
 \qans{a}{$d=\dfrac{p-q}{q-p}=-1$ and $a=q+(p-1)=p+q-1$, so $t_r=p+q-1-(r-1)=p+q-r$. Test $p=1$, $q=2$: the AP is $2,1,0,\dots$, and $t_3=0=1+2-3$.}
 \mcq{\tagpractice}{The sum to $n$ terms of $3+7+14+24+37+\cdots$ is}
   {$\frac12(3n^2-n+4)$}{$\frac n2(3n^2+n+4)$}{$\frac12(n^2-n+4)$}{$\frac n2(n^2+n+4)$}
-\qans{d}{Test $n=2$: $S_2=3+7=10$; only (d) gives $\frac22(4+2+4)=10$ \cite{yt_avalon_c6}. The differences $4,7,10,13$ form an AP, so $t_n=\frac12(3n^2-n+4)$, which is option (a): the general term, not the sum (trap).}
+\qans{d}{Test $n=2$: $S_2=3+7=10$; only (d) gives $\frac22(4+2+4)=10$. The differences $4,7,10,13$ form an AP, so $t_n=\frac12(3n^2-n+4)$, which is option (a): the general term, not the sum (trap).}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{The sum of the first 6 terms of a GP is 9 times the sum of its first 3 terms. The common ratio is}
   {$3$}{$4$}{$6$}{$2$}
 \qans{d}{$\dfrac{S_6}{S_3}=\dfrac{r^6-1}{r^3-1}=r^3+1=9$, so $r^3=8$ and $r=2$.}
@@ -805,16 +805,16 @@ Basic variable & coefficient $1$ in one equation and $0$ in the others\\
 \qans{c}{Total $\dfrac{6!}{3!\,2!}=60$; NN glued: $\dfrac{5!}{3!}=20$; answer $60-20=40$.}
 \mcq{\tagpractice}{How many five-digit numbers divisible by 5, with all digits different, can be formed from the digits $0,2,3,4,5$?}
   {$96$}{$54$}{$42$}{$72$}
-\qans{c}{Total five-digit numbers: $4\cdot4!=96$ (first digit not 0). Those ending in 2, 3 or 4 (not divisible by 5): $3\cdot3\cdot3!=54$. Answer $96-54=42$ \cite{yt_avalon_c9}. Direct: ending in 0: $4!=24$; ending in 5: $3\cdot3!=18$; total 42 (checked by enumeration).}
+\qans{c}{Total five-digit numbers: $4\cdot4!=96$ (first digit not 0). Those ending in 2, 3 or 4 (not divisible by 5): $3\cdot3\cdot3!=54$. Answer $96-54=42$. Direct: ending in 0: $4!=24$; ending in 5: $3\cdot3!=18$; total 42 (checked by enumeration).}
 \mcq{\tagpractice}{In how many ways can 4 different rings be worn on the 5 fingers of a hand (any number of rings per finger, order on a finger ignored)?}
   {$5\times4$}{$5+4$}{$5^4$}{$4^5$}
-\qans{c}{Each ring (object) chooses a finger (receiver): $5\cdot5\cdot5\cdot5=5^4$, the rule $(\text{receivers})^{\text{objects}}$ \cite{yt_avalon_c10}. $4^5$ lets fingers choose rings, which is the classic reversal.}
+\qans{c}{Each ring (object) chooses a finger (receiver): $5\cdot5\cdot5\cdot5=5^4$, the rule $(\text{receivers})^{\text{objects}}$. $4^5$ lets fingers choose rings, which is the classic reversal.}
 \mcq{\tagpractice}{In how many ways can the letters of the word TRIANGLE be arranged so that no two vowels are next to each other?}
   {$5!\times{}^5P_3$}{$5!\times{}^6P_3$}{$4!\times{}^5P_3$}{$8!\times{}^8P_3$}
-\qans{b}{Gap method \cite{yt_avalon_c12}: arrange the 5 consonants T, R, N, G, L in $5!$ ways; they leave 6 gaps (including both ends); place the 3 vowels I, A, E in 3 different gaps in $^6P_3$ ways. Total $120\cdot120=14400$ (checked by enumeration). Option (c) is the round-table count.}
+\qans{b}{Gap method: arrange the 5 consonants T, R, N, G, L in $5!$ ways; they leave 6 gaps (including both ends); place the 3 vowels I, A, E in 3 different gaps in $^6P_3$ ways. Total $120\cdot120=14400$ (checked by enumeration). Option (c) is the round-table count.}
 \mcq{\tagpractice}{Out of 12 guests, 5 are relatives. In how many ways can 5 guests be invited if at least 3 relatives must be included?}
   {$246$}{$245$}{$244$}{$243$}
-\qans{a}{Cases (relatives, others) $=(3,2),(4,1),(5,0)$: $\binom53\binom72+\binom54\binom71+\binom55=210+35+1=246$ \cite{yt_avalon_c13}.}
+\qans{a}{Cases (relatives, others) $=(3,2),(4,1),(5,0)$: $\binom53\binom72+\binom54\binom71+\binom55=210+35+1=246$.}
 \mcq{\tagmodel{m1_promod_bea2074}}{The matrix $A=\begin{bmatrix}0&1-2i\\-1-2i&0\end{bmatrix}$ is}
   {symmetric}{skew-symmetric}{Hermitian}{skew-Hermitian}
 \qans{d}{$\bar A=\begin{bmatrix}0&1+2i\\-1+2i&0\end{bmatrix}$, so $A^\ast=\bar A^T=\begin{bmatrix}0&-1+2i\\1+2i&0\end{bmatrix}=-A$. It is not skew-symmetric because $a_{21}\ne-a_{12}$ ($-1-2i\ne-1+2i$).}
@@ -913,7 +913,7 @@ Basic variable & coefficient $1$ in one equation and $0$ in the others\\
 \qans{c}{$A^k$ has eigenvalues $\lambda^k$: $3^3=27$, $9^3=729$. Check the given values: trace $12=3+9$, $\det=11+16=27=3\cdot9$. (d) squares instead of cubing.}
 \mcq{\tagpractice}{A $3\times3$ matrix $A$ has eigenvalues $1,2,3$. By the Cayley--Hamilton theorem, $A$ satisfies}
   {$A^3+6A^2+11A+6I=O$}{$A^3-6A^2+11A-6I=O$}{$A^3-6A^2-11A+6I=O$}{$A^2-5A+6I=O$}
-\qans{b}{The characteristic polynomial is $(\lambda-1)(\lambda-2)(\lambda-3)=\lambda^3-6\lambda^2+11\lambda-6$; replace $\lambda$ by $A$ and the constant by $6I$ \cite{yt_avalon_c16}. Signs alternate: $-\sum\lambda$, $+\sum\lambda_i\lambda_j$, $-\prod\lambda$. (d) uses only two eigenvalues.}
+\qans{b}{The characteristic polynomial is $(\lambda-1)(\lambda-2)(\lambda-3)=\lambda^3-6\lambda^2+11\lambda-6$; replace $\lambda$ by $A$ and the constant by $6I$. Signs alternate: $-\sum\lambda$, $+\sum\lambda_i\lambda_j$, $-\prod\lambda$. (d) uses only two eigenvalues.}
 \mcq{\tagpractice}{Maximise $Z=2x+3y$ subject to $x+y\le6$, $x\le4$, $y\le3$, $x,y\ge0$. The maximum value of $Z$ is}
   {$14$}{$18$}{$15$}{$9$}
 \qans{c}{Vertices $(0,0),(4,0),(4,2),(3,3),(0,3)$ give $Z=0,8,14,15,9$. Max $15$ at $(3,3)$. $18$ comes from the infeasible point $(0,6)$.}
@@ -937,5 +937,5 @@ Basic variable & coefficient $1$ in one equation and $0$ in the others\\
 \qans{c}{Points $(0,y)$ are feasible for every $y\ge0$, so $Z=y$ can be made arbitrarily large: unbounded.}
 \mcq{\tagpractice}{In the simplex method, the variable added to the left side of a ``$\le$'' constraint to turn it into an equation is called a}
   {surplus variable}{artificial variable}{slack variable}{additional variable}
-\qans{c}{A slack variable takes up the unused part of a $\le$ resource ($2x+3y\le5\to2x+3y+s_1=5$, $s_1\ge0$). A surplus variable is subtracted from a $\ge$ constraint; an artificial variable is then added to start the simplex table \cite{yt_avalon_c18}.}
+\qans{c}{A slack variable takes up the unused part of a $\le$ resource ($2x+3y\le5\to2x+3y+s_1=5$, $s_1\ge0$). A surplus variable is subtracted from a $\ge$ constraint; an artificial variable is then added to start the simplex table.}
 \end{mcqs}

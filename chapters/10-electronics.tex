@@ -51,7 +51,7 @@
           \item Cut-off: both reverse (open switch).
         \end{itemize}
   \item The operating point on the dc load line is the \textbf{Q-point} (quiescent point).
-  \item \textbf{Characteristic-curve definitions}~\cite{yt_avalon_wlFXlByiZro}:
+  \item \textbf{Characteristic-curve definitions}:
         \begin{itemize}[nosep]
           \item CE input resistance: $r_i=\Delta V_{BE}/\Delta I_B$ at constant $V_{CE}$.
           \item CB input (dynamic) resistance: $r_i=\Delta V_{EB}/\Delta I_E$ at constant
@@ -200,7 +200,7 @@ Use & general amplification & high-frequency, cascode & buffer, impedance matchi
           \item CD (source follower): $A_v=g_mR_S/(1+g_mR_S)<1$.
         \end{itemize}
   \item All three MOSFET configurations amplify, just as all three BJT configurations
-        do~\cite{yt_avalon_wlFXlByiZro}. CD gives current and power gain, not voltage gain.
+        do. CD gives current and power gain, not voltage gain.
   \item The CC stage has high $Z_{in}$ and low $Z_{out}$. This makes it the standard
         \textbf{impedance-matching} buffer.
 \end{itemize}
@@ -326,7 +326,7 @@ $f_H^{(3)} = 1\cdot\sqrt{2^{1/3}-1}=0.51$\,MHz.
 \paragraph{Tuned amplifiers.}
 \begin{itemize}[nosep]
   \item The collector (or drain) load is a parallel \textbf{LC tank}, the defining
-        element~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
+        element.
   \item The stage amplifies a narrow band around $f_0$ (RF/IF stages of receivers).
   \item At resonance the tank is resistive, with dynamic resistance $R_D = L/(Cr) = Q\omega_0L$,
         so gain peaks there.
@@ -586,7 +586,7 @@ PSRR (SVRR) & $\infty$ (0\,$\mu$V/V) & 30\,$\mu$V/V \\
   \item \textbf{Slew rate:}
         \begin{itemize}[nosep]
           \item $SR = (dv_o/dt)_{max}$; unit volt per second, quoted in
-                V/$\mu$s~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
+                V/$\mu$s.
           \item Set by the compensation capacitor: $SR = I_{max}/C_c$.
           \item A sine $V_p\sin\omega t$ needs $\omega V_p\le SR$, so the
                 \textbf{full-power bandwidth} is $f_{max} = SR/(2\pi V_p)$.
@@ -880,7 +880,7 @@ Zener: $R_s=\dfrac{V_{in}-V_Z}{I_Z+I_L}$\qquad LM317: $V_o=1.25\left(1+\dfrac{R_
   \item Ripple factor 1.21 is for half-wave; 0.482 for full-wave. Efficiency 40.6/81.2\,\%
         are rectification efficiencies, not regulator efficiencies. Exactly,
         $\eta_{FW}=8/\pi^2=81.06\,\%$; books print 81.2\,\%, so ``81\,\%'' means the same
-        value~\cite{yt_avalonspace_oTzC88e9Gvo}.
+        value.
 \end{itemize}
 \end{trapbox}
 
@@ -989,10 +989,10 @@ Controlled rectifier & Average output \\
         $\frac{V_m}{\pi}(1+\cos\alpha)$ with a resistive load, but $\frac{2V_m}{\pi}\cos\alpha$
         with a highly inductive (continuous-current) load.
   \item If no load is named, the continuous-current formula is usually intended; read the
-        problem statement~\cite{yt_avalonspace_oTzC88e9Gvo}.
+        problem statement.
 \end{itemize}
 
-\paragraph{Choppers, inverters and device protection~\cite{yt_avalonspace_oTzC88e9Gvo}.}
+\paragraph{Choppers, inverters and device protection.}
 \begin{itemize}[nosep]
   \item \textbf{Step-down chopper} output (on--off waveform of height $V_s$, duty $D$):
         $V_{avg}=DV_s$, $V_{rms}=\sqrt D\,V_s$.
@@ -1287,7 +1287,7 @@ PLL synthesizer: $f_o=Nf_{ref}$
 \mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{The point on the dc load line marked `Q' is called the}{cut-off point}{cut-in point}{breakdown point}{operating point}
 \qans{d}{Q = quiescent (operating) point: the dc $I_C$, $V_{CE}$ with no signal. Cut-in (b) is the diode/BE turn-on voltage, not a load-line point.}
 \mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{The application of a CC (emitter-follower) configured transistor is}{voltage multiplier}{level shifter}{rectification}{impedance matching}
-\qans{d}{CC has high input impedance ($\approx\beta R_E$), low output impedance and $A_v\approx1$, so it is the buffer between a high-impedance source and a low-impedance load. (The Avalon electrical model set asks the same fact as ``which configuration has high input impedance?', answer CC~\cite{yt_avalonspace_oTzC88e9Gvo}.)}
+\qans{d}{CC has high input impedance ($\approx\beta R_E$), low output impedance and $A_v\approx1$, so it is the buffer between a high-impedance source and a low-impedance load. (The Avalon electrical model set asks the same fact as ``which configuration has high input impedance?', answer CC.)}
 \mcq{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{The no-load voltage gain of a fixed-bias CE amplifier (emitter grounded for ac, $r_e$ = small-signal emitter resistance) is}{$-\beta R_C/r_e$}{$\beta R_C/r_e$}{$-R_C/r_e$}{$(\beta/R_C)\,r_e$}
 \qans{c}{$A_v = -\beta i_b R_C/(i_b\beta r_e) = -R_C/r_e$. The recall key is (a), $-\beta R_C/r_e$, which is correct only if ``$r_e$'' denotes $\beta r_e=r_\pi$; with $r_e$ as defined the correct answer is (c). Source key says (a); correct is (c).}
 \mcqlong{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{When a bypass capacitor is connected across the emitter resistor of a CE amplifier, the voltage gain and input impedance}{both increase}{gain increases, input impedance decreases}{gain decreases, input impedance increases}{both decrease}

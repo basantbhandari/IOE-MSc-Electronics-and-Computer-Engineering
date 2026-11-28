@@ -49,7 +49,7 @@ Control bus & control lines, mostly from CPU & RD, WR, IO/$\overline{\text{M}}$,
 
 \paragraph{Instruction cycle.}
 \begin{itemize}[nosep]
-  \item The two basic phases are \textbf{fetch} and \textbf{execute}~\cite{yt_avalon_wlFXlByiZro}.
+  \item The two basic phases are \textbf{fetch} and \textbf{execute}.
   \item In detail: fetch $\to$ decode $\to$ operand fetch (effective address) $\to$ execute
         $\to$ interrupt check.
   \item An interrupt is therefore recognised only \emph{after} the current instruction completes.
@@ -59,7 +59,7 @@ Control bus & control lines, mostly from CPU & RD, WR, IO/$\overline{\text{M}}$,
 $t_1$: MAR $\leftarrow$ PC \qquad $t_2$: MBR $\leftarrow$ M[MAR], \ PC $\leftarrow$ PC$+1$
 \qquad $t_3$: IR $\leftarrow$ MBR.\\
 The fetch \emph{ends} with the instruction moved from the MBR (MDR) into the IR, ready for
-decoding~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
+decoding.
 \end{formulabox}
 
 \paragraph{Control unit design.}
@@ -71,7 +71,7 @@ decoding~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
         and extend; typical of CISC.
   \item Each control word is a micro-instruction.
   \item The sequence of control words for one machine instruction is a
-        \textbf{micro-routine}~\cite{yt_avalon_wlFXlByiZro}.
+        \textbf{micro-routine}.
   \item \textbf{Horizontal microcode:} one bit per control signal, wide words, high parallelism.
   \item \textbf{Vertical microcode:} encoded fields, narrow words, needs decoders.
 \end{itemize}
@@ -364,7 +364,7 @@ Parity generator & XOR tree. \\
 \begin{tipbox}
 Count the lines, not the gates, first: a $2^n{:}1$ MUX has $n$ select lines and a $2^n{:}n$
 encoder has $n$ outputs, one OR gate each. For 8 inputs both answers
-are 3~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
+are 3.
 \end{tipbox}
 
 \begin{tipbox}
@@ -636,7 +636,7 @@ associativity $k$:
         fragmentation.
   \item \textbf{Overlays:} before virtual memory, programs larger than main memory were run by
         splitting them into parts loaded into the same region one at a
-        time~\cite{yt_avalon_wlFXlByiZro}. The programmer did the splitting.
+        time. The programmer did the splitting.
   \item \textbf{Thrashing:} the CPU spends most of its time servicing page faults because the
         working set does not fit.
 \end{itemize}
@@ -688,7 +688,7 @@ $=2^{20}\times4=4$\,MB per process, which is why multilevel tables are used.
   \item In a 1-address (accumulator) instruction, the accumulator is the implied second
         operand and the destination.
   \item The 8085's \code{ADD B} or \code{ADD A} (A $\leftarrow$ A $+$ A) is
-        one-address~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
+        one-address.
 \end{itemize}
 
 \begin{center}
@@ -733,7 +733,7 @@ Examples & ARM, MIPS, RISC-V & x86, VAX, 8085/8086 \\
         instructions (e.g.\ IF, ID, EX, MEM, WB).
   \item Ideal CPI $=1$.
   \item All stages move on one common clock set by the slowest stage. A stage that finishes
-        early stays idle for the rest of the period~\cite{yt_avalon_wlFXlByiZro}.
+        early stays idle for the rest of the period.
   \item A taken branch loads the \textbf{branch target} (the instruction at the branch address)
         instead of PC$+1$.
 \end{itemize}
@@ -1014,13 +1014,13 @@ to memory for execution.
 \begin{mcqs}
 \subsection*{Past IOE MSc questions}
 \mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{The number of OR gates required in an octal-to-binary (8:3) encoder is}{3}{4}{7}{8}
-\qans{a}{One OR gate per output bit: $Y_2=D_4+D_5+D_6+D_7$, $Y_1=D_2+D_3+D_6+D_7$, $Y_0=D_1+D_3+D_5+D_7$, i.e.\ three 4-input OR gates ($D_0$ is not connected; it gives 000). In general a $2^n{:}n$ encoder needs $n$ OR gates. Option (b) counts the inputs per gate; (c) the inputs that are actually wired ($D_1$--$D_7$); (d) all eight inputs (verified by brute force over the 8 one-hot inputs). (Memory-based recall of the 2079 EC paper~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}; the sheet gives only the stem and answer, so the options are added.)}
+\qans{a}{One OR gate per output bit: $Y_2=D_4+D_5+D_6+D_7$, $Y_1=D_2+D_3+D_6+D_7$, $Y_0=D_1+D_3+D_5+D_7$, i.e.\ three 4-input OR gates ($D_0$ is not connected; it gives 000). In general a $2^n{:}n$ encoder needs $n$ OR gates. Option (b) counts the inputs per gate; (c) the inputs that are actually wired ($D_1$--$D_7$); (d) all eight inputs (verified by brute force over the 8 one-hot inputs). (Memory-based recall of the 2079 EC paper; the sheet gives only the stem and answer, so the options are added.)}
 \mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{The number of select lines in an 8:1 multiplexer is}{1}{3}{4}{8}
-\qans{b}{A $2^n{:}1$ MUX needs $n$ select lines: $8=2^3\Rightarrow3$. Option (a) is the number of outputs; (c) halves the inputs ($8/2$) instead of taking $\log_2 8$; (d) is the number of data inputs. (Memory-based recall of the 2079 EC paper~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}; the sheet gives only the stem and answer, so the options are added.)}
+\qans{b}{A $2^n{:}1$ MUX needs $n$ select lines: $8=2^3\Rightarrow3$. Option (a) is the number of outputs; (c) halves the inputs ($8/2$) instead of taking $\log_2 8$; (d) is the number of data inputs. (Memory-based recall of the 2079 EC paper; the sheet gives only the stem and answer, so the options are added.)}
 \mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{\code{ADD A} is a \underline{\hspace{1.5cm}} instruction.}{zero-address}{one-address}{two-address}{three-address}
-\qans{b}{Only one operand is named in the instruction; the accumulator is the implied second operand and destination (A $\leftarrow$ A $+$ operand), which is the one-address (accumulator) format. Zero-address instructions (stack machines) name no operand; two- and three-address forms name every operand, e.g.\ \code{ADD R1,R2}. (Memory-based recall of the 2079 EC paper~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}; the sheet gives only the stem and answer, so the options are added.)}
+\qans{b}{Only one operand is named in the instruction; the accumulator is the implied second operand and destination (A $\leftarrow$ A $+$ operand), which is the one-address (accumulator) format. Zero-address instructions (stack machines) name no operand; two- and three-address forms name every operand, e.g.\ \code{ADD R1,R2}. (Memory-based recall of the 2079 EC paper; the sheet gives only the stem and answer, so the options are added.)}
 \mcqlong{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{The instruction fetch cycle ends with}{transferring the contents of the PC to the MAR}{reading the memory word into the MBR}{placing the data in the MBR into the IR (for decoding)}{storing the result of the instruction in memory}
-\qans{c}{Fetch micro-operations: $t_1$: MAR $\leftarrow$ PC; $t_2$: MBR $\leftarrow$ M[MAR], PC $\leftarrow$ PC$+1$; $t_3$: IR $\leftarrow$ MBR. The last step moves the instruction from the MBR into the IR, ready for decoding. (a) is the first step and (b) the middle one; (d) belongs to the execute cycle. The recall sheet words the answer as ``decoding the data in MBR and placing it in IR''. (Memory-based recall of the 2079 EC paper~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}; the sheet gives only the stem and answer, so the options are added.)}
+\qans{c}{Fetch micro-operations: $t_1$: MAR $\leftarrow$ PC; $t_2$: MBR $\leftarrow$ M[MAR], PC $\leftarrow$ PC$+1$; $t_3$: IR $\leftarrow$ MBR. The last step moves the instruction from the MBR into the IR, ready for decoding. (a) is the first step and (b) the middle one; (d) belongs to the execute cycle. The recall sheet words the answer as ``decoding the data in MBR and placing it in IR''. (Memory-based recall of the 2079 EC paper; the sheet gives only the stem and answer, so the options are added.)}
 \subsection*{Fundamentals of architecture and organization}
 \mcqlong{\tagext{NEC Licence}{ec2_nec_actemodel}}{What is the purpose of the control unit in a CPU?}{To perform arithmetic and logical operations on data}{To store and retrieve data from memory}{To interpret instructions and control the flow of data within the CPU}{To print data from memory}
 \qans{c}{The CU decodes instructions and issues timing/control signals; (a) is the ALU's job and (b) is memory's.}

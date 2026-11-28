@@ -62,7 +62,7 @@ Depth: B.E. level courses of T.U.
 
 ## Build
 
-Build the book (MacTeX: XeLaTeX + latexmk + bibtex):
+Build the book (MacTeX: XeLaTeX + latexmk):
 
     make            # -> build/main.pdf
     make force      # full rebuild

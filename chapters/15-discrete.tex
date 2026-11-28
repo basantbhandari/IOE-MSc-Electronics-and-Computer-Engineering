@@ -319,7 +319,7 @@ Chomsky type & Grammar & Language & Machine\\
   \begin{itemize}[nosep]
   \item Hence $\{a^nb^n\}$, $\{ww^R\}$, \textbf{palindromes}, balanced parentheses and
     $\{a^p: p\text{ prime}\}$ are not regular.
-  \item Palindromes \emph{cannot} be recognised by an FSA, but a PDA can~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
+  \item Palindromes \emph{cannot} be recognised by an FSA, but a PDA can.
   \item A TM is more powerful because its unbounded tape lets it remember arbitrarily long input.
   \end{itemize}
 \item \textbf{Pumping lemma} (regular): if $L$ is regular, there is a $p$ such that every $w\in L$ with
@@ -484,10 +484,10 @@ Particular solution of $a_n=3a_{n-1}+2^n$: try $A2^n$: $A2^n=3A2^{n-1}+2^n\Right
 \item \textbf{Special graphs:} $K_n$, cycle $C_n$, wheel $W_n$ ($C_n$ + hub), $n$-cube $Q_n$,
   complete bipartite $K_{m,n}$, star $K_{1,n}$.
 \item \textbf{Null (empty, edgeless) graph} $N_n=\overline{K_n}$: $n$ vertices, no
-  edges~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
+  edges.
 \item The \textbf{trivial graph} is the special case $N_1$: one vertex, no edges.
 \item \textbf{Regular graph}: every vertex has the same degree ($k$-regular). $K_n$, $C_n$, $Q_n$ and $N_n$
-  are regular; the star $K_{1,n}$ ($n\ge2$) is not (centre $n$, leaves 1)~\cite{yt_avalon_wlFXlByiZro}.
+  are regular; the star $K_{1,n}$ ($n\ge2$) is not (centre $n$, leaves 1).
 \item \textbf{Bipartite test}: 2-colour by BFS/DFS; bipartite iff no edge joins equal colours; $O(V+E)$.
 \end{itemize}
 
@@ -542,7 +542,7 @@ Connected graph & at least $n-1$ edges
 \item Binary tree of height $h$: at most $2^{h+1}-1$ nodes and $2^h$ leaves.
 \item Cayley: $K_n$ has $n^{n-2}$ labelled spanning trees.
 \item A tree is \textbf{maximally acyclic} (adding any edge creates exactly one cycle) and
-  \textbf{minimally connected} (removing any edge disconnects it)~\cite{yt_avalon_wlFXlByiZro}.
+  \textbf{minimally connected} (removing any edge disconnects it).
 \item Binary-tree traversals: preorder = root, left, right; inorder = left, root, right; postorder =
   left, right, root. Applications: Huffman (prefix-free) codes, binary search trees, expression trees.
 \end{itemize}
@@ -605,7 +605,7 @@ Kruskal & sort edges; add if no cycle (union--find) & $O(E\log E)$\\
 \item ``Homeomorphic'' (subdivision), not ``isomorphic'', and ``$K_5$ \textbf{or} $K_{3,3}$'' in Kuratowski.
 \item A $k$-regular graph with even $k$ has an Euler circuit only if it is also connected.
 \item Edgeless graph $=$ \emph{null/empty} graph; ``trivial graph'' strictly means the one-vertex graph.
-  A star $K_{1,n}$ is \emph{not} regular~\cite{yt_avalon_wlFXlByiZro}.
+  A star $K_{1,n}$ is \emph{not} regular.
 \end{itemize}
 \end{trapbox}
 
@@ -629,7 +629,7 @@ A connected planar graph has 10 vertices and 6 faces. $e=v+f-2=\mathbf{14}$. Che
 \subsection*{Past IOE MSc questions}
 \mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{The pumping lemma (for regular languages) is used to show that a language is}
   {non-regular}{regular}{context-free}{recursively enumerable}
-\qans{a}{Every regular language satisfies the pumping property, so a language that violates it is not regular. Satisfying it proves nothing, so it cannot show regularity; ``context-free'' and ``recursively enumerable'' need other tools (the CFL pumping lemma, Turing machines). The 2079 memory sheet gives the answer ``a language is not regular''; NEC Licence 2080 recall sets asked the same item~\cite{ec3_studocu_nec2080tp}.}
+\qans{a}{Every regular language satisfies the pumping property, so a language that violates it is not regular. Satisfying it proves nothing, so it cannot show regularity; ``context-free'' and ``recursively enumerable'' need other tools (the CFL pumping lemma, Turing machines). The 2079 memory sheet gives the answer ``a language is not regular''; NEC Licence 2080 recall sets asked the same item.}
 \mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{A graph with $n\ge2$ vertices and no edges between them is called a}
   {complete graph}{null (empty) graph}{connected graph}{cycle graph}
 \qans{b}{An edgeless graph is the null (empty) graph $N_n=\overline{K_n}$. The memory sheet wrote ``empty (or trivial graph)''; strictly, the \emph{trivial} graph is the single-vertex graph $N_1$, so ``null/empty'' is the safe answer. A complete graph has all $\binom n2$ edges; with $n\ge2$ and no edges there is no path between two vertices, so it is disconnected; a cycle $C_n$ needs $n$ edges.}

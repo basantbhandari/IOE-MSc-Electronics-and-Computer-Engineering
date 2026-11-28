@@ -22,7 +22,7 @@
   centroid of a triangle: $(\vec a+\vec b+\vec c)/3$.
 \item Collinear: $\vec a=\lambda\vec b$ $\iff$ $\vec a\times\vec b=\vec 0$. Points $A,B,C$ collinear $\iff \vec{AB}\times\vec{AC}=\vec 0$
   (in the plane: $\tfrac12\begin{vmatrix}x_1&y_1&1\\x_2&y_2&1\\x_3&y_3&1\end{vmatrix}=0$).
-\item Position-vector test~\cite{yt_avalon_c20}: if $x\vec a+y\vec b+z\vec c=\vec 0$ with $x+y+z=0$ (not all zero), the points
+\item Position-vector test: if $x\vec a+y\vec b+z\vec c=\vec 0$ with $x+y+z=0$ (not all zero), the points
   $A,B,C$ are collinear, because $\vec c=\dfrac{x\vec a+y\vec b}{x+y}$ is a section-formula point of $AB$.
   If the coefficients do not sum to zero (e.g.\ $\vec a+\vec b+\vec c=\vec 0$), the three \emph{vectors} are only coplanar.
 \end{itemize}
@@ -168,7 +168,7 @@ Properties:
   online keys print it as correct.
 \item $[\vec a\times\vec b,\ \vec b\times\vec c,\ \vec c\times\vec a]$ is the \emph{square} of the box product, not the box product itself.
 \item The tetrahedron needs the $\tfrac16$, and the edges must start from the \emph{same} vertex.
-\item Check that a product is meaningful before computing~\cite{yt_avalon_c21}: $\vec a\times\vec b\cdot\vec c$ is fine
+\item Check that a product is meaningful before computing: $\vec a\times\vec b\cdot\vec c$ is fine
   (vector $\cdot$ vector), but $(\vec a\cdot\vec b)\cdot\vec c$ and $(\vec a\times\vec b)\cdot(\vec c\cdot\vec d)$ dot a scalar with a vector and are undefined.
 \end{itemize}
 \end{trapbox}
@@ -176,7 +176,7 @@ Properties:
 \begin{examplebox}
 $\vec a,\vec b$ are unit vectors with $[\vec a\ \vec b\ \vec a\times\vec b]=\tfrac14$. Find the angle between them.\\
 \emph{Solution.} $[\vec a\ \vec b\ \vec a\times\vec b]=(\vec a\times\vec b)\cdot(\vec a\times\vec b)=\sin^2\theta=\tfrac14$, so
-$\theta=\pi/6$ or $5\pi/6$~\cite{m1_promod_bea2074}.
+$\theta=\pi/6$ or $5\pi/6$.
 \end{examplebox}
 
 \begin{examplebox}
@@ -237,7 +237,7 @@ Expansion & $\vec r=(\vec r\cdot\vec a')\vec a+(\vec r\cdot\vec b')\vec b+(\vec 
 \begin{itemize}[nosep,leftmargin=1.2em]
 \item Any expression like $(\vec a+\vec b)\cdot\vec a'+(\vec b+\vec c)\cdot\vec b'+\dots$: keep only the ``matching'' pairs
   ($\vec x\cdot\vec x'=1$) and drop the rest (0). Count the matches. So $\vec a\cdot\vec a'+\vec b\cdot\vec b'+\vec c\cdot\vec c'=3$
-  (a scalar), while $\vec a\times\vec a'+\vec b\times\vec b'+\vec c\times\vec c'=\vec 0$ (a vector)~\cite{yt_avalon_c25}.
+  (a scalar), while $\vec a\times\vec a'+\vec b\times\vec b'+\vec c\times\vec c'=\vec 0$ (a vector).
 \item The four-vector scalar product is a $2\times2$ determinant of dot products: ``first-with-first times second-with-second minus the cross pairs''.
 \item With $\vec c=\vec a$, $\vec d=\vec b$ it reduces to the Lagrange identity: a quick self-check.
 \end{itemize}
@@ -414,7 +414,7 @@ Cartesian result above), $\nabla\cdot\hat a_r=2/r$. Volume elements: $\rho\,d\rh
 \end{trapbox}
 
 \begin{examplebox}
-Find $k_1,k_2,k_3$ so that $\vec F=(3y-k_1z)\hat i+(k_2x-2z)\hat j-(k_3y+z)\hat k$ is irrotational~\cite{m1_examside_ecevc}.\\
+Find $k_1,k_2,k_3$ so that $\vec F=(3y-k_1z)\hat i+(k_2x-2z)\hat j-(k_3y+z)\hat k$ is irrotational.\\
 \emph{Solution.} $\hat i$: $\partial_yF_3-\partial_zF_2=-k_3+2=0$; $\hat j$: $\partial_zF_1-\partial_xF_3=-k_1=0$;
 $\hat k$: $\partial_xF_2-\partial_yF_1=k_2-3=0$. So $(k_1,k_2,k_3)=(0,3,2)$.
 \end{examplebox}
@@ -456,7 +456,7 @@ $\nabla^2(x^3+y^3+z^3-3xyz)=6x+6y+6z=6(x+y+z)$ (the $-3xyz$ term contributes not
 \begin{itemize}[nosep,leftmargin=1.2em]
 \item Before parametrising, test the curl. If it is zero, find $\phi$ and subtract end values; if the path is closed, the answer is $0$.
   Example: $\int\vec r\cdot d\vec r$ from $O$ to $(1,1,1)$ $=\big[\tfrac12r^2\big]=\tfrac32$ on every path.
-\item A closed curve made of pieces~\cite{yt_avalon_c24}: $\oint_C=\int_{C_1}+\int_{C_2}$. On each piece substitute the curve
+\item A closed curve made of pieces: $\oint_C=\int_{C_1}+\int_{C_2}$. On each piece substitute the curve
   ($y=x^2\Rightarrow dy=2x\,dx$) and take the limits in the direction of travel (the return piece runs from $1$ to $0$).
 \item $d\vec r/ds=\hat t$ (unit tangent), so $\int_C\vec F\cdot d\vec r$ adds the tangential component of $\vec F$: work done.
   Of the three forms $\int\phi\,d\vec r$, $\int\vec F\cdot d\vec r$, $\int\vec F\times d\vec r$, the middle one is the standard (work) integral.
@@ -527,7 +527,7 @@ Gauss (divergence) & $\displaystyle\oiint_S\vec F\cdot\hat n\,dS=\iiint_V\nabla\
 \item Closed curve + circulation $\Rightarrow$ Stokes/Green. Constant curl $\Rightarrow$ answer $=(\nabla\times\vec F)\cdot\hat n\times$ area.
 \item On a cube $[0,1]^3$, a term linear in a variable averages to $\tfrac12$: $\iiint(4z-y)\,dV=4\cdot\tfrac12-\tfrac12=\tfrac32$.
 \item The flux of a constant vector field through any closed surface is $0$.
-\item Green shortcut~\cite{yt_avalon_c26}: $\oint_C(\alpha y\,dx+\beta x\,dy)=(\beta-\alpha)\times(\text{area inside }C)$.
+\item Green shortcut: $\oint_C(\alpha y\,dx+\beta x\,dy)=(\beta-\alpha)\times(\text{area inside }C)$.
   E.g.\ $\oint(y\,dx+2x\,dy)$ round $x^2+y^2=9$ is $1\cdot9\pi$; $\oint(2y\,dx-3x\,dy)$ round the triangle $(0,0),(3,0),(0,2)$ is $-5\cdot3=-15$.
 \item Gauss shortcuts: $\oiint(ax\hat i+by\hat j+cz\hat k)\cdot\hat n\,dS=(a+b+c)V$;\quad $\oiint\nabla r^2\cdot\hat n\,dS=\iiint\nabla^2r^2\,dV=6V$.
 \end{itemize}
@@ -572,7 +572,7 @@ Direct check: $\oint y\,dx=\int_0^{2\pi}a\sin t(-a\sin t)\,dt=-\pi a^2$.
 \mcq{\tagpast{Past 2079, recalled topic}{yt_avalon_Kw36dmNOg68}}{If $\vec F=x\hat i+y\hat j+z\hat k$, then $\int_C\vec F\cdot d\vec r$ along a path $C$ from $(0,0,0)$ to $(1,1,1)$ is}{$\frac12$}{$\frac32$}{$3$}{$0$}
 \qans{b}{Wording reconstructed from the recalled topic ``line integral of $\vec F\cdot d\vec r$, $\vec F=x\hat i+y\hat j+z\hat k$, $(0,0,0)$ to $(1,1,1)$''. $\nabla\times\vec r=\vec 0$ and $\vec r=\nabla\big(\tfrac12r^2\big)$, so the integral is path independent: $\tfrac12(1+1+1)-0=\tfrac32$ (sympy: same value on the straight line and on $(t,t^2,t^3)$). $\tfrac12$ integrates only the $x$-component; $3$ forgets the $\tfrac12$; $0$ is the closed-path answer.}
 \mcq{\tagpast{Past 2079, recalled topic}{yt_avalon_Kw36dmNOg68}}{The divergence of $\vec F=x\hat i+y\hat j+z\hat k$ is}{$0$}{$1$}{$3$}{$x+y+z$}
-\qans{c}{Wording reconstructed from the recalled topic ``divergence of a function''; the position vector is the most likely field (GATE EC 2013 asked the same item~\cite{m1_examside_ecevc}). $\nabla\cdot\vec r=\partial_xx+\partial_yy+\partial_zz=3$. $0$ is the curl; $1$ differentiates only the $x$-component; $x+y+z$ adds the components instead of differentiating them.}
+\qans{c}{Wording reconstructed from the recalled topic ``divergence of a function''; the position vector is the most likely field (GATE EC 2013 asked the same item). $\nabla\cdot\vec r=\partial_xx+\partial_yy+\partial_zz=3$. $0$ is the curl; $1$ differentiates only the $x$-component; $x+y+z$ adds the components instead of differentiating them.}
 \mcq{\tagpast{Past 2079, memory-based}{yt_pradipbudhachhetri_65PLJWk4PA8}}{If $\vec F=yz\,\hat i+zx\,\hat j+xy\,\hat k$, then a scalar potential $\phi$ with $\vec F=\nabla\phi$ is}{$xy+yz+zx+c$}{$\frac12xyz+c$}{$x^2y^2z^2+c$}{$xyz+c$}
 \qans{d}{Stem from a candidate's memory-based 2079 sheet; the options are ours. $\nabla(xyz)=(yz,\,zx,\,xy)=\vec F$, so $\phi=xyz+c$. $\nabla(xy+yz+zx)=(y+z,\,z+x,\,x+y)$, a different field; $\tfrac12xyz$ gives half of $\vec F$; $x^2y^2z^2$ multiplies the three components together.}
 \mcq{\tagpast{Past 2076}{yt_avalon_Kw36dmNOg68}}{If $\phi=xyz$, then $\nabla\times(\nabla\phi)$ is}{$3$}{$0$}{$xyz$}{$x+y+z$}
@@ -594,7 +594,7 @@ Direct check: $\oint y\,dx=\int_0^{2\pi}a\sin t(-a\sin t)\,dt=-\pi a^2$.
 \mcq{\tagpractice}{The scalar projection of $\vec a=2\hat i+3\hat j-\hat k$ on $\vec b=\hat i+2\hat j+2\hat k$ is}{$\frac{6}{\sqrt{14}}$}{$6$}{$\frac23$}{$2$}
 \qans{d}{$\vec a\cdot\vec b=2+6-2=6$, $|\vec b|=3$; projection $=6/3=2$. $\frac23$ divides by $|\vec b|^2$ (that is the coefficient of the vector projection); $6/\sqrt{14}$ is the projection of $\vec b$ on $\vec a$.}
 \mcq{\tagpractice}{If $|\vec a|=3$, $|\vec b|=4$ and $|\vec a+\vec b|=5$, then $|\vec a-\vec b|$ is}{$1$}{$7$}{$5$}{$\sqrt7$}
-\qans{c}{$25=9+16+2\,\vec a\cdot\vec b\Rightarrow\vec a\cdot\vec b=0$, so $|\vec a-\vec b|^2=9+16-0=25$ and $|\vec a-\vec b|=5$ (perpendicular vectors: both diagonals equal). $1$ and $7$ treat the magnitudes as collinear. (Class example~\cite{yt_avalon_c21}.)}
+\qans{c}{$25=9+16+2\,\vec a\cdot\vec b\Rightarrow\vec a\cdot\vec b=0$, so $|\vec a-\vec b|^2=9+16-0=25$ and $|\vec a-\vec b|=5$ (perpendicular vectors: both diagonals equal). $1$ and $7$ treat the magnitudes as collinear. (Class example.)}
 \mcq{\tagpractice}{The area of the triangle with vertices $A(1,1,1)$, $B(1,2,3)$ and $C(2,3,1)$ is}{$\frac{\sqrt{29}}{2}$}{$\frac{\sqrt{21}}{2}$}{$\frac{21}{2}$}{$\sqrt{21}$}
 \qans{b}{$\vec{AB}\times\vec{AC}=(0,1,2)\times(1,2,0)=(-4,2,-1)$, magnitude $\sqrt{21}$; triangle area $=\tfrac12\sqrt{21}$. $\sqrt{21}$ is the parallelogram.}
 \mcq{\tagpractice}{If $|\vec a|=2$, $|\vec b|=5$ and $\vec a\cdot\vec b=8$, then $|\vec a\times\vec b|$ is}{$36$}{$\sqrt{164}$}{$6$}{$2$}
@@ -606,7 +606,7 @@ Direct check: $\oint y\,dx=\int_0^{2\pi}a\sin t(-a\sin t)\,dt=-\pi a^2$.
 \mcq{\tagpractice}{If $\vec a+\vec b+\vec c=\vec 0$ with $|\vec a|=3$, $|\vec b|=5$, $|\vec c|=7$, the angle between $\vec a$ and $\vec b$ is}{$45^\circ$}{$30^\circ$}{$60^\circ$}{$120^\circ$}
 \qans{c}{$|\vec c|^2=|\vec a+\vec b|^2$: $49=9+25+2\vec a\cdot\vec b\Rightarrow\vec a\cdot\vec b=7.5$, $\cos\theta=7.5/15=\frac12$, $\theta=60^\circ$. $120^\circ$ is the interior angle of the triangle formed by the vectors, not the angle between $\vec a$ and $\vec b$.}
 \mcqlong{\tagpractice}{If $2\vec a+3\vec b-5\vec c=\vec 0$, the points $A,B,C$ with position vectors $\vec a,\vec b,\vec c$ are}{collinear, and $C$ divides $AB$ internally in the ratio $3:2$}{collinear, and $C$ divides $AB$ internally in the ratio $2:3$}{not collinear but coplanar}{the vertices of a right-angled triangle}
-\qans{a}{Coefficients $2+3-5=0$, so the points are collinear, with $\vec c=\frac{2\vec a+3\vec b}{5}=\vec a+\tfrac35(\vec b-\vec a)$. Hence $AC:CB=3:2$ (section formula $\frac{m\vec b+n\vec a}{m+n}$ with $m=3$, $n=2$). Reading the ratio off the coefficients of $\vec a,\vec b$ in order gives the wrong $2:3$. (Class example~\cite{yt_avalon_c20}.)}
+\qans{a}{Coefficients $2+3-5=0$, so the points are collinear, with $\vec c=\frac{2\vec a+3\vec b}{5}=\vec a+\tfrac35(\vec b-\vec a)$. Hence $AC:CB=3:2$ (section formula $\frac{m\vec b+n\vec a}{m+n}$ with $m=3$, $n=2$). Reading the ratio off the coefficients of $\vec a,\vec b$ in order gives the wrong $2:3$. (Class example.)}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{If $\vec a$ and $\vec b$ are the diagonals of a parallelogram, its vector area is}{$\frac12(\vec a\times\vec b)$}{$\frac12|\vec a\times\vec b|$}{$\vec a\times\vec b$}{$\frac14(\vec a\times\vec b)$}
 \qans{a}{Sides $\vec p,\vec q$ give diagonals $\vec a=\vec p+\vec q$, $\vec b=\vec q-\vec p$, and $\vec a\times\vec b=2\,\vec p\times\vec q$; so the vector area $\vec p\times\vec q=\tfrac12(\vec a\times\vec b)$. Option b is its magnitude, a scalar, not a vector area; $\vec a\times\vec b$ is the formula for adjacent sides.}
 \mcq{\tagmodel{m1_promod_bea2074}}{If $\vec a$ and $\vec b$ are unit vectors such that $[\vec a\ \vec b\ \vec a\times\vec b]=\frac14$, the angle between $\vec a$ and $\vec b$ is}{$\frac\pi3$}{$\frac\pi4$}{$\frac\pi6$}{$\frac\pi2$}
@@ -650,7 +650,7 @@ Direct check: $\oint y\,dx=\int_0^{2\pi}a\sin t(-a\sin t)\,dt=-\pi a^2$.
 \mcq{\tagpractice}{The directional derivative of $\phi=xy^2+yz^3$ at $(2,-1,1)$ in the direction of $\hat i+2\hat j+2\hat k$ is}{$-\frac{13}{3}$}{$-11$}{$\frac{11}{3}$}{$-\frac{11}{3}$}
 \qans{d}{$\nabla\phi=(y^2,\ 2xy+z^3,\ 3yz^2)=(1,-3,-3)$. $D=\frac{(1,-3,-3)\cdot(1,2,2)}{3}=\frac{-11}{3}$. $-11$ forgets to normalise the direction.}
 \mcq{\tagpractice}{A unit vector normal to the surface $xy^3z^2=4$ at $(-1,-1,2)$ is}{$-4\hat i-12\hat j+4\hat k$}{$\frac{1}{\sqrt{11}}(\hat i+3\hat j+\hat k)$}{$\frac{1}{\sqrt6}(-\hat i-2\hat j+\hat k)$}{$\frac{1}{\sqrt{11}}(-\hat i-3\hat j+\hat k)$}
-\qans{d}{$\phi=xy^3z^2$: $\nabla\phi=(y^3z^2,\,3xy^2z^2,\,2xy^3z)=(-4,-12,4)$ at $(-1,-1,2)$, magnitude $4\sqrt{11}$. $\hat n=\frac{1}{\sqrt{11}}(-1,-3,1)$. Option a is the gradient itself (not unit); option b has the signs of $x$ and $y$ lost. (Class MCQ~\cite{yt_avalon_c25}.)}
+\qans{d}{$\phi=xy^3z^2$: $\nabla\phi=(y^3z^2,\,3xy^2z^2,\,2xy^3z)=(-4,-12,4)$ at $(-1,-1,2)$, magnitude $4\sqrt{11}$. $\hat n=\frac{1}{\sqrt{11}}(-1,-3,1)$. Option a is the gradient itself (not unit); option b has the signs of $x$ and $y$ lost. (Class MCQ.)}
 \mcq{\tagpractice}{The angle $\theta$ between the surfaces $x^2+y^2+z^2=9$ and $z=x^2+y^2-3$ at $(2,-1,2)$ satisfies $\cos\theta=$}{$\frac{2}{\sqrt{21}}$}{$\frac{8}{\sqrt{21}}$}{$\frac{8}{3\sqrt{21}}$}{$\frac{4}{3\sqrt{21}}$}
 \qans{c}{$\nabla\phi_1=(4,-2,4)$ ($|\,|=6$); with $\phi_2=x^2+y^2-z$, $\nabla\phi_2=(4,-2,-1)$ ($|\,|=\sqrt{21}$). $\cos\theta=\frac{16+4-4}{6\sqrt{21}}=\frac{8}{3\sqrt{21}}$. Taking the $z$-component of $\nabla\phi_2$ as $+1$ gives $\frac{24}{6\sqrt{21}}$, a wrong value.}
 \mcq{\tagpractice}{For $r=|\vec r|\ne0$, $\nabla\!\left(\dfrac1r\right)$ equals}{$-\dfrac{1}{r^2}$}{$-\dfrac{\vec r}{r^3}$}{$-\dfrac{\vec r}{r^2}$}{$\dfrac{\vec r}{r^3}$}
@@ -658,11 +658,11 @@ Direct check: $\oint y\,dx=\int_0^{2\pi}a\sin t(-a\sin t)\,dt=-\pi a^2$.
 \mcq{\tagpractice}{If a differentiable vector function $\vec a(t)$ has constant magnitude, then}{$\left|\dfrac{d\vec a}{dt}\right|=|\vec a|$}{$\vec a\times\dfrac{d\vec a}{dt}=\vec 0$}{$\vec a\cdot\dfrac{d\vec a}{dt}=0$}{$\dfrac{d\vec a}{dt}=\vec 0$}
 \qans{c}{$\frac{d}{dt}(\vec a\cdot\vec a)=2\vec a\cdot\dot{\vec a}=0$. $\vec a\times\dot{\vec a}=\vec 0$ is the condition for constant \emph{direction}; a rotating vector of fixed length has $\dot{\vec a}\ne\vec 0$.}
 \mcq{\tagpractice}{$\nabla^2(x^3+y^3+z^3-3xyz)$ equals}{$6(x+y+z)$}{$3(x+y+z)$}{$0$}{$6(x+y+z)-3$}
-\qans{a}{$\phi_{xx}=6x$, $\phi_{yy}=6y$, $\phi_{zz}=6z$; the $xyz$ term has zero second derivatives in each single variable. (A recurring IOE B.E. board item~\cite{m1_sjmathtube_em2pq}.)}
+\qans{a}{$\phi_{xx}=6x$, $\phi_{yy}=6y$, $\phi_{zz}=6z$; the $xyz$ term has zero second derivatives in each single variable. (A recurring IOE B.E. board item.)}
 \mcq{\tagmodel{m1_promod_bea2074}}{If $\vec v=(x+3y)\hat i+(y-2z)\hat j+(x+az)\hat k$ is solenoidal, then $a=$}{$0$}{$2$}{$1$}{$-2$}
 \qans{d}{$\nabla\cdot\vec v=1+1+a=0\Rightarrow a=-2$. Only diagonal derivatives enter; $3y$, $-2z$, $x$ contribute nothing.}
 \mcq{\tagpractice}{For $\vec r=x\hat i+y\hat j+z\hat k$ and $r=|\vec r|$, $\nabla\cdot\hat r=\nabla\cdot\left(\dfrac{\vec r}{r}\right)$ equals}{$\dfrac3r$}{$\dfrac2r$}{$0$}{$\dfrac1{r^2}$}
-\qans{b}{$\nabla\cdot(r^n\vec r)=(n+3)r^n$ with $n=-1$: $2r^{-1}$. Directly, $\partial_x(x/r)=(y^2+z^2)/r^3$; summing gives $2r^2/r^3=2/r$ (sympy). $3/r$ forgets that $1/r$ also varies; $0$ is the answer for $\vec r/r^3$. (Class example~\cite{yt_avalon_c23}.)}
+\qans{b}{$\nabla\cdot(r^n\vec r)=(n+3)r^n$ with $n=-1$: $2r^{-1}$. Directly, $\partial_x(x/r)=(y^2+z^2)/r^3$; summing gives $2r^2/r^3=2/r$ (sympy). $3/r$ forgets that $1/r$ also varies; $0$ is the answer for $\vec r/r^3$. (Class example.)}
 \mcq{\tagmodel{m1_promod_bea2074}}{If $\vec F=(x+y+1)\hat j+(x-y)\hat k$, then $\divg(\curl\vec F)$ equals}{$2$}{$1$}{$0$}{$-1$}
 \qans{c}{$\nabla\cdot(\nabla\times\vec F)=0$ for every $C^2$ field. (Here $\nabla\times\vec F=(-1,-1,1)$, constant, whose divergence is $0$.)}
 \mcq{\tagext{GATE EC 2005}{m1_examside_ecevc}}{For a vector field $\vec P$, $\nabla\times(\nabla\times\vec P)$ equals}{$\nabla^2\vec P+\nabla\times\vec P$}{$\nabla(\nabla\cdot\vec P)-\nabla^2\vec P$}{$\nabla^2\vec P-\nabla(\nabla\cdot\vec P)$}{$\nabla^2\vec P+\nabla(\nabla\cdot\vec P)$}
@@ -692,19 +692,19 @@ Direct check: $\oint y\,dx=\int_0^{2\pi}a\sin t(-a\sin t)\,dt=-\pi a^2$.
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{The value of $\int_C\vec F\cdot d\vec r$ for $\vec F=x^2\hat i+y^3\hat j$, where $C$ is the arc of the parabola $y=x^2$ from $(0,0)$ to $(1,1)$, is}{$\frac75$}{$\frac{7}{12}$}{$\frac35$}{$\frac34$}
 \qans{b}{$\vec F=\nabla\big(\tfrac{x^3}{3}+\tfrac{y^4}{4}\big)$ is conservative, so the value is $\tfrac13+\tfrac14=\tfrac7{12}$ on any path. Parametrising, $\int_0^1(x^2+2x^7)\,dx$ gives the same. $\tfrac34$ adds $\tfrac12+\tfrac14$ by integrating $x^2$ wrongly.}
 \mcq{\tagpractice}{For $\vec F=(x-y)\hat i+(x+y)\hat j$, $\oint_C\vec F\cdot d\vec r$ anticlockwise round the closed curve formed by $y=x^2$ and $y^2=x$ is}{$\frac13$}{$\frac43$}{$\frac23$}{$0$}
-\qans{c}{Green: $N_x-M_y=1-(-1)=2$; area between the curves $=\int_0^1(\sqrt x-x^2)\,dx=\tfrac13$; answer $2\cdot\tfrac13=\tfrac23$. Directly: along $y=x^2$ ($x:0\to1$) $\tfrac43$, back along $x=y^2$ ($y:1\to0$) $-\tfrac23$ (sympy). $\tfrac43$ forgets the return piece; $\tfrac13$ is just the area. (Class example~\cite{yt_avalon_c24}.)}
+\qans{c}{Green: $N_x-M_y=1-(-1)=2$; area between the curves $=\int_0^1(\sqrt x-x^2)\,dx=\tfrac13$; answer $2\cdot\tfrac13=\tfrac23$. Directly: along $y=x^2$ ($x:0\to1$) $\tfrac43$, back along $x=y^2$ ($y:1\to0$) $-\tfrac23$ (sympy). $\tfrac43$ forgets the return piece; $\tfrac13$ is just the area. (Class example.)}
 \mcq{\tagmodel{m1_promod_bea2074}}{If $\vec F=x\hat i+y\hat j+z\hat k$ and $S$ is the surface of the sphere $x^2+y^2+z^2=9$, then $\iint_S\vec F\cdot\hat n\,dS$ is}{$\pi$}{$9\pi$}{$108\pi$}{$36\pi$}
 \qans{c}{Gauss: $\iiint\nabla\cdot\vec F\,dV=3\cdot\frac43\pi(3)^3=108\pi$. $36\pi$ is the volume alone (forgets $\nabla\cdot\vec r=3$).}
 \mcq{\tagext{GATE EC 2011}{m1_examside_ecevc}}{$S$ is a closed surface enclosing a volume $V$, $\vec r$ is the position vector and $\hat n$ the unit outward normal. $\oiint_S5\,\vec r\cdot\hat n\,dS$ equals}{$3V$}{$5V$}{$10V$}{$15V$}
 \qans{d}{$\nabla\cdot(5\vec r)=15$, so the flux is $15V$. $5V$ forgets $\nabla\cdot\vec r=3$; $3V$ forgets the 5.}
 \mcq{\tagpractice}{$\oint_C(y\,dx+2x\,dy)$, where $C$ is the circle $x^2+y^2=9$ traversed anticlockwise, equals}{$18\pi$}{$0$}{$3\pi$}{$9\pi$}
-\qans{d}{Green: $N_x-M_y=2-1=1$, so the integral is the area $\pi\cdot3^2=9\pi$ (parametric check with sympy gives $9\pi$). $18\pi$ uses $N_x+M_y$ or $2\times$area; $3\pi$ uses the radius instead of $r^2$. (Class example~\cite{yt_avalon_c26}.)}
+\qans{d}{Green: $N_x-M_y=2-1=1$, so the integral is the area $\pi\cdot3^2=9\pi$ (parametric check with sympy gives $9\pi$). $18\pi$ uses $N_x+M_y$ or $2\times$area; $3\pi$ uses the radius instead of $r^2$. (Class example.)}
 \mcq{\tagpractice}{Using Green's theorem, $\oint_C(xy\,dx+x^2\,dy)$, where $C$ is the triangle $(0,0)\to(1,0)\to(1,1)\to(0,0)$, equals}{$\frac13$}{$\frac16$}{$-\frac13$}{$\frac23$}
 \qans{a}{$N_x-M_y=2x-x=x$; $\int_0^1\!\int_0^xx\,dy\,dx=\int_0^1x^2dx=\frac13$ (anticlockwise orientation, so positive). Using $M_y-N_x$ gives $-\frac13$; direct evaluation of the three edges also gives $0+1-\frac23=\frac13$.}
 \mcq{\tagpractice}{The flux of $\vec F=4xz\,\hat i-y^2\hat j+yz\,\hat k$ out of the surface of the cube $0\le x,y,z\le1$ is}{$\frac12$}{$2$}{$\frac32$}{$\frac52$}
 \qans{c}{$\nabla\cdot\vec F=4z-2y+y=4z-y$; $\iiint=4\cdot\frac12-\frac12=\frac32$. Dropping the $-2y$ term (i.e.\ $\nabla\cdot\vec F=4z+y$) gives $\frac52$; keeping only $4z$ gives $2$.}
 \mcq{\tagpractice}{The outward flux of $\vec F=2x\hat i+3y\hat j-4z\hat k$ through the surface of the cube $0\le x,y,z\le2$ is}{$1$}{$8$}{$72$}{$16$}
-\qans{b}{Gauss: $\nabla\cdot\vec F=2+3-4=1$, so the flux is the volume $2^3=8$. $1$ forgets to multiply by the volume; $72=9\times8$ drops the minus sign of $-4z$. (Class example~\cite{yt_avalon_c26}.)}
+\qans{b}{Gauss: $\nabla\cdot\vec F=2+3-4=1$, so the flux is the volume $2^3=8$. $1$ forgets to multiply by the volume; $72=9\times8$ drops the minus sign of $-4z$. (Class example.)}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{If $V$ is the volume enclosed by a closed surface $S$, then $\oiint_S\nabla r^2\cdot\hat n\,dS$ is}{$4V$}{$V$}{$5V$}{$6V$}
 \qans{d}{Gauss: $\oiint\nabla r^2\cdot\hat n\,dS=\iiint\nabla^2r^2\,dV$, and $\nabla^2(x^2+y^2+z^2)=2+2+2=6$. Equivalently $\nabla r^2=2\vec r$ and $\nabla\cdot(2\vec r)=6$. Forgetting the factor 2 of $\nabla r^2=2\vec r$ gives $3V$ (not offered); $4V$ and $5V$ miscount the three terms $2+2+2$.}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{$\oiint_S(ax\hat i+by\hat j+cz\hat k)\cdot\hat n\,dS$, where $S$ is the sphere $x^2+y^2+z^2=1$, equals}{$\frac{4\pi}{3}(a+b+c)$}{$\frac{\pi}{3}(a+b+c)$}{$a+b+c$}{$\frac{2\pi}{3}(a+b+c)$}

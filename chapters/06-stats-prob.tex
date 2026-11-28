@@ -25,13 +25,13 @@ Two positive numbers & $G^2=A\cdot H$\\
   \item \textbf{Minimum properties:} $\sum(x_i-a)^2$ is least when $a=\bar x$; $\sum|x_i-a|$ is least when $a=$ median.
   \item \textbf{Deviations from the mean:} $\sum(x_i-\bar x)$ is always zero.
   \item \textbf{Deviations from any value $A$:} $\bar x=A+\frac{\sum(x_i-A)}{n}$. Example: 20 deviations
-        from 30 that sum to 20 give $\bar x=31$~\cite{yt_avalon_c47}.
+        from 30 that sum to 20 give $\bar x=31$.
   \item The mean is a \emph{computational} average. It uses every observation, so it is the most stable under sampling.
-  \item Median, quartiles, deciles and percentiles are \emph{positional} measures~\cite{yt_avalon_c48}.
+  \item Median, quartiles, deciles and percentiles are \emph{positional} measures.
 \end{itemize}
 
 \begin{tipbox}
-\textbf{Sum bookkeeping}~\cite{yt_avalon_c47,yt_avalon_c48}. Whenever items are added, removed or
+\textbf{Sum bookkeeping}. Whenever items are added, removed or
 misread, work with the total $\sum x=n\bar x$, never with the mean. Mean 38 of 50 numbers, drop 55
 and 45: $\frac{1900-100}{48}=37.5$. Class of 35 with mean 40; a teacher joins and the mean rises by
 $\frac12$: teacher $=36(40.5)-35(40)=58$.
@@ -40,7 +40,7 @@ $\frac12$: teacher $=36(40.5)-35(40)=58$.
 \subsection{Partition values}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
   \item Sort the data first.
-  \item Use $n$ for ungrouped values, or $N=\sum f$ for a discrete series. The positions are~\cite{yt_avalon_c48}:
+  \item Use $n$ for ungrouped values, or $N=\sum f$ for a discrete series. The positions are:
 \end{itemize}
 \begin{formulabox}[Quartiles, deciles, percentiles]
 \renewcommand{\arraystretch}{1.6}
@@ -63,7 +63,7 @@ difference). Do not find $Q_3$ from $Q_1$ and the median unless symmetry is give
 \begin{formulabox}[Spread]
 \renewcommand{\arraystretch}{1.6}
 \begin{tabularx}{\linewidth}{@{}lX@{}}
-Range, coefficient & $R=x_{\max}-x_{\min}$,\quad $\dfrac{x_{\max}-x_{\min}}{x_{\max}+x_{\min}}$ (grouped: upper limit of last class, lower limit of first)~\cite{yt_avalon_c48}\\
+Range, coefficient & $R=x_{\max}-x_{\min}$,\quad $\dfrac{x_{\max}-x_{\min}}{x_{\max}+x_{\min}}$ (grouped: upper limit of last class, lower limit of first)\\
 Quartile deviation & $QD=\dfrac{Q_3-Q_1}{2}$ (half the interquartile range $Q_3-Q_1$),\quad coefficient $=\dfrac{Q_3-Q_1}{Q_3+Q_1}$\\
 Mean deviation & $MD=\dfrac{1}{n}\sum|x_i-A|$ ($A$ = mean or median)\\
 Variance (population) & $\sigma^2=\dfrac{\sum(x_i-\bar x)^2}{n}=\dfrac{\sum x_i^2}{n}-\bar x^{\,2}$\\
@@ -171,7 +171,7 @@ $=\tfrac14\le1$, valid, so $r=-\tfrac12$. (The other assignment gives product $4
 \subsection{Basic terms}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
   \item \textbf{Random experiment}: the outcome is unknown but comes from a \emph{known} set of outcomes
-        (rolling a die)~\cite{yt_avalon_c49,yt_avalon_c50}.
+        (rolling a die).
   \item \textbf{Deterministic experiment}: the outcome is sure, probability 1 (finding $g$ in a lab).
   \item \textbf{Trial}: one performance of the experiment. ``Roll a die 5 times'' is one experiment of 5 trials.
   \item \textbf{Sample space} $S$: the set of all possible outcomes.
@@ -193,7 +193,7 @@ $=\tfrac14\le1$, valid, so $r=-\tfrac12$. (The other assignment gives product $4
   \item \textbf{Frequency (empirical)}: $P(A)=\lim_{n\to\infty}\frac{m}{n}$ over $n$ repeated trials.
   \item \textbf{Axioms}: $0\le P(A)\le1$, $P(S)=1$, and additivity for disjoint events.
   \item \textbf{Odds} in favour $a:b$ means $P(A)=\frac{a}{a+b}$. Odds against $a:b$ means
-        $P(A)=\frac{b}{a+b}$~\cite{yt_avalon_c51}.
+        $P(A)=\frac{b}{a+b}$.
 \end{itemize}
 
 \begin{formulabox}[Probability rules]
@@ -205,7 +205,7 @@ Three events & $P(A\cup B\cup C)=\sum P(A)-\sum P(A\cap B)+P(A\cap B\cap C)$\\
 De Morgan & $P(A'\cap B')=1-P(A\cup B)$\\
 Conditional & $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$,\quad $P(A\cap B)=P(B)P(A\mid B)$\\
 Independence & $P(A\cap B)=P(A)P(B)$ (then $A',B$; $A,B'$; $A',B'$ are independent too)\\
-Only $A$ / exactly one & $P(A)P(B')$\quad / \quad $P(A)P(B')+P(A')P(B)$ (independent $A,B$)~\cite{yt_avalon_c52}\\
+Only $A$ / exactly one & $P(A)P(B')$\quad / \quad $P(A)P(B')+P(A')P(B)$ (independent $A,B$)\\
 At least one & $P(\text{at least one})=1-\prod(1-p_i)$ for independent events\\
 Total probability & $P(B)=\sum_i P(A_i)P(B\mid A_i)$ ($A_i$ a partition)\\
 Bayes & $P(A_i\mid B)=\dfrac{P(A_i)P(B\mid A_i)}{\sum_j P(A_j)P(B\mid A_j)}$\\
@@ -229,14 +229,14 @@ Drawing $r$ from $n$ & $\binom{n}{r}$ (without replacement, order ignored)\\
   \item Bayes quickly: build a two-column table of \emph{joint} probabilities
         $P(A_i)P(B\mid A_i)$; the answer is the required cell divided by the column total.
   \item Two-step chains (``today/tomorrow/day after''): add the probabilities of all paths.
-  \item \textbf{Counting multiples}~\cite{yt_avalon_c51}: $1..N$ has $\lfloor N/k\rfloor$ multiples of $k$;
+  \item \textbf{Counting multiples}: $1..N$ has $\lfloor N/k\rfloor$ multiples of $k$;
         ``divisible by 3 and 5'' means divisible by $\operatorname{lcm}=15$. From 1--500:
         $\frac{166+100-33}{500}=0.466$.
-  \item \textbf{Calendar problems}~\cite{yt_avalon_c50}: strip the full weeks and look at the leftover
+  \item \textbf{Calendar problems}: strip the full weeks and look at the leftover
         days. Leap year $366=52\cdot7+2$: 2 of the 7 possible day-pairs contain a Sunday, so
         $P(53\text{ Sundays})=\frac27$ (non-leap $\frac17$). A 31-day month has 3 leftover days:
         $P(5\text{ Saturdays})=\frac37$; a 28-day February: 0.
-  \item \textbf{Transfer problems}~\cite{yt_avalon_c52}: list the cases of what was transferred and use total probability.
+  \item \textbf{Transfer problems}: list the cases of what was transferred and use total probability.
 \end{itemize}
 \end{tipbox}
 
@@ -272,7 +272,7 @@ $P(C\mid\text{def})=\frac{0.008}{0.027}=\frac{8}{27}$.
 \end{itemize}
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
-  \item \textbf{Discrete or continuous?}~\cite{yt_avalon_c52} Counted quantities (defectives, calls,
+  \item \textbf{Discrete or continuous?} Counted quantities (defectives, calls,
         pads sold, attendance) are discrete.
   \item Measured quantities (time, weight, height, pressure, volume) are continuous.
   \item \textbf{Legitimate pmf}: every $p(x_i)\ge0$ \emph{and} $\sum p(x_i)=1$.
@@ -340,11 +340,11 @@ Normal $N(\mu,\sigma^2)$ & $\dfrac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}
   \item \textbf{Binomial}: $n$ independent trials with constant $p$.
   \item Since $q<1$, \emph{variance $<$ mean} always.
   \item From mean $m$ and variance $v$: $q=v/m$, $p=1-q$, $n=m/p$.
-  \item Given $n$ and the sum $m+v$ instead: solve the quadratic $np(2-p)=m+v$ and keep the root $p\le1$~\cite{yt_avalon_c53}.
+  \item Given $n$ and the sum $m+v$ instead: solve the quadratic $np(2-p)=m+v$ and keep the root $p\le1$.
   \item Use the binomial when $n$ is moderate and $p$ is not tiny.
   \item Use the Poisson when $n$ is large and $p$ small ($p\to0$, $n\to\infty$, $np=\lambda$ finite).
   \item Typical Poisson counts: calls per minute at a switchboard, misprints per page, defectives in a
-        box of pins or bulbs~\cite{yt_avalon_c53}.
+        box of pins or bulbs.
   \item ``At least one'' $=1-P(0)$; ``more than 2'' $=1-[P(0)+P(1)+P(2)]$.
   \item Mode of binomial: integer part of $(n+1)p$.
   \item \textbf{Poisson}: counts of rare events in a fixed interval; mean $=$ variance $=\lambda$.

@@ -31,7 +31,7 @@ jobs:
         run: |
           grep -o "Output written on .*" build/main.log
           if grep -nE "^! |LaTeX Error" build/main.log; then echo "LaTeX errors"; exit 1; fi
-          if grep -n "Citation .* undefined" build/main.log; then echo "Undefined citations"; exit 1; fi
+          if grep -n "Reference .* undefined" build/main.log; then echo "Undefined references"; exit 1; fi
 
       - name: Upload PDF artifact
         uses: actions/upload-artifact@v4

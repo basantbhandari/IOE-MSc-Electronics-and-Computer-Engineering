@@ -12,18 +12,15 @@ WRAP="$OUT/$NAME.tex"
 CHNUM="${2:-}"
 {
   echo '\documentclass[11pt,a4paper,twoside,openany]{book}'
-  echo "\\newcommand{\\bookroot}{$ROOT}"
   echo "\\input{$ROOT/preamble.tex}"
   echo '\begin{document}'
   # make chapter numbers match the book if a number is given
   if [[ -n "$CHNUM" ]]; then echo "\\setcounter{chapter}{$((CHNUM-1))}"; fi
   echo "\\input{$SRC}"
-  echo '\printbibliography[heading=subbibliography,title={Sources}]'
   echo '\end{document}'
 } > "$WRAP"
 cd "$OUT"
 export TEXINPUTS="$ROOT//:"
-export BIBINPUTS="$ROOT:"
 if latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error "$NAME.tex" > build.log 2>&1; then
   if grep -E "^! |LaTeX Error|Undefined control sequence" "$NAME.log" >/dev/null; then
     echo "ERRORS in log:"; grep -nE -A3 "^! |LaTeX Error" "$NAME.log" | head -40; exit 1

@@ -21,11 +21,7 @@
 \usepackage{tasks}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
-\usepackage[backend=bibtex,style=numeric,sorting=none]{biblatex}
-\setcounter{biburlnumpenalty}{100}\setcounter{biburllcpenalty}{100}\setcounter{biburlucpenalty}{100}
-\providecommand{\bookroot}{.}
-\addbibresource{\bookroot/sources.bib}
-\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=OliveGreen,urlcolor=RoyalBlue]{hyperref}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=RoyalBlue]{hyperref}
 
 % ---------------- colours ----------------
 \definecolor{ioeblue}{HTML}{1F3A68}
@@ -61,12 +57,12 @@
 \newtcolorbox{examplebox}[1][Worked Example]{boxbase,colback=ioeamber!6,colframe=ioeamber!80!black,title={#1}}
 
 % ---------------- question tags ----------------
-% \tagpast{<label, e.g. IOE MSc 2079>}{bibkey} -> question recalled from a real IOE MSc entrance;
+% \tagpast{<label, e.g. IOE MSc 2079>}{source key} -> question recalled from a real IOE MSc entrance;
 % each one is also listed in \listofpastquestions with its question number and page
 \newif\iflistpast \listpasttrue  % main.tex sets \listpastfalse before the mocks
 \newcommand{\tagpast}[2]{%
   \iflistpast\addcontentsline{pqs}{pastq}{\protect\numberline{\thechapter.\arabic{mcqnum}}#1}\fi%
-  \textcolor{ioered}{\sffamily\scriptsize\bfseries[#1~\cite{#2}]}~}
+  \textcolor{ioered}{\sffamily\scriptsize\bfseries[#1]}~}
 \makeatletter
 \newcommand*\l@pastq{\@dottedtocline{1}{0em}{3.4em}}
 \newcommand{\listofpastquestions}{\chapter*{List of Past Questions}%
@@ -74,12 +70,12 @@
   \noindent Every question recalled from a real IOE M.Sc.\ entrance, by number (chapter.question),
   year label and page.\par\medskip\@starttoc{pqs}}
 \makeatother
-% \tagmodel{bibkey}          -> official or coaching model-set question
+% \tagmodel{source key}        -> official or coaching model-set question
 % \tagpractice               -> original practice question
-\newcommand{\tagmodel}[1]{\textcolor{ioeamber!80!black}{\sffamily\scriptsize\bfseries[Model~\cite{#1}]}~}
+\newcommand{\tagmodel}[1]{\textcolor{ioeamber!80!black}{\sffamily\scriptsize\bfseries[Model]}~}
 \newcommand{\tagpractice}{}
-% \tagext{<exam label, e.g. GATE EC 2019>}{bibkey} -> question from another public exam
-\newcommand{\tagext}[2]{\textcolor{Plum}{\sffamily\scriptsize\bfseries[#1~\cite{#2}]}~}
+% \tagext{<exam label, e.g. GATE EC 2019>}{source key} -> question from another public exam
+\newcommand{\tagext}[2]{\textcolor{Plum}{\sffamily\scriptsize\bfseries[#1]}~}
 
 % ---------------- MCQs ----------------
 % \mcq{<tag>}{<stem>}{<a>}{<b>}{<c>}{<d>}

@@ -8,7 +8,7 @@
 \item \textbf{Conductance}: $G=1/R$, measured in siemens.
 \item \textbf{KCL}: the algebraic sum of currents at a node is zero. It expresses \emph{conservation of charge}.
 \item \textbf{KVL}: the algebraic sum of voltages round a closed loop is zero. It expresses \emph{conservation of energy}.
-\item Both laws hold for any lumped circuit: linear, non-linear or time-varying \cite{yt_avalonspace_oTzC88e9Gvo}.
+\item Both laws hold for any lumped circuit: linear, non-linear or time-varying.
 \item Superposition, Thevenin and Norton need linearity; Kirchhoff's laws do not.
 \end{itemize}
 \paragraph{Systematic analysis}
@@ -64,9 +64,9 @@ Series $L$ and $C$ & $L$ add like resistors; $C$ add like conductances ($C_s=C_1
 \item Check a nodal answer quickly by recomputing one branch current with KCL at a different node.
 \item \emph{Shorting wires}: points joined by a plain wire are one node. Relabel the nodes, then redraw. Three
   equal $R$ in series with the ends cross-wired to the inner nodes become three $R$ in parallel, $R/3$
-  \cite{yt_avalonspace_oTzC88e9Gvo}.
+.
 \item Parallel resistors share one voltage: find $V=I_{total}R_{eq}$ first, then $I_k=V/R_k$. A key giving
-  $I_1\neq V/R_1$ is wrong \cite{yt_avalon_wlFXlByiZro}.
+  $I_1\neq V/R_1$ is wrong.
 \end{itemize}
 \end{tipbox}
 \begin{trapbox}
@@ -107,7 +107,7 @@ The star arm at a node uses the two delta arms that \emph{touch} that node.
   \end{itemize}
 \item $V_{th}=$ open-circuit voltage $V_{oc}$; \quad $I_N=$ short-circuit current $I_{sc}$; \quad $Z_{th}=V_{oc}/I_{sc}$.
 \item \textbf{Only independent sources}: $Z_{th}$ is the impedance seen at the terminals with all sources off.
-  \emph{Short} every voltage source and \emph{open} every current source \cite{yt_avalonspace_oTzC88e9Gvo}.
+  \emph{Short} every voltage source and \emph{open} every current source.
 \item \textbf{With dependent sources}: use $V_{oc}/I_{sc}$, or apply a test source $V_t$ and find $Z_{th}=V_t/I_t$.
   Switch the independent sources off; keep the dependent sources.
 \item With dependent sources, $R_{th}$ may even be negative.
@@ -239,7 +239,7 @@ Star (Y) & $V_L=\sqrt3V_{ph}$ ($V_L$ leads $V_{ph}$ by $30^\circ$), \quad $I_L=I
 Delta ($\Delta$) & $V_L=V_{ph}$, \quad $I_L=\sqrt3I_{ph}$ (lags by $30^\circ$) \\
 Power & $P=\sqrt3V_LI_L\cos\phi=3V_{ph}I_{ph}\cos\phi$; \; $Q=\sqrt3V_LI_L\sin\phi$; \; $|S|=\sqrt3V_LI_L$ \\
 Same $Z_{ph}$, same supply & $P_\Delta=3P_Y$ (and $I_{L,\Delta}=3I_{L,Y}$) \\
-Two-wattmeter method & $P=W_1+W_2$, \quad $Q=\sqrt3\,(W_1-W_2)$ \cite{yt_avalonspace_oTzC88e9Gvo}, \quad $\tan\phi=\sqrt3\,\dfrac{W_1-W_2}{W_1+W_2}$ \\
+Two-wattmeter method & $P=W_1+W_2$, \quad $Q=\sqrt3\,(W_1-W_2)$, \quad $\tan\phi=\sqrt3\,\dfrac{W_1-W_2}{W_1+W_2}$ \\
 & $W_{1,2}=V_LI_L\cos(30^\circ\mp\phi)$ \\
 & pf $=1$: $W_1=W_2$; \; pf $=0.5$: one reads 0; \; pf $<0.5$: one reads negative
 \end{tabularx}
@@ -302,8 +302,8 @@ Above $f_0$ & inductive & capacitive \\
 \begin{tipbox}
 \begin{itemize}[nosep]
 \item $R$ does not affect $f_0$ of a series circuit; it only sets $Q$ and the bandwidth. Conversely the
-  current at series resonance, $I_0=V/R$, depends on $R$ only \cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
-\item Nearly equal $X_L$ and $X_C$ (e.g.\ $0.628$ and $0.637\,\Omega$) means $|Z|\approx R$: take $P\approx V_{rms}^2/R$ \cite{yt_avalonspace_oTzC88e9Gvo}.
+  current at series resonance, $I_0=V/R$, depends on $R$ only.
+\item Nearly equal $X_L$ and $X_C$ (e.g.\ $0.628$ and $0.637\,\Omega$) means $|Z|\approx R$: take $P\approx V_{rms}^2/R$.
 \item Scale rules: $f_0\propto1/\sqrt{LC}$. Quadrupling $C$ halves $f_0$.
 \item Higher $Q$ means a sharper peak (better selectivity) and a narrower bandwidth.
 \end{itemize}

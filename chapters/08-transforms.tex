@@ -52,7 +52,7 @@ u(t-a) & \dfrac{e^{-as}}{s} & \delta(t-a) & e^{-as}\\
         \Lap=\tfrac12\bigl(\tfrac1s-\tfrac{s}{s^2+4b^2}\bigr)=\dfrac{2b^2}{s(s^2+4b^2)}$;
         $\sin at\cos bt=\tfrac12[\sin(a+b)t+\sin(a-b)t]$.
   \item Quick sanity check: $sF(s)\to f(0^+)$ as $s\to\infty$. For $\cos bt$, $s\cdot\frac{s}{s^2+b^2}\to1=\cos0$. Use it to eliminate options.
-  \item \textbf{Simplify $f$ before transforming}~\cite{yt_avalon_c56}: $\Lap\{\sin^2t\}+\Lap\{\cos^2t\}=\Lap\{1\}=\frac1s$ by linearity;
+  \item \textbf{Simplify $f$ before transforming}: $\Lap\{\sin^2t\}+\Lap\{\cos^2t\}=\Lap\{1\}=\frac1s$ by linearity;
         $e^{2\ln t}=t^2\Rightarrow\Lap=\frac{2}{s^3}$; $e^{3t}-e^{-3t}=2\sinh3t\Rightarrow\frac{6}{s^2-9}$.
   \item Gamma form: $\Lap\{t^n\}=\dfrac{\Gamma(n+1)}{s^{n+1}}$, so $\Lap\{t^2\}=\frac{\Gamma(3)}{s^3}=\frac2{s^3}$. An option $\frac{\Gamma(2)}{s^3}$ is the $\Gamma(n)$ slip.
 \end{itemize}
@@ -62,7 +62,7 @@ u(t-a) & \dfrac{e^{-as}}{s} & \delta(t-a) & e^{-as}\\
 $u(t-a)=\begin{cases}0,&t<a\\1,&t>a\end{cases}$ (a jump of height 1 at $t=a$; $u(t)=u(t-0)$ switches on at $t=0$).
 \[
 \Lap\{u(t-a)\}=\frac{e^{-as}}{s},\qquad \Lap\{u(t)\}=\frac1s,\qquad
-\Lap\{f(t-a)u(t-a)\}=e^{-as}F(s)\quad\text{\cite{yt_avalon_c56}}.
+\Lap\{f(t-a)u(t-a)\}=e^{-as}F(s)\quad.
 \]
 A pulse of height $k$ on $(a,b)$ is $k[u(t-a)-u(t-b)]$. Do not confuse the unit \emph{step} function
 with the \emph{unit (singleton) set} of the sets chapter.
@@ -171,7 +171,7 @@ $F=\dfrac{(1-e^{-s})^2}{s(1-e^{-2s})}=\dfrac{1-e^{-s}}{s(1+e^{-s})}=\dfrac1s\tan
 
 \subsection{Toolkit for $\Lap^{-1}$}
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item \textbf{Adjust the constant to a standard form}~\cite{yt_avalon_c56}: $\Lap^{-1}\bigl\{\frac{1}{s^{n+1}}\bigr\}=\frac{t^n}{n!}$, so
+  \item \textbf{Adjust the constant to a standard form}: $\Lap^{-1}\bigl\{\frac{1}{s^{n+1}}\bigr\}=\frac{t^n}{n!}$, so
         $\Lap^{-1}\{\frac1{s^4}\}=\frac{t^3}{6}$; $\Lap^{-1}\{\frac{1}{s^2-3}\}=\frac1{\sqrt3}\sinh\sqrt3t$;
         $\Lap^{-1}\{\frac{s}{s^2-9}\}=\cosh3t$; $\Lap^{-1}\{\frac{1}{(s+3)^4}\}=\frac{t^3}{6}e^{-3t}$.
   \item \textbf{Table lookup after splitting}: $\dfrac{2s+3}{s^2+9}=2\dfrac{s}{s^2+9}+1\cdot\dfrac{3}{s^2+9}\to2\cos3t+\sin3t$.
@@ -185,7 +185,7 @@ $F=\dfrac{(1-e^{-s})^2}{s(1-e^{-2s})}=\dfrac{1-e^{-s}}{s(1+e^{-s})}=\dfrac1s\tan
         $\Lap^{-1}\Bigl\{\ln\dfrac{s+a}{s+b}\Bigr\}=\dfrac{e^{-bt}-e^{-at}}{t}$;\quad
         $\Lap^{-1}\{\cot^{-1}(s+1)\}=\dfrac{e^{-t}\sin t}{t}$;\quad $\Lap^{-1}\{\tan^{-1}\tfrac as\}=\dfrac{\sin at}{t}$.
   \item \textbf{Division by $s$} $=$ integration: $\Lap^{-1}\Bigl\{\dfrac{1}{s(s^2+1)}\Bigr\}=\displaystyle\int_0^t\sin\tau\,d\tau=1-\cos t$.
-  \item \textbf{Convolution} ($f*g=g*f$, upper limit $t$, not $\infty$~\cite{yt_avalon_c56}): $\Lap^{-1}\Bigl\{\dfrac{1}{(s^2+a^2)^2}\Bigr\}=\dfrac{\sin at-at\cos at}{2a^3}$;\quad
+  \item \textbf{Convolution} ($f*g=g*f$, upper limit $t$, not $\infty$): $\Lap^{-1}\Bigl\{\dfrac{1}{(s^2+a^2)^2}\Bigr\}=\dfrac{\sin at-at\cos at}{2a^3}$;\quad
         $\Lap^{-1}\Bigl\{\dfrac{s}{(s^2+a^2)^2}\Bigr\}=\dfrac{t\sin at}{2a}$.
 \end{enumerate}
 
@@ -271,7 +271,7 @@ $a_0=\frac1{2\pi}\int f$; the constant term itself is the same.)
 
 \subsection{Periodic functions}
 \begin{itemize}[leftmargin=*,itemsep=1pt]
-  \item \textbf{Definition:} $f$ is periodic with period $T>0$ if $f(x+T)=f(x)$ for all $x$~\cite{yt_avalon_c57}.
+  \item \textbf{Definition:} $f$ is periodic with period $T>0$ if $f(x+T)=f(x)$ for all $x$.
   \item $\sin ax$, $\cos ax$: period $\dfrac{2\pi}{|a|}$; \ $\tan ax$, $\cot ax$: period $\dfrac{\pi}{|a|}$. A phase shift does not change the period: $\sin(3x\pm2)$ has period $\frac{2\pi}3$.
   \item Modulus halves the period of $\sin$ and $\cos$: $|\sin x|$ has period $\pi$, $|\sin ax|$ has period $\frac{\pi}{|a|}$.
   \item A sum has period equal to the LCM of the periods: $\sin x+\cot x\to\mathrm{LCM}(2\pi,\pi)=2\pi$; $\cos\frac x2$ has period $4\pi$.
@@ -300,7 +300,7 @@ $a_0=\frac1{2\pi}\int f$; the constant term itself is the same.)
   \item $f$ \textbf{odd} ($f(-x)=-f(x)$): $a_0=a_n=0$; $b_n=\dfrac2l\displaystyle\int_0^l f\sin\dfrac{n\pi x}{l}dx$. \textbf{Sine series only.}
   \item Even: $x^2$, $|x|$, $\cos x$, $x\sin x$, $|\sin x|$. Odd: $x$, $x^3$, $\sin x$, $x\cos x$, $x|x|$.
   \item Neither ($e^x$, $x+x^2$, $\sin x+\cos x$, $f$ on $(0,2\pi)$): both sine and cosine terms in general.
-  \item Product rules~\cite{yt_avalon_c57}: even$\times$even and odd$\times$odd are even; even$\times$odd is odd; odd$+$even is neither.
+  \item Product rules: even$\times$even and odd$\times$odd are even; even$\times$odd is odd; odd$+$even is neither.
         So $x\sin x$, $x^3\sin x+2$, $e^x+e^{-x}$ are even and $\sin x\cos x$ is odd. $\int_{-a}^a(\text{odd})=0$, $\int_{-a}^a(\text{even})=2\int_0^a$.
   \item \textbf{Half-wave symmetry} $f(x+\pi)=-f(x)$: only \emph{odd} harmonics survive (square wave, triangle wave).
 \end{itemize}
@@ -347,7 +347,7 @@ $1+\dfrac1{3^4}+\dfrac1{5^4}+\cdots=\dfrac{\pi^4}{96}$ (Parseval on $|x|$)\\
 \begin{itemize}[leftmargin=*,itemsep=1pt]
   \item Forgetting the $\frac12$ on $a_0$: the constant term is $\frac{a_0}2$, not $a_0$, with the formulas above.
         Questions may ask for $a_0$ itself: for $|x|$ on $(-\pi,\pi)$, $a_0=\pi$ but the constant term is $\frac\pi2$;
-        for $x$ on $(0,2\pi)$, $a_0=2\pi$ and the constant term is $\pi$~\cite{yt_avalon_xrp2cZ6B7SM,yt_avalon_nIsq_AU4sgs}.
+        for $x$ on $(0,2\pi)$, $a_0=2\pi$ and the constant term is $\pi$.
   \item At a jump the series does \emph{not} converge to $f(x_0)$ even if $f(x_0)$ is defined; it converges to the midpoint.
   \item $x$ on $(-\pi,\pi)$ extended periodically jumps from $\pi$ to $-\pi$ at $x=\pi$, so the series equals $0$ there, not $\pi$.
   \item Using $\frac1\pi$ instead of $\frac1l$ when the period is $2l\neq2\pi$.

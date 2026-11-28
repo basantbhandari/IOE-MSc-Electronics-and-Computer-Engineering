@@ -193,7 +193,7 @@ Capture effect & the stronger of two co-channel FM signals suppresses the weaker
 \begin{notebox}[NBFM vs WBFM]
 The modulation index decides the type: $\beta\ll1$ (about $\beta<0.3$) is narrowband FM, with only the carrier and
 one pair of sidebands and $B\approx2f_m$, like AM; $\beta>1$ is wideband FM, with many significant Bessel sidebands and
-$B\approx2(\beta+1)f_m$. So ``wideband FM depends on the modulation index''~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}:
+$B\approx2(\beta+1)f_m$. So ``wideband FM depends on the modulation index'':
 both its bandwidth and its SNR advantage ($\propto\beta^2$) grow with $\beta$.
 \end{notebox}
 \begin{tipbox}
@@ -324,7 +324,7 @@ ratios before using Friis (NF 3 dB means $F=2$; gain 10 dB means $G=10$).
   An anti-aliasing LPF before the sampler prevents it.
 \item A tone $f_0$ sampled at $f_s$ appears at $|f_0-kf_s|$ for the nearest integer $k$.
 \item Three sampling methods: ideal (impulse), natural (gated) and flat-top.
-\item Flat-top sampling is what a \textbf{sample-and-hold} circuit does~\cite{yt_avalon_wlFXlByiZro}.
+\item Flat-top sampling is what a \textbf{sample-and-hold} circuit does.
   It adds the \emph{aperture effect}, a $\mathrm{sinc}$ roll-off fixed by an equaliser.
 \end{itemize}
 
@@ -384,7 +384,7 @@ FDM vs TDM & FDM shares frequency (analog, guard bands); TDM shares time slots (
 \item The Nyquist rate is $2f_m$, but the theorem needs $f_s>2f_m$ for a pure tone (sampling exactly at $2f_m$ can hit the zeros).
 \item Doubling the number of levels ($n\to n+1$) adds 6 dB; doubling the bits ($n\to2n$) adds $6n$ dB.
 \item Quantization noise is \emph{inversely} proportional to the number of
-  levels (power $\propto1/L^2$), and SQNR rises as the \emph{square} of the number of levels~\cite{yt_avalon_wlFXlByiZro}.
+  levels (power $\propto1/L^2$), and SQNR rises as the \emph{square} of the number of levels.
   Sampling theorem in interval form: $T_s\le1/(2f_m)$.
 \end{itemize}
 \end{trapbox}
@@ -606,7 +606,7 @@ FDMA / TDMA / CDMA & split frequency (AMPS) / time slots (GSM, with FDMA) / code
 OFDM & many orthogonal subcarriers; robust to multipath; Wi-Fi, LTE, DVB \\
 Handover & hard = break-before-make (GSM); soft = make-before-break (CDMA) \\
 RAKE receiver & a bank of \emph{correlators} (``fingers''), each despreading one multipath copy with a delayed PN code;
-outputs combined by maximal-ratio combining, so multipath gives diversity gain (CDMA)~\cite{yt_pradipbudhachhetri_65PLJWk4PA8} \\
+outputs combined by maximal-ratio combining, so multipath gives diversity gain (CDMA) \\
 Frequency reuse & cluster size $N=i^2+ij+j^2$ (1, 3, 4, 7, 12, \ldots); $D/R=\sqrt{3N}$ \\
 Optical fibre & total internal reflection; very high bandwidth, low loss, immune to EMI; windows 850, 1310, 1550 nm \\
 Satellite & GEO altitude about 35\,786 km, one-way delay about 0.12 s (up+down about 0.24 s) \\

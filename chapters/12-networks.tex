@@ -38,10 +38,10 @@
 \item \textbf{Addresses by layer:} port (16-bit, transport), IP (32-bit IPv4 or 128-bit IPv6, network),
   MAC (48-bit, data link).
 \item \textbf{Address levels (Forouzan):} a TCP/IP internet uses four levels: physical (MAC), logical (IP), port and
-  specific (e-mail address, URL). A host uses all of them~\cite{yt_avalon_wlFXlByiZro}.
+  specific (e-mail address, URL). A host uses all of them.
 \item \textbf{OSI vs TCP/IP:} OSI ``adds'' the session and presentation layers.
 \item \textbf{Data rate:} the physical layer fixes the data rate (bit duration).
-\item \textbf{Receiving order:} at the receiver, data climbs from the physical layer. So the 5th layer to receive it is the session layer~\cite{yt_avalon_wlFXlByiZro}.
+\item \textbf{Receiving order:} at the receiver, data climbs from the physical layer. So the 5th layer to receive it is the session layer.
 \item \textbf{Domains:}
   \begin{itemize}[nosep]
   \item A hub forms one collision domain.
@@ -330,7 +330,7 @@ Prefix for $H$ hosts & smallest $h$ with $2^h-2\ge H$; prefix $=32-h$
 \end{itemize}
 \begin{tipbox}
 The IPv6 header is \textbf{40 bytes} (IPv4: 20--60 bytes),
-and ARP gives the \textbf{MAC address} for a known IP address~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}. Learn header and address sizes as a set:
+and ARP gives the \textbf{MAC address} for a known IP address. Learn header and address sizes as a set:
 IPv4 header 20--60\,B, IPv6 header 40\,B, UDP header 8\,B, TCP header 20--60\,B, Ethernet header 14\,B $+$ 4\,B CRC.
 \end{tipbox}
 \begin{tipbox}
@@ -525,9 +525,9 @@ firewall'' is not a firewall type.
 \section{Practice Questions}
 \begin{mcqs}
 \mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{Size of IPv6 header is \underline{\hspace{1.5cm}}.}{40 bytes}{20 bytes}{60 bytes}{128 bytes}
-\qans{a}{The IPv6 base header has a fixed length of 40 bytes: version, traffic class, flow label, payload length, next header, hop limit (8 bytes) plus two 128-bit (16-byte) addresses. 20--60 bytes is the IPv4 header; 128 is the IPv6 address length in \emph{bits}. The memory-based sheet gives the stem and the answer only; the options are ours~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.}
+\qans{a}{The IPv6 base header has a fixed length of 40 bytes: version, traffic class, flow label, payload length, next header, hop limit (8 bytes) plus two 128-bit (16-byte) addresses. 20--60 bytes is the IPv4 header; 128 is the IPv6 address length in \emph{bits}. The memory-based sheet gives the stem and the answer only; the options are ours.}
 \mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{ARP provides the \underline{\hspace{1.5cm}} corresponding to an IP address.}{IP address}{MAC address}{domain name}{port number}
-\qans{b}{ARP (Address Resolution Protocol) broadcasts ``who has this IP?\textquotedblright{} and the owner replies with its 48-bit MAC address. (a) confuses ARP with RARP, which maps a MAC address to an IP address; (c) is reverse DNS (IP to name); (d) is a transport-layer identifier that no address-resolution protocol returns. The sheet is partly illegible (``ARP address provides \dots\ IP address\textquotedblright); the stem is reconstructed and the options are ours~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.}
+\qans{b}{ARP (Address Resolution Protocol) broadcasts ``who has this IP?\textquotedblright{} and the owner replies with its 48-bit MAC address. (a) confuses ARP with RARP, which maps a MAC address to an IP address; (c) is reverse DNS (IP to name); (d) is a transport-layer identifier that no address-resolution protocol returns. The sheet is partly illegible (``ARP address provides \dots\ IP address\textquotedblright); the stem is reconstructed and the options are ours.}
 \mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{Which of the following is an example of a physical layer protocol?}{Ethernet}{TCP}{HTTP}{ISP}
 \qans{a}{Ethernet (IEEE 802.3) specifies both the physical layer (cabling, signalling) and the MAC sublayer. It is the only option with a physical-layer part: TCP is transport, HTTP is application, and an ISP is a service provider, not a protocol. The source gives no key; this is our answer.}
 \mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{The PPP of the OSI model operates at:}{Data link layer}{Physical layer}{Network layer}{Transport layer}

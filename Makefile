@@ -2,10 +2,10 @@ TEXBIN  ?= /Library/TeX/texbin
 LATEXMK := $(TEXBIN)/latexmk
 OUTDIR  := build
 MAIN    := main
-LMFLAGS := -xelatex -usepretex='\def\bookroot{$(CURDIR)}' -interaction=nonstopmode -halt-on-error -file-line-error -outdir=$(OUTDIR)
+LMFLAGS := -xelatex -interaction=nonstopmode -halt-on-error -file-line-error -outdir=$(OUTDIR)
 
-SOURCES := $(MAIN).tex preamble.tex sources.bib \
-           $(wildcard frontmatter/*.tex chapters/*.tex mocks/*.tex appendix/*.tex)
+SOURCES := $(MAIN).tex preamble.tex \
+           $(wildcard chapters/*.tex mocks/*.tex appendix/*.tex)
 
 .PHONY: all book force view clean distclean
 
@@ -32,4 +32,3 @@ clean:
 distclean:
 	$(LATEXMK) -C -outdir=$(OUTDIR) $(MAIN).tex
 	$(LATEXMK) -C $(MAIN).tex
-	rm -f $(MAIN)-blx.bib $(MAIN).run.xml $(MAIN).bbl
