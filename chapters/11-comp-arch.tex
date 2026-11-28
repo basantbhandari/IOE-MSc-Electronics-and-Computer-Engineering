@@ -1022,8 +1022,6 @@ to memory for execution.
 \mcqlong{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{The instruction fetch cycle ends with}{transferring the contents of the PC to the MAR}{reading the memory word into the MBR}{placing the data in the MBR into the IR (for decoding)}{storing the result of the instruction in memory}
 \qans{c}{Fetch micro-operations: $t_1$: MAR $\leftarrow$ PC; $t_2$: MBR $\leftarrow$ M[MAR], PC $\leftarrow$ PC$+1$; $t_3$: IR $\leftarrow$ MBR. The last step moves the instruction from the MBR into the IR, ready for decoding. (a) is the first step and (b) the middle one; (d) belongs to the execute cycle. The recall sheet words the answer as ``decoding the data in MBR and placing it in IR''. (Memory-based recall of the 2079 EC paper~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}; the sheet gives only the stem and answer, so the options are added.)}
 \subsection*{Fundamentals of architecture and organization}
-\mcqlong{\tagext{NEC Licence}{ec2_nec_actemodel}}{Bandwidth of a microprocessor represents:}{Clock speed}{Width of internal bus}{Number of bits processed per instruction}{Number of bits processed per second}
-\qans{c}{Textbook definition: the bandwidth (word length) of a microprocessor is the number of bits it processes in a single instruction. Clock speed and bits per second describe speed, not bandwidth in this sense. (No official key; our answer.)}
 \mcqlong{\tagext{NEC Licence}{ec2_nec_actemodel}}{What is the purpose of the control unit in a CPU?}{To perform arithmetic and logical operations on data}{To store and retrieve data from memory}{To interpret instructions and control the flow of data within the CPU}{To print data from memory}
 \qans{c}{The CU decodes instructions and issues timing/control signals; (a) is the ALU's job and (b) is memory's.}
 \mcqlong{\tagext{NEC Licence (AExE model)}{ec2_scribd_necec}}{In a microcomputer the control bus}{transmits and receives control signals between processor and other devices}{transmits and receives control signals and sends and receives data}{transmits and receives control signals, sends and receives data and transmits addresses of the devices}{transmits and receives addresses of devices}
@@ -1172,8 +1170,6 @@ to memory for execution.
 \qans{c}{The referenced page is not resident, so the OS must bring it from disk. Memory being full only forces a replacement after a fault. (No official key; our answer.)}
 \mcq{\tagext{GATE CS 2005}{ec2_mywbut_cs2005}}{A direct-mapped cache of size 32\,KB has a block size of 32 bytes. The CPU generates 32-bit addresses. The numbers of bits needed for cache indexing and for the tag are, respectively,}{10, 17}{10, 22}{15, 17}{5, 17}
 \qans{a}{Offset $=5$; lines $=2^{15}/2^{5}=2^{10}\Rightarrow$ index 10; tag $=32-10-5=17$.}
-\mcq{\tagext{GATE CS 2012}{ec2_mywbut_cs2012}}{A computer has a 256\,KB, 4-way set-associative, write-back data cache with 32-byte blocks and 32-bit addresses. The number of bits in the tag field of an address is}{11}{14}{16}{27}
-\qans{c}{Sets $=2^{18}/(2^5\cdot2^2)=2^{11}$; tag $=32-11-5=16$. 11 is the index width.}
 \mcq{\tagpractice}{How many $256\text{K}\times1$ RAM chips are needed for a $1\text{M}\times8$ memory?}{8}{4}{32}{64}
 \qans{c}{$(1\text{M}\times8)/(256\text{K}\times1)=4\times8=32$. 4 counts only the depth, 8 only the width.}
 \mcq{\tagpractice}{A $64\text{K}\times8$ memory needs how many address lines?}{8}{16}{19}{64}
@@ -1197,8 +1193,6 @@ to memory for execution.
 \qans{a}{Each stage works on a different instruction like stations on an assembly line. It is overlapped, not fully parallel, execution.}
 \mcqlong{\tagmodel{yt_avalon_wlFXlByiZro}}{In a pipelined processor, if a stage (unit) completes its task before the allotted clock period, then}{it performs some other task in the remaining time}{its time is reallocated to a different task}{it remains idle for the remaining time}{none of these}
 \qans{c}{All stages advance together on the common clock, whose period is set by the slowest stage. A faster stage simply waits (idles) until the next clock edge; this idle time is why unbalanced stages reduce the speed-up below $k$.}
-\mcq{\tagext{NEC Licence (AExE model)}{ec2_scribd_necec}}{In CISC architecture most of the complex instructions are stored in}{CMOS}{registers}{a microprogram control memory}{diodes}
-\qans{c}{CISC instructions are implemented as microcode sequences held in the control memory (control store). The source's options were CMOS / register / transistors / diodes with no key and no sensible answer; we replaced ``transistors'' with the intended concept.}
 \mcqlong{\tagext{NEC Licence}{ec2_nec_actemodel}}{An interrupt service routine (ISR) executes}{before execution of the current instruction}{with a pause of the current instruction}{after execution of the current instruction}{with execution of no instruction}
 \qans{c}{The CPU checks for interrupts at the end of each instruction cycle, completes the current instruction, saves the PC and then jumps to the ISR. (No official key; our answer.)}
 \mcq{\tagext{NEC Licence}{ec2_nec_actemodel}}{During a DMA transfer, the CPU is}{completely shut down}{actively involved in data transfer}{bypassed or put on hold}{reset}

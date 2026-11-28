@@ -496,8 +496,6 @@ so $a_n=\dfrac{4(-1)^n}{n^2\pi^2}$. The tempting $\frac{2(-1)^n}{n^2\pi^2}$ forg
 \qans{b}{Second shifting (time-delay) theorem: delaying by $T$ multiplies the transform by $e^{-sT}$. Option (d) confuses it with the first shift (multiplying by $e^{Tt}$); (c) looks like the periodic-function formula. (Source prints $f(t-T)$; the delayed function is understood as $f(t-T)u(t-T)$. Options (c), (d) partly rebuilt.)}
 \mcq{\tagext{GATE EC 1995}{m2_examside_ecetransform}}{If $\Lap[f(t)]=\dfrac{2(s+1)}{s^{2}+2s+5}$, then $f(0^+)$ and $f(\infty)$ are given by}{$0,\ 2$ respectively}{$2,\ 0$ respectively}{$0,\ 1$ respectively}{$2,\ $ does not exist}
 \qans{b}{IVT: $\lim_{s\to\infty}\frac{2s(s+1)}{s^2+2s+5}=2$. Poles $-1\pm2j$ are in the LHP, so FVT gives $\lim_{s\to0}sF=0$. Indeed $f=2e^{-t}\cos2t$. (Options (c), (d) rebuilt; source truncated.)}
-\mcq{\tagext{GATE EC 2026}{m2_goec_laplace}}{The Laplace transform of the signal $x(t)=u(t-2)*\bigl(t\,u(t)\bigr)$, where $*$ denotes convolution, is}{$\dfrac{e^{-2s}}{s^{2}}$}{$\dfrac{e^{2s}}{s^{3}}$}{$\dfrac{e^{-2s}}{s^{3}}$}{$\dfrac{e^{-2s}}{s^{2}(s-2)}$}
-\qans{c}{Convolution becomes a product: $\Lap\{u(t-2)\}\cdot\Lap\{t\}=\frac{e^{-2s}}{s}\cdot\frac{1}{s^2}=\frac{e^{-2s}}{s^3}$. (Source options truncated; options rebuilt around the computed answer.)}
 \mcq{\tagext{IOE B.E.\ EM-II 2082}{m2_sjmath_laplacedirect}}{$\Lap\{t\sin 3t\}=$}{$\dfrac{3}{(s^2+9)^2}$}{$\dfrac{-6s}{(s^2+9)^2}$}{$\dfrac{s^2-9}{(s^2+9)^2}$}{$\dfrac{6s}{(s^2+9)^2}$}
 \qans{d}{$\Lap\{tf\}=-F'(s)=-\frac{d}{ds}\frac{3}{s^2+9}=\frac{6s}{(s^2+9)^2}$. Option (b) forgets the minus sign; (c) is $\Lap\{t\cos3t\}$.}
 \mcq{\tagext{IOE B.E.\ EM-II 2081, 2083}{m2_sjmath_laplacedirect}}{$\Lap\left\{\dfrac{1-e^{t}}{t}\right\}=$ \ ($s>1$)}{$\ln\dfrac{s-1}{s}$}{$\ln\dfrac{s}{s-1}$}{$\dfrac1s-\dfrac{1}{s-1}$}{$\dfrac{1}{s(s-1)}$}
@@ -529,8 +527,6 @@ so $a_n=\dfrac{4(-1)^n}{n^2\pi^2}$. The tempting $\frac{2(-1)^n}{n^2\pi^2}$ forg
 \qans{d}{$\frac{d}{ds}\cot^{-1}(s+1)=-\frac{1}{(s+1)^2+1}$, whose inverse is $-e^{-t}\sin t$. Since $\Lap\{tf\}=-F'$, $tf=e^{-t}\sin t$, so $f=\frac{e^{-t}\sin t}{t}$.}
 \mcq{\tagext{IOE B.E.\ EM-II 2081}{m2_sjmath_laplaceinv}}{$\Lap^{-1}\left\{\dfrac{s}{(s+2)^3}\right\}=$}{$\tfrac12t^2e^{-2t}$}{$(t-t^2)e^{-2t}$}{$(t-2t^2)e^{-2t}$}{$(1-t)e^{-2t}$}
 \qans{b}{$\frac{s}{(s+2)^3}=\frac{(s+2)-2}{(s+2)^3}=\frac1{(s+2)^2}-\frac2{(s+2)^3}\to te^{-2t}-2\cdot\frac{t^2}{2}e^{-2t}$. Option (c) forgets to divide by $2!$. (Source gives no answer; solved here.)}
-\mcq{\tagext{IOE B.E.\ EM-II 2083}{m2_sjmath_laplaceode}}{The solution of $y''+4y'+4y=e^{-t}$ with $y(0)=0$, $y'(0)=0$ is}{$e^{-t}-(1+2t)e^{-2t}$}{$e^{-t}-e^{-2t}$}{$e^{-t}-(1+t)e^{-2t}$}{$e^{-t}+(1+t)e^{-2t}$}
-\qans{c}{$(s+2)^2Y=\frac1{s+1}\Rightarrow Y=\frac1{(s+1)(s+2)^2}=\frac1{s+1}-\frac1{s+2}-\frac1{(s+2)^2}$, so $y=e^{-t}-e^{-2t}-te^{-2t}$. Check: (a) gives $y'(0)=-1+2-2=-1\neq0$; (d) gives $y(0)=2$. (The source listing omits the initial conditions; $y(0)=y'(0)=0$ are the ones matching its answer.)}
 \mcq{\tagext{IOE B.E.\ EM-II 2081}{m2_sjmath_laplaceode}}{If $y''-y'+6y=e^{-t}$ with $y(0)=y'(0)=0$, then $Y(s)=\Lap\{y\}$ is}{$\dfrac{1}{(s-1)(s^2-s+6)}$}{$\dfrac{1}{(s+1)(s^2+s+6)}$}{$\dfrac{1}{(s+1)(s^2-s+6)}$}{$\dfrac{s+1}{s^2-s+6}$}
 \qans{c}{With zero initial conditions, $(s^2-s+6)Y=\frac1{s+1}$. Option (b) flips the sign of the $y'$ term. (The source gives neither initial conditions nor answer; zero conditions are assumed and the question is recast as an MCQ.)}
 \mcq{\tagpractice}{$\Lap^{-1}\left\{\dfrac{3s+2}{s^2+4}\right\}=$}{$3\cos2t+2\sin2t$}{$3\cos2t+\sin2t$}{$3\cos4t+\sin4t$}{$3\cosh2t+\sinh2t$}
@@ -556,11 +552,11 @@ so $a_n=\dfrac{4(-1)^n}{n^2\pi^2}$. The tempting $\frac{2(-1)^n}{n^2\pi^2}$ forg
 \qans{d}{$a_n=\frac2\pi\int_0^\pi x^2\cos nx\,dx=\frac2\pi\cdot\frac{2\pi(-1)^n}{n^2}=\frac{4(-1)^n}{n^2}$. Sign check at $x=0$: $0=\frac{\pi^2}{3}+\sum a_n$ needs $\sum a_n<0$, so $a_1<0$: rules out (b).}
 \mcq{\tagpractice}{For $f(x)=|x|$ on $(-\pi,\pi)$, the Fourier coefficient $a_n$ for odd $n$ is}{$\dfrac{4}{\pi n^2}$}{$-\dfrac{4}{\pi n^2}$}{$-\dfrac{2}{\pi n^2}$}{$0$}
 \qans{b}{$a_n=\frac2\pi\int_0^\pi x\cos nx\,dx=\frac{2}{\pi n^2}\bigl((-1)^n-1\bigr)$, which is $-\frac{4}{\pi n^2}$ for odd $n$ and $0$ for even $n$. Option (d) is the value for even $n$.}
-\mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{If $f(x)=|x|$ for $-\pi<x<\pi$, then the Fourier coefficient $a_0$ is}{$0$}{$\pi$}{$\dfrac{\pi}{2}$}{$2\pi$}
+\mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{If $f(x)=|x|$ for $-\pi<x<\pi$ and the series is written $\frac{a_0}{2}+\sum(a_n\cos nx+b_n\sin nx)$, then $a_0$ is}{$0$}{$\pi$}{$\dfrac{\pi}{2}$}{$2\pi$}
 \qans{b}{$|x|$ is even: $a_0=\frac2\pi\int_0^\pi x\,dx=\frac2\pi\cdot\frac{\pi^2}{2}=\pi$. The constant term of the series is $\frac{a_0}{2}=\frac\pi2$ (option (c)), so read the question carefully: it asks for $a_0$. Option (a) would be right only for an odd function.}
-\mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{If $f(x)=x$ for $0<x<2\pi$, then the Fourier coefficient $a_0$ is}{$\pi$}{$2\pi$}{$3\pi$}{$4\pi$}
+\mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{If $f(x)=x$ for $0<x<2\pi$ and the series is written $\frac{a_0}{2}+\sum(a_n\cos nx+b_n\sin nx)$, then $a_0$ is}{$\pi$}{$2\pi$}{$3\pi$}{$4\pi$}
 \qans{b}{$a_0=\frac1\pi\int_0^{2\pi}x\,dx=\frac1\pi\cdot2\pi^2=2\pi$; the constant term is $\frac{a_0}2=\pi$ (option (a)). For completeness $a_n=0$ and $b_n=-\frac2n$, so $x=\pi-2\sum\frac{\sin nx}{n}$ on $(0,2\pi)$. (Corrected: the source stem asks for $a_n$, which is $0$ and matches no option; its key $2\pi$ is $a_0$.)}
-\mcq{\tagpractice}{For $f(x)=x\sin x$ on $(-\pi,\pi)$, the Fourier coefficient $a_0$ is}{$0$}{$1$}{$2$}{$\pi$}
+\mcq{\tagpractice}{For $f(x)=x\sin x$ on $(-\pi,\pi)$, with the series written $\frac{a_0}{2}+\sum(a_n\cos nx+b_n\sin nx)$, the coefficient $a_0$ is}{$0$}{$1$}{$2$}{$\pi$}
 \qans{c}{$x\sin x$ is even (odd$\times$odd), so $a_0=\frac2\pi\int_0^\pi x\sin x\,dx=\frac2\pi\bigl[-x\cos x+\sin x\bigr]_0^\pi=\frac2\pi\cdot\pi=2$. Option (a) is what parity gives for the $b_n$ (all zero), not for $a_0$.}
 \mcq{\tagpractice}{$f(x)=x$ on $(-\pi,\pi)$ is extended periodically with period $2\pi$. Its Fourier series at $x=\pi$ converges to}{$0$}{$\pi$}{$-\pi$}{$\dfrac{\pi}{2}$}
 \qans{a}{The extension jumps from $\pi$ (left limit) to $-\pi$ (right limit) at $x=\pi$; Dirichlet gives the average $\frac{\pi+(-\pi)}{2}=0$. Every term $\sin n\pi=0$ confirms it.}

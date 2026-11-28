@@ -557,8 +557,6 @@ $A\neq D$ (not symmetric).
 \qans{d}{KCL and KVL come from conservation of charge and energy in a lumped network, whatever the element laws are, so they hold for linear, non-linear and time-varying circuits (d). Superposition and Thevenin need linearity; Kirchhoff's laws do not.}
 \mcq{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{Which of the following is based on the principle of conservation of charge?}{KCL}{KVL}{Ohm's law}{Coulomb's law}
 \qans{a}{Charge cannot pile up at a node, so the currents entering equal those leaving: KCL. KVL comes from conservation of energy.}
-\mcqlong{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{What is the relationship between terminal voltage and emf (for a source delivering current)?}{Terminal voltage is less than emf}{Terminal voltage is greater than emf}{Terminal voltage is equal to emf}{There is no relationship between terminal voltage and emf}
-\qans{a}{$V=E-Ir$: the internal drop $Ir$ makes $V<E$ while the source delivers current. They are equal only on open circuit, and $V>E$ only while a battery is being charged.}
 \mcqlong{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{What is a key property of bilateral circuits?}{They have the same impedance regardless of the direction of current flow}{They have different impedances for different directions of current flow}{They only allow current to flow in one direction}{They require AC power sources to function}
 \qans{a}{A bilateral element (R, L, C) has the same $V$--$I$ relation for either current direction. A diode is the standard unilateral element.}
 \mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{Resistors $R_1$, $R_2$ and $R_3$ are in series across a total voltage $V$. The voltage across $R_2$ is}{$\dfrac{VR_3}{R_1+R_2+R_3}$}{$\dfrac{VR_2}{R_1+R_2+R_3}$}{$\dfrac{VR_1}{R_1+R_2+R_3}$}{$V$}
@@ -660,8 +658,6 @@ A $6\,\Omega$ load is connected across $ab$. The load current is
 \qans{d}{$W_1-W_2=V_LI_L[\cos(30^\circ-\phi)-\cos(30^\circ+\phi)]=V_LI_L\sin\phi$, so $Q=\sqrt3V_LI_L\sin\phi=\sqrt3(W_1-W_2)$ (d). $W_1+W_2$ is the active power $P$.}
 \mcqlong{\tagext{NEC Licence Model (AEEE)}{ec1_utc_aeee}}{At series resonance, the voltage across L or C is}{Equal to applied voltage}{Less than applied voltage}{Much more than applied voltage}{Equal to voltage across R}
 \qans{c}{$V_L=V_C=QV$, and $Q$ is usually much greater than 1 (voltage magnification). The voltage across $R$ equals the supply. The source publishes no key; this is our answer.}
-\mcq{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{Determine the resonant frequency (in Hz) for $R=10\,\Omega$, $L=0.1$ H, $C=10\,\mu$F.}{157}{158}{159}{160}
-\qans{c}{$f_0=1/(2\pi\sqrt{0.1\times10^{-5}})=1/(2\pi\times10^{-3})=159.2$ Hz. $R$ does not affect $f_0$.}
 \mcq{\tagpractice}{A series RLC circuit has $R=10\,\Omega$, $L=10$ mH and $C=1\,\mu$F. Its bandwidth is about}{159 Hz}{1592 Hz}{15.9 Hz}{1000 Hz}
 \qans{a}{$f_0=1592$ Hz, $Q=\tfrac1{10}\sqrt{10^{-2}/10^{-6}}=10$, $BW=f_0/Q=159$ Hz. Directly: $BW=R/(2\pi L)=10/(0.0628)=159$ Hz.}
 \mcq{\tagpractice}{Above its resonant frequency, a series RLC circuit behaves as}{a pure resistance}{a capacitive circuit}{an open circuit}{an inductive circuit}

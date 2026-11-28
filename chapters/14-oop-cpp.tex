@@ -816,12 +816,10 @@ I.~Abstraction and encapsulation \quad II.~Strictly-typedness \quad III.~Type-sa
 \mcqlong{\tagpractice}{Which is a characteristic of procedure-oriented rather than object-oriented programming?}{Bottom-up design starting from reliable classes}{Data hidden inside objects and reached through methods}{Top-down design with data shared through global variables}{New data types can be added without touching existing code}
 \qans{c}{Procedure-oriented design is top-down and keeps shared data in globals. The other three options are OOP properties.}
 % ---------------- Introduction to C++, constructors ----------------
-\mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{Variables declared outside a block (outside every function) are called}{global}{universal}{stellar}{external}
-\qans{a}{Global variables: declared outside all blocks, visible from the point of declaration to the end of the file and alive for the whole run. ``External'' (d) is a trap: \code{extern} is a storage-class specifier used to \emph{refer} to a global defined in another file; the variables themselves are called global.}
+\mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{Variables declared outside a block (outside every function) are called}{global}{universal}{stellar}{register}
+\qans{a}{Global variables: declared outside all blocks, visible from the point of declaration to the end of the file and alive for the whole run. \code{register} (d) is a storage class for local variables inside a block, never for file-scope ones. \emph{Edited}: the model paper's option (d) was ``external'', which is also a correct name (K\&R and Lafore call them external variables); it was replaced to leave one correct answer.}
 \mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{A fundamental type such as \code{int} or \code{double} is a}{programmer-defined type}{complex type}{non-scalar type}{scalar type}
 \qans{d}{Built-in arithmetic types hold a single value, so they are scalar types. Arrays, structures and classes are aggregate (non-scalar) and classes are programmer-defined types.}
-\mcq{\tagext{PSC}{ec3_studocu_loksewa}}{A suitable place to store class declarations is}{Their own header file}{Auxiliary .cpp file}{Main .cpp files, along with function definitions}{None of the above}
-\qans{a}{Class declarations go in a header (\code{.h}) that every user \code{\#include}s; member definitions go in a \code{.cpp}. The OCR source has no key.}
 \mcq{\tagext{NEC prep set}{ec3_studocu_ch3cpp}}{Which of the following is the correct syntax for defining a copy constructor in C++?}{\code{ClassName(ClassName* obj);}}{\code{ClassName(const ClassName\& obj);}}{\code{ClassName(ClassName obj);}}{\code{void ClassName(ClassName obj);}}
 \qans{b}{\code{X(const X\&)} is the canonical form. Option (c) is ill-formed: a by-value parameter would itself need a copy (infinite recursion). (a) takes a pointer, so it is an ordinary constructor, and (d) has a return type. \emph{Edited}: the source's option (a) was \code{ClassName(ClassName\& obj)}, which is also a legal copy constructor; it was replaced to leave one correct answer.}
 \mcqlong{\tagext{GfG}{ec3_gfg_constructors}}{When may a copy constructor be called?}{When an object of the class is returned by value}{When an object of the class is passed (to a function) by value as an argument}{When an object is constructed based on another object of the same class}{All of the above}
@@ -907,8 +905,6 @@ int main() { X x; }
 \qans{c}{Private members can be used only by the member functions of the same class (and by its friends). (a) describes \code{public}; (d) is wrong because private members are reachable from \emph{every} member function, public or private.}
 \mcq{\tagext{NEC Licence 2080 (recall)}{ec3_studocu_nec2080tp}}{What is the default access specifier for data members in a C++ class?}{Public}{Protected}{Private}{None}
 \qans{c}{Class members are private by default; \code{struct} members are public.}
-\mcq{\tagext{PSC}{ec3_studocu_loksewa}}{Which of these keywords are access specifiers?}{Private and public}{Near and far}{Opened and closed}{Table and row}
-\qans{a}{\code{private}, \code{public} (and \code{protected}) are the C++ access specifiers. Source has no key.}
 \mcqlong{\tagext{NEC Licence}{ec3_nec_actemodel}}{How is a friend function declared inside a class?}{By using the keyword \code{friend} before the function declaration}{By defining the function inside the class without the \code{friend} keyword}{By declaring the function as public}{By declaring the function as private}
 \qans{a}{The prototype is placed inside the class with the keyword \code{friend}; the section (public/private) in which it appears does not matter, so (c) and (d) are wrong. Source has no key.}
 \mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{A \code{static} data member is given a value}{within the class definition}{outside the class definition}{when the program is executed}{never}
@@ -1012,32 +1008,6 @@ int main() { const C c; cout << c.get(); }
 \qans{d}{Operator overloading gives an existing operator (\code{+}, \code{<<}, \ldots) a new meaning for class types, e.g.\ \code{c1 + c2} for a \code{Complex} class. It does not create new operators.}
 \mcq{\tagext{NEC prep set}{ec3_studocu_ch3cpp}}{Which of the following types of operator overloading is not supported in C++?}{Unary operators}{Binary operators}{Ternary operators}{Both unary and binary operators}
 \qans{c}{The only ternary operator, \code{?:}, cannot be overloaded; unary and binary operators can.}
-\begin{mcqx}{\tagext{GfG}{ec3_gfg_opoverload}}
-Predict the output.
-\begin{lstlisting}
-#include<stdlib.h>
-#include<stdio.h>
-#include<iostream>
-using namespace std;
-class Test {
-    int x;
-public:
-    void* operator new(size_t size);
-    void operator delete(void*);
-    Test(int i) { x = i; cout << "Constructor called \n"; }
-    ~Test() { cout << "Destructor called \n"; }
-};
-void* Test::operator new(size_t size) {
-    void *storage = malloc(size);
-    cout << "new called \n";
-    return storage;
-}
-void Test::operator delete(void *p) { cout << "delete called \n"; free(p); }
-int main() { Test *m = new Test(5); delete m; return 0; }
-\end{lstlisting}
-\options{new / Constructor / delete / Destructor}{new / Constructor / Destructor / delete}{Constructor / new / Destructor / delete}{Constructor / new / delete / Destructor}
-\end{mcqx}
-\qans{b}{\code{new} first obtains raw memory (``new called''), then the constructor runs. \code{delete} first runs the destructor, then releases the memory (``delete called'').}
 \mcq{\tagpractice}{Which operator can \emph{not} be overloaded in C++?}{\code{+=}}{\code{new}}{\code{::}}{\code{()}}
 \qans{c}{The scope resolution operator \code{::} cannot be overloaded (nor \code{.}, \code{.*}, \code{?:}, \code{sizeof}). \code{new}, \code{()} and \code{+=} all can.}
 \mcqlong{\tagpractice}{The binary operator \code{+} is overloaded once as a friend (non-member) function and once as a member function. How many explicit arguments does each take?}{Friend: 2, member: 1}{Friend: 1, member: 0}{Friend: 2, member: 2}{Friend: 1, member: 1}
@@ -1229,8 +1199,6 @@ int main() { A* ptr = new B(); ptr->display(); delete ptr; return 0; }
 \options{A}{B}{AB}{no output}
 \end{mcqx}
 \qans{b}{\code{display} is virtual, so the call through \code{A*} is bound at run time to the dynamic type \code{B}: prints B. (Note: \code{delete ptr} with a non-virtual destructor in \code{A} is technically undefined behaviour, but nothing more is printed.)}
-\mcqlong{\tagext{NEC Licence}{ec3_nec_actemodel}}{What happens when a derived class overrides a base class method (called through a base pointer to a derived object)?}{Base class method is called}{Both methods run simultaneously}{Program throws an error}{Derived class method replaces base class method}
-\qans{d}{An override replaces the base version for calls through base pointers/references; the base version does not run and there is no error. The stem was clarified with the parenthesis; the source has no key.}
 \mcq{\tagext{NEC Licence}{ec3_nec_actemodel}}{How do you declare a virtual function in C++?}{\code{virtual void func();}}{\code{func() virtual void;}}{\code{void func() virtual;}}{\code{void func();}}
 \qans{a}{The keyword \code{virtual} is written before the return type in the base class. \emph{Edited}: the source's option (b) was \code{void virtual func();}, which also compiles (declaration specifiers may appear in any order); it was replaced to leave one correct option. \code{void func() virtual;} is a syntax error.}
 \mcq{\tagext{PSC}{ec3_studocu_loksewa}}{For proper display of polymorphism, a method in the base class must be declared}{Private}{Virtual}{Public}{All of the above}
@@ -1255,22 +1223,6 @@ int main(void) {
 \options{In Base / In Base}{In Derived / In Derived}{In Base / In Derived}{In Derived / In Base}
 \end{mcqx}
 \qans{b}{Dynamic dispatch works through a pointer \emph{and} through a reference, so both calls reach \code{Derived::show}.}
-\begin{mcqx}{\tagext{GfG}{ec3_gfg_virtual}}
-Predict the output (same two classes as above).
-\begin{lstlisting}
-class Base { public: virtual void show() { cout << " In Base \n"; } };
-class Derived: public Base { public: void show() { cout << "In Derived \n"; } };
-int main(void) {
-    Base *bp, b;
-    Derived d;
-    bp = &d; bp->show();
-    bp = &b; bp->show();
-    return 0;
-}
-\end{lstlisting}
-\options{In Base / In Base}{In Base / In Derived}{In Derived / In Derived}{In Derived / In Base}
-\end{mcqx}
-\qans{d}{\code{bp} points first to a \code{Derived} (In Derived), then to a \code{Base} (In Base). The dynamic type decides.}
 \begin{mcqx}{\tagext{GfG}{ec3_gfg_virtual}}
 Which statement is correct about this program?
 \begin{lstlisting}

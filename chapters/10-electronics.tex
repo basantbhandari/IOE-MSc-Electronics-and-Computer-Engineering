@@ -1248,14 +1248,10 @@ PLL synthesizer: $f_o=Nf_{ref}$
 \subsection*{IC Technology and Device Models}
 \mcq{\tagext{NTC Level 7 (model)}{ec1_engghall_ntcmodel}}{The first layer in a (monolithic) IC is made up of}{n-type material}{a thin SiO$_2$ layer}{an aluminium layer}{p-type silicon substrate}
 \qans{d}{Planar processing starts on a lightly doped p-type wafer (substrate); oxide, diffusions and finally aluminium metallization are built on it. (No source key; our answer.)}
-\mcq{\tagext{NTC Level 7 (model)}{ec1_engghall_ntcmodel}}{CMOS uses only}{MOSFETs}{bipolar transistors}{JFETs}{DTL gates}
-\qans{a}{Complementary MOS = n-channel and p-channel enhancement MOSFETs only. (Source spells it ``COMS''; no source key.)}
 \mcq{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{What is a key feature of CMOS technology?}{Highest speed}{High storage capacity}{High heat dissipation}{Low power consumption}
 \qans{d}{In either static state one MOSFET of each complementary pair is off, so static current (and power) is almost zero; ECL, not CMOS, is the speed leader. Source key: low power.}
 \mcq{\tagext{NEC Licence (AEEE model)}{ec1_utc_aeee}}{Which of the following devices has negative resistance?}{Gas diode}{Vacuum diode}{Tunnel diode}{None of the above}
 \qans{c}{Heavy doping gives the tunnel diode a region where current falls as voltage rises (negative dynamic resistance). (No source key; our answer.)}
-\mcq{\tagext{NEC Licence (AEEE model)}{ec1_utc_aeee}}{A MOSFET uses the electric field of a \dots\ to control the channel current.}{Capacitor}{Battery}{Generator}{None of the above}
-\qans{a}{Gate metal, oxide and channel form a capacitor; the gate voltage sets the field that induces/depletes the channel. (No source key; our answer.)}
 \mcq{\tagext{NEC Licence (AExE model)}{ec1_nec_aexe2025}}{For an n-channel E-MOSFET with $V_{th}=5$\,V, the condition to turn on the device is}{$V_{DS}>5$\,V}{$V_{GS}<5$\,V}{$V_{GS}>5$\,V}{$V_{DS}=5$\,V}
 \qans{c}{An enhancement channel forms only when the gate--source voltage exceeds the threshold; $V_{DS}$ just decides ohmic vs saturation. (No official key; our answer.)}
 \mcqlong{\tagext{NEC Licence (ECIE model)}{ec1_scribd_ecie}}{The output V--I characteristic of an enhancement-type MOSFET has}{only an ohmic region}{only a saturation region}{an ohmic region at low voltage and a saturation region at high voltage}{a saturation region at low voltage and a saturation region at high voltage}
@@ -1304,8 +1300,6 @@ PLL synthesizer: $f_o=Nf_{ref}$
 \qans{c}{Class C conducts for less than $180^\circ$: efficiency can exceed 90\,\% but the output current is a pulse train, usable only with a tuned tank. Source key: C.}
 \mcq{\tagext{NEC Licence (ECIE model)}{ec1_scribd_ecie}}{A push-pull amplifier is a}{power amplifier}{voltage amplifier}{current amplifier}{both current and voltage amplifier}
 \qans{a}{Push-pull (class B/AB) output stages deliver power to a low-impedance load efficiently. (No source key; our answer.)}
-\mcq{\tagext{NEC Licence (AExE model)}{ec1_nec_aexe2025}}{A UHF signal (power stage of a transmitter) can be amplified using a}{Class A amplifier}{Class AB amplifier}{Class C amplifier}{Class B amplifier}
-\qans{c}{RF/UHF power stages use tuned class C amplifiers for efficiency; the tank restores the sinusoid. (No official key; our answer. The original stem omits ``power stage''; a small-signal UHF preamplifier would be class A.)}
 \mcq{\tagpractice}{Voltage-divider bias: $V_{CC}=10$\,V, $R_1=30$\,k$\Omega$, $R_2=10$\,k$\Omega$, $R_C=2.4$\,k$\Omega$, $R_E=1.2$\,k$\Omega$, $V_{BE}=0.7$\,V, $\beta$ very large. $V_{CE}$ is}{6.4\,V}{5.0\,V}{2.8\,V}{4.6\,V}
 \qans{d}{$V_B=10(10/40)=2.5$\,V, $V_E=1.8$\,V, $I_E=1.5$\,mA, $V_{CE}=10-1.5(2.4+1.2)=4.6$\,V. 6.4\,V is $V_C$ (forgot to subtract $V_E$).}
 \mcq{\tagpractice}{A CE stage with bypassed $R_E$ runs at $I_E=2$\,mA, has $R_C=5$\,k$\Omega$ and drives $R_L=5$\,k$\Omega$. Taking $r_e=26\text{ mV}/I_E$, its voltage gain is about}{$-385$}{$-192$}{$-96$}{$-1.92$}
@@ -1424,8 +1418,6 @@ PLL synthesizer: $f_o=Nf_{ref}$
 \qans{b}{$\eta=P_{dc}/P_{ac}=(2V_m/\pi)^2/(V_m/\sqrt2)^2=8/\pi^2=81.06\,\%$, printed as 81.2\,\% in most books; the nearest option is 81\,\%. Half-wave is half of it, 40.6\,\%.}
 \mcq{\tagext{NEC Licence (ECIE model)}{ec1_scribd_ecie}}{If the line frequency is 60\,Hz, the output (ripple) frequency of a bridge rectifier is}{30\,Hz}{60\,Hz}{120\,Hz}{240\,Hz}
 \qans{c}{Full-wave rectification produces two output pulses per input cycle: $2\times60=120$\,Hz. (No source key; our answer.)}
-\mcq{\tagext{NTC Level 7 (model)}{ec1_engghall_ntcmodel}}{The maximum current a 1\,k$\Omega$, 1\,W resistor can safely carry is closest to}{20\,mA}{30\,mA}{40\,mA}{50\,mA}
-\qans{b}{$I_{max}=\sqrt{P/R}=\sqrt{10^{-3}}=31.6$\,mA. 40 and 50\,mA exceed the rating; the closest option is 30\,mA. (Stem reworded to ask for the maximum safe current, because 20\,mA is also safe; no source key; our answer.)}
 \mcq{\tagpractice}{A bridge rectifier with silicon diodes ($0.7$\,V each) is fed from a 12\,V (rms) secondary. The peak load voltage is about}{16.3\,V}{17.0\,V}{15.6\,V}{10.8\,V}
 \qans{c}{$V_m=12\sqrt2=16.97$\,V; two diodes conduct in series, so $V_{L,peak}=16.97-1.4=15.6$\,V. 16.3\,V subtracts only one drop.}
 \mcq{\tagpractice}{In a centre-tap full-wave rectifier each half of the secondary gives 12\,V (rms). The PIV rating needed per diode is about}{17.0\,V}{24\,V}{12\,V}{33.9\,V}
@@ -1442,8 +1434,6 @@ PLL synthesizer: $f_o=Nf_{ref}$
 \qans{c}{At $V_{in,min}$: $I_s=(15-10)/100=50$\,mA; keeping $I_Z\ge5$\,mA leaves $I_{L,max}=45$\,mA. 95\,mA uses $V_{in}=20$\,V.}
 
 \subsection*{SMPS and Power Electronics}
-\mcq{\tagext{NEC Licence (AEEE model)}{ec1_utc_aeee}}{The input ripple (current) of an SMPS is}{high}{low}{nil}{very low}
-\qans{a}{The switch draws current in pulses (chopped), so the input current ripple is high and an input EMI filter is needed. Low confidence: no source key; our answer.}
 \mcq{\tagpractice}{An ideal buck converter operates from 48\,V at duty cycle 0.25. Its output is}{64\,V}{12\,V}{36\,V}{$-16$\,V}
 \qans{b}{$V_o=DV_{in}=12$\,V. 64\,V is the boost formula; $-16$\,V the buck--boost.}
 \mcq{\tagpractice}{An ideal boost converter must step 5\,V up to 12\,V. The required duty cycle is about}{0.58}{0.42}{0.71}{0.29}

@@ -824,15 +824,9 @@ Basic variable & coefficient $1$ in one equation and $0$ in the others\\
 \mcq{\tagext{GATE CS 2025}{m1_gatecsm_la}}{$L,M,N$ are non-singular $3\times3$ matrices with $L^2=L^{-1}$, $M=L^8$ and $N=L^2$. Then $\det(M-N)=$}
   {$0$}{$1$}{$2$}{$3$}
 \qans{a}{$L^2=L^{-1}\Rightarrow L^3=I$, so $M=L^8=(L^3)^2L^2=L^2=N$. Hence $M-N=O$ and $\det=0$.}
-\mcqlong{\tagext{GATE CS 2015}{m1_gatecsm_la}}{If the system $px+qy+rz=0$, $qx+ry+pz=0$, $rx+py+qz=0$ has a non-trivial solution, then}
-  {$p-q+r=0$ or $p=q=-r$}{$p+q-r=0$ or $p=-q=r$}{$p+q+r=0$ or $p=q=r$}{$p-q+r=0$ or $p=-q=-r$}
-\qans{c}{Non-trivial solution iff $\det=0$. The circulant determinant is $-(p^3+q^3+r^3-3pqr)=-(p+q+r)\tfrac12[(p-q)^2+(q-r)^2+(r-p)^2]$, which is zero iff $p+q+r=0$ or $p=q=r$.}
 \mcq{\tagext{GATE CS 2014}{m1_gatecsm_la}}{If $A=\begin{bmatrix}2\\-4\\7\end{bmatrix}\begin{bmatrix}1&9&5\end{bmatrix}$, then $\det A=$}
   {$1$}{$0$}{$63$}{$-1$}
 \qans{b}{$A=uv^T$ has rank 1, so for a $3\times3$ matrix $\det A=0$. The value $1=v^Tu$ is the trace (the non-zero eigenvalue), not the determinant. (NAT in GATE; options added.)}
-\mcq{\tagext{GATE CS 2023}{m1_gatecsm_la}}{Let $A=\begin{bmatrix}1&2&3&4\\4&1&2&3\\3&4&1&2\\2&3&4&1\end{bmatrix}$ and $B=\begin{bmatrix}3&4&1&2\\4&1&2&3\\1&2&3&4\\2&3&4&1\end{bmatrix}$. Which is TRUE?}
-  {$\det A=\det B$}{$\det B=-\det A$}{$\det A=0$}{$\det(AB)=\det A+\det B$}
-\qans{b}{$B$ is $A$ with rows 1 and 3 swapped (one swap), so $\det B=-\det A$. Here $\det A=-160\ne0$, so (a) and (c) fail; (d) is false since $\det(AB)=\det A\det B$.}
 \mcq{\tagpractice}{If $A$ is a $3\times3$ matrix with $\det A=4$, then $\det(\operatorname{adj}A)=$}
   {$4$}{$64$}{$16$}{$\frac14$}
 \qans{c}{$\det(\operatorname{adj}A)=(\det A)^{n-1}=4^2=16$. $64=4^3$ uses $n$ instead of $n-1$.}
@@ -875,12 +869,6 @@ Basic variable & coefficient $1$ in one equation and $0$ in the others\\
 \mcq{\tagext{GATE CS 2024}{m1_gatecsm_2024s1q12}}{The product of all eigenvalues of $\begin{bmatrix}1&2&3\\4&5&6\\7&8&9\end{bmatrix}$ is}
   {$-1$}{$0$}{$1$}{$2$}
 \qans{b}{Product $=\det$. Rows are in AP (row$_1+$row$_3=2\,$row$_2$), so $\det=0$.}
-\mcq{\tagext{GATE CS 2021}{m1_gatecsm_la}}{The largest eigenvalue of $\begin{bmatrix}0&1&1&1\\1&0&1&1\\1&1&0&1\\1&1&1&0\end{bmatrix}$ is}
-  {$1$}{$4$}{$3$}{$-1$}
-\qans{c}{The matrix is $J-I$ ($J$ all ones). $J$ has eigenvalues $4,0,0,0$, so $J-I$ has $3,-1,-1,-1$. Also: constant row sum $3$. (NAT in GATE; options added.)}
-\mcq{\tagext{GATE CS 2017}{m1_gatecsm_la}}{The characteristic polynomial of a real $3\times3$ matrix $M$ is $\lambda^3-4\lambda^2+a\lambda+30$, and $2$ is an eigenvalue. The largest absolute value among the eigenvalues of $M$ is}
-  {$3$}{$2$}{$5$}{$15$}
-\qans{c}{$8-16+2a+30=0\Rightarrow a=-11$. $\lambda^3-4\lambda^2-11\lambda+30=(\lambda-2)(\lambda-5)(\lambda+3)$: eigenvalues $2,5,-3$; largest modulus $5$. (NAT in GATE; options added.)}
 \mcq{\tagext{GATE CS 2016}{m1_gatecsm_la}}{Two eigenvalues of a $3\times3$ real matrix $P$ are $2+i$ and $3$. Then $\det P=$}
   {$6+3i$}{$9$}{$12$}{$15$}
 \qans{d}{A real matrix has its complex eigenvalues in conjugate pairs, so the third is $2-i$. $\det P=(2+i)(2-i)\cdot3=5\cdot3=15$. (NAT in GATE; options added.)}
@@ -890,9 +878,6 @@ Basic variable & coefficient $1$ in one equation and $0$ in the others\\
 \mcq{\tagext{GATE CS 2015}{m1_gatecsm_la}}{$A=\begin{bmatrix}1&4\\b&a\end{bmatrix}$ has eigenvalues $-1$ and $7$. Then}
   {$a=6,\ b=4$}{$a=4,\ b=6$}{$a=3,\ b=5$}{$a=5,\ b=3$}
 \qans{d}{Trace: $1+a=6\Rightarrow a=5$. Determinant: $a-4b=-7\Rightarrow b=3$.}
-\mcq{\tagext{GATE CS 2015}{m1_gatecsm_la}}{One eigenvalue of $\begin{bmatrix}1&-1&2\\0&1&0\\1&2&1\end{bmatrix}$ is $1$. The eigenvectors for the eigenvalue $1$ are ($\alpha\ne0$ real)}
-  {$\alpha(4,2,1)$}{$\alpha(-4,2,1)$}{$\alpha(\sqrt2,0,1)$}{$\alpha(-\sqrt2,0,1)$}
-\qans{b}{$A-I=\begin{bmatrix}0&-1&2\\0&0&0\\1&2&0\end{bmatrix}$: $-y+2z=0$ and $x+2y=0$; $z=1$ gives $y=2$, $x=-4$. Check: $A(-4,2,1)^T=(-4,2,1)^T$.}
 \mcq{\tagext{GATE CS 2014}{m1_gatecsm_la}}{For a $4\times4$ symmetric positive definite matrix, the dot product of eigenvectors belonging to two different eigenvalues is}
   {$0$}{$1$}{$-1$}{not determined by the data}
 \qans{a}{Eigenvectors of a real symmetric matrix for distinct eigenvalues are orthogonal: $\lambda_1v_1^Tv_2=v_1^TAv_2=\lambda_2v_1^Tv_2\Rightarrow v_1^Tv_2=0$. (NAT in GATE; options added.)}
