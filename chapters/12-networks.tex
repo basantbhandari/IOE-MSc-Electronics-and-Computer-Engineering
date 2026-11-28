@@ -524,16 +524,16 @@ firewall'' is not a firewall type.
 % ------------------------------------------------------------------
 \section{Practice Questions}
 \begin{mcqs}
-\mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{Size of IPv6 header is \underline{\hspace{1.5cm}}.}{20 bytes}{40 bytes}{60 bytes}{128 bytes}
-\qans{b}{The IPv6 base header has a fixed length of 40 bytes: version, traffic class, flow label, payload length, next header, hop limit (8 bytes) plus two 128-bit (16-byte) addresses. 20--60 bytes is the IPv4 header; 128 is the IPv6 address length in \emph{bits}. The memory-based sheet gives the stem and the answer only; the options are ours~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.}
-\mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{ARP provides the \underline{\hspace{1.5cm}} corresponding to an IP address.}{IP address of the default gateway}{MAC address}{host (domain) name}{port number}
-\qans{b}{ARP (Address Resolution Protocol) broadcasts ``who has this IP?\textquotedblright{} and the owner replies with its 48-bit MAC address. The reverse mapping, MAC to IP, is RARP; name to IP is DNS. The sheet is partly illegible (``ARP address provides \dots\ IP address\textquotedblright); the stem is reconstructed and the options are ours~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.}
+\mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{Size of IPv6 header is \underline{\hspace{1.5cm}}.}{40 bytes}{20 bytes}{60 bytes}{128 bytes}
+\qans{a}{The IPv6 base header has a fixed length of 40 bytes: version, traffic class, flow label, payload length, next header, hop limit (8 bytes) plus two 128-bit (16-byte) addresses. 20--60 bytes is the IPv4 header; 128 is the IPv6 address length in \emph{bits}. The memory-based sheet gives the stem and the answer only; the options are ours~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.}
+\mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{ARP provides the \underline{\hspace{1.5cm}} corresponding to an IP address.}{IP address}{MAC address}{domain name}{port number}
+\qans{b}{ARP (Address Resolution Protocol) broadcasts ``who has this IP?\textquotedblright{} and the owner replies with its 48-bit MAC address. (a) confuses ARP with RARP, which maps a MAC address to an IP address; (c) is reverse DNS (IP to name); (d) is a transport-layer identifier that no address-resolution protocol returns. The sheet is partly illegible (``ARP address provides \dots\ IP address\textquotedblright); the stem is reconstructed and the options are ours~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.}
 \mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{Which of the following is an example of a physical layer protocol?}{Ethernet}{TCP}{HTTP}{ISP}
 \qans{a}{Ethernet (IEEE 802.3) specifies both the physical layer (cabling, signalling) and the MAC sublayer. It is the only option with a physical-layer part: TCP is transport, HTTP is application, and an ISP is a service provider, not a protocol. The source gives no key; this is our answer.}
-\mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{The PPP of the OSI model operates at:}{Physical layer}{Data link layer}{Network layer}{Transport layer}
-\qans{b}{PPP frames packets over a point-to-point serial link (with byte stuffing, LCP and NCP), so it is a data-link protocol. The source has no key; this is our answer.}
-\mcq{\tagext{NEC Licence Model (AExE)}{ec2_scribd_necec}}{If you use either Telnet or FTP, which is the highest layer you are using to transmit data?}{Presentation}{Application}{Session}{Transport}
-\qans{b}{Telnet and FTP are application-layer protocols, so the highest layer in use is the application layer. They run over TCP (transport), which is the trap. The source has no key; this is our answer.}
+\mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{The PPP of the OSI model operates at:}{Data link layer}{Physical layer}{Network layer}{Transport layer}
+\qans{a}{PPP frames packets over a point-to-point serial link (with byte stuffing, LCP and NCP), so it is a data-link protocol. The source has no key; this is our answer.}
+\mcq{\tagext{NEC Licence Model (AExE)}{ec2_scribd_necec}}{If you use either Telnet or FTP, which is the highest layer you are using to transmit data?}{Application}{Presentation}{Session}{Transport}
+\qans{a}{Telnet and FTP are application-layer protocols, so the highest layer in use is the application layer. They run over TCP (transport), which is the trap. The source has no key; this is our answer.}
 \mcqlong{\tagext{GATE CS 2007}{ec2_mywbut_cn}}{Match: P.\ SMTP, Q.\ BGP, R.\ TCP, S.\ PPP with 1.\ Application, 2.\ Transport, 3.\ Data link, 4.\ Network, 5.\ Physical layer.}{P-2, Q-1, R-3, S-5}{P-1, Q-4, R-2, S-3}{P-1, Q-4, R-2, S-5}{P-2, Q-4, R-1, S-3}
 \qans{b}{SMTP is application (1), BGP is treated as network-layer routing (4), TCP is transport (2), and PPP is data link (3). Option (c) wrongly puts PPP at the physical layer.}
 \mcq{\tagext{GATE CS 2012}{ec2_mywbut_cn}}{The Protocol Data Unit (PDU) for the application layer in the Internet stack is:}{Segment}{Datagram}{Message}{Frame}
@@ -542,8 +542,8 @@ firewall'' is not a firewall type.
 \qans{d}{Ports identify processes, and they belong to the transport layer. The network layer delivers host-to-host, and the data-link layer node-to-node (hop-to-hop).}
 \mcq{\tagpractice}{A 24-port Layer-2 switch (no VLANs) creates how many collision domains and broadcast domains?}{24 and 1}{1 and 1}{24 and 24}{1 and 24}
 \qans{a}{Each switch port is its own collision domain, which gives 24. A switch forwards broadcasts out of every port, so there is 1 broadcast domain. Only routers or VLANs split broadcast domains.}
-\mcq{\tagpractice}{As a packet passes through a router from one Ethernet LAN to another, which field is normally rewritten?}{Source IP address}{Destination MAC address}{Destination TCP port}{TCP sequence number}
-\qans{b}{The router builds a new layer-2 header for the next hop, so the source and destination MAC addresses change. IP addresses (without NAT), ports and sequence numbers are carried end to end. The router also decrements the TTL.}
+\mcq{\tagpractice}{As a packet passes through a router from one Ethernet LAN to another, which field is normally rewritten?}{Source IP address}{Destination TCP port}{Destination MAC address}{TCP sequence number}
+\qans{c}{The router builds a new layer-2 header for the next hop, so the source and destination MAC addresses change. IP addresses (without NAT), ports and sequence numbers are carried end to end. The router also decrements the TTL.}
 \mcq{\tagpractice}{The Internet layer of the TCP/IP model corresponds to which OSI layer?}{Data link}{Transport}{Network}{Session}
 \qans{c}{The TCP/IP Internet layer, home of IP, corresponds to the OSI network layer.}
 \mcqlong{\tagmodel{yt_avalon_wlFXlByiZro}}{Which of the following layers is an addition to the OSI model when compared with the TCP/IP model?}{Application layer}{Presentation layer}{Session layer}{Session and Presentation layer}
@@ -552,12 +552,12 @@ firewall'' is not a firewall type.
 \qans{d}{At the receiver data climbs the stack from the bottom: physical (1st), data link (2nd), network (3rd), transport (4th), session (5th). Do not count down from the application layer: data enters B at the physical layer. The transport layer (b) is the 4th, one too early.}
 \mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{Which addresses are used on the Internet by a host employing the TCP/IP protocols?}{Physical and logical addresses}{Port address}{Specific address}{All of the mentioned}
 \qans{d}{Forouzan lists four levels of address in a TCP/IP internet: physical (MAC), logical (IP), port, and specific (e.g.\ e-mail address or URL). All of them are used, so (d).}
-\mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{The transmission data rate is decided by the:}{Network layer}{Physical layer}{Data link layer}{Transport layer}
-\qans{b}{The physical layer defines the signalling: bit duration, hence the data rate, line coding and the medium. The data link layer works with frames and the network layer with routing; neither sets the bit rate.}
+\mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{The transmission data rate is decided by the:}{Physical layer}{Network layer}{Data link layer}{Transport layer}
+\qans{a}{The physical layer defines the signalling: bit duration, hence the data rate, line coding and the medium. The data link layer works with frames and the network layer with routing; neither sets the bit rate.}
 \mcq{\tagext{NEC Licence 2080 (recall)}{ec2_yashi_scribd}}{What causes propagation delay?}{Network congestion}{Router processing time}{Distance between routers}{Packet size}
 \qans{c}{$T_p=d/v$ depends on distance and signal speed only. Congestion causes queueing delay, and packet size affects transmission delay.}
-\mcq{\tagpractice}{The transmission delay of a 1000-byte packet on a 1 Mbps link is:}{1 ms}{8 ms}{0.125 ms}{80 ms}
-\qans{b}{$T_t=L/R=8000/10^6=8$ ms. Choosing 1 ms means forgetting to convert bytes to bits.}
+\mcq{\tagpractice}{The transmission delay of a 1000-byte packet on a 1 Mbps link is:}{1 ms}{80 ms}{0.125 ms}{8 ms}
+\qans{d}{$T_t=L/R=8000/10^6=8$ ms. Choosing 1 ms means forgetting to convert bytes to bits.}
 \mcq{\tagpractice}{Two stations are 2000 km apart on a link with signal speed $2\times10^8$ m/s. The one-way propagation delay is:}{1 ms}{100 ms}{20 ms}{10 ms}
 \qans{d}{$T_p=2\times10^6/(2\times10^8)=10$ ms. The round-trip time would be 20 ms.}
 \mcq{\tagpractice}{A 10 Mbps Ethernet uses Manchester encoding. The required signalling (baud) rate is:}{5 Mbaud}{10 Mbaud}{20 Mbaud}{40 Mbaud}
@@ -568,14 +568,14 @@ firewall'' is not a firewall type.
 \qans{b}{The generator is 1001 (degree 3), so append 000 to get 11001001000. Dividing mod 2 by 1001 leaves remainder 011, so we transmit 11001001\,011. Option (a) forgets to add the remainder, and (d) appends 4 bits.}
 \mcq{\tagpractice}{How many Hamming check bits are needed for single-error correction of 12 data bits?}{3}{4}{5}{6}
 \qans{c}{Find the smallest $r$ with $2^r\ge m+r+1$. For $r=4$: $16\ge17$ fails. For $r=5$: $32\ge18$ holds, so $r=5$. Answer 4 is the trap, because 4 bits only cover up to 11 data bits.}
-\mcq{\tagpractice}{A code has minimum Hamming distance 5. It can detect up to $s$ errors and correct up to $t$ errors, where $(s,t)$ is:}{(5, 2)}{(4, 2)}{(4, 3)}{(2, 4)}
-\qans{b}{Detection needs $d_{min}\ge s+1$, so $s=4$. Correction needs $d_{min}\ge 2t+1$, so $t=2$.}
+\mcq{\tagpractice}{A code has minimum Hamming distance 5. It can detect up to $s$ errors and correct up to $t$ errors, where $(s,t)$ is:}{(5, 2)}{(2, 4)}{(4, 3)}{(4, 2)}
+\qans{d}{Detection needs $d_{min}\ge s+1$, so $s=4$. Correction needs $d_{min}\ge 2t+1$, so $t=2$.}
 \mcq{\tagpractice}{The Hamming distance between the code words 10101 and 11110 is:}{3}{2}{4}{1}
 \qans{a}{$10101\oplus11110=01011$, which has three 1s. The distance is 3.}
 \mcq{\tagpractice}{Using HDLC bit stuffing, the data 01111110 is transmitted as:}{01111110}{011111100}{0111110110}{011111010}
 \qans{d}{After five consecutive 1s the sender inserts a 0: $0\,11111\,\underline{0}\,10$, which gives 011111010 (9 bits).}
-\mcq{\tagpractice}{A simple even-parity check fails to detect:}{any single-bit error}{an even number of bit errors}{any odd number of bit errors}{an error in the parity bit itself}
-\qans{b}{Flipping two (or any even number of) bits leaves the parity unchanged, so the error is missed. An odd number of flips, including a flipped parity bit, is always caught.}
+\mcq{\tagpractice}{A simple even-parity check fails to detect:}{any single-bit error}{an error in the parity bit itself}{any odd number of bit errors}{an even number of bit errors}
+\qans{d}{Flipping two (or any even number of) bits leaves the parity unchanged, so the error is missed. An odd number of flips, including a flipped parity bit, is always caught.}
 \mcq{\tagext{GATE CS 2005}{ec2_mywbut_cn}}{The maximum window size for data transmission using the selective reject (selective repeat) protocol with $n$-bit frame sequence numbers is:}{$2^n$}{$2^{n-1}$}{$2^n-1$}{$2^{n-2}$}
 \qans{b}{In selective repeat the sender and receiver windows must not overlap across the sequence space, so $W\le 2^n/2=2^{n-1}$. The value $2^n-1$ is the Go-Back-N limit.}
 \mcq{\tagpractice}{A stop-and-wait link has transmission time 1 ms and one-way propagation delay 2 ms. The link utilisation is:}{33.3\%}{50\%}{25\%}{20\%}
@@ -586,8 +586,8 @@ firewall'' is not a firewall type.
 \qans{c}{On detecting a collision a station sends a 32/48-bit jam signal so that every station notices the collision. The preamble is for clock synchronisation. The source has no key; this is our answer.}
 \mcqlong{\tagext{GATE CS 2004}{ec2_mywbut_cn}}{Which of the following is NOT true with respect to a transparent bridge and a router?}{Both bridge and router selectively forward data packets}{A bridge uses IP addresses while a router uses MAC addresses}{A bridge builds up its routing table by inspecting incoming packets}{A router can connect between a LAN and a WAN}
 \qans{b}{It is the other way round: a bridge forwards on MAC addresses (layer 2) and a router on IP addresses (layer 3). The other three statements are true. (The source misspells ``forward\textquotedblright{}; corrected here.)}
-\mcq{\tagext{GATE CS 2005}{ec2_mywbut_cn}}{In a network of LANs connected by bridges with multiple possible paths, why is the spanning tree algorithm used?}{For shortest path routing between LANs}{For avoiding loops in the routing paths}{For fault tolerance}{For minimizing collisions}
-\qans{b}{Transparent bridges flood unknown and broadcast frames, so redundant links would create endless loops (broadcast storms). STP blocks ports to form a loop-free tree. It does not guarantee shortest paths.}
+\mcq{\tagext{GATE CS 2005}{ec2_mywbut_cn}}{In a network of LANs connected by bridges with multiple possible paths, why is the spanning tree algorithm used?}{For avoiding loops in the routing paths}{For shortest path routing between LANs}{For fault tolerance}{For minimizing collisions}
+\qans{a}{Transparent bridges flood unknown and broadcast frames, so redundant links would create endless loops (broadcast storms). STP blocks ports to form a loop-free tree. It does not guarantee shortest paths.}
 \mcq{\tagpractice}{The maximum throughput of pure ALOHA is approximately:}{36.8\%}{18.4\%}{50\%}{100\%}
 \qans{b}{$S=Ge^{-2G}$ peaks at $G=0.5$, giving $1/(2e)\approx0.184$. The figure 36.8\% belongs to slotted ALOHA.}
 \mcq{\tagpractice}{A 10 Mbps CSMA/CD bus is 2.5 km long with signal speed $2\times10^8$ m/s. The minimum frame size for collision detection is:}{125 bits}{250 bits}{500 bits}{512 bits}
@@ -640,8 +640,8 @@ firewall'' is not a firewall type.
 \qans{b}{On a timeout, ssthresh $=24/2=12$ and cwnd $=1$ MSS (slow start again). Option (a) is the Reno fast-recovery reaction to 3 duplicate ACKs.}
 \mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{Which application layer protocol is used for sending and receiving emails?}{HTTP}{FTP}{SMTP}{POP}
 \qans{c}{SMTP moves mail between clients and servers, and is the classic ``e-mail protocol\textquotedblright{}. POP only retrieves mail to the client, so it cannot \emph{send}. The stem is loosely worded; SMTP is the intended answer. The source has no key; this is our answer.}
-\mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{Port number 25 is associated with which protocol?}{HTTP}{FTP}{SMTP}{Telnet}
-\qans{c}{SMTP uses 25. The others are HTTP 80, FTP 20/21 and Telnet 23. The source has no key; this is our answer.}
+\mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{Port number 25 is associated with which protocol?}{SMTP}{FTP}{HTTP}{Telnet}
+\qans{a}{SMTP uses 25. The others are HTTP 80, FTP 20/21 and Telnet 23. The source has no key; this is our answer.}
 \mcq{\tagext{GATE CS 2007}{ec2_mywbut_cn}}{Which one of the following uses UDP as the transport protocol?}{HTTP}{Telnet}{DNS}{SMTP}
 \qans{c}{DNS queries use UDP port 53, for one short request and one short reply. HTTP, Telnet and SMTP all need TCP's reliable stream.}
 \mcq{\tagpractice}{The default port for HTTPS is:}{80}{8080}{443}{22}

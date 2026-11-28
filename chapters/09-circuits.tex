@@ -549,18 +549,18 @@ $A\neq D$ (not symmetric).
 % ------------------------------------------------------------------
 \section{Practice Questions}
 \begin{mcqs}
-\mcqlong{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{In the maximum power transfer theorem, maximum power is transferred when the load resistance is \underline{\hspace{1.5cm}} the internal (source) resistance.}{twice}{equal to}{half of}{much greater than}
-\qans{b}{$P_L=V^2R_L/(R_s+R_L)^2$ is maximum where $dP_L/dR_L=0$, i.e.\ at $R_L=R_s$: (b). A larger $R_L$ raises the efficiency but lowers the load power. Wording reconstructed from a memory-based sheet (fill-in-the-blank); the options are ours.}
+\mcqlong{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{In the maximum power transfer theorem, maximum power is transferred when the load resistance is \underline{\hspace{1.5cm}} the internal (source) resistance.}{half of}{equal to}{much less than}{much greater than}
+\qans{b}{$P_L=V^2R_L/(R_s+R_L)^2$ is maximum where $dP_L/dR_L=0$, i.e.\ at $R_L=R_s$: (b). (a) mixes up resistance with voltage: at matching the load gets \emph{half} the source voltage; (c) gives maximum load \emph{current} (short circuit), not power; (d) gives maximum efficiency and load voltage but lower load power. Wording reconstructed from a memory-based sheet (fill-in-the-blank); the options are ours.}
 \mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{The value of current at (series) resonance is dependent upon}{$R$ and $C$}{$R$ and $L$}{$R$ only}{$L$, $R$ and $C$}
 \qans{c}{At series resonance $X_L=X_C$, so $Z=R$ and $I_0=V/R$: only $R$ (c). $L$ and $C$ fix the frequency $f_0$, not the current at $f_0$. Options as remembered on the sheet.}
 \mcq{\tagmodel{yt_avalonspace_oTzC88e9Gvo}}{Kirchhoff's laws are applicable to}{linear circuits only}{non-linear circuits only}{time-varying circuits only}{all of these}
 \qans{d}{KCL and KVL come from conservation of charge and energy in a lumped network, whatever the element laws are, so they hold for linear, non-linear and time-varying circuits (d). Superposition and Thevenin need linearity; Kirchhoff's laws do not.}
 \mcq{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{Which of the following is based on the principle of conservation of charge?}{KCL}{KVL}{Ohm's law}{Coulomb's law}
 \qans{a}{Charge cannot pile up at a node, so the currents entering equal those leaving: KCL. KVL comes from conservation of energy.}
-\mcqlong{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{What is the relationship between terminal voltage and emf (for a source delivering current)?}{Terminal voltage is equal to emf}{Terminal voltage is greater than emf}{Terminal voltage is less than emf}{There is no relationship between terminal voltage and emf}
-\qans{c}{$V=E-Ir$: the internal drop $Ir$ makes $V<E$ while the source delivers current. They are equal only on open circuit, and $V>E$ only while a battery is being charged.}
-\mcqlong{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{What is a key property of bilateral circuits?}{They only allow current to flow in one direction}{They have different impedances for different directions of current flow}{They have the same impedance regardless of the direction of current flow}{They require AC power sources to function}
-\qans{c}{A bilateral element (R, L, C) has the same $V$--$I$ relation for either current direction. A diode is the standard unilateral element.}
+\mcqlong{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{What is the relationship between terminal voltage and emf (for a source delivering current)?}{Terminal voltage is less than emf}{Terminal voltage is greater than emf}{Terminal voltage is equal to emf}{There is no relationship between terminal voltage and emf}
+\qans{a}{$V=E-Ir$: the internal drop $Ir$ makes $V<E$ while the source delivers current. They are equal only on open circuit, and $V>E$ only while a battery is being charged.}
+\mcqlong{\tagext{NEC Licence 2080 (recall)}{ec1_scribd_bct2080}}{What is a key property of bilateral circuits?}{They have the same impedance regardless of the direction of current flow}{They have different impedances for different directions of current flow}{They only allow current to flow in one direction}{They require AC power sources to function}
+\qans{a}{A bilateral element (R, L, C) has the same $V$--$I$ relation for either current direction. A diode is the standard unilateral element.}
 \mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{Resistors $R_1$, $R_2$ and $R_3$ are in series across a total voltage $V$. The voltage across $R_2$ is}{$\dfrac{VR_3}{R_1+R_2+R_3}$}{$\dfrac{VR_2}{R_1+R_2+R_3}$}{$\dfrac{VR_1}{R_1+R_2+R_3}$}{$V$}
 \qans{b}{Voltage divider: the same current $V/(R_1+R_2+R_3)$ flows through all three, so $V_2=VR_2/(R_1+R_2+R_3)$ (b). The resistor whose voltage is wanted goes on top.}
 \mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{Two resistors $R_1$ and $R_2$ in parallel carry a total current $I$. The current through $R_1$ is}{$IR_1$}{$IR_2$}{$\dfrac{IR_1}{R_1+R_2}$}{$\dfrac{IR_2}{R_1+R_2}$}
@@ -604,8 +604,8 @@ In the circuit below, the current source draws 2 A \emph{out of} the top node. T
 \qans{b}{At $R_L=R_{th}$ the same current flows through equal resistances, so half the power is lost in $R_{th}$: $\eta=50\%$ (b), relative to the Thevenin source. 75\% would need $R_L=3R_{th}$.}
 \mcqlong{\tagmodel{yt_avalon_wlFXlByiZro}}{Norton's equivalent circuit consists of a}{voltage source in series with a resistor}{current source in parallel with a resistor}{both voltage and current sources}{current source in series with a resistor}
 \qans{b}{Norton: $I_N=I_{sc}$ in parallel with $R_N=R_{th}$ (b). (a) is the Thevenin form. A current source in series with a resistor (d) delivers the same current whatever the resistor, so the resistor would be invisible at the terminals.}
-\mcq{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{What would be the nature of $Z_L$ if the $Z_{eq}$ reactance is inductive, according to the maximum power transfer theorem?}{Inductive}{Capacitive}{Resistive}{Reactive}
-\qans{b}{$Z_L=Z_{eq}^{*}$: the load reactance must cancel the source reactance, so an inductive $Z_{eq}$ needs a capacitive load. The source publishes no key; this is our answer.}
+\mcq{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{What would be the nature of $Z_L$ if the $Z_{eq}$ reactance is inductive, according to the maximum power transfer theorem?}{Capacitive}{Inductive}{Resistive}{Reactive}
+\qans{a}{$Z_L=Z_{eq}^{*}$: the load reactance must cancel the source reactance, so an inductive $Z_{eq}$ needs a capacitive load. The source publishes no key; this is our answer.}
 \mcqlong{\tagext{GATE EC 2003}{ec1_goec}}{A source of angular frequency 1 rad/s has a source impedance consisting of $1\,\Omega$ resistance in series with 1 H inductance. The load that will obtain the maximum power transfer is}{$1\,\Omega$ resistance}{$1\,\Omega$ resistance in parallel with 1 H inductance}{$1\,\Omega$ resistance in series with 1 F capacitor}{$1\,\Omega$ resistance in parallel with 1 F capacitor}
 \qans{c}{$Z_s=1+j1$, so $Z_L=1-j1$. A 1 F capacitor at $\omega=1$ has $X_C=1\,\Omega$, so $1\,\Omega$ in series with 1 F gives exactly $1-j1$. The parallel option (d) gives $(1-j)/2$. The answer is ours (no key on the source page).}
 \mcq{\tagpractice}{A network has $V_{th}=12$ V and $R_{th}=3\,\Omega$. The maximum power it can deliver to a resistive load is}{48 W}{24 W}{12 W}{6 W}
@@ -622,8 +622,8 @@ A $6\,\Omega$ load is connected across $ab$. The load current is
 \options{2.4 A}{1.5 A}{3 A}{2 A}
 \end{mcqx}
 \qans{d}{$V_{th}=24\cdot12/16=18$ V, $R_{th}=4\parallel12=3\,\Omega$, $I=18/(3+6)=2$ A. 2.4 A ignores the $12\,\Omega$; 3 A ignores $R_{th}$.}
-\mcq{\tagpractice}{A source has $V_{th}=20$ V (rms) and $Z_{th}=4+j3\,\Omega$. With the load chosen for maximum power, the load power is}{16 W}{25 W}{20 W}{100 W}
-\qans{b}{$Z_L=4-j3$, $P_{max}=|V_{th}|^2/(4R_{th})=400/16=25$ W. Using $|Z_{th}|=5$ in place of $R_{th}$ gives 20 W.}
+\mcq{\tagpractice}{A source has $V_{th}=20$ V (rms) and $Z_{th}=4+j3\,\Omega$. With the load chosen for maximum power, the load power is}{25 W}{16 W}{20 W}{100 W}
+\qans{a}{$Z_L=4-j3$, $P_{max}=|V_{th}|^2/(4R_{th})=400/16=25$ W. Using $|Z_{th}|=5$ in place of $R_{th}$ gives 20 W.}
 \mcq{\tagpractice}{If the load in an AC circuit must be a pure resistance, it receives maximum power from a source with $Z_{th}=6+j8\,\Omega$ when $R_L$ equals}{$6\,\Omega$}{$8\,\Omega$}{$10\,\Omega$}{$14\,\Omega$}
 \qans{c}{For a purely resistive load, $R_L=|Z_{th}|=\sqrt{36+64}=10\,\Omega$. $6\,\Omega$ would be right only if the reactance could also be cancelled.}
 \mcq{\tagpractice}{A two-terminal network contains a $2\,\Omega$ resistor in series with a current-controlled voltage source of $3i$, where $i$ is the current entering the terminals and the source voltage aids the resistor drop (no independent sources). Its Thevenin resistance is}{$2\,\Omega$}{$-1\,\Omega$}{$3\,\Omega$}{$5\,\Omega$}
@@ -634,10 +634,10 @@ A $6\,\Omega$ load is connected across $ab$. The load current is
 \qans{c}{AC ratings are rms values, which give the same heating as that DC voltage. The peak is $230\sqrt2=325$ V.}
 \mcq{\tagext{NEC Licence Model (AExE)}{ec1_nec_aexe2025}}{When a sinusoidal voltage is applied across an RL parallel circuit with $R=X_L$, the phase angle of the total current will be}{$45^\circ$ lagging}{$45^\circ$ leading}{$90^\circ$ lagging}{$90^\circ$ leading}
 \qans{a}{$I_R$ is in phase and $I_L$ lags by $90^\circ$ with equal magnitudes, so the total lags by $45^\circ$. The source prints (c) and (d) both as $90^\circ$ lagging; we corrected (d) to leading. The source publishes no key; this is our answer.}
-\mcq{\tagext{NEC Licence 2082 (recall)}{ec1_scribd_nec2082}}{Power factor is the ratio of:}{Apparent / reactive power}{Real power / apparent power}{Reactive / real power}{Voltage / current}
-\qans{b}{$\text{pf}=P/|S|=\cos\phi$. Reactive/real is $\tan\phi$; $V/I$ is impedance.}
-\mcq{\tagpractice}{The voltage $v=311\sin(314t)$ V has rms value and frequency of about}{311 V, 314 Hz}{220 V, 50 Hz}{220 V, 314 Hz}{198 V, 50 Hz}
-\qans{b}{$V_{rms}=311/\sqrt2=220$ V; $f=314/(2\pi)=50$ Hz. 198 V is the average-type slip ($0.637\times311$).}
+\mcq{\tagext{NEC Licence 2082 (recall)}{ec1_scribd_nec2082}}{Power factor is the ratio of:}{Real power / apparent power}{Apparent / reactive power}{Reactive / real power}{Voltage / current}
+\qans{a}{$\text{pf}=P/|S|=\cos\phi$. Reactive/real is $\tan\phi$; $V/I$ is impedance.}
+\mcq{\tagpractice}{The voltage $v=311\sin(314t)$ V has rms value and frequency of about}{220 V, 50 Hz}{311 V, 314 Hz}{220 V, 314 Hz}{198 V, 50 Hz}
+\qans{a}{$V_{rms}=311/\sqrt2=220$ V; $f=314/(2\pi)=50$ Hz. 198 V is the average-type slip ($0.637\times311$).}
 \mcq{\tagpractice}{A series circuit with $R=6\,\Omega$ and $X_L=8\,\Omega$ is connected to 100 V AC. The active power drawn is}{1000 W}{800 W}{1667 W}{600 W}
 \qans{d}{$|Z|=10\,\Omega$, $I=10$ A, $P=I^2R=600$ W. 800 VAR is the reactive power and 1000 VA the apparent power.}
 \mcq{\tagmodel{yt_avalonspace_oTzC88e9Gvo}}{A series RLC circuit with $L=2$ mH, $C=5$ mF and $R=10\,\Omega$ is supplied by $e(t)=100\sin(314t)$ V. The approximate power consumed is}{100 W}{200 W}{400 W}{500 W}

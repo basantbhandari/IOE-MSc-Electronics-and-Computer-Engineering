@@ -1240,10 +1240,10 @@ PLL synthesizer: $f_o=Nf_{ref}$
 \begin{mcqs}
 
 \subsection*{Past IOE MSc Questions}
-\mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{The tuned amplifier circuit uses}{an RC coupling network}{an LC tank circuit}{a Zener diode reference}{a purely resistive collector load}
-\qans{b}{A tuned amplifier has a parallel LC tank as its collector (drain) load; the tank is resistive and maximum ($R_D=Q\omega_0L$) only near $f_0=1/(2\pi\sqrt{LC})$, so the stage amplifies a narrow band. RC coupling (a) and resistive loads (d) give the wideband \emph{untuned} amplifier. (Memory-based 2079 recall, asked as fill-in-the-blank with answer ``LC tank circuit'; options added.)}
-\mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{The unit of slew rate is}{V/s (usually quoted as V/$\mu$s)}{V$\cdot$s}{s/V}{dB/decade}
-\qans{a}{Slew rate is the maximum rate of change of the output voltage, $SR=(dv_o/dt)_{max}$, so its unit is volt per second; data sheets give V/$\mu$s (741: 0.5\,V/$\mu$s). dB/decade (d) is a roll-off slope of the gain, not a slew rate. (Memory-based 2079 recall, fill-in-the-blank with answer ``V/sec'; options added.)}
+\mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{The tuned amplifier circuit uses}{an RC coupling network}{an LC tank circuit}{a large emitter bypass capacitor}{a purely resistive collector load}
+\qans{b}{A tuned amplifier has a parallel LC tank as its collector (drain) load; the tank is resistive and maximum ($R_D=Q\omega_0L$) only near $f_0=1/(2\pi\sqrt{LC})$, so the stage amplifies a narrow band. RC coupling (a) and resistive loads (d) give the wideband \emph{untuned} amplifier; the emitter bypass capacitor (c) is in every CE stage and only sets the low-frequency cut-off, it selects no band. (Memory-based 2079 recall, asked as fill-in-the-blank with answer ``LC tank circuit'; options added.)}
+\mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{The unit of slew rate is}{V/s}{V$\cdot$s}{Hz}{dB/decade}
+\qans{a}{Slew rate is the maximum rate of change of the output voltage, $SR=(dv_o/dt)_{max}$, so its unit is volt per second; data sheets give V/$\mu$s (741: 0.5\,V/$\mu$s). V$\cdot$s (b) multiplies where the derivative divides; Hz (c) is the unit of the full-power bandwidth $f_{max}=SR/(2\pi V_p)$ that the slew rate limits; dB/decade (d) is a roll-off slope of the gain, not a slew rate. (Memory-based 2079 recall, fill-in-the-blank with answer ``V/sec'; options added.)}
 
 \subsection*{IC Technology and Device Models}
 \mcq{\tagext{NTC Level 7 (model)}{ec1_engghall_ntcmodel}}{The first layer in a (monolithic) IC is made up of}{n-type material}{a thin SiO$_2$ layer}{an aluminium layer}{p-type silicon substrate}

@@ -61,8 +61,18 @@
 \newtcolorbox{examplebox}[1][Worked Example]{boxbase,colback=ioeamber!6,colframe=ioeamber!80!black,title={#1}}
 
 % ---------------- question tags ----------------
-% \tagpast{<label, e.g. IOE MSc 2079>}{bibkey} -> question recalled from a real IOE MSc entrance
-\newcommand{\tagpast}[2]{\textcolor{ioered}{\sffamily\scriptsize\bfseries[#1~\cite{#2}]}~}
+% \tagpast{<label, e.g. IOE MSc 2079>}{bibkey} -> question recalled from a real IOE MSc entrance;
+% each one is also listed in \listofpastquestions with its question number and page
+\newcommand{\tagpast}[2]{%
+  \addcontentsline{pqs}{pastq}{\protect\numberline{\thechapter.\arabic{mcqnum}}#1}%
+  \textcolor{ioered}{\sffamily\scriptsize\bfseries[#1~\cite{#2}]}~}
+\makeatletter
+\newcommand*\l@pastq{\@dottedtocline{1}{0em}{3.4em}}
+\newcommand{\listofpastquestions}{\chapter*{List of Past Questions}%
+  \addcontentsline{toc}{chapter}{List of Past Questions}%
+  \noindent Every question recalled from a real IOE M.Sc.\ entrance, by number (chapter.question),
+  year label and page.\par\medskip\@starttoc{pqs}}
+\makeatother
 % \tagmodel{bibkey}          -> official or coaching model-set question
 % \tagpractice               -> original practice question
 \newcommand{\tagmodel}[1]{\textcolor{ioeamber!80!black}{\sffamily\scriptsize\bfseries[Model~\cite{#1}]}~}
