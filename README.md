@@ -70,8 +70,9 @@ Build the book (MacTeX: XeLaTeX + latexmk):
     make clean      # remove aux files
     make distclean  # remove all build output
 
-Python QA tools (optional, not needed for the PDF) are managed with uv:
+Check question/answer structure after editing (plain python3, optional):
 
-    uv sync                          # create/update .venv from uv.lock
-    uv run tools/check.py chapters/*.tex mocks/*.tex
-    uv add <pkg> / uv lock --upgrade # add or upgrade dependencies
+    python3 tools/check.py chapters/*.tex mocks/*.tex
+
+Build one chapter on its own: `tools/build_one.sh chapters/03-algebra.tex 3`.
+Sources of the past questions: `research/` and `sources.bib` (not printed in the book).

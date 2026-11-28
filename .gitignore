@@ -13,5 +13,4 @@ build/
 *.synctex.gz
 .superpowers/
 /main.pdf
-.venv/
 *-blx.bib
