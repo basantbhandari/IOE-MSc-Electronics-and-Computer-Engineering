@@ -322,7 +322,7 @@ Prefix for $H$ hosts & smallest $h$ with $2^h-2\ge H$; prefix $=32-h$
 \item Fragmentation: the data in each fragment (except the last) must be a multiple of 8 bytes. Reassembly happens only at the destination.
 \item \textbf{ARP}: IP $\to$ MAC (broadcast request, unicast reply). \textbf{RARP} does the reverse.
 \item \textbf{DHCP} assigns IPs (UDP 67/68; the DORA sequence: Discover, Offer, Request, Ack).
-\item \textbf{ICMP}: error and diagnostic messages (ping $=$ echo request/reply; traceroute uses TTL-exceeded).
+\item \textbf{ICMP}: error and diagnostic messages (ping: echo request/reply; traceroute: TTL-exceeded).
 \item \textbf{NAT} maps private addresses to a public one.
 \item \textbf{IPv6}: 128-bit address, fixed 40-byte base header, no header checksum, no fragmentation by routers,
   no broadcast (it uses multicast and anycast).
@@ -505,7 +505,7 @@ SMTP sends mail and POP3/IMAP retrieve it, so ``which protocol \emph{receives} m
   gateway. A DMZ hosts public servers.
 \item \textbf{Protocols by layer}: IPSec (network layer; AH $=$ authentication, ESP $=$ encryption; transport or tunnel mode, used for VPNs);
   SSL/TLS (between TCP and the application, usually called the transport layer); PGP/S-MIME (e-mail, application layer).
-\item \textbf{Attacks}: DoS/DDoS (availability), sniffing (confidentiality), spoofing, man-in-the-middle, phishing, replay
+\item \textbf{Attacks}: DoS/DDoS (availability), sniffing (confidentiality), spoofing, phishing, man-in-the-middle, replay
   (countered by nonces and timestamps).
 \end{itemize}
 \begin{formulabox}[RSA]
@@ -537,7 +537,7 @@ firewall'' is not a firewall type.
 \mcqlong{\tagext{GATE CS 2007}{ec2_mywbut_cn}}{Match: P.\ SMTP, Q.\ BGP, R.\ TCP, S.\ PPP with 1.\ Application, 2.\ Transport, 3.\ Data link, 4.\ Network, 5.\ Physical layer.}{P-2, Q-1, R-3, S-5}{P-1, Q-4, R-2, S-3}{P-1, Q-4, R-2, S-5}{P-2, Q-4, R-1, S-3}
 \qans{b}{SMTP is application (1), BGP is treated as network-layer routing (4), TCP is transport (2), and PPP is data link (3). Option (c) wrongly puts PPP at the physical layer.}
 \mcq{\tagext{GATE CS 2012}{ec2_mywbut_cn}}{The Protocol Data Unit (PDU) for the application layer in the Internet stack is:}{Segment}{Datagram}{Message}{Frame}
-\qans{c}{The PDUs are: application message, transport segment (or UDP datagram), network packet/datagram, link frame. So the answer is message.}
+\qans{c}{The PDUs are: application message, transport segment (or UDP datagram), network packet/\allowbreak datagram, link frame. So the answer is message.}
 \mcq{\tagpractice}{Process-to-process (end-to-end) delivery using port numbers is the responsibility of the:}{Network layer}{Data link layer}{Session layer}{Transport layer}
 \qans{d}{Ports identify processes, and they belong to the transport layer. The network layer delivers host-to-host, and the data-link layer node-to-node (hop-to-hop).}
 \mcq{\tagpractice}{A 24-port Layer-2 switch (no VLANs) creates how many collision domains and broadcast domains?}{24 and 1}{1 and 1}{24 and 24}{1 and 24}
@@ -604,7 +604,7 @@ firewall'' is not a firewall type.
 \qans{d}{Last octets: 113 and 91. With /26 (block 64) both give 64, so they are together. With /27 (block 32) they give 96 and 64, so they are different. Hence 255.255.255.224 must not be used.}
 \mcq{\tagext{GATE CS 2012}{ec2_mywbut_cn}}{In the IPv4 addressing format, the number of networks allowed under Class C addresses is:}{$2^{14}$}{$2^{7}$}{$2^{21}$}{$2^{24}$}
 \qans{c}{Class C has 24 network bits, of which the first 3 are fixed (110). That leaves $2^{21}$ networks. $2^{14}$ is the class B figure.}
-\mcqlong{\tagext{GATE CS 2004}{ec2_mywbut_cn}}{A router has the table: 128.75.43.0 / 255.255.255.0 $\to$ Eth0; 128.75.43.0 / 255.255.255.128 $\to$ Eth1; 192.12.17.5 / 255.255.255.255 $\to$ Eth3; default $\to$ Eth2. On which interfaces will it forward packets to 128.75.43.16 and to 192.12.17.10 respectively?}{Eth1 and Eth2}{Eth0 and Eth2}{Eth0 and Eth3}{Eth1 and Eth3}
+\mcqlong{\tagext{GATE CS 2004}{ec2_mywbut_cn}}{A router has the following table: 128.75.43.0 / 255.255.255.0 $\to$ Eth0; 128.75.43.0 / 255.255.255.128 $\to$ Eth1; 192.12.17.5 / 255.255.255.255 $\to$ Eth3; default $\to$ Eth2. On which interfaces will it forward packets to 128.75.43.16 and to 192.12.17.10 respectively?}{Eth1 and Eth2}{Eth0 and Eth2}{Eth0 and Eth3}{Eth1 and Eth3}
 \qans{a}{128.75.43.16 matches both the /24 and the /25 (0--127). The longest prefix wins, so Eth1. 192.12.17.10 does not match the /32 host route for .5, so it takes the default, Eth2.}
 \mcq{\tagpractice}{The network address of the host 172.16.45.200/26 is:}{172.16.45.128}{172.16.45.192}{172.16.45.200}{172.16.45.224}
 \qans{b}{A /26 has block size 64, giving blocks 0, 64, 128, 192. Since $200\in[192,255]$, the network is .192 (and the broadcast .255). The answer .224 uses a block of 32.}
