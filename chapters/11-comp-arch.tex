@@ -1,38 +1,32 @@
 \chapter[Computer Architecture and Digital Logic]{Computer Architecture and Digital Logic\quad{\normalsize\color{gray}[10 marks]}}\label{ch:comparch}
 
-This block carries about 10 of the 50 Section-B marks, so expect roughly ten one-mark
-questions. Most are short definitional items in the style of the NEC licence model sets
-(control unit, DMA, cache policy, flip-flop types, universal gates), plus two to four quick
-numericals: 2's complement or base conversion, cache tag/index bits or AMAT, pipeline
-speed-up, counter flip-flop count, ADC resolution, page faults or a scheduling average.
-Priority order: number systems $\to$ gates/combinational $\to$ memory/cache $\to$
-pipelining/I-O $\to$ sequential $\to$ OS $\to$ ADC/DAC $\to$ applications.
-
-\paragraph{What the real papers asked.} The memory-based recall of the 2079 EC paper lists four
-items from this block, all one-liners: the number of OR gates in an 8:3 encoder (3), the number
-of select lines of an 8:1 MUX (3), the address format of \code{ADD A} (one-address) and the
-last step of the fetch cycle (MBR $\to$ IR)~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}. The coaching
-model paper of 2080 asks the same kind of definitions (micro-routine, overlays, branch target,
-fetch/execute phases)~\cite{yt_avalon_wlFXlByiZro}. Know the definitions cold and keep the
-numericals to one or two lines.
-
 % ----------------------------------------------------------------
 \section{Fundamentals of Computer Architecture and Organization}
 \label{ch:comparch:fund}
 
-\textbf{Architecture} is what the programmer sees: the instruction set, data types,
-registers, addressing modes and I/O mechanism. \textbf{Organization} is how that
-architecture is implemented: control signals, bus widths, memory technology, pipelining.
-Two machines with the same architecture (e.g.\ every x86 processor) can have very different
-organizations.
+\begin{itemize}[nosep]
+  \item \textbf{Architecture:} what the programmer sees. It covers the instruction set, data
+        types, registers, addressing modes and I/O mechanism.
+  \item \textbf{Organization:} how the architecture is implemented. It covers control signals,
+        bus widths, memory technology and pipelining.
+  \item Two machines with the same architecture (e.g.\ every x86 processor) can have very
+        different organizations.
+\end{itemize}
 
 \begin{itemize}[nosep]
-  \item \textbf{Von Neumann (Princeton) model:} one memory for both program and data,
-        stored-program concept, sequential fetch--decode--execute. The single path between
-        CPU and memory is the \emph{von Neumann bottleneck}.
-  \item \textbf{Harvard model:} separate instruction and data memories (and buses), so an
-        instruction fetch and a data access can overlap. DSPs and microcontrollers use it;
-        modern CPUs use split L1 I/D caches (a ``modified Harvard'' design).
+  \item \textbf{Von Neumann (Princeton) model:}
+  \begin{itemize}[nosep]
+    \item One memory for both program and data (stored-program concept).
+    \item Sequential fetch--decode--execute.
+    \item The single path between CPU and memory is the \emph{von Neumann bottleneck}.
+  \end{itemize}
+  \item \textbf{Harvard model:}
+  \begin{itemize}[nosep]
+    \item Separate instruction and data memories (and buses).
+    \item An instruction fetch and a data access can therefore overlap.
+    \item Used in DSPs and microcontrollers.
+    \item Modern CPUs use split L1 I/D caches (a ``modified Harvard'' design).
+  \end{itemize}
   \item \textbf{CPU} = ALU (arithmetic and logic) + control unit (interprets instructions,
         generates timing and control signals, directs data flow) + registers.
   \item \textbf{Key registers:} PC (address of the next instruction), IR (current
@@ -53,32 +47,44 @@ Control bus & control lines, mostly from CPU & RD, WR, IO/$\overline{\text{M}}$,
 \end{tabular}
 \end{center}
 
-\paragraph{Instruction cycle.} The two basic phases are \textbf{fetch} and
-\textbf{execute}~\cite{yt_avalon_wlFXlByiZro}. In detail: fetch $\to$ decode $\to$ operand fetch
-(effective address) $\to$ execute $\to$ interrupt check. An interrupt is therefore recognised
-only \emph{after} the current instruction completes.
+\paragraph{Instruction cycle.}
+\begin{itemize}[nosep]
+  \item The two basic phases are \textbf{fetch} and \textbf{execute}~\cite{yt_avalon_wlFXlByiZro}.
+  \item In detail: fetch $\to$ decode $\to$ operand fetch (effective address) $\to$ execute
+        $\to$ interrupt check.
+  \item An interrupt is therefore recognised only \emph{after} the current instruction completes.
+\end{itemize}
 
 \begin{formulabox}[Fetch cycle micro-operations]
 $t_1$: MAR $\leftarrow$ PC \qquad $t_2$: MBR $\leftarrow$ M[MAR], \ PC $\leftarrow$ PC$+1$
 \qquad $t_3$: IR $\leftarrow$ MBR.\\
 The fetch \emph{ends} with the instruction moved from the MBR (MDR) into the IR, ready for
-decoding (asked in 2079~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}).
+decoding~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
 \end{formulabox}
 
-\paragraph{Control unit design.} \textbf{Hardwired} control uses fixed combinational logic
-(fast, hard to modify; typical of RISC). \textbf{Microprogrammed} control stores
-micro-instructions in a control memory (control store/ROM) and steps through them with a
-micro-PC (slower, easy to modify and extend; typical of CISC). Each control word is a
-micro-instruction; the sequence of control words for one machine instruction is a
-\textbf{micro-routine}~\cite{yt_avalon_wlFXlByiZro}. Horizontal microcode: one bit
-per control signal, wide words, high parallelism. Vertical microcode: encoded fields, narrow
-words, needs decoders.
+\paragraph{Control unit design.}
+\begin{itemize}[nosep]
+  \item \textbf{Hardwired control:} fixed combinational logic. Fast but hard to modify;
+        typical of RISC.
+  \item \textbf{Microprogrammed control:} micro-instructions are stored in a control memory
+        (control store or ROM) and stepped through with a micro-PC. Slower, but easy to modify
+        and extend; typical of CISC.
+  \item Each control word is a micro-instruction.
+  \item The sequence of control words for one machine instruction is a
+        \textbf{micro-routine}~\cite{yt_avalon_wlFXlByiZro}.
+  \item \textbf{Horizontal microcode:} one bit per control signal, wide words, high parallelism.
+  \item \textbf{Vertical microcode:} encoded fields, narrow words, needs decoders.
+\end{itemize}
 
-\paragraph{Microprocessor ``bandwidth'' and word length.} Word length is the number of bits
-the CPU processes at once (in textbook MCQs, ``bandwidth of a microprocessor'' means the
-number of bits processed per instruction). The 8085 is an 8-bit processor (8-bit data bus,
-16-bit address bus: 64 KB); the 8086 is a 16-bit processor with a 20-bit address bus
-(1 MB) and segment:offset addressing (physical $=16\times$segment$+$offset).
+\paragraph{Microprocessor ``bandwidth'' and word length.}
+\begin{itemize}[nosep]
+  \item Word length is the number of bits the CPU processes at once.
+  \item In textbook MCQs, ``bandwidth of a microprocessor'' means the number of bits
+        processed per instruction.
+  \item \textbf{8085:} 8-bit processor; 8-bit data bus, 16-bit address bus (64 KB).
+  \item \textbf{8086:} 16-bit processor; 20-bit address bus (1 MB); segment:offset addressing.
+        Physical address $=16\times$segment$+$offset.
+\end{itemize}
 
 \begin{formulabox}[Performance]
 \begin{itemize}[nosep,leftmargin=*]
@@ -177,10 +183,17 @@ Double (64-bit) & 1 & 11 & 52 & 1023 \\
 \bottomrule
 \end{tabular}
 \end{center}
-Normalised value $=(-1)^s\,(1.f)\times2^{e-\text{bias}}$ for $1\le e\le254$. Special cases
-(single): $e=0,f=0$: $\pm0$; $e=0,f\ne0$: denormal $(0.f)\times2^{-126}$; $e=255,f=0$:
-$\pm\infty$; $e=255,f\ne0$: NaN. So \code{0x00000000} is the special value $+0$ and
-\code{0x80000000} is $-0$.
+\begin{itemize}[nosep]
+  \item Normalised value $=(-1)^s\,(1.f)\times2^{e-\text{bias}}$ for $1\le e\le254$.
+  \item Special cases (single precision):
+  \begin{itemize}[nosep]
+    \item $e=0,f=0$: $\pm0$.
+    \item $e=0,f\ne0$: denormal $(0.f)\times2^{-126}$.
+    \item $e=255,f=0$: $\pm\infty$.
+    \item $e=255,f\ne0$: NaN.
+  \end{itemize}
+  \item So \code{0x00000000} is the special value $+0$ and \code{0x80000000} is $-0$.
+\end{itemize}
 
 \begin{tipbox}
 To get the 2's complement of a negative number as hex for a given width, subtract its
@@ -228,19 +241,32 @@ XOR & $A\oplus B=A\bar B+\bar AB$, $A\oplus A=0$, $A\oplus1=\bar A$, $A\oplus B\
 \end{tabular}
 \end{formulabox}
 
-\paragraph{Canonical forms.} A \textbf{minterm} is a product containing every variable once
-(true for exactly one input row); a sum of minterms is the canonical \textbf{SOP}
-$\sum m(\cdot)$. A \textbf{maxterm} is a sum term (false for exactly one row); a product of
-maxterms is the canonical \textbf{POS} $\prod M(\cdot)$. The minterm list and maxterm list of
-a function are complementary: $\sum m(1,3,5)=\prod M(0,2,4,6,7)$ for 3 variables.
-\textbf{Duality}: swap $+\leftrightarrow\cdot$ and $0\leftrightarrow1$ (variables unchanged).
+\paragraph{Canonical forms.}
+\begin{itemize}[nosep]
+  \item \textbf{Minterm:} a product containing every variable once; it is true for exactly
+        one input row.
+  \item A sum of minterms is the canonical \textbf{SOP} $\sum m(\cdot)$.
+  \item \textbf{Maxterm:} a sum term; it is false for exactly one row.
+  \item A product of maxterms is the canonical \textbf{POS} $\prod M(\cdot)$.
+  \item The minterm list and maxterm list of a function are complementary.
+  \item Example (3 variables): $\sum m(1,3,5)=\prod M(0,2,4,6,7)$.
+  \item \textbf{Duality:} swap $+\leftrightarrow\cdot$ and $0\leftrightarrow1$ (variables unchanged).
+\end{itemize}
 
-\paragraph{Counting.} $n$ variables give $2^n$ rows and $2^{2^n}$ distinct Boolean functions.
+\paragraph{Counting.}
+\begin{itemize}[nosep]
+  \item $n$ variables give $2^n$ rows and $2^{2^n}$ distinct Boolean functions.
+\end{itemize}
 
-\paragraph{Karnaugh maps.} Cells are in Gray order (00, 01, 11, 10) so adjacent cells differ in
-one variable; edges wrap. Group 1s in rectangles of size $2^k$ (each group removes $k$
-variables); make groups as large as possible and as few as possible; use don't-cares only
-when they enlarge a group. A group of 8 in a 4-variable map leaves a single literal.
+\paragraph{Karnaugh maps.}
+\begin{itemize}[nosep]
+  \item Cells are in Gray order (00, 01, 11, 10), so adjacent cells differ in one variable.
+  \item Edges wrap around.
+  \item Group 1s in rectangles of size $2^k$; each group removes $k$ variables.
+  \item Make groups as large as possible and as few as possible.
+  \item Use don't-cares only when they enlarge a group.
+  \item A group of 8 in a 4-variable map leaves a single literal.
+\end{itemize}
 
 \begin{center}
 \small
@@ -258,10 +284,14 @@ NOR gates needed  & 1 & 3 & 2 & 4 & 1 & 5 & 4\\
   \item NAND and NOR are \textbf{universal}: each alone builds any function.
   \item Two-level AND--OR $=$ NAND--NAND; two-level OR--AND $=$ NOR--NOR.
   \item XOR is the odd-parity (odd-function) gate; XNOR is the equality detector.
-  \item Logic families: TTL (fan-out about 10, $V_{CC}=5$\,V), CMOS (lowest static power,
-        highest noise margin and fan-out), ECL (fastest, non-saturating, highest power).
-        Noise margin $NM_H=V_{OH}-V_{IH}$, $NM_L=V_{IL}-V_{OL}$.
-        Figure of merit $=$ speed--power product (pJ).
+  \item Logic families:
+  \begin{itemize}[nosep]
+    \item TTL: fan-out about 10, $V_{CC}=5$\,V.
+    \item CMOS: lowest static power, highest noise margin and fan-out.
+    \item ECL: fastest, non-saturating, highest power.
+  \end{itemize}
+  \item Noise margin: $NM_H=V_{OH}-V_{IH}$, $NM_L=V_{IL}-V_{OL}$.
+  \item Figure of merit $=$ speed--power product (pJ).
 \end{itemize}
 
 \begin{tipbox}
@@ -289,8 +319,10 @@ $=\bar A\bar B\cdot AB=0$. The function is identically zero.
 \section{Combinational Logic}
 \label{ch:comparch:comb}
 
-The output of a combinational circuit depends only on the present inputs; its building
-block is the logic gate (no memory, no clock).
+\begin{itemize}[nosep]
+  \item The output of a combinational circuit depends only on the present inputs.
+  \item Its building block is the logic gate (no memory, no clock).
+\end{itemize}
 
 \begin{center}
 \small
@@ -331,8 +363,8 @@ Parity generator & XOR tree. \\
 
 \begin{tipbox}
 Count the lines, not the gates, first: a $2^n{:}1$ MUX has $n$ select lines and a $2^n{:}n$
-encoder has $n$ outputs, one OR gate each. For 8 inputs both answers are 3 (both asked in
-2079)~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
+encoder has $n$ outputs, one OR gate each. For 8 inputs both answers
+are 3~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
 \end{tipbox}
 
 \begin{tipbox}
@@ -360,10 +392,14 @@ NOR2 $=\overline{B+C}$, NOR3 of these $=(A+C)(B+C)$. Answer 3.
 \section{Sequential Logic}
 \label{ch:comparch:seq}
 
-Sequential circuits have memory: output depends on present input \emph{and} past state.
-Synchronous (clock-driven) circuits change state only at clock edges; asynchronous ones
-change whenever inputs change. A latch is level-sensitive; a flip-flop is edge-triggered.
-A latch/flip-flop is a \textbf{bistable multivibrator}.
+\begin{itemize}[nosep]
+  \item Sequential circuits have memory: the output depends on the present input \emph{and}
+        the past state.
+  \item \textbf{Synchronous} (clock-driven) circuits change state only at clock edges.
+  \item \textbf{Asynchronous} circuits change whenever the inputs change.
+  \item A latch is level-sensitive; a flip-flop is edge-triggered.
+  \item A latch/flip-flop is a \textbf{bistable multivibrator}.
+\end{itemize}
 
 \begin{center}
 \small
@@ -379,12 +415,19 @@ T & $Q^+=T\oplus Q$ & toggle; JK with $J=K$; counters \\
 \end{tabular}
 \end{center}
 
-\textbf{Excitation (JK):} $0\to0$: $0x$; $0\to1$: $1x$; $1\to0$: $x1$; $1\to1$: $x0$.
-\textbf{Race-around} occurs in a level-triggered JK with $J=K=1$ when the clock pulse width
-exceeds the propagation delay: the output toggles repeatedly. Cures: edge triggering, or the
-\textbf{master--slave} arrangement (master enabled while clock is high, slave while it is low,
-so the output changes once, at the falling edge). A level-triggered JK avoids racing only
-if the pulse width is shorter than the propagation delay: $t_p<t_{pd}<T$.
+\begin{itemize}[nosep]
+  \item \textbf{Excitation (JK):} $0\to0$: $0x$; $0\to1$: $1x$; $1\to0$: $x1$; $1\to1$: $x0$.
+  \item \textbf{Race-around:} occurs in a level-triggered JK with $J=K=1$ when the clock pulse
+        width exceeds the propagation delay. The output then toggles repeatedly.
+  \item Cures for race-around:
+  \begin{itemize}[nosep]
+    \item Edge triggering.
+    \item The \textbf{master--slave} arrangement: the master is enabled while the clock is
+          high and the slave while it is low, so the output changes once, at the falling edge.
+  \end{itemize}
+  \item A level-triggered JK avoids racing only if the pulse width is shorter than the
+        propagation delay: $t_p<t_{pd}<T$.
+\end{itemize}
 
 \begin{formulabox}[Timing and counters]
 \begin{itemize}[nosep,leftmargin=*]
@@ -398,9 +441,13 @@ if the pulse width is shorter than the propagation delay: $t_p<t_{pd}<T$.
 \end{itemize}
 \end{formulabox}
 
-\paragraph{State machines.} Moore: outputs depend only on the state (output changes one clock
-later, glitch-free). Mealy: outputs depend on state and input (fewer states, faster response).
-A sequence detector for a pattern of length $L$ needs $L$ states (Mealy) or $L+1$ (Moore).
+\paragraph{State machines.}
+\begin{itemize}[nosep]
+  \item \textbf{Moore:} outputs depend only on the state. The output changes one clock later
+        and is glitch-free.
+  \item \textbf{Mealy:} outputs depend on the state and the input. Fewer states, faster response.
+  \item A sequence detector for a pattern of length $L$ needs $L$ states (Mealy) or $L+1$ (Moore).
+\end{itemize}
 
 \begin{tipbox}
 For an asynchronous counter that resets at count $N$, the reset NAND looks at the bits that
@@ -461,9 +508,12 @@ Sigma--delta & oversampling & 1-bit modulator + filter & audio, high resolution 
 \end{tabular}
 \end{center}
 
-DAC specifications: resolution, accuracy, settling time, monotonicity, linearity (INL/DNL),
-offset. Sampling must satisfy Nyquist: $f_s\ge2f_{max}$; a sample-and-hold keeps the input
-steady during conversion.
+\begin{itemize}[nosep]
+  \item DAC specifications: resolution, accuracy, settling time, monotonicity, linearity
+        (INL/DNL), offset.
+  \item Sampling must satisfy Nyquist: $f_s\ge2f_{max}$.
+  \item A sample-and-hold keeps the input steady during conversion.
+\end{itemize}
 
 \begin{tipbox}
 Need a resolution better than $x$\,mV on a $V$-volt range? Pick the smallest $n$ with
@@ -489,9 +539,12 @@ about 100\,kS/s and (Nyquist) the highest signal frequency is 50\,kHz.
 \section{Memory}
 \label{ch:comparch:mem}
 
-\paragraph{Hierarchy.} Registers $\to$ L1/L2/L3 cache (SRAM) $\to$ main memory (DRAM) $\to$
-SSD/disk $\to$ tape. Going down: larger, cheaper per bit, slower. It works because of
-\textbf{locality}: temporal (reuse soon) and spatial (neighbours soon).
+\paragraph{Hierarchy.}
+\begin{itemize}[nosep]
+  \item Registers $\to$ L1/L2/L3 cache (SRAM) $\to$ main memory (DRAM) $\to$ SSD/disk $\to$ tape.
+  \item Going down the hierarchy: larger, cheaper per bit, slower.
+  \item It works because of \textbf{locality}: temporal (reuse soon) and spatial (neighbours soon).
+\end{itemize}
 
 \begin{center}
 \small
@@ -509,8 +562,11 @@ Flash & electrically erased in blocks; SSDs, pen drives \\
 \bottomrule
 \end{tabular}
 \end{center}
-RAM is volatile; ROM family is non-volatile. Both RAM and ROM are \emph{random access}
-(access time independent of location); tape is sequential access; disk is direct (semi-random).
+\begin{itemize}[nosep]
+  \item RAM is volatile; the ROM family is non-volatile.
+  \item Both RAM and ROM are \emph{random access}: access time is independent of location.
+  \item Tape is sequential access; disk is direct (semi-random) access.
+\end{itemize}
 
 \begin{formulabox}[Memory organisation]
 \begin{itemize}[nosep,leftmargin=*]
@@ -522,24 +578,38 @@ RAM is volatile; ROM family is non-volatile. Both RAM and ROM are \emph{random a
 \end{itemize}
 \end{formulabox}
 
-\paragraph{Cache mapping.} Byte-addressable memory, address width $A$, cache size $C$, block
-size $B$, associativity $k$:
+\paragraph{Cache mapping.}
+For byte-addressable memory with address width $A$, cache size $C$, block size $B$ and
+associativity $k$:
 \[
 \text{offset}=\log_2B,\qquad \text{sets}=\frac{C}{B\,k},\qquad \text{index}=\log_2(\text{sets}),\qquad
 \text{tag}=A-\text{index}-\text{offset}.
 \]
-Direct mapped: $k=1$ (block $j$ goes to line $j\bmod$ lines; conflict misses). Fully
-associative: one set, index $=0$, tag $=A-\text{offset}$ (needs a comparator per line).
-$k$-way set associative: $k$ comparators. Tag directory $=$ lines $\times$ (tag $+$ valid $+$
-dirty $+$ replacement bits).
+\begin{itemize}[nosep]
+  \item \textbf{Direct mapped:} $k=1$. Block $j$ goes to line $j\bmod$ lines; suffers
+        conflict misses.
+  \item \textbf{Fully associative:} one set, index $=0$, tag $=A-\text{offset}$. Needs a
+        comparator per line.
+  \item \textbf{$k$-way set associative:} $k$ comparators.
+  \item Tag directory $=$ lines $\times$ (tag $+$ valid $+$ dirty $+$ replacement bits).
+\end{itemize}
 
-\paragraph{Policies.} \emph{Replacement} (which block to evict): LRU, FIFO, random, LFU;
-not needed in direct mapping. \emph{Write hit}: write-through (memory updated every write,
-often with a write buffer) or write-back (memory updated on eviction; needs a dirty bit).
-\emph{Write miss}: write-allocate (usually with write-back) or no-write-allocate (with
-write-through). Misses: compulsory (cold), capacity, conflict (the ``3 Cs'').
-Larger caches raise the hit ratio but increase access time and cost; larger blocks exploit
-spatial locality but raise the miss penalty and, beyond a point, the miss rate.
+\paragraph{Policies.}
+\begin{itemize}[nosep]
+  \item \textbf{Replacement} (which block to evict): LRU, FIFO, random, LFU. Not needed in
+        direct mapping.
+  \item \textbf{Write hit:}
+  \begin{itemize}[nosep]
+    \item Write-through: memory is updated on every write, often with a write buffer.
+    \item Write-back: memory is updated on eviction; needs a dirty bit.
+  \end{itemize}
+  \item \textbf{Write miss:} write-allocate (usually with write-back) or no-write-allocate
+        (with write-through).
+  \item \textbf{Misses (the ``3 Cs''):} compulsory (cold), capacity, conflict.
+  \item Larger caches raise the hit ratio but increase access time and cost.
+  \item Larger blocks exploit spatial locality but raise the miss penalty and, beyond a
+        point, the miss rate.
+\end{itemize}
 
 \begin{formulabox}[Access-time formulas]
 \begin{itemize}[nosep,leftmargin=*]
@@ -554,15 +624,22 @@ spatial locality but raise the miss penalty and, beyond a point, the miss rate.
 \end{itemize}
 \end{formulabox}
 
-\paragraph{Virtual memory.} Logical addresses are translated to physical ones by the MMU
-using page tables; the TLB caches recent translations. A \textbf{page fault} occurs when the
-referenced page is not in main memory; the OS loads it from disk. More RAM $\Rightarrow$ fewer
-page faults. Multilevel page tables save page-table memory (only used parts are allocated) at
-the cost of extra memory references per miss. Paging causes internal fragmentation (last page);
-segmentation causes external fragmentation. Before virtual memory, programs larger than main
-memory were run with \textbf{overlays}: the programmer splits the program into parts that are
-loaded into the same region one at a time~\cite{yt_avalon_wlFXlByiZro}. \textbf{Thrashing}: the CPU spends most time
-servicing page faults because the working set does not fit.
+\paragraph{Virtual memory.}
+\begin{itemize}[nosep]
+  \item The MMU translates logical addresses to physical ones using page tables.
+  \item The TLB caches recent translations.
+  \item \textbf{Page fault:} the referenced page is not in main memory; the OS loads it from disk.
+  \item More RAM $\Rightarrow$ fewer page faults.
+  \item Multilevel page tables save page-table memory (only used parts are allocated), at the
+        cost of extra memory references per miss.
+  \item Paging causes internal fragmentation (last page); segmentation causes external
+        fragmentation.
+  \item \textbf{Overlays:} before virtual memory, programs larger than main memory were run by
+        splitting them into parts loaded into the same region one at a
+        time~\cite{yt_avalon_wlFXlByiZro}. The programmer did the splitting.
+  \item \textbf{Thrashing:} the CPU spends most of its time servicing page faults because the
+        working set does not fit.
+\end{itemize}
 
 \begin{tipbox}
 Cache split in 10 seconds: write everything as powers of 2. 256\,KB $=2^{18}$, 32\,B
@@ -597,13 +674,22 @@ $=2^{20}\times4=4$\,MB per process, which is why multilevel tables are used.
 \section{Instruction Set, Pipelining and Input/Output}
 \label{ch:comparch:isa}
 
-An \textbf{instruction set} is the set of machine instructions a processor can execute.
-Instruction categories: data transfer, arithmetic, logical, branch/control, I/O, machine
-control. An instruction has an opcode and 0--3 address fields
-(3-address \code{ADD R1,R2,R3}; 2-address \code{ADD R1,R2}; 1-address accumulator machine;
-0-address stack machine using \code{PUSH}/\code{POP}). In a 1-address (accumulator) instruction
-the accumulator is the implied second operand and destination: the 8085's \code{ADD B} or
-\code{ADD A} (A $\leftarrow$ A $+$ A) is one-address (asked in 2079)~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
+\begin{itemize}[nosep]
+  \item An \textbf{instruction set} is the set of machine instructions a processor can execute.
+  \item Instruction categories: data transfer, arithmetic, logical, branch/control, I/O,
+        machine control.
+  \item An instruction has an opcode and 0--3 address fields:
+  \begin{itemize}[nosep]
+    \item 3-address: \code{ADD R1,R2,R3}.
+    \item 2-address: \code{ADD R1,R2}.
+    \item 1-address: accumulator machine.
+    \item 0-address: stack machine using \code{PUSH}/\code{POP}.
+  \end{itemize}
+  \item In a 1-address (accumulator) instruction, the accumulator is the implied second
+        operand and the destination.
+  \item The 8085's \code{ADD B} or \code{ADD A} (A $\leftarrow$ A $+$ A) is
+        one-address~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
+\end{itemize}
 
 \begin{center}
 \small
@@ -641,11 +727,17 @@ Examples & ARM, MIPS, RISC-V & x86, VAX, 8085/8086 \\
 \end{tabular}
 \end{center}
 
-\paragraph{Pipelining} (``assembly-line'' processing) overlaps the stages of successive
-instructions (e.g.\ IF, ID, EX, MEM, WB). Ideal CPI $=1$. All stages move on one common clock
-set by the slowest stage, so a stage that finishes early simply stays idle for the rest of the
-period~\cite{yt_avalon_wlFXlByiZro}. A taken branch loads the \textbf{branch target} (the
-instruction at the branch address) instead of PC$+1$. \textbf{Hazards}:
+\paragraph{Pipelining.}
+\begin{itemize}[nosep]
+  \item Pipelining (``assembly-line'' processing) overlaps the stages of successive
+        instructions (e.g.\ IF, ID, EX, MEM, WB).
+  \item Ideal CPI $=1$.
+  \item All stages move on one common clock set by the slowest stage. A stage that finishes
+        early stays idle for the rest of the period~\cite{yt_avalon_wlFXlByiZro}.
+  \item A taken branch loads the \textbf{branch target} (the instruction at the branch address)
+        instead of PC$+1$.
+\end{itemize}
+\textbf{Hazards:}
 \begin{itemize}[nosep]
   \item \emph{Structural}: two stages need one resource (single memory port).
   \item \emph{Data}: RAW (true dependence; forwarding helps but a load-use hazard still needs a
@@ -667,25 +759,42 @@ instruction at the branch address) instead of PC$+1$. \textbf{Hazards}:
 \paragraph{I/O transfer.}
 \begin{itemize}[nosep]
   \item \textbf{Programmed I/O (polling):} the CPU loops checking a status flag; wastes CPU time.
-  \item \textbf{Interrupt-driven:} the device interrupts; the CPU finishes the current
-        instruction, saves PC/flags, runs the ISR, returns. Vectored interrupts supply the ISR
-        address; polled/daisy-chained schemes share one request line among many devices
-        (priority by position). A single INTR/INTA pair supports many devices \emph{and} vectoring: the
-        daisy-chained grant reaches the highest-priority requester, which puts its vector
-        (or RST code) on the data bus.
-  \item \textbf{DMA:} the DMA controller takes the buses (HOLD/HLDA) and moves data directly
-        between the I/O device and memory; the CPU is bypassed or held. Modes: burst (block),
-        cycle stealing (one word per stolen cycle), transparent (only when the CPU is not using
-        the bus). CPU blocked fraction (cycle stealing) $=$ memory cycle time $\div$ time per word.
-  \item \textbf{Isolated vs memory-mapped I/O:} isolated I/O uses separate IN/OUT instructions
-        and an IO/$\overline{\text{M}}$ line; memory-mapped I/O uses ordinary load/store, so
-        protection comes from the OS (page permissions), not privileged I/O instructions.
+  \item \textbf{Interrupt-driven:}
+  \begin{itemize}[nosep]
+    \item The device interrupts; the CPU finishes the current instruction, saves PC/flags,
+          runs the ISR and returns.
+    \item Vectored interrupts supply the ISR address.
+    \item Polled/daisy-chained schemes share one request line among many devices (priority
+          by position).
+    \item A single INTR/INTA pair supports many devices \emph{and} vectoring: the
+          daisy-chained grant reaches the highest-priority requester, which puts its vector
+          (or RST code) on the data bus.
+  \end{itemize}
+  \item \textbf{DMA:}
+  \begin{itemize}[nosep]
+    \item The DMA controller takes the buses (HOLD/HLDA) and moves data directly between the
+          I/O device and memory; the CPU is bypassed or held.
+    \item Modes: burst (block), cycle stealing (one word per stolen cycle), transparent (only
+          when the CPU is not using the bus).
+    \item CPU blocked fraction (cycle stealing) $=$ memory cycle time $\div$ time per word.
+  \end{itemize}
+  \item \textbf{Isolated vs memory-mapped I/O:}
+  \begin{itemize}[nosep]
+    \item Isolated I/O uses separate IN/OUT instructions and an IO/$\overline{\text{M}}$ line.
+    \item Memory-mapped I/O uses ordinary load/store, so protection comes from the OS (page
+          permissions), not privileged I/O instructions.
+  \end{itemize}
 \end{itemize}
 
-\paragraph{8085 facts.} 8-bit data, 16-bit address (64 KB), 8-bit I/O port address (256 input
-+ 256 output ports). Interrupts: 5 hardware (TRAP non-maskable and highest, RST 7.5, 6.5, 5.5,
-INTR) + 8 software (RST 0--7) $=13$. \code{SUB A} and \code{XRA A} clear the accumulator
-(and flags change); \code{MVI A,00H} also clears A without affecting flags.
+\paragraph{8085 facts.}
+\begin{itemize}[nosep]
+  \item 8-bit data, 16-bit address (64 KB).
+  \item 8-bit I/O port address (256 input + 256 output ports).
+  \item Interrupts: 5 hardware (TRAP non-maskable and highest, RST 7.5, 6.5, 5.5, INTR)
+        + 8 software (RST 0--7) $=13$.
+  \item \code{SUB A} and \code{XRA A} clear the accumulator (and flags change).
+  \item \code{MVI A,00H} also clears A without affecting flags.
+\end{itemize}
 
 \begin{tipbox}
 Pipeline speed-up questions: if $n$ is not given or ``large'', answer $k$ (balanced stages) or
@@ -716,17 +825,30 @@ speed-up over the non-pipelined machine $=5/1.6=3.125$.
 \section{Operating System and Application Program Concepts}
 \label{ch:comparch:os}
 
-An \textbf{operating system} manages hardware resources (CPU, memory, I/O, files) and provides
-services to application programs through \textbf{system calls}. The kernel runs in privileged
-(supervisor) mode; applications in user mode. Types: batch, multiprogramming (several jobs in
-memory to keep the CPU busy), time-sharing/multitasking (rapid switching for interactive users),
-multiprocessing (several CPUs), real-time (hard/soft deadlines), distributed, embedded.
+\begin{itemize}[nosep]
+  \item An \textbf{operating system} manages hardware resources (CPU, memory, I/O, files).
+  \item It provides services to application programs through \textbf{system calls}.
+  \item The kernel runs in privileged (supervisor) mode; applications run in user mode.
+  \item Types of OS:
+  \begin{itemize}[nosep]
+    \item Batch.
+    \item Multiprogramming: several jobs in memory to keep the CPU busy.
+    \item Time-sharing/multitasking: rapid switching for interactive users.
+    \item Multiprocessing: several CPUs.
+    \item Real-time: hard/soft deadlines.
+    \item Distributed; embedded.
+  \end{itemize}
+\end{itemize}
 
-\paragraph{Processes and threads.} A process is a program in execution (code, data, stack,
-heap, PCB). States: new $\to$ ready $\to$ running $\to$ waiting $\to$ terminated. A context
-switch saves and restores the PCB. Threads of a process share code, data and open files but
-each has its own registers, PC and stack. \code{fork()} called $n$ times in sequence yields
-$2^n$ processes, i.e.\ $2^n-1$ children.
+\paragraph{Processes and threads.}
+\begin{itemize}[nosep]
+  \item A process is a program in execution (code, data, stack, heap, PCB).
+  \item States: new $\to$ ready $\to$ running $\to$ waiting $\to$ terminated.
+  \item A context switch saves and restores the PCB.
+  \item Threads of a process share code, data and open files, but each has its own
+        registers, PC and stack.
+  \item \code{fork()} called $n$ times in sequence yields $2^n$ processes, i.e.\ $2^n-1$ children.
+\end{itemize}
 
 \begin{formulabox}[Scheduling]
 Turnaround $=$ completion $-$ arrival; waiting $=$ turnaround $-$ burst;
@@ -740,24 +862,50 @@ response $=$ first run $-$ arrival.
 \end{itemize}
 \end{formulabox}
 
-\paragraph{Synchronisation.} A \textbf{race condition} arises when the result depends on the
-interleaving of accesses to shared data; it is prevented by enforcing \textbf{mutual exclusion}
-on the critical section. A correct critical-section solution needs mutual exclusion, progress
-and bounded waiting. Tools: Peterson's algorithm (2 processes), test-and-set, semaphores
-(\code{wait}/P decrements, \code{signal}/V increments; counting and binary), mutexes, monitors.
+\paragraph{Synchronisation.}
+\begin{itemize}[nosep]
+  \item \textbf{Race condition:} the result depends on the interleaving of accesses to
+        shared data.
+  \item It is prevented by enforcing \textbf{mutual exclusion} on the critical section.
+  \item A correct critical-section solution needs mutual exclusion, progress and bounded waiting.
+  \item Tools: Peterson's algorithm (2 processes), test-and-set, semaphores, mutexes, monitors.
+  \item Semaphores: \code{wait}/P decrements, \code{signal}/V increments; counting and binary
+        types.
+\end{itemize}
 
-\paragraph{Deadlock.} Four necessary (Coffman) conditions: mutual exclusion, hold-and-wait,
-no preemption, circular wait. Handling: prevention (break a condition), avoidance (Banker's
-algorithm keeps the system in a safe state), detection and recovery, or ignore (ostrich).
-With $n$ processes each needing at most $m$ units of one resource type, deadlock is impossible
-if $R\ge n(m-1)+1$.
+\paragraph{Deadlock.}
+\begin{itemize}[nosep]
+  \item Four necessary (Coffman) conditions: mutual exclusion, hold-and-wait, no preemption,
+        circular wait.
+  \item Handling:
+  \begin{itemize}[nosep]
+    \item Prevention: break one of the conditions.
+    \item Avoidance: Banker's algorithm keeps the system in a safe state.
+    \item Detection and recovery.
+    \item Ignore it (ostrich approach).
+  \end{itemize}
+  \item With $n$ processes each needing at most $m$ units of one resource type, deadlock is
+        impossible if $R\ge n(m-1)+1$.
+\end{itemize}
 
-\paragraph{Memory and storage management.} Contiguous allocation (first/best/worst fit;
-external fragmentation, compaction), paging, segmentation. Page replacement: FIFO, OPT
-(replace the page used farthest in future; lowest faults, not implementable), LRU (practical
-approximation of OPT). Disk scheduling: FCFS, SSTF (may starve), SCAN (elevator), C-SCAN,
-LOOK. File allocation: contiguous (fast, external fragmentation), linked (no random access),
-indexed (inode: direct + single, double, triple indirect).
+\paragraph{Memory and storage management.}
+\begin{itemize}[nosep]
+  \item Contiguous allocation (first/best/worst fit; external fragmentation, compaction),
+        paging, segmentation.
+  \item Page replacement:
+  \begin{itemize}[nosep]
+    \item FIFO.
+    \item OPT: replace the page used farthest in the future; lowest faults, not implementable.
+    \item LRU: practical approximation of OPT.
+  \end{itemize}
+  \item Disk scheduling: FCFS, SSTF (may starve), SCAN (elevator), C-SCAN, LOOK.
+  \item File allocation:
+  \begin{itemize}[nosep]
+    \item Contiguous: fast, external fragmentation.
+    \item Linked: no random access.
+    \item Indexed: inode (direct + single, double, triple indirect).
+  \end{itemize}
+\end{itemize}
 
 \begin{tipbox}
 For page-replacement counts, write the frame contents in columns and mark only the faults; for
@@ -787,10 +935,14 @@ faults (Belady's anomaly).
 \section{Computer Applications and System Software}
 \label{ch:comparch:app}
 
-\paragraph{Software layers.} \textbf{System software} (OS, device drivers, utilities, language
-translators) manages the machine; \textbf{application software} (word processors, spreadsheets,
-DBMS front ends, browsers, CAD, ERP) solves user problems; \textbf{firmware} (BIOS/UEFI) is
-software stored in ROM/flash.
+\paragraph{Software layers.}
+\begin{itemize}[nosep]
+  \item \textbf{System software} (OS, device drivers, utilities, language translators) manages
+        the machine.
+  \item \textbf{Application software} (word processors, spreadsheets, DBMS front ends,
+        browsers, CAD, ERP) solves user problems.
+  \item \textbf{Firmware} (BIOS/UEFI) is software stored in ROM/flash.
+\end{itemize}
 
 \begin{center}
 \small
@@ -811,17 +963,32 @@ Macro processor, preprocessor & text expansion before translation \\
 \end{tabular}
 \end{center}
 
-\paragraph{Compiler phases.} Lexical analysis (tokens) $\to$ syntax analysis (parse tree) $\to$
-semantic analysis $\to$ intermediate code $\to$ optimisation $\to$ code generation; a symbol
-table is shared by all phases.
+\paragraph{Compiler phases.}
+\begin{enumerate}[nosep]
+  \item Lexical analysis (tokens).
+  \item Syntax analysis (parse tree).
+  \item Semantic analysis.
+  \item Intermediate code.
+  \item Optimisation.
+  \item Code generation.
+\end{enumerate}
+\begin{itemize}[nosep]
+  \item A symbol table is shared by all phases.
+\end{itemize}
 
-\paragraph{Classes and applications of computers.} Supercomputers (weather, simulation),
-mainframes (banking, transaction processing), servers, workstations, PCs, embedded systems and
-microcontrollers (appliances, automotive, IoT). Application areas: scientific computing, CAD/CAM,
-business data processing and DBMS, e-governance and banking, healthcare, education, embedded
-control, AI and data analytics, communication. Generations: vacuum tubes $\to$ transistors $\to$
-ICs $\to$ VLSI microprocessors $\to$ AI/parallel/ULSI. Flynn's taxonomy: SISD (uniprocessor),
-SIMD (vector/GPU), MISD (rare), MIMD (multicores, clusters).
+\paragraph{Classes and applications of computers.}
+\begin{itemize}[nosep]
+  \item \textbf{Classes:} supercomputers (weather, simulation), mainframes (banking,
+        transaction processing), servers, workstations, PCs, embedded systems and
+        microcontrollers (appliances, automotive, IoT).
+  \item \textbf{Application areas:} scientific computing, CAD/CAM, business data processing
+        and DBMS, e-governance and banking, healthcare, education, embedded control, AI and
+        data analytics, communication.
+  \item \textbf{Generations:} vacuum tubes $\to$ transistors $\to$ ICs $\to$ VLSI
+        microprocessors $\to$ AI/parallel/ULSI.
+  \item \textbf{Flynn's taxonomy:} SISD (uniprocessor), SIMD (vector/GPU), MISD (rare),
+        MIMD (multicores, clusters).
+\end{itemize}
 
 \begin{tipbox}
 ``Runs here, produces code for there'' $\Rightarrow$ \emph{cross} tool. ``Loads the OS at

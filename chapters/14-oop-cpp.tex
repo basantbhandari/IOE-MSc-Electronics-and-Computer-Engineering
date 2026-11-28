@@ -1,19 +1,15 @@
 \chapter[Object Oriented Programming in C++]{Object Oriented Programming in C++\quad{\normalsize\color{gray}[8 marks]}}\label{ch:oop}
-The OOP unit carries 8 one-mark questions in Section~B. Expect two kinds of item: \emph{definition
-items} (pillars of OOP, access specifiers, kinds of inheritance, what a template or a friend is) and
-\emph{short ``what is printed?'' snippets} (virtual dispatch, constructor/destructor order, static
-members, overloaded operators, file modes). The one recalled IOE MSc item (2079: ``reuse concept is
-of \_\_\_'' $\to$ inheritance~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}) and the coaching model set of
-2080~\cite{yt_avalon_wlFXlByiZro} are both one-line definition questions, so learn the vocabulary
-first, then virtual functions and inheritance. Every output in this chapter was compiled and run with
-\code{clang++ -std=c++17}.
 
 % ==================================================================
 \section{Object Oriented Programming Concepts}\label{ch:oop:concepts}
-Procedural programming (C, Fortran) organises a program around \emph{functions} that act on shared
-data; the design runs \emph{top-down}. Object oriented programming organises a program around
-\emph{objects}: bundles of data (state) and the functions (behaviour) that operate on it. Design
-runs \emph{bottom-up}: build reliable classes first, then compose them.
+\begin{itemize}[nosep]
+  \item \textbf{Procedural programming} (C, Fortran) organises a program around \emph{functions}
+        that act on shared data.
+  \item Procedural design runs \emph{top-down}.
+  \item \textbf{Object oriented programming} organises a program around \emph{objects}: bundles of
+        data (state) and the functions (behaviour) that operate on it.
+  \item OO design runs \emph{bottom-up}: build reliable classes first, then compose them.
+\end{itemize}
 
 \begin{center}
 \small
@@ -59,7 +55,6 @@ Polymorphism & ``One interface, many forms'' & Overloading, templates (compile t
 \begin{formulabox}[Pillar $\leftrightarrow$ keyword map]
 \begin{itemize}[nosep]
   \item ``reuse'', ``reusability'', ``is-a'', ``extending a class'' $\Rightarrow$ \textbf{inheritance}
-        (asked in 2079~\cite{yt_pradipbudhachhetri_65PLJWk4PA8})
   \item ``data hiding'', ``wrapping data and functions'', ``information hiding'' $\Rightarrow$ \textbf{encapsulation}
   \item ``only essential features, hide background details'', ``extracting the relevant attributes of
         an object'' $\Rightarrow$ \textbf{abstraction}~\cite{yt_avalon_wlFXlByiZro}
@@ -70,16 +65,21 @@ Polymorphism & ``One interface, many forms'' & Overloading, templates (compile t
 \end{formulabox}
 
 \begin{tipbox}
-GATE 2005 asked which features are \emph{essential} to an OO language: the accepted answer is
-\emph{abstraction and encapsulation} plus \emph{polymorphism in the presence of inheritance}.
-Strict typing and type-safety are desirable but not defining; Smalltalk and Python are OO yet
-dynamically typed.
+\begin{itemize}[nosep]
+  \item The \emph{essential} features of an OO language are \emph{abstraction and encapsulation}
+        plus \emph{polymorphism in the presence of inheritance}.
+  \item Strict typing and type-safety are desirable but not defining; Smalltalk and Python are OO
+        yet dynamically typed.
+\end{itemize}
 \end{tipbox}
 
 \begin{trapbox}
-Abstraction and encapsulation are often confused. Abstraction is a \emph{design} idea (what to
-expose); encapsulation is the \emph{implementation} device (how to bundle and protect). If the
-option mentions \emph{access specifiers} or \emph{data hiding}, it is encapsulation.
+\begin{itemize}[nosep]
+  \item Abstraction and encapsulation are often confused.
+  \item Abstraction is a \emph{design} idea (what to expose).
+  \item Encapsulation is the \emph{implementation} device (how to bundle and protect).
+  \item If the option mentions \emph{access specifiers} or \emph{data hiding}, it is encapsulation.
+\end{itemize}
 \end{trapbox}
 
 \begin{examplebox}
@@ -91,9 +91,13 @@ need the \emph{same call} to behave differently for \code{Car} and \code{Bus}.
 
 % ==================================================================
 \section{Introduction to C++}\label{ch:oop:intro}
-C++ (Bjarne Stroustrup, Bell Labs, 1979--83; first called ``C with Classes'') is a superset of C
-that adds classes, references, overloading, templates, exceptions and namespaces. It is
-\emph{multi-paradigm}: procedural, object oriented and generic.
+\begin{itemize}[nosep]
+  \item C++ was created by Bjarne Stroustrup at Bell Labs (1979--83); it was first called
+        ``C with Classes''.
+  \item It is a superset of C that adds classes, references, overloading, templates, exceptions
+        and namespaces.
+  \item It is \emph{multi-paradigm}: procedural, object oriented and generic.
+\end{itemize}
 
 \subsection{Program structure and I/O}
 \begin{lstlisting}
@@ -112,19 +116,14 @@ int main() {
         \code{Account::deposit} (member defined outside the class).
   \item \code{endl} inserts a newline \emph{and} flushes; \code{'\textbackslash n'} only inserts a newline.
   \item Variables declared outside every block are \textbf{global} (file scope, alive for the whole
-        run); those inside a block are \textbf{local}. \code{extern} only \emph{refers} to a global
-        defined elsewhere. A structure or class type defined globally can be used by every function
-        without repeating its definition.
-  \item Fundamental types (\code{int}, \code{char}, \code{double}, \code{bool}) hold one value: they are
-        \textbf{scalar} types. Arrays, structures and classes are aggregate / programmer-defined types.
+        run); those inside a block are \textbf{local}.
+  \item \code{extern} only \emph{refers} to a global defined elsewhere.
+  \item A structure or class type defined globally can be used by every function without
+        repeating its definition.
+  \item Fundamental types (\code{int}, \code{char}, \code{double}, \code{bool}) hold one value: they
+        are \textbf{scalar} types.
+  \item Arrays, structures and classes are aggregate / programmer-defined types.
 \end{itemize}
-
-\begin{tipbox}
-The OOP items of the 2080 coaching model set~\cite{yt_avalon_wlFXlByiZro} are one-line textbook
-definitions in the style of Lafore's end-of-chapter questions: global
-variables, scalar types, private access, ``overloaded'' operators, polymorphism, abstraction and the
-definition of a static data member \emph{outside} the class. Know these definitions word for word.
-\end{tipbox}
 
 \subsection{Features beyond C}
 \begin{center}
@@ -157,18 +156,19 @@ public:
 \end{lstlisting}
 
 \begin{itemize}[nosep]
-  \item A \textbf{constructor} has the class name, no return type (not even \code{void}), runs
-        automatically at creation, can be overloaded, cannot be \code{virtual}.
-  \item A \textbf{destructor} \code{\textasciitilde X()} takes no arguments, cannot be overloaded
-        (one per class), can be (and for base classes should be) \code{virtual}.
-  \item If you declare \emph{no} constructor, the compiler supplies a default one. Declaring
-        \emph{any} constructor---even only a copy constructor---suppresses the implicit default
-        constructor, so \code{X x;} then fails to compile.
-  \item \textbf{Copy constructor} signature \code{X(const X\&)}. The parameter \emph{must} be a
-        reference: by value would need a copy to make a copy (infinite recursion; ill-formed).
+  \item A \textbf{constructor} has the class name and no return type (not even \code{void}).
+        It runs automatically at creation, can be overloaded, and cannot be \code{virtual}.
+  \item A \textbf{destructor} \code{\textasciitilde X()} takes no arguments and cannot be overloaded
+        (one per class). It can be (and for base classes should be) \code{virtual}.
+  \item If you declare \emph{no} constructor, the compiler supplies a default one.
+  \item Declaring \emph{any} constructor---even only a copy constructor---suppresses the implicit
+        default constructor, so \code{X x;} then fails to compile.
+  \item \textbf{Copy constructor} signature: \code{X(const X\&)}.
+  \item The copy constructor's parameter \emph{must} be a reference: by value would need a copy to
+        make a copy (infinite recursion; ill-formed).
   \item \textbf{Member initialiser list} \code{: a(1), b(2)} is the only way to initialise
-        \code{const} members, reference members, and base classes with arguments. Members are
-        initialised in their \emph{declaration order}, not the order written in the list.
+        \code{const} members, reference members, and base classes with arguments.
+  \item Members are initialised in their \emph{declaration order}, not the order written in the list.
 \end{itemize}
 
 \begin{formulabox}[Copy constructor vs assignment operator]
@@ -216,8 +216,10 @@ Output \textbf{DCDAC}. The \code{=} in a declaration is \emph{not} assignment.
 
 % ==================================================================
 \section{Encapsulation and Data Hiding}\label{ch:oop:encap}
-Encapsulation bundles data with the functions that operate on it and restricts outside access, so
-an object's invariants (e.g.\ balance $\ge 0$) can be enforced in one place.
+\begin{itemize}[nosep]
+  \item Encapsulation bundles data with the functions that operate on it and restricts outside access.
+  \item As a result, an object's invariants (e.g.\ balance $\ge 0$) can be enforced in one place.
+\end{itemize}
 
 \begin{center}
 \small
@@ -234,8 +236,9 @@ an object's invariants (e.g.\ balance $\ge 0$) can be enforced in one place.
 
 \begin{itemize}[nosep]
   \item Default access: \code{class} $\Rightarrow$ \textbf{private}; \code{struct} $\Rightarrow$
-        \textbf{public}. This is the \emph{only} difference between them (it also applies to the
-        default inheritance mode).
+        \textbf{public}.
+  \item This is the \emph{only} difference between \code{class} and \code{struct} (it also applies
+        to the default inheritance mode).
   \item Friends of the class can also reach private members.
   \item Access control is per \emph{class}, not per object: a member function can read the private
         data of another object of the same class (that is how copy constructors work).
@@ -244,14 +247,15 @@ an object's invariants (e.g.\ balance $\ge 0$) can be enforced in one place.
 \subsection{\code{this}, \code{const} members, \code{static} members}
 \begin{itemize}[nosep]
   \item \code{this} is a pointer to the object on which a member function was called (type
-        \code{X* const}). \code{return *this;} returns the object itself, enabling chaining
-        \code{t.f().f().f()}.
+        \code{X* const}).
+  \item \code{return *this;} returns the object itself, enabling chaining \code{t.f().f().f()}.
   \item A \code{const} member function (\code{int get() const}) promises not to modify the object.
-        Only \code{const} member functions can be called on a \code{const} object.
+  \item Only \code{const} member functions can be called on a \code{const} object.
   \item A \code{static} data member has \emph{one copy shared by all objects}; it exists even if no
-        object exists. It must be \emph{defined} once outside the class: \code{int Test::count = 0;}.
-  \item A \code{static} member function has \emph{no} \code{this}; it can access only static
-        members, and is called as \code{Test::get()}.
+        object exists.
+  \item A static data member must be \emph{defined} once outside the class: \code{int Test::count = 0;}.
+  \item A \code{static} member function has \emph{no} \code{this}. It can access only static
+        members and is called as \code{Test::get()}.
 \end{itemize}
 
 \subsection{Friend functions and classes}
@@ -266,16 +270,19 @@ public:
 double width(const Box& b) { return b.w; }   // NOT a member: no Box::, no this
 \end{lstlisting}
 \begin{itemize}[nosep]
-  \item A friend is declared \emph{inside} the class with \code{friend}, but it is not a member; it
-        is called like an ordinary function and receives the object as an argument.
+  \item A friend is declared \emph{inside} the class with \code{friend}, but it is not a member.
+  \item It is called like an ordinary function and receives the object as an argument.
   \item Friendship is granted, not taken; it is \emph{not inherited, not transitive, not mutual}.
   \item The access section (\code{public}/\code{private}) in which a friend is declared does not matter.
 \end{itemize}
 
 \begin{tipbox}
-\textbf{Counting objects:} a static counter incremented in the constructor and decremented in the
-destructor gives the number of \emph{live} objects. Trace block exits carefully: objects in an inner
-\code{\{ \}} block die at its closing brace.
+\textbf{Counting objects:}
+\begin{itemize}[nosep]
+  \item A static counter incremented in the constructor and decremented in the destructor gives
+        the number of \emph{live} objects.
+  \item Trace block exits carefully: objects in an inner \code{\{ \}} block die at its closing brace.
+\end{itemize}
 \end{tipbox}
 
 \begin{trapbox}
@@ -301,8 +308,11 @@ makes $n=2$. Output \textbf{3 2}.
 
 % ==================================================================
 \section{Operator Overloading}\label{ch:oop:opover}
-Operator overloading gives an \emph{existing} C++ operator a new meaning for user-defined types; it
-is compile-time polymorphism. The operator function is named \code{operator@}.
+\begin{itemize}[nosep]
+  \item Operator overloading gives an \emph{existing} C++ operator a new meaning for user-defined types.
+  \item It is compile-time polymorphism.
+  \item The operator function is named \code{operator@}.
+\end{itemize}
 
 \begin{lstlisting}
 class Complex {
@@ -349,8 +359,11 @@ Class A $\to$ class B & either & constructor \code{B(const A\&)} in B, or \code{
 \end{center}
 
 \begin{tipbox}
-Prefix returns the \emph{updated} object (by reference); postfix returns the \emph{old} value (by
-value). So after \code{Counter a(5); b = a++; c = ++a;} we get $a=7$, $b=5$, $c=7$.
+\begin{itemize}[nosep]
+  \item Prefix returns the \emph{updated} object (by reference).
+  \item Postfix returns the \emph{old} value (by value).
+  \item So after \code{Counter a(5); b = a++; c = ++a;} we get $a=7$, $b=5$, $c=7$.
+\end{itemize}
 \end{tipbox}
 
 \begin{trapbox}
@@ -379,10 +392,12 @@ cannot handle \code{3 + n} because \code{3} is not an object.
 
 % ==================================================================
 \section{Inheritance}\label{ch:oop:inherit}
-Inheritance derives a new (derived, child, sub) class from an existing (base, parent, super) class.
-The derived class gets the base members and may add or redefine members. It models the
-\emph{is-a} relation and is the main OOP mechanism for \textbf{reusability}; composition (an object
-as a data member) models \emph{has-a}.
+\begin{itemize}[nosep]
+  \item Inheritance derives a new (derived, child, sub) class from an existing (base, parent, super) class.
+  \item The derived class gets the base members and may add or redefine members.
+  \item It models the \emph{is-a} relation and is the main OOP mechanism for \textbf{reusability}.
+  \item Composition (an object as a data member) models \emph{has-a}.
+\end{itemize}
 
 \begin{center}
 \begin{tikzpicture}[font=\scriptsize\sffamily,
@@ -428,8 +443,9 @@ as a data member) models \emph{has-a}.
 \end{center}
 \begin{itemize}[nosep]
   \item \code{class D : B} means \textbf{private} inheritance; \code{struct D : B} means public.
-  \item Base \code{private} members are inherited (they occupy space in the object) but are
-        \emph{never} directly accessible in the derived class; use base public/protected functions.
+  \item Base \code{private} members are inherited (they occupy space in the object).
+  \item However, they are \emph{never} directly accessible in the derived class; use base
+        public/protected functions.
   \item Not inherited: constructors (unless \code{using B::B;}), the destructor, the assignment
         operator, and friendship.
 \end{itemize}
@@ -439,23 +455,32 @@ as a data member) models \emph{has-a}.
 class B { public: B(int n) { cout << "B" << n; } };
 class D : public B { public: D() : B(7) { cout << "D"; } };   // prints B7D
 \end{lstlisting}
-The base constructor always runs \emph{first}. If the base has no default constructor, every
-derived constructor must call a base constructor explicitly in its initialiser list. With multiple
-inheritance the bases are built in the order they appear in the \emph{class head}
-(\code{class D : public B1, public B2} $\Rightarrow$ B1, B2, D) regardless of the initialiser list.
+\begin{itemize}[nosep]
+  \item The base constructor always runs \emph{first}.
+  \item If the base has no default constructor, every derived constructor must call a base
+        constructor explicitly in its initialiser list.
+  \item With multiple inheritance, the bases are built in the order they appear in the
+        \emph{class head}, regardless of the initialiser list:
+        \code{class D : public B1, public B2} $\Rightarrow$ B1, B2, D.
+\end{itemize}
 
 \subsection{Name hiding and the diamond problem}
 \begin{itemize}[nosep]
   \item A derived member function with the same \emph{name} as a base function \emph{hides} all
-        base overloads of that name, whatever their parameters. \code{d.f(2.5)} then calls
-        \code{D::f(int)} with 2 after conversion. Restore them with \code{using B::f;}.
+        base overloads of that name, whatever their parameters.
+  \item Example: \code{d.f(2.5)} then calls \code{D::f(int)} with 2 after conversion. Restore the
+        base overloads with \code{using B::f;}.
   \item Name lookup walks up the hierarchy and stops at the first class that declares the name;
         in \code{P $\leftarrow$ Q $\leftarrow$ R}, \code{r.print()} finds \code{Q::print}.
-  \item \textbf{Diamond}: if \code{B} and \code{C} both inherit \code{A} and \code{D} inherits
-        \code{B} and \code{C}, then \code{D} contains \emph{two} \code{A} sub-objects (two
-        \code{A} constructor calls, ambiguous access to \code{A}'s members, \code{sizeof} doubled).
-        Fix: \code{class B : virtual public A}, \code{class C : virtual public A}. Now one shared
-        \code{A} exists and the \emph{most-derived} class (\code{D}) constructs it first.
+  \item \textbf{Diamond}: \code{B} and \code{C} both inherit \code{A}, and \code{D} inherits
+        \code{B} and \code{C}.
+        \begin{itemize}[nosep]
+          \item Then \code{D} contains \emph{two} \code{A} sub-objects: two \code{A} constructor
+                calls, ambiguous access to \code{A}'s members, \code{sizeof} doubled.
+          \item Fix: \code{class B : virtual public A}, \code{class C : virtual public A}.
+          \item Now one shared \code{A} exists, and the \emph{most-derived} class (\code{D})
+                constructs it first.
+        \end{itemize}
 \end{itemize}
 
 \begin{formulabox}[Diamond output, constructors print their class name]
@@ -463,14 +488,17 @@ Normal inheritance: \textbf{A B A C D} \qquad Virtual inheritance: \textbf{A B C
 \end{formulabox}
 
 \begin{tipbox}
-For ``what is printed'' items on ctor/dtor order, write the construction sequence once (bases left
-to right, members, body) and then read it backwards for the destructors. A member object is
-constructed \emph{after} the base and \emph{before} the derived body: \code{B M D \textasciitilde D \textasciitilde M \textasciitilde B}.
+\begin{itemize}[nosep]
+  \item To find constructor/destructor order, write the construction sequence once (bases left to
+        right, members, body), then read it backwards for the destructors.
+  \item A member object is constructed \emph{after} the base and \emph{before} the derived body:
+        \code{B M D \textasciitilde D \textasciitilde M \textasciitilde B}.
+\end{itemize}
 \end{tipbox}
 
 \begin{trapbox}
 \begin{itemize}[nosep]
-  \item ``The derived constructor runs first and then the base'' is the classic wrong option.
+  \item ``The derived constructor runs first and then the base'' is a common wrong option.
   \item \code{Derived::show()} cannot print \code{Base}'s \code{private} \code{i}: compile error,
         even with public inheritance.
   \item Multiple inheritance of the same name from two bases (without overriding) gives an
@@ -504,8 +532,11 @@ Cost & None at run time & One indirect call via vtable \\
 \begin{itemize}[nosep]
   \item \textbf{Overloading}: same scope, same name, different parameters.
   \item \textbf{Overriding}: derived class redefines a \code{virtual} base function with the
-        \emph{same signature}; the derived version replaces the base one for calls through
-        base pointers/references. Writing \code{override} makes the compiler check it.
+        \emph{same signature}.
+        \begin{itemize}[nosep]
+          \item The derived version replaces the base one for calls through base pointers/references.
+          \item Writing \code{override} makes the compiler check it.
+        \end{itemize}
   \item \textbf{Hiding}: same name in derived class without \code{virtual} in the base (or with a
         different signature); call is resolved statically.
 \end{itemize}
@@ -520,12 +551,12 @@ class Sq : public Shape { double s; public:
 Shape* p = new Sq(3);  p->area();   // 9: Sq::area chosen at run time
 \end{lstlisting}
 \begin{itemize}[nosep]
-  \item Declare with \code{virtual} before the return type in the base class. Once virtual,
-        a function stays virtual in all further derived classes, with or without the keyword.
+  \item Declare with \code{virtual} before the return type in the base class.
+  \item Once virtual, a function stays virtual in all further derived classes, with or without the keyword.
   \item Implementation: each polymorphic \emph{class} has one \textbf{vtable} (array of function
         addresses); each \emph{object} carries one hidden \textbf{vptr} to its class's vtable.
-  \item Dynamic dispatch happens \emph{only} through a pointer or reference. Calling through an
-        object (\code{b.show()}) uses the static type.
+  \item Dynamic dispatch happens \emph{only} through a pointer or reference.
+  \item Calling through an object (\code{b.show()}) uses the static type.
   \item \textbf{Object slicing}: \code{Base b = d;} or passing \code{d} to a \code{Base} by-value
         parameter copies only the \code{Base} part; the copy is a genuine \code{Base}.
   \item Inside a constructor or destructor, a virtual call resolves to the class currently being
@@ -533,19 +564,22 @@ Shape* p = new Sq(3);  p->area();   // 9: Sq::area chosen at run time
   \item \textbf{Default arguments are bound statically}: \code{p->f()} with \code{Base::f(int x=1)}
         and \code{Der::f(int x=2)} runs \code{Der::f} with \code{x = 1}.
   \item Constructors cannot be virtual; destructors can and should be in a polymorphic base.
-        Deleting a derived object through a base pointer with a non-virtual destructor is undefined
+  \item Deleting a derived object through a base pointer with a non-virtual destructor is undefined
         behaviour (in practice only \code{\textasciitilde Base} runs and the derived part leaks).
   \item \code{dynamic\_cast<D*>(p)} checks the dynamic type at run time and returns \code{nullptr} if
         the object is not a \code{D} (requires a polymorphic base).
 \end{itemize}
 
 \subsection{Pure virtual functions and abstract classes}
-\code{virtual void draw() = 0;} declares a \textbf{pure virtual function}. A class with at least one
-pure virtual function is \textbf{abstract}: no objects of it can be created, but pointers and
-references to it are allowed (that is their purpose). A derived class that does not override every
-pure virtual function is itself abstract. An abstract class may still have data members,
-constructors and ordinary member functions; a C++ ``interface'' is a class with only pure virtual
-functions.
+\begin{itemize}[nosep]
+  \item \code{virtual void draw() = 0;} declares a \textbf{pure virtual function}.
+  \item A class with at least one pure virtual function is \textbf{abstract}.
+  \item No objects of an abstract class can be created, but pointers and references to it are
+        allowed (that is their purpose).
+  \item A derived class that does not override every pure virtual function is itself abstract.
+  \item An abstract class may still have data members, constructors and ordinary member functions.
+  \item A C++ ``interface'' is a class with only pure virtual functions.
+\end{itemize}
 
 \begin{formulabox}[Which function runs? \quad \code{Base* p = new Der;} \code{p->f();}]
 \begin{tabular}{@{}l l@{}}
@@ -558,9 +592,11 @@ called inside Base constructor & \code{Base::f} \\
 \end{formulabox}
 
 \begin{tipbox}
-A base pointer can point to a base or a derived object (upcasting is implicit and safe); a derived
-pointer cannot point to a base object without an explicit cast. Through a base pointer you can call
-only the members \emph{declared in the base}.
+\begin{itemize}[nosep]
+  \item A base pointer can point to a base or a derived object (upcasting is implicit and safe).
+  \item A derived pointer cannot point to a base object without an explicit cast.
+  \item Through a base pointer you can call only the members \emph{declared in the base}.
+\end{itemize}
 \end{tipbox}
 
 \begin{trapbox}
@@ -592,9 +628,11 @@ virtual \code{print}. For a \code{Der d}: \code{byVal(d)} slices $\Rightarrow$ \
 
 % ==================================================================
 \section{Templates}\label{ch:oop:templates}
-Templates are the basis of \emph{generic programming}: one definition, many types, with code
-generated (instantiated) by the compiler at compile time. They are a form of compile-time
-polymorphism and type-safe, unlike macros.
+\begin{itemize}[nosep]
+  \item Templates are the basis of \emph{generic programming}: one definition, many types.
+  \item The compiler generates (instantiates) the code at compile time.
+  \item They are a form of compile-time polymorphism and are type-safe, unlike macros.
+\end{itemize}
 
 \begin{lstlisting}
 template <typename T>            // 'class' and 'typename' are interchangeable here
@@ -611,11 +649,12 @@ getMax(3, 7);  getMax<double>(3, 7.5);   // deduced; explicit
 \begin{itemize}[nosep]
   \item Syntax: \code{template<class T> class Name \{ ... \};} Objects: \code{Name<int> obj;}.
   \item \textbf{Deduction needs an exact match}: \code{getMax(3, 7.0)} fails because \code{T}
-        would be both \code{int} and \code{double}; no implicit conversion is considered during
-        deduction. Fix with \code{getMax<double>(3, 7.0)}.
+        would be both \code{int} and \code{double}.
+  \item No implicit conversion is considered during deduction. Fix with \code{getMax<double>(3, 7.0)}.
   \item \textbf{Explicit specialisation} \code{template<> void f<int>(int)} replaces the generic
-        version for one type; it wins over the primary template when the argument type matches
-        exactly (\code{'a'} is \code{char}, not \code{int}).
+        version for one type.
+  \item The specialisation wins over the primary template when the argument type matches exactly
+        (\code{'a'} is \code{char}, not \code{int}).
   \item Each instantiation is a separate function/class: its \code{static} locals and static
         members are separate (\code{fun<int>} and \code{fun<double>} do not share a counter).
   \item Template definitions are normally placed in headers, because the compiler needs the full
@@ -639,14 +678,16 @@ Debugging, scope & poor; ignores scope & normal \\
 \end{center}
 
 \begin{tipbox}
-Compile-time recursion with a non-type parameter is a favourite trick: \code{F<N>::v = N *
+\textbf{Compile-time recursion} with a non-type parameter: \code{F<N>::v = N *
 F<N-1>::v} with the specialisation \code{F<0>::v = 1} gives $F<5>::v = 5! = 120$.
 \end{tipbox}
 
 \begin{trapbox}
-\code{template class Name<T>} and \code{class template Name<T>} are not valid declarations; the
-\code{template<...>} parameter list must come first. Integer division survives templating:
-\code{half(7)} with \code{T = int} returns 3, not 3.5.
+\begin{itemize}[nosep]
+  \item \code{template class Name<T>} and \code{class template Name<T>} are not valid declarations;
+        the \code{template<...>} parameter list must come first.
+  \item Integer division survives templating: \code{half(7)} with \code{T = int} returns 3, not 3.5.
+\end{itemize}
 \end{trapbox}
 
 \begin{examplebox}
@@ -661,7 +702,9 @@ $\Rightarrow$ generic G. Output \textbf{SGG}.
 
 % ==================================================================
 \section{File Handling and Exceptions}\label{ch:oop:files}
-C++ performs file I/O through stream classes declared in \code{<fstream>}:
+\begin{itemize}[nosep]
+  \item C++ performs file I/O through stream classes declared in \code{<fstream>}:
+\end{itemize}
 \begin{center}
 \small
 \begin{tabular}{@{}l l l@{}}
@@ -699,27 +742,35 @@ while (in >> s) { /* ... */ }       // idiomatic loop: stops when extraction fai
 
 \begin{itemize}[nosep]
   \item File pointers: \textbf{get} pointer for reading (\code{seekg}, \code{tellg}), \textbf{put}
-        pointer for writing (\code{seekp}, \code{tellp}). \code{seekg(n)} goes to byte $n$
-        (counting from 0); \code{seekg(off, ios::beg / ios::cur / ios::end)} moves relative.
+        pointer for writing (\code{seekp}, \code{tellp}).
+  \item \code{seekg(n)} goes to byte $n$ (counting from 0); \code{seekg(off, ios::beg / ios::cur /
+        ios::end)} moves relative.
   \item Status: \code{is\_open()}, \code{eof()}, \code{fail()}, \code{bad()}, \code{good()};
         a stream converts to \code{false} after a failed operation.
   \item Character I/O: \code{get(ch)}, \code{put(ch)}; line I/O: \code{getline(in, s)}.
   \item Binary I/O:\\ \code{out.write((char*)\&obj, sizeof obj);} and\\
-        \code{in.read((char*)\&obj, sizeof obj);}.\\ Writing $k$ objects of size $s$ produces
-        a file of $ks$ bytes.
+        \code{in.read((char*)\&obj, sizeof obj);}.
+  \item Writing $k$ objects of size $s$ produces a file of $ks$ bytes.
   \item The destructor of a stream closes the file automatically.
 \end{itemize}
 
 \subsection{Exceptions in brief}
-\code{try \{ ... throw e; \} catch (Type\& x) \{ ... \} catch (...) \{ \}}: handlers are tried in
-order and the \emph{first} matching one runs, so a base-class handler placed before a derived-class
-handler catches both. \code{catch(...)} catches anything and must be last. An exception that is
-never caught calls \code{std::terminate()}, which aborts the program.
+\begin{itemize}[nosep]
+  \item Syntax: \code{try \{ ... throw e; \} catch (Type\& x) \{ ... \} catch (...) \{ \}}.
+  \item Handlers are tried in order and the \emph{first} matching one runs.
+  \item So a base-class handler placed before a derived-class handler catches both.
+  \item \code{catch(...)} catches anything and must be last.
+  \item An exception that is never caught calls \code{std::terminate()}, which aborts the program.
+\end{itemize}
 
 \begin{tipbox}
-\code{while(!f.eof())\{ f >> x; count++; \}} runs one extra time when the file ends with a newline:
-\code{eof} becomes true only \emph{after} a read hits the end. For a file \code{10 20 30\textbackslash n}
-the count is 4, not 3. Always loop on the extraction itself: \code{while(f >> x)}.
+\begin{itemize}[nosep]
+  \item \code{while(!f.eof())\{ f >> x; count++; \}} runs one extra time when the file ends with a
+        newline.
+  \item Reason: \code{eof} becomes true only \emph{after} a read hits the end.
+  \item For a file \code{10 20 30\textbackslash n} the count is 4, not 3.
+  \item Always loop on the extraction itself: \code{while(f >> x)}.
+\end{itemize}
 \end{tipbox}
 
 \begin{trapbox}

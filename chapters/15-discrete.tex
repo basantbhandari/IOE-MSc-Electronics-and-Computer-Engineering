@@ -1,19 +1,13 @@
 \chapter[Discrete Structure]{Discrete Structure\quad{\normalsize\color{gray}[8 marks]}}\label{ch:discrete}
 
-Discrete Structure carries 8 one-mark questions in Section~B. The recalled 2079 IOE paper
-asked pure definitions: what the pumping lemma proves, the name of an edgeless graph, and whether an
-FSA can recognise palindromes~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}. Nepali papers (NEC licence,
-Lok Sewa) also lean on \emph{definitions} -- automata limitations, tuples, the pumping lemma, logic
-precedence -- while GATE-style items test quick counting: Euler's formula, the handshake lemma,
-$n^{n-2}$, $2^{n^2-n}$, onto-function counts and characteristic roots. Learn the formula boxes
-cold; most questions here are one-step and are free marks if you have the numbers memorised.
-
 % ----------------------------------------------------------------
 \section{Propositional and Predicate Logic}\label{ch:discrete:logic}
 
-A \textbf{proposition} is a declarative sentence that is either true or false (not both).
-``Close the door'' and ``$x+2=5$'' are \emph{not} propositions (a command; an open sentence).
-Compound propositions are built with connectives.
+\begin{itemize}[nosep]
+\item A \textbf{proposition} is a declarative sentence that is either true or false (not both).
+\item ``Close the door'' (a command) and ``$x+2=5$'' (an open sentence) are \emph{not} propositions.
+\item Compound propositions are built with connectives.
+\end{itemize}
 
 \begin{center}
 \begin{tabular}{cc|ccccc}
@@ -54,7 +48,9 @@ Cases & $(p\vee q)\to r\equiv(p\to r)\wedge(q\to r)$\\
 \end{formulabox}
 
 \subsection{Rules of inference}
-An argument is \textbf{valid} if (premise$_1\wedge\dots\wedge$premise$_k)\rightarrow$ conclusion is a tautology.
+\begin{itemize}[nosep]
+\item An argument is \textbf{valid} if (premise$_1\wedge\dots\wedge$premise$_k)\rightarrow$ conclusion is a tautology.
+\end{itemize}
 \begin{center}
 \small
 \begin{tabular}{lll}
@@ -71,13 +67,18 @@ Resolution & $p\vee q,\ \neg p\vee r$ & $q\vee r$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Two \emph{fallacies} look like rules: \textbf{affirming the consequent} ($q,\ p\to q\ \therefore p$)
-and \textbf{denying the antecedent} ($\neg p,\ p\to q\ \therefore\neg q$). Both are invalid.
+\paragraph{Fallacies.} Two invalid argument forms look like rules:
+\begin{itemize}[nosep]
+\item \textbf{Affirming the consequent}: $q,\ p\to q\ \therefore p$ (invalid).
+\item \textbf{Denying the antecedent}: $\neg p,\ p\to q\ \therefore\neg q$ (invalid).
+\end{itemize}
 
 \subsection{Predicate (first-order) logic}
-A predicate $P(x)$ becomes a proposition when $x$ is bound by a value or a quantifier.
-$\forall x\,P(x)$: ``for all $x$''; $\exists x\,P(x)$: ``there exists $x$''. The symbol for
-negation in FOPL is $\neg$, as in propositional logic.
+\begin{itemize}[nosep]
+\item A predicate $P(x)$ becomes a proposition when $x$ is bound by a value or a quantifier.
+\item $\forall x\,P(x)$ reads ``for all $x$''; $\exists x\,P(x)$ reads ``there exists $x$''.
+\item Negation in FOPL uses the symbol $\neg$, as in propositional logic.
+\end{itemize}
 
 \begin{formulabox}[Quantifier Rules]
 \begin{itemize}[nosep,leftmargin=*]
@@ -178,8 +179,11 @@ How many people guarantee that at least 3 share a birth month? $12(3-1)+1=\mathb
 % ----------------------------------------------------------------
 \section{Binary Relations}\label{ch:discrete:rel}
 
-A binary relation from $A$ to $B$ is a subset $R\subseteq A\times B$; a relation \emph{on} $A$ is a
-subset of $A\times A$. Represent it as a 0--1 matrix $M_R$ or a digraph.
+\begin{itemize}[nosep]
+\item A binary relation from $A$ to $B$ is a subset $R\subseteq A\times B$.
+\item A relation \emph{on} $A$ is a subset of $A\times A$.
+\item A relation can be represented as a 0--1 matrix $M_R$ or as a digraph.
+\end{itemize}
 
 \begin{center}
 \small
@@ -256,11 +260,17 @@ It is a lattice with meet $=\gcd$ and join $=\operatorname{lcm}$.
 % ----------------------------------------------------------------
 \section{Finite State Automata}\label{ch:discrete:fsa}
 
-A \textbf{deterministic finite automaton} (DFA) is a 5-tuple $M=(Q,\Sigma,\delta,q_0,F)$: finite state
-set $Q$, input alphabet $\Sigma$, transition function $\delta:Q\times\Sigma\to Q$, start (initial)
-state $q_0$, and accepting (final) states $F\subseteq Q$. It accepts $w$ if $\hat\delta(q_0,w)\in F$.
-An \textbf{NFA} has $\delta:Q\times(\Sigma\cup\{\varepsilon\})\to 2^Q$; it accepts if \emph{some}
-path ends in $F$.
+\begin{itemize}[nosep]
+\item A \textbf{deterministic finite automaton} (DFA) is a 5-tuple $M=(Q,\Sigma,\delta,q_0,F)$:
+  \begin{itemize}[nosep]
+  \item $Q$: finite set of states; $\Sigma$: input alphabet;
+  \item $\delta:Q\times\Sigma\to Q$: transition function;
+  \item $q_0$: start (initial) state; $F\subseteq Q$: accepting (final) states.
+  \end{itemize}
+\item A DFA accepts $w$ if $\hat\delta(q_0,w)\in F$.
+\item An \textbf{NFA} has $\delta:Q\times(\Sigma\cup\{\varepsilon\})\to 2^Q$. It accepts if \emph{some}
+  path ends in $F$.
+\end{itemize}
 
 \begin{center}
 \begin{tikzpicture}[shorten >=1pt,node distance=2.2cm,on grid,auto,>={Stealth[round]},
@@ -304,22 +314,31 @@ Chomsky type & Grammar & Language & Machine\\
 
 \begin{itemize}[nosep]
 \item NFA $\equiv$ DFA in power; subset construction turns an $n$-state NFA into at most $2^n$ DFA states.
-\item An FSA has only finitely many states, so it \textbf{cannot remember an arbitrarily large
-  amount of information} (it cannot count without bound). Hence $\{a^nb^n\}$, $\{ww^R\}$,
-  \textbf{palindromes}, balanced parentheses and $\{a^p: p\text{ prime}\}$ are not regular; palindromes
-  \emph{cannot} be recognised by an FSA (asked in 2079~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}) but a PDA can. A TM is more powerful because its
-  unbounded tape lets it remember arbitrarily long input.
-\item \textbf{Pumping lemma} (regular): if $L$ is regular there is $p$ such that every $w\in L$,
-  $|w|\ge p$, splits as $xyz$ with $|xy|\le p$, $|y|\ge1$, $xy^iz\in L\ \forall i\ge0$. It is used to
-  prove a language is \textbf{not} regular (it is a necessary, not sufficient, condition).
+\item \textbf{Limitation of an FSA:} it has only finitely many states, so it \textbf{cannot remember an
+  arbitrarily large amount of information} (it cannot count without bound).
+  \begin{itemize}[nosep]
+  \item Hence $\{a^nb^n\}$, $\{ww^R\}$, \textbf{palindromes}, balanced parentheses and
+    $\{a^p: p\text{ prime}\}$ are not regular.
+  \item Palindromes \emph{cannot} be recognised by an FSA, but a PDA can~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
+  \item A TM is more powerful because its unbounded tape lets it remember arbitrarily long input.
+  \end{itemize}
+\item \textbf{Pumping lemma} (regular): if $L$ is regular, there is a $p$ such that every $w\in L$ with
+  $|w|\ge p$ splits as $xyz$ with $|xy|\le p$, $|y|\ge1$ and $xy^iz\in L\ \forall i\ge0$.
+  \begin{itemize}[nosep]
+  \item It is used to prove a language is \textbf{not} regular.
+  \item It is a necessary, not a sufficient, condition.
+  \end{itemize}
 \item Regular languages are closed under union, intersection, complement, concatenation, Kleene star,
-  reversal and homomorphism. CFLs are \emph{not} closed under intersection or complement.
+  reversal and homomorphism.
+\item CFLs are \emph{not} closed under intersection or complement.
 \item An automaton is a \emph{recogniser} (cognitive/acceptor) device; a grammar is a \emph{generative} device.
 \item A language accepted by a TM that halts on every input is \textbf{recursive} (decidable); if the TM
   may loop on non-members it is \textbf{recursively enumerable}.
 \end{itemize}
 
-\noindent The mod-3 DFA below tracks the value read so far modulo 3 (reading bit $b$ sends $r\mapsto 2r+b$):
+\begin{itemize}[nosep]
+\item The mod-3 DFA below tracks the value read so far modulo 3 (reading bit $b$ sends $r\mapsto 2r+b$).
+\end{itemize}
 
 \begin{center}
 \begin{tikzpicture}[shorten >=1pt,node distance=2.4cm,on grid,auto,>={Stealth[round]},
@@ -382,9 +401,12 @@ $\varepsilon,1,10,101$ $\Rightarrow$ \textbf{4 states} (the last one absorbing a
 % ----------------------------------------------------------------
 \section{Recurrence Relations}\label{ch:discrete:rec}
 
-A recurrence defines $a_n$ in terms of earlier terms, plus initial conditions. A
-\textbf{linear homogeneous recurrence with constant coefficients} of degree $k$ is
-$a_n=c_1a_{n-1}+\dots+c_ka_{n-k}$; it needs $k$ initial conditions.
+\begin{itemize}[nosep]
+\item A recurrence defines $a_n$ in terms of earlier terms, plus initial conditions.
+\item A \textbf{linear homogeneous recurrence with constant coefficients} of degree $k$ is
+  $a_n=c_1a_{n-1}+\dots+c_ka_{n-k}$.
+\item It needs $k$ initial conditions.
+\end{itemize}
 
 \begin{formulabox}[Solving Linear Recurrences]
 \begin{enumerate}[nosep,leftmargin=*]
@@ -454,14 +476,16 @@ Particular solution of $a_n=3a_{n-1}+2^n$: try $A2^n$: $A2^n=3A2^{n-1}+2^n\Right
 \section{Graph Theory and Graph Algorithms}\label{ch:discrete:graph}
 
 \subsection{Basic terms and counting}
-A graph $G=(V,E)$; \emph{simple} means no loops or multi-edges. Degree $\deg v$ counts edge-ends
-(a loop counts 2). Walk, trail (no repeated edge), path (no repeated vertex), circuit/cycle.
-$G$ is \emph{connected} if every pair has a path. Special graphs: $K_n$, cycle $C_n$, wheel $W_n$
-($C_n$ + hub), $n$-cube $Q_n$, complete bipartite $K_{m,n}$, star $K_{1,n}$.
 \begin{itemize}[nosep]
-\item \textbf{Null (empty, edgeless) graph} $N_n=\overline{K_n}$: $n$ vertices, no edges (asked in
-  2079~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}). The \textbf{trivial graph} is the special case $N_1$:
-  one vertex, no edges.
+\item A graph is $G=(V,E)$. \emph{Simple} means no loops and no multi-edges.
+\item Degree $\deg v$ counts edge-ends (a loop counts 2).
+\item \textbf{Walks:} walk; trail (no repeated edge); path (no repeated vertex); circuit/cycle.
+\item $G$ is \emph{connected} if every pair of vertices has a path.
+\item \textbf{Special graphs:} $K_n$, cycle $C_n$, wheel $W_n$ ($C_n$ + hub), $n$-cube $Q_n$,
+  complete bipartite $K_{m,n}$, star $K_{1,n}$.
+\item \textbf{Null (empty, edgeless) graph} $N_n=\overline{K_n}$: $n$ vertices, no
+  edges~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
+\item The \textbf{trivial graph} is the special case $N_1$: one vertex, no edges.
 \item \textbf{Regular graph}: every vertex has the same degree ($k$-regular). $K_n$, $C_n$, $Q_n$ and $N_n$
   are regular; the star $K_{1,n}$ ($n\ge2$) is not (centre $n$, leaves 1)~\cite{yt_avalon_wlFXlByiZro}.
 \item \textbf{Bipartite test}: 2-colour by BFS/DFS; bipartite iff no edge joins equal colours; $O(V+E)$.
@@ -505,8 +529,12 @@ Connected graph & at least $n-1$ edges
 \end{formulabox}
 
 \subsection{Trees}
-A tree is a connected acyclic graph. Equivalent: connected with $n-1$ edges; acyclic with $n-1$
-edges; unique path between every pair. Every tree with $n\ge2$ has at least 2 leaves.
+\begin{itemize}[nosep]
+\item A \textbf{tree} is a connected acyclic graph.
+\item Equivalent definitions: connected with $n-1$ edges; acyclic with $n-1$ edges; a unique path
+  between every pair of vertices.
+\item Every tree with $n\ge2$ vertices has at least 2 leaves.
+\end{itemize}
 \begin{formulabox}[Tree Formulas]
 \begin{itemize}[nosep,leftmargin=*]
 \item $e=n-1$; $\sum\deg=2(n-1)$. A forest with $k$ components has $n-k$ edges.
@@ -577,7 +605,7 @@ Kruskal & sort edges; add if no cycle (union--find) & $O(E\log E)$\\
 \item ``Homeomorphic'' (subdivision), not ``isomorphic'', and ``$K_5$ \textbf{or} $K_{3,3}$'' in Kuratowski.
 \item A $k$-regular graph with even $k$ has an Euler circuit only if it is also connected.
 \item Edgeless graph $=$ \emph{null/empty} graph; ``trivial graph'' strictly means the one-vertex graph.
-  A star $K_{1,n}$ is \emph{not} regular (a model-paper key got this wrong~\cite{yt_avalon_wlFXlByiZro}).
+  A star $K_{1,n}$ is \emph{not} regular~\cite{yt_avalon_wlFXlByiZro}.
 \end{itemize}
 \end{trapbox}
 

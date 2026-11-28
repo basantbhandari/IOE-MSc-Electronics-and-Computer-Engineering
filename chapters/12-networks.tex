@@ -1,15 +1,13 @@
 \chapter[Computer Networks]{Computer Networks\quad{\normalsize\color{gray}[5 marks]}}\label{ch:networks}
-Section B gives Computer Networks about 5 one-mark questions. The official syllabus lists no
-subtopics, so this chapter follows the standard B.E. course and the NEC licence/GATE pattern.
-Most items test recall: layers, protocols, ports and devices. Expect one or two quick
-numericals as well, usually subnetting, efficiency or a CRC. Learn the layer/port tables and the
-subnet arithmetic first, since they pay off most.
 
 % ------------------------------------------------------------------
 \section{Reference Models, PDUs and Devices}
-A network architecture is a stack of layers. Each layer offers a service to the layer above it
-and talks to its peer on the other host through a \emph{protocol}. Each layer also adds its own
-header, which is called \emph{encapsulation}.
+\begin{itemize}[nosep]
+\item A network architecture is a stack of layers.
+\item Each layer offers a service to the layer above it.
+\item Each layer talks to its peer on the other host through a \emph{protocol}.
+\item Each layer adds its own header. This is called \emph{encapsulation}.
+\end{itemize}
 
 \begin{center}
 \small
@@ -27,20 +25,29 @@ header, which is called \emph{encapsulation}.
 \bottomrule
 \end{tabularx}
 \end{center}
-{\footnotesize \textsuperscript{*}BGP and RIP are routing protocols that the network layer uses.
-In the TCP/IP stack they actually run over TCP (BGP) and UDP (RIP). GATE places BGP at the network layer.
-\textsuperscript{\dag}ARP sits between layers 2 and 3; most MCQs call it network layer.}
+{\footnotesize
+\begin{itemize}[nosep]
+\item[\textsuperscript{*}] BGP and RIP are routing protocols that the network layer uses. In the TCP/IP stack they
+  actually run over TCP (BGP) and UDP (RIP). Standard answer keys place BGP at the network layer.
+\item[\textsuperscript{\dag}] ARP sits between layers 2 and 3; it is usually classed as network layer.
+\end{itemize}}
 
 \begin{itemize}[nosep]
 \item \textbf{TCP/IP model:} Application (covers OSI 5--7), Transport, Internet, and
   Network-access/Link. That is 4 layers, or 5 if Physical is counted separately (the ``hybrid'' model).
 \item \textbf{Addresses by layer:} port (16-bit, transport), IP (32-bit IPv4 or 128-bit IPv6, network),
-  MAC (48-bit, data link). Forouzan's four address levels in a TCP/IP internet are physical (MAC), logical (IP), port and
-  specific (e-mail address, URL); a model-set MCQ asks which of these are used, and the answer is all of them~\cite{yt_avalon_wlFXlByiZro}.
-\item \textbf{OSI vs TCP/IP:} OSI ``adds'' the session and presentation layers. The physical layer fixes the data rate (bit duration).
-  At the receiver data climbs from the physical layer, so the 5th layer to receive it is the session layer~\cite{yt_avalon_wlFXlByiZro}.
-\item \textbf{Domains:} a hub forms one collision domain. Each switch port is its own collision domain, but the
-  whole switch is one broadcast domain. Each router interface is a separate broadcast domain.
+  MAC (48-bit, data link).
+\item \textbf{Address levels (Forouzan):} a TCP/IP internet uses four levels: physical (MAC), logical (IP), port and
+  specific (e-mail address, URL). A host uses all of them~\cite{yt_avalon_wlFXlByiZro}.
+\item \textbf{OSI vs TCP/IP:} OSI ``adds'' the session and presentation layers.
+\item \textbf{Data rate:} the physical layer fixes the data rate (bit duration).
+\item \textbf{Receiving order:} at the receiver, data climbs from the physical layer. So the 5th layer to receive it is the session layer~\cite{yt_avalon_wlFXlByiZro}.
+\item \textbf{Domains:}
+  \begin{itemize}[nosep]
+  \item A hub forms one collision domain.
+  \item Each switch port is its own collision domain, but the whole switch is one broadcast domain.
+  \item Each router interface is a separate broadcast domain.
+  \end{itemize}
 \end{itemize}
 
 \begin{tipbox}
@@ -80,9 +87,15 @@ Wireless & radio (omni-directional), microwave (line of sight), infrared (short 
 \bottomrule
 \end{tabularx}
 \end{center}
-\textbf{Naming:} in 100Base-TX, 100 is the rate in Mbps, Base means baseband, and TX means twisted pair.
-\textbf{Line coding:} NRZ has no transitions on long runs. Manchester puts a mid-bit transition in every bit,
-which makes it self-clocking but needs twice the baud rate. Ethernet 10 Mbps uses Manchester.
+\begin{itemize}[nosep]
+\item \textbf{Naming:} in 100Base-TX, 100 is the rate in Mbps, Base means baseband, and TX means twisted pair.
+\item \textbf{Line coding:}
+  \begin{itemize}[nosep]
+  \item NRZ has no transitions on long runs.
+  \item Manchester puts a mid-bit transition in every bit. This makes it self-clocking, but it needs twice the baud rate.
+  \item 10 Mbps Ethernet uses Manchester.
+  \end{itemize}
+\end{itemize}
 
 \begin{formulabox}
 \begin{tabular}{@{}l l@{}}
@@ -161,7 +174,10 @@ one fewer than the number of bits in the generator: $x^3+1=1001$ appends 3 bits,
 
 % ------------------------------------------------------------------
 \section{Flow Control and ARQ}
-Let $a=T_p/T_t$, so a window of $W$ frames keeps the sender busy for $W T_t$ out of every cycle of length $T_t+2T_p$.
+\begin{itemize}[nosep]
+\item Let $a=T_p/T_t$.
+\item A window of $W$ frames keeps the sender busy for $W T_t$ out of every cycle of length $T_t+2T_p$.
+\end{itemize}
 \begin{formulabox}
 \begin{tabular}{@{}l l@{}}
 Stop-and-wait efficiency & $\eta=\dfrac{T_t}{T_t+2T_p}=\dfrac{1}{1+2a}$ \\[2mm]
@@ -235,11 +251,14 @@ Example & PSTN telephone & Internet (IP datagrams); X.25, Frame Relay, ATM (VC) 
 \bottomrule
 \end{tabularx}
 \end{center}
-A \textbf{bridge or switch} learns MAC addresses from the \emph{source} field of incoming frames, then filters or forwards, and floods
-frames whose destination is unknown. With redundant links, the \textbf{spanning tree protocol} (802.1D) blocks ports so that frames cannot loop.
+\begin{itemize}[nosep]
+\item A \textbf{bridge or switch} learns MAC addresses from the \emph{source} field of incoming frames.
+\item It then filters or forwards frames, and floods frames whose destination is unknown.
+\item With redundant links, the \textbf{spanning tree protocol} (802.1D) blocks ports so that frames cannot loop.
+\end{itemize}
 \begin{tipbox}
 For CSMA/CD numericals, $L_{min}=2T_pR$. If the question gives the RTT, then $L_{min}=\text{RTT}\times R$. If a jam
-signal length is also given, GATE-style answers add it on top.
+signal length is also given, the standard convention adds it on top.
 \end{tipbox}
 \begin{trapbox}
 Pure ALOHA's vulnerable period is $2T_t$, while slotted ALOHA's is $T_t$. That is why the peak throughput doubles
@@ -270,8 +289,12 @@ E & 1111 & 240--255 & -- & reserved \\
 \bottomrule
 \end{tabular}
 \end{center}
-Private ranges (RFC 1918): \code{10.0.0.0/8}, \code{172.16.0.0/12}, \code{192.168.0.0/16}. Loopback \code{127.0.0.0/8};
-link-local (APIPA) \code{169.254.0.0/16}. Limited broadcast \code{255.255.255.255}.
+\begin{itemize}[nosep]
+\item \textbf{Private ranges (RFC 1918):} \code{10.0.0.0/8}, \code{172.16.0.0/12}, \code{192.168.0.0/16}.
+\item \textbf{Loopback:} \code{127.0.0.0/8}.
+\item \textbf{Link-local (APIPA):} \code{169.254.0.0/16}.
+\item \textbf{Limited broadcast:} \code{255.255.255.255}.
+\end{itemize}
 \begin{formulabox}
 \begin{tabular}{@{}l l@{}}
 Hosts per subnet ($h$ host bits) & $2^h-2$ \ (network and broadcast addresses excluded) \\
@@ -283,10 +306,13 @@ Same subnet? & (IP$_1$ AND mask) $=$ (IP$_2$ AND mask) \\
 Prefix for $H$ hosts & smallest $h$ with $2^h-2\ge H$; prefix $=32-h$
 \end{tabular}
 \end{formulabox}
-\textbf{CIDR} drops the classes: an address block is written \code{a.b.c.d/p}. Blocks must start on a multiple of their size.
-\textbf{Route aggregation (supernetting)} merges $2^k$ contiguous, aligned blocks into one prefix that is $k$ bits shorter.
-Routers forward by \textbf{longest-prefix match}: the most specific matching entry wins, and the default route \code{0.0.0.0/0} is used only
-when nothing else matches.
+\begin{itemize}[nosep]
+\item \textbf{CIDR} drops the classes. An address block is written \code{a.b.c.d/p}.
+\item Blocks must start on a multiple of their size.
+\item \textbf{Route aggregation (supernetting)} merges $2^k$ contiguous, aligned blocks into one prefix that is $k$ bits shorter.
+\item Routers forward by \textbf{longest-prefix match}: the most specific matching entry wins.
+\item The default route \code{0.0.0.0/0} is used only when nothing else matches.
+\end{itemize}
 
 \subsection*{IP header and helpers}
 \begin{itemize}[nosep]
@@ -294,15 +320,17 @@ when nothing else matches.
   flags (DF, MF), fragment offset (13 bits, \emph{in units of 8 bytes}), TTL (decremented at each hop; the packet is discarded at 0, which stops
   endless loops), protocol (6 $=$ TCP, 17 $=$ UDP, 1 $=$ ICMP), header checksum.
 \item Fragmentation: the data in each fragment (except the last) must be a multiple of 8 bytes. Reassembly happens only at the destination.
-\item \textbf{ARP}: IP $\to$ MAC (broadcast request, unicast reply). \textbf{RARP} does the reverse. \textbf{DHCP} assigns IPs
-  (UDP 67/68; the DORA sequence: Discover, Offer, Request, Ack). \textbf{ICMP}: error and diagnostic messages (ping $=$ echo request/reply,
-  traceroute uses TTL-exceeded). \textbf{NAT} maps private addresses to a public one.
+\item \textbf{ARP}: IP $\to$ MAC (broadcast request, unicast reply). \textbf{RARP} does the reverse.
+\item \textbf{DHCP} assigns IPs (UDP 67/68; the DORA sequence: Discover, Offer, Request, Ack).
+\item \textbf{ICMP}: error and diagnostic messages (ping $=$ echo request/reply; traceroute uses TTL-exceeded).
+\item \textbf{NAT} maps private addresses to a public one.
 \item \textbf{IPv6}: 128-bit address, fixed 40-byte base header, no header checksum, no fragmentation by routers,
-  no broadcast (it uses multicast and anycast). Notation: hex groups, with \code{::} replacing one run of zero groups.
+  no broadcast (it uses multicast and anycast).
+\item \textbf{IPv6 notation}: hex groups, with \code{::} replacing one run of zero groups.
 \end{itemize}
 \begin{tipbox}
-Asked in 2079 (memory-based sheet)~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}: the IPv6 header is \textbf{40 bytes} (IPv4: 20--60 bytes),
-and ARP gives the \textbf{MAC address} for a known IP address. Header and address sizes are cheap marks; learn them as a set:
+The IPv6 header is \textbf{40 bytes} (IPv4: 20--60 bytes),
+and ARP gives the \textbf{MAC address} for a known IP address~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}. Learn header and address sizes as a set:
 IPv4 header 20--60\,B, IPv6 header 40\,B, UDP header 8\,B, TCP header 20--60\,B, Ethernet header 14\,B $+$ 4\,B CRC.
 \end{tipbox}
 \begin{tipbox}
@@ -384,8 +412,9 @@ Used by & HTTP/HTTPS, FTP, SMTP, Telnet, SSH, POP3, IMAP, BGP & DNS (queries), D
 \end{tabularx}
 \end{center}
 \begin{itemize}[nosep]
-\item \textbf{Handshake}: SYN (seq $=x$), then SYN$+$ACK (seq $=y$, ack $=x+1$), then ACK (ack $=y+1$). Each SYN and each FIN
-  consumes one sequence number. Normal close takes four segments (FIN, ACK, FIN, ACK), and \code{TIME\_WAIT} lasts $2\times$MSL.
+\item \textbf{Handshake}: SYN (seq $=x$), then SYN$+$ACK (seq $=y$, ack $=x+1$), then ACK (ack $=y+1$).
+\item Each SYN and each FIN consumes one sequence number.
+\item \textbf{Close}: normal close takes four segments (FIN, ACK, FIN, ACK), and \code{TIME\_WAIT} lasts $2\times$MSL.
 \item Sequence numbers count \emph{bytes}, not segments, and are 32 bits. The window field is 16 bits (max 65535 bytes without the
   scaling option).
 \item Ports: 16 bits (0--65535). Well-known ports are 0--1023, registered 1024--49151, dynamic 49152--65535. A socket is the pair (IP, port).
@@ -445,14 +474,21 @@ BGP & 179 & TCP & inter-AS routing \\
 \begin{itemize}[nosep]
 \item \textbf{DNS}: hierarchical (root, then TLD, then authoritative), with recursive or iterative queries. Records: A (IPv4), AAAA (IPv6),
   MX (mail server), CNAME (alias), NS, PTR (reverse lookup).
-\item \textbf{HTTP}: stateless (cookies add state), methods GET/POST/PUT/DELETE/HEAD, status 200 OK, 301 moved, 404 not found, 500 server error.
-  Non-persistent HTTP needs $2\,$RTT $+\,T_t$ per object; persistent HTTP (1.1) reuses the connection.
-\item \textbf{E-mail}: user agent $\to$ SMTP $\to$ sender's server $\to$ SMTP $\to$ receiver's server $\to$ POP3/IMAP $\to$ user agent.
-  MIME carries non-ASCII attachments. IMAP keeps mail on the server, while POP3 usually downloads and deletes it.
+\item \textbf{HTTP}:
+  \begin{itemize}[nosep]
+  \item Stateless; cookies add state.
+  \item Methods: GET/POST/PUT/DELETE/HEAD. Status codes: 200 OK, 301 moved, 404 not found, 500 server error.
+  \item Non-persistent HTTP needs $2\,$RTT $+\,T_t$ per object; persistent HTTP (1.1) reuses the connection.
+  \end{itemize}
+\item \textbf{E-mail}:
+  \begin{itemize}[nosep]
+  \item Path: user agent $\to$ SMTP $\to$ sender's server $\to$ SMTP $\to$ receiver's server $\to$ POP3/IMAP $\to$ user agent.
+  \item MIME carries non-ASCII attachments.
+  \item IMAP keeps mail on the server, while POP3 usually downloads and deletes it.
+  \end{itemize}
 \end{itemize}
 \begin{trapbox}
-SMTP sends mail and POP3/IMAP retrieve it, so ``which protocol \emph{receives} mail to the client'' means POP3/IMAP. DNS is the classic
-``uses UDP'' answer, while HTTP, SMTP, Telnet and FTP all use TCP.
+SMTP sends mail and POP3/IMAP retrieve it, so ``which protocol \emph{receives} mail to the client'' means POP3/IMAP. DNS uses UDP, while HTTP, SMTP, Telnet and FTP all use TCP.
 \end{trapbox}
 
 % ------------------------------------------------------------------

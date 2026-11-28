@@ -1,19 +1,20 @@
 \chapter[Communication System]{Communication System\quad{\normalsize\color{gray}[4 marks]}}\label{ch:comm}
-Section B gives Communication System about 4 one-mark questions. The syllabus says only ``analog and
-digital communication'', so this chapter follows the B.E. course and the NEC licence/GATE pattern.
-Expect one quick AM or FM numerical, one sampling/PCM or bandwidth numerical, and one or two recall items
-(noise, line codes, modulation names, Shannon). Learn the formula boxes first: nearly every
-numerical is a one-line substitution. The two items recalled from the 2079 paper (marked \emph{Past}) were
-one-line recall: what wideband FM depends on, and what a RAKE receiver uses~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.
-The 2080 coaching model set asked sampling and quantization definitions~\cite{yt_avalon_wlFXlByiZro}.
 
 % ------------------------------------------------------------------
 \section{Communication Basics, Signals and Propagation}
-A communication system has a \textbf{source} and transducer, a \textbf{transmitter} (source coding,
-channel coding, modulation), the \textbf{channel} (where noise, distortion and interference enter), the
-\textbf{receiver} (demodulation, decoding) and the destination. If the message is analog and is sent as a
-continuously varying waveform, the system is \emph{analog communication}. If the message is sent as
-symbols from a finite set, it is \emph{digital communication}.
+\paragraph{Blocks of a communication system.}
+\begin{itemize}[nosep]
+\item \textbf{Source} and transducer.
+\item \textbf{Transmitter:} source coding, channel coding, modulation.
+\item \textbf{Channel:} where noise, distortion and interference enter.
+\item \textbf{Receiver:} demodulation, decoding.
+\item \textbf{Destination.}
+\end{itemize}
+\paragraph{Analog vs digital communication.}
+\begin{itemize}[nosep]
+\item \emph{Analog communication:} the message is analog and is sent as a continuously varying waveform.
+\item \emph{Digital communication:} the message is sent as symbols from a finite set.
+\end{itemize}
 
 \begin{center}
 \small
@@ -29,7 +30,7 @@ passband is shifted to $f_c$ by a carrier \\
 \end{tabularx}
 \end{center}
 
-\textbf{Signal tools that the exam picks up.}
+\paragraph{Signal tools.}
 \begin{itemize}[nosep]
 \item \textbf{Causal system:} $h(t)=0$ for $t<0$ (output cannot precede input).
 \item \textbf{Hilbert transform:} a $-90^\circ$ phase shift for every positive frequency ($+90^\circ$ for negative),
@@ -65,7 +66,7 @@ Quarter-wave transformer & $Z_0'=\sqrt{Z_{in}Z_L}$ \\
 
 \begin{tipbox}
 Impedance matching ($Z_L=Z_0$) makes $\Gamma=0$ and VSWR $=1$: no reflection and maximum power to the load.
-It does \emph{not} reduce the line's own attenuation, which is the usual distractor.
+It does \emph{not} reduce the line's own attenuation.
 \end{tipbox}
 \begin{trapbox}
 VHF and above travel as \emph{space} (line-of-sight) waves, not sky waves: the ionosphere does not reflect them.
@@ -79,10 +80,12 @@ VSWR $=Z_L/Z_0$ or its inverse, whichever exceeds 1.)
 
 % ------------------------------------------------------------------
 \section{Amplitude Modulation: DSB-FC, DSB-SC, SSB, VSB}
-In AM the carrier amplitude follows the message:
-$s(t)=A_c[1+m\cos\omega_m t]\cos\omega_c t$, with modulation index $m=A_m/A_c$ (use the \emph{peak}
-message amplitude). The spectrum has a carrier at $f_c$ and two sidebands at $f_c\pm f_m$, each of amplitude
-$mA_c/2$. $m>1$ is overmodulation: the envelope crosses zero and an envelope detector distorts.
+\begin{itemize}[nosep]
+\item In AM the carrier amplitude follows the message: $s(t)=A_c[1+m\cos\omega_m t]\cos\omega_c t$.
+\item Modulation index $m=A_m/A_c$ (use the \emph{peak} message amplitude).
+\item Spectrum: a carrier at $f_c$ and two sidebands at $f_c\pm f_m$, each of amplitude $mA_c/2$.
+\item $m>1$ is overmodulation: the envelope crosses zero and an envelope detector distorts.
+\end{itemize}
 
 \begin{center}
 \begin{tikzpicture}
@@ -149,9 +152,10 @@ VSB & $f_m+f_v$ & -- & analog TV video (wide message with DC content) \\
 
 % ------------------------------------------------------------------
 \section{Angle Modulation: FM and PM}
-Angle modulation changes the phase $\theta(t)$ of the carrier; the amplitude, and so the power $A_c^2/2$, stays
-constant. The instantaneous frequency is $f_i=\frac{1}{2\pi}\frac{d\theta}{dt}$.
 \begin{itemize}[nosep]
+\item Angle modulation changes the phase $\theta(t)$ of the carrier.
+\item The amplitude, and so the power $A_c^2/2$, stays constant.
+\item The instantaneous frequency is $f_i=\frac{1}{2\pi}\frac{d\theta}{dt}$.
 \item \textbf{FM:} $f_i=f_c+k_f m(t)$, deviation $\Delta f=k_fA_m$, which is independent of $f_m$.
 \item \textbf{PM:} $\theta=\omega_ct+k_p m(t)$, phase deviation $\Delta\phi=k_pA_m$, so $\Delta f=k_pA_mf_m$
   grows with $f_m$.
@@ -186,7 +190,7 @@ Capture effect & the stronger of two co-channel FM signals suppresses the weaker
 \end{tabularx}
 \end{center}
 
-\begin{notebox}[NBFM vs WBFM (asked in 2079)]
+\begin{notebox}[NBFM vs WBFM]
 The modulation index decides the type: $\beta\ll1$ (about $\beta<0.3$) is narrowband FM, with only the carrier and
 one pair of sidebands and $B\approx2f_m$, like AM; $\beta>1$ is wideband FM, with many significant Bessel sidebands and
 $B\approx2(\beta+1)f_m$. So ``wideband FM depends on the modulation index''~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}:
@@ -201,7 +205,7 @@ both its bandwidth and its SNR advantage ($\propto\beta^2$) grow with $\beta$.
 \end{tipbox}
 \begin{trapbox}
 \begin{itemize}[nosep]
-\item Carson uses $\Delta f+f_m$, then doubles. $2\Delta f$ alone or $\Delta f+f_m$ alone are the classic wrong options.
+\item Carson uses $\Delta f+f_m$, then doubles. $2\Delta f$ alone or $\Delta f+f_m$ alone are wrong.
 \item The total FM power does not depend on $\beta$: modulation only redistributes power between carrier and sidebands.
 \item When an FM signal is raised to a power $n$ (a nonlinearity), the $n$th harmonic carries deviation $n\Delta f$,
   but the line spacing remains $f_m$.
@@ -219,9 +223,13 @@ the signal passes through a $\times3$ multiplier?\\
 
 % ------------------------------------------------------------------
 \section{Superheterodyne Receiver}
-Every incoming station $f_s$ is mixed with a local oscillator $f_{LO}$ down to a fixed \textbf{intermediate
-frequency} $f_{IF}=|f_{LO}-f_s|$, where most of the gain and selectivity are provided. The chain is:
-RF amplifier (tuned) $\to$ mixer $\leftarrow$ LO (ganged tuning) $\to$ IF amplifiers $\to$ detector $\to$ audio, with AGC feeding back.
+\begin{itemize}[nosep]
+\item Every incoming station $f_s$ is mixed with a local oscillator $f_{LO}$ down to a fixed
+  \textbf{intermediate frequency} $f_{IF}=|f_{LO}-f_s|$.
+\item Most of the gain and selectivity are provided at the IF.
+\item Chain: RF amplifier (tuned) $\to$ mixer $\leftarrow$ LO (ganged tuning) $\to$ IF amplifiers $\to$ detector
+  $\to$ audio, with AGC feeding back.
+\end{itemize}
 
 \begin{center}
 \begin{tikzpicture}[node distance=4mm,
@@ -308,16 +316,29 @@ ratios before using Friis (NF 3 dB means $F=2$; gain 10 dB means $G=10$).
 
 % ------------------------------------------------------------------
 \section{Sampling, Quantization, PCM and Multiplexing}
-\textbf{Sampling theorem.} A signal band-limited to $f_m$ can be recovered exactly from samples taken at
-$f_s\ge2f_m$ (the Nyquist rate $2f_m$; Nyquist interval $1/(2f_m)$), by low-pass filtering. If $f_s<2f_m$,
-spectral copies overlap: \textbf{aliasing}, which an anti-aliasing LPF before the sampler prevents.
-A tone $f_0$ sampled at $f_s$ appears at $|f_0-kf_s|$ for the nearest integer $k$.
-There are three sampling methods: ideal (impulse), natural (gated) and flat-top. Flat-top sampling is what a
-\textbf{sample-and-hold} circuit does~\cite{yt_avalon_wlFXlByiZro}; it adds the \emph{aperture effect}, a $\mathrm{sinc}$ roll-off fixed by an equaliser.
+\paragraph{Sampling theorem.}
+\begin{itemize}[nosep]
+\item A signal band-limited to $f_m$ can be recovered exactly from samples taken at $f_s\ge2f_m$, by low-pass filtering.
+\item Nyquist rate $=2f_m$; Nyquist interval $=1/(2f_m)$.
+\item If $f_s<2f_m$, spectral copies overlap: this is \textbf{aliasing}.
+  An anti-aliasing LPF before the sampler prevents it.
+\item A tone $f_0$ sampled at $f_s$ appears at $|f_0-kf_s|$ for the nearest integer $k$.
+\item Three sampling methods: ideal (impulse), natural (gated) and flat-top.
+\item Flat-top sampling is what a \textbf{sample-and-hold} circuit does~\cite{yt_avalon_wlFXlByiZro}.
+  It adds the \emph{aperture effect}, a $\mathrm{sinc}$ roll-off fixed by an equaliser.
+\end{itemize}
 
-\textbf{PCM} = sample $\to$ quantize $\to$ encode. Quantization maps each sample to one of $L=2^n$ levels; the
-irreversible rounding error is the \textbf{quantization noise}. Companding (compress, then expand) gives weak
-signals finer steps: $\mu$-law ($\mu=255$, North America, Japan) and A-law ($A=87.6$, Europe, and the E1 systems used in Nepal).
+\paragraph{PCM and quantization.}
+\begin{itemize}[nosep]
+\item \textbf{PCM} = sample $\to$ quantize $\to$ encode.
+\item Quantization maps each sample to one of $L=2^n$ levels.
+\item The irreversible rounding error is the \textbf{quantization noise}.
+\item Companding (compress, then expand) gives weak signals finer steps:
+  \begin{itemize}[nosep]
+  \item $\mu$-law: $\mu=255$; North America, Japan.
+  \item A-law: $A=87.6$; Europe, and the E1 systems used in Nepal.
+  \end{itemize}
+\end{itemize}
 
 \begin{formulabox}
 \begin{tabular}{@{}l l@{}}
@@ -351,8 +372,8 @@ FDM vs TDM & FDM shares frequency (analog, guard bands); TDM shares time slots (
 \begin{tipbox}
 \begin{itemize}[nosep]
 \item Uniformly distributed signal over the full range: signal power $V_{pp}^2/12$, noise $\Delta^2/12$, so SQNR $=L^2$ exactly.
-\item The minimum sampling rate of a band-pass signal can be lower than $2f_{max}$ (band-pass sampling), but MCQs on
-  ``Nyquist rate'' mean $2f_{max}$ unless they say band-pass.
+\item The minimum sampling rate of a band-pass signal can be lower than $2f_{max}$ (band-pass sampling), but
+  ``Nyquist rate'' means $2f_{max}$ unless band-pass is stated.
 \item For a product of tones, find the highest frequency first: the product of
   $\cos2\pi f_1t\cos2\pi f_2t$ contains $f_1+f_2$.
 \end{itemize}
@@ -362,9 +383,9 @@ FDM vs TDM & FDM shares frequency (analog, guard bands); TDM shares time slots (
 \item Sampling is discretising \emph{time}; quantization is discretising \emph{amplitude}. Only quantization loses information.
 \item The Nyquist rate is $2f_m$, but the theorem needs $f_s>2f_m$ for a pure tone (sampling exactly at $2f_m$ can hit the zeros).
 \item Doubling the number of levels ($n\to n+1$) adds 6 dB; doubling the bits ($n\to2n$) adds $6n$ dB.
-\item Model-set wording~\cite{yt_avalon_wlFXlByiZro}: quantization noise is \emph{inversely} proportional to the number of
-  levels (power $\propto1/L^2$), and SQNR rises as the \emph{square} of the number of levels. Sampling theorem in
-  interval form: $T_s\le1/(2f_m)$.
+\item Quantization noise is \emph{inversely} proportional to the number of
+  levels (power $\propto1/L^2$), and SQNR rises as the \emph{square} of the number of levels~\cite{yt_avalon_wlFXlByiZro}.
+  Sampling theorem in interval form: $T_s\le1/(2f_m)$.
 \end{itemize}
 \end{trapbox}
 \begin{examplebox}
@@ -379,8 +400,16 @@ SQNR for a full-scale sine.\\
 
 % ------------------------------------------------------------------
 \section{Line Codes}
-Line codes map bits to baseband pulses. A good code has no DC component (transformer coupling), enough
-transitions for clock recovery, a narrow spectrum and some error detection.
+\begin{itemize}[nosep]
+\item Line codes map bits to baseband pulses.
+\item A good line code has:
+  \begin{itemize}[nosep]
+  \item no DC component (for transformer coupling);
+  \item enough transitions for clock recovery;
+  \item a narrow spectrum;
+  \item some error detection.
+  \end{itemize}
+\end{itemize}
 
 \begin{center}
 \begin{tikzpicture}[x=9mm,y=4.5mm,font=\scriptsize]
@@ -426,9 +455,14 @@ bandwidth efficiency. AMI has no DC, but it still loses clock on a long string o
 
 % ------------------------------------------------------------------
 \section{Digital Modulation and Bandwidth}
-Digital passband modulation keys one carrier parameter: \textbf{ASK} (amplitude; OOK is on--off ASK, used for
-Morse telegraphy and optical links), \textbf{FSK} (frequency; BFSK uses two frequencies), \textbf{PSK} (phase; one
-frequency) and \textbf{QAM} (amplitude \emph{and} phase). An $M$-ary scheme carries $k=\log_2M$ bits per symbol.
+Digital passband modulation keys one carrier parameter:
+\begin{itemize}[nosep]
+\item \textbf{ASK:} amplitude. OOK is on--off ASK, used for Morse telegraphy and optical links.
+\item \textbf{FSK:} frequency. BFSK uses two frequencies.
+\item \textbf{PSK:} phase; one frequency.
+\item \textbf{QAM:} amplitude \emph{and} phase.
+\item An $M$-ary scheme carries $k=\log_2M$ bits per symbol.
+\end{itemize}
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8,font=\scriptsize]
@@ -475,14 +509,16 @@ Non-coherent BFSK & $\tfrac12e^{-E_b/2N_0}$ & simplest receiver, worst of these 
 \bottomrule
 \end{tabularx}
 \end{center}
-Ranking at the same $E_b/N_0$: BPSK $=$ QPSK $<$ DPSK $<$ coherent FSK $<$ non-coherent FSK (lowest to highest BER).
-Higher $M$ in PSK/QAM saves bandwidth but needs more $E_b/N_0$ for the same BER. Matched filters maximise the output
-SNR at the sampling instant, $(S/N)_{max}=2E/N_0$.
+\begin{itemize}[nosep]
+\item \textbf{BER ranking at the same $E_b/N_0$} (lowest to highest): BPSK $=$ QPSK $<$ DPSK $<$ coherent FSK $<$ non-coherent FSK.
+\item Higher $M$ in PSK/QAM saves bandwidth but needs more $E_b/N_0$ for the same BER.
+\item Matched filters maximise the output SNR at the sampling instant: $(S/N)_{max}=2E/N_0$.
+\end{itemize}
 
 \begin{tipbox}
-Bandwidth convention matters. NEC model sets publish no keys, and for ``minimum bandwidth'' the Nyquist answer
+Bandwidth convention matters. For ``minimum bandwidth'' the Nyquist answer
 ($B=R_s$ passband, $R_s/2$ baseband) is the defensible one. If ``minimum'' is absent and $2R_b$ is offered,
-the setter probably means null-to-null. Read the stem carefully.
+null-to-null is probably meant. Read the question carefully.
 \end{tipbox}
 \begin{trapbox}
 \begin{itemize}[nosep]
@@ -533,7 +569,7 @@ Turn dB into a ratio first: 30 dB $\to1000$, 20 dB $\to100$. For large SNR, $C\a
 \item Never put the dB number straight into $\log_2(1+S/N)$.
 \item Capacity grows only logarithmically with SNR but linearly with $B$, and saturates at $1.44S/N_0$ as $B\to\infty$
   because the noise power $N_0B$ also grows.
-\item A checksum and a CRC only detect; they are the ``not an error-correcting code'' answer.
+\item A checksum and a CRC only detect errors; they are not error-correcting codes.
 \end{itemize}
 \end{trapbox}
 \begin{examplebox}
@@ -544,11 +580,14 @@ $0,10,110,111$ achieves $\bar L=1.75$ exactly (efficiency 100\%).
 
 % ------------------------------------------------------------------
 \section{Spread Spectrum, Multiple Access and Wireless Facts}
-Spread spectrum deliberately spreads a narrowband signal over a much wider band using a pseudo-noise (PN)
-code. \textbf{DSSS} multiplies data by a fast chip sequence (CDMA, GPS, 802.11b); \textbf{FHSS} hops the carrier
-(Bluetooth). The spread signal has a \emph{low PSD}, often below the noise floor, so its in-band SNR is low; the
-receiver despreads it and recovers the processing gain. Benefits: anti-jamming, low probability of interception,
-multipath rejection, code-division multiple access.
+\begin{itemize}[nosep]
+\item Spread spectrum deliberately spreads a narrowband signal over a much wider band using a pseudo-noise (PN) code.
+\item \textbf{DSSS:} multiplies data by a fast chip sequence (CDMA, GPS, 802.11b).
+\item \textbf{FHSS:} hops the carrier (Bluetooth).
+\item The spread signal has a \emph{low PSD}, often below the noise floor, so its in-band SNR is low.
+\item The receiver despreads it and recovers the processing gain.
+\item \textbf{Benefits:} anti-jamming, low probability of interception, multipath rejection, code-division multiple access.
+\end{itemize}
 
 \begin{formulabox}
 \begin{tabular}{@{}l l@{}}
@@ -567,7 +606,7 @@ FDMA / TDMA / CDMA & split frequency (AMPS) / time slots (GSM, with FDMA) / code
 OFDM & many orthogonal subcarriers; robust to multipath; Wi-Fi, LTE, DVB \\
 Handover & hard = break-before-make (GSM); soft = make-before-break (CDMA) \\
 RAKE receiver & a bank of \emph{correlators} (``fingers''), each despreading one multipath copy with a delayed PN code;
-outputs combined by maximal-ratio combining, so multipath gives diversity gain (CDMA, asked in 2079~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}) \\
+outputs combined by maximal-ratio combining, so multipath gives diversity gain (CDMA)~\cite{yt_pradipbudhachhetri_65PLJWk4PA8} \\
 Frequency reuse & cluster size $N=i^2+ij+j^2$ (1, 3, 4, 7, 12, \ldots); $D/R=\sqrt{3N}$ \\
 Optical fibre & total internal reflection; very high bandwidth, low loss, immune to EMI; windows 850, 1310, 1550 nm \\
 Satellite & GEO altitude about 35\,786 km, one-way delay about 0.12 s (up+down about 0.24 s) \\
