@@ -62,13 +62,10 @@ Depth: B.E. level courses of T.U.
 
 ## Build
 
-Build the book (MacTeX: XeLaTeX + latexmk):
+Build the book (MacTeX: XeLaTeX + latexmk). One command deletes the old `build/` folder and
+builds a fresh `build/main.pdf`:
 
-    make            # -> build/main.pdf
-    make force      # full rebuild
-    make view       # open the PDF
-    make clean      # remove aux files
-    make distclean  # remove all build output
+    make
 
 Check question/answer structure after editing (plain python3, optional):
 

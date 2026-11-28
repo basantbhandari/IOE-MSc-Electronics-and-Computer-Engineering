@@ -1,34 +1,7 @@
-TEXBIN  ?= /Library/TeX/texbin
-LATEXMK := $(TEXBIN)/latexmk
-OUTDIR  := build
-MAIN    := main
-LMFLAGS := -xelatex -interaction=nonstopmode -halt-on-error -file-line-error -outdir=$(OUTDIR)
+LATEXMK ?= $(shell command -v latexmk 2>/dev/null || echo /Library/TeX/texbin/latexmk)
 
-SOURCES := $(MAIN).tex preamble.tex \
-           $(wildcard chapters/*.tex mocks/*.tex appendix/*.tex)
-
-.PHONY: all book force view clean distclean
-
-all: book
-
-book: $(OUTDIR)/$(MAIN).pdf
-
-$(OUTDIR)/$(MAIN).pdf: $(SOURCES)
-	@mkdir -p $(OUTDIR)
-	$(LATEXMK) $(LMFLAGS) $(MAIN).tex
-	@grep -o "Output written on .*" $(OUTDIR)/$(MAIN).log || true
-
-force:
-	@mkdir -p $(OUTDIR)
-	$(LATEXMK) -g $(LMFLAGS) $(MAIN).tex
-	@grep -o "Output written on .*" $(OUTDIR)/$(MAIN).log || true
-
-view: book
-	open $(OUTDIR)/$(MAIN).pdf
-
-clean:
-	$(LATEXMK) -c -outdir=$(OUTDIR) $(MAIN).tex
-
-distclean:
-	$(LATEXMK) -C -outdir=$(OUTDIR) $(MAIN).tex
-	$(LATEXMK) -C $(MAIN).tex
+.PHONY: build
+build:
+	rm -rf build
+	$(LATEXMK) -xelatex -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build main.tex
+	@grep -o "Output written on .*" build/main.log

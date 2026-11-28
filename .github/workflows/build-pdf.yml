@@ -25,7 +25,7 @@ jobs:
         run: command -v make || (apt-get update && apt-get install -y --no-install-recommends make)
 
       - name: Build book
-        run: make force LATEXMK=latexmk
+        run: make
 
       - name: Check log
         run: |
