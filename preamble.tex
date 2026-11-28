@@ -89,6 +89,10 @@
   \par\noindent\mcqlabel#1#2\par\begin{tasks}(1)\task #3 \task #4 \task #5 \task #6\end{tasks}\par\medskip}
 
 % ---------------- answer key & solutions ----------------
+% chapters: \qans{<letter>}{<worked solution>} directly after each question
+\newcommand{\qans}[2]{\par\nopagebreak\smallskip
+  {\small\noindent\textcolor{ioegreen!70!black}{\sffamily\bfseries Answer (#1).}\enspace #2\par}\bigskip}
+% mocks: answer key and solutions at the end
 \newenvironment{answerkey}{\begin{multicols}{6}\small\setlength{\parindent}{0pt}}{\end{multicols}}
 \newcommand{\ans}[2]{\textbf{\thechapter.#1}~(#2)\par}
 \newenvironment{solutions}{\small\setlength{\parindent}{0pt}}{}

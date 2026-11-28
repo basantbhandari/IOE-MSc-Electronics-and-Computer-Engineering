@@ -416,217 +416,159 @@ $-\frac{3\lambda}2-3=3$, so $\lambda=-4$ and the sphere is $x^2+y^2+z^2-4x+6y-8z
 % ---- Past questions ----
 \mcq{\tagpast{Past 2076}{yt_avalon_Kw36dmNOg68}}{If $U=\{0,1,2,3,\dots,9\}$, $A=\{0,1,2,3,4\}$, $B=\{5,6,7\}$ and $C=\{7,8,9\}$, find $(B\cup C)'$.}
   {$U$}{$A$}{$B$}{$C$}
+\qans{b}{$B\cup C=\{5,6,7,8,9\}$, so $(B\cup C)'=U-(B\cup C)=\{0,1,2,3,4\}=A$. The same question appears in the old list without a year, with $D=\{7,8,9\}$ in place of $C$; the answer is again $A$. Option (d) $C$ is the trap of complementing only $B$ and keeping $C$.}
 \mcqlong{\tagpast{Past 2079, recalled topic}{yt_avalon_Kw36dmNOg68}}{A set containing exactly one element is called}
   {a null set}{a unit (singleton) set}{a power set}{a universal set}
+\qans{b}{The 2079 recall says only ``unit set function''; the stem and options here are reconstructed. A unit (singleton) set has exactly one element, e.g.\ $\{0\}$ or $\{\varnothing\}$. The null set has none; a power set and the universal set are not defined by size. If the paper meant the unit \emph{step} function, revise $u(t)=1$ for $t\ge0$, $0$ for $t<0$ (Transforms chapter).}
 \mcq{\tagpast{Past 2079, recalled topic}{yt_avalon_Kw36dmNOg68}}{If a line makes angles $\alpha,\beta,\gamma$ with the coordinate axes, then $\cos^2\alpha+\cos^2\beta+\cos^2\gamma=$}
   {$0$}{$1$}{$2$}{$3$}
+\qans{b}{Wording reconstructed from the 2079 recall ``cos square x+y+z=1''. The direction cosines $l=\cos\alpha$, $m=\cos\beta$, $n=\cos\gamma$ satisfy $l^2+m^2+n^2=1$. Option (c) $2$ is $\sin^2\alpha+\sin^2\beta+\sin^2\gamma$.}
 \mcq{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{For what value of $p$ does the equation $\dfrac{p(x+1)^2}{3}+\dfrac{(y+1)^2}{4}=1$ represent a circle?}
   {$\dfrac43$}{$12$}{$\dfrac34$}{$1$}
+\qans{c}{A second-degree equation with no $xy$ term is a circle only when the $x^2$ and $y^2$ coefficients are equal: $\frac p3=\frac14$, so $p=\frac34$. The stem is the recalled one; the four options are supplied here. $\frac43$ inverts the ratio; $p=1$ gives an ellipse.}
 % ---- Sets ----
 \mcq{\tagmodel{m1_promod_bea2074}}{Let $A$ and $B$ be two sets. Then $(A\cup B)'\cup(A'\cap B)$ is equal to}
   {$A'$}{$A$}{$B'$}{$\varnothing$}
+\qans{a}{De Morgan: $(A\cup B)'=A'\cap B'$. So the expression is $(A'\cap B')\cup(A'\cap B)=A'\cap(B'\cup B)=A'$. (The scanned mock reads ``$(A\cup B)'$ and $(A'\cap B)$''; it is read here as the union, which matches the mock's highlighted answer $A'$.)}
 \mcq{\tagext{Online MSc MCQ compilation}{m1_scribd_sectiona}}{If $n(A)=20$, $n(B)=15$ and $n(A\cap B)=5$, then $n(A\cup B)=$}
   {$30$}{$35$}{$20$}{$40$}
+\qans{a}{$n(A\cup B)=20+15-5=30$. $35$ forgets to subtract the intersection.}
 \mcq{\tagpractice}{The number of proper subsets of a set with 5 elements is}
   {$32$}{$30$}{$31$}{$25$}
+\qans{c}{$2^5-1=31$. $32$ counts all subsets; $30$ also removes $\varnothing$ (non-empty proper subsets).}
 \mcq{\tagpractice}{If $A=\{1,2,3,4\}$ and $B=\{3,4,5\}$, then $A\triangle B$ (symmetric difference) is}
   {$\{3,4\}$}{$\{1,2\}$}{$\{1,2,3,4,5\}$}{$\{1,2,5\}$}
+\qans{d}{$A\triangle B=(A-B)\cup(B-A)=\{1,2\}\cup\{5\}$. $\{3,4\}$ is $A\cap B$; $\{1,2\}$ is only $A-B$.}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{If $A=\{\varnothing\}$, then the power set $\mathcal P(A)$ is}
   {$\{\varnothing\}$}{$\{\varnothing,\{\varnothing\}\}$}{$\varnothing$}{$\{\varnothing,\{\varnothing\},\{\varnothing,\{\varnothing\}\}\}$}
+\qans{b}{$A$ has one element, $\varnothing$, so it has $2^1=2$ subsets: $\varnothing$ and $A=\{\varnothing\}$ itself. (a) misses the empty subset; (d) has three elements, which is impossible for a power set ($2^n$ elements).}
 \mcq{\tagpractice}{For any sets $A,B,C$, the set $A-(B\cup C)$ always equals}
   {$(A-B)\cup(A-C)$}{$(A-B)\cup C$}{$A\cap(B'\cup C')$}{$(A-B)\cap(A-C)$}
+\qans{d}{$A-(B\cup C)=A\cap(B\cup C)'=A\cap B'\cap C'=(A\cap B')\cap(A\cap C')$. The union form is De Morgan for $A-(B\cap C)$, and so is $A\cap(B'\cup C')$. Counter-example to $(A-B)\cup C$: $A=\{1,2\}$, $B=\{1\}$, $C=\{2\}$ gives $\varnothing$ on the left and $\{2\}$ on the right.}
 \mcq{\tagpractice}{In a class of 60, 30 like Maths, 25 like Physics and 20 like Chemistry; 12 like Maths and Physics, 10 like Physics and Chemistry, 8 like Maths and Chemistry, and 5 like all three. How many like none of the three?}
   {$0$}{$15$}{$5$}{$10$}
+\qans{d}{$n(M\cup P\cup C)=30+25+20-12-10-8+5=50$, so none $=60-50=10$. Forgetting the $+5$ gives $45$ and the answer $15$.}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{If $A=\{3,4,1,7\}$ and $B=\{3,4\}$, then $n\{(A\times B)\cap(B\times A)\}$ is}
   {$2$}{$4$}{$6$}{$8$}
+\qans{b}{$(A\times B)\cap(B\times A)=(A\cap B)\times(B\cap A)=\{3,4\}\times\{3,4\}$, which has $2\times2=4$ pairs. $8=|A\times B|$ is the size of one product, not the intersection.}
 % ---- Functions ----
 \begin{mcqx}{\tagpractice}Let $A=\{1,2,3,4\}$ and $B=\{a,b,c\}$. Which of the following relations from $A$ to $B$ is a function?
 \options{$\{(1,a),(1,b),(2,c),(3,b),(4,a)\}$}{$\{(1,a),(2,a),(3,b)\}$}{$\{(1,a),(2,a),(3,c),(4,a)\}$}{$\{(1,a),(2,b),(3,c)\}$}
 \end{mcqx}
+\qans{c}{Every element of $A$ must have exactly one image. (a) gives $1$ two images; (b) and (d) give $4$ no image. In (c) each of $1,2,3,4$ has one image (several share $a$: a many-one function, which is allowed).}
 \mcq{\tagext{Online MSc MCQ compilation}{m1_scribd_sectiona}}{If $f(x)=2x+3$, then $f^{-1}(x)=$}
   {$\frac{x+3}{2}$}{$\frac{x-3}{2}$}{$2x-3$}{$x-3$}
+\qans{b}{$y=2x+3\Rightarrow x=(y-3)/2$, so $f^{-1}(x)=\frac{x-3}2$. Check: $f(1)=5$ and $\frac{5-3}2=1$. $\frac{x+3}2$ has the wrong sign.}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{The domain of $f(x)=\dfrac{1}{\sqrt{x^2-3x+2}}$ is}
   {$(-\infty,1)$}{$(-\infty,1)\cup(2,\infty)$}{$(-\infty,1]\cup[2,\infty)$}{$(-\infty,1]$}
+\qans{b}{Need $x^2-3x+2=(x-1)(x-2)>0$ (strict, because the root is in the denominator): $x<1$ or $x>2$. The closed intervals in (c) would allow division by zero. The model paper printed the function without the square root (its radical was lost in typesetting); without it the domain would be $\R\setminus\{1,2\}$, which is not an option, so the key fits $1/\sqrt{x^2-3x+2}$.}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{The range of the function $f(x)=\dfrac{1+x^2}{x^2}$ is}
   {$[0,1]$}{$(0,1)$}{$(1,\infty)$}{$[1,\infty)$}
+\qans{c}{$f(x)=1+\frac1{x^2}$ with $x\ne0$; $\frac1{x^2}$ takes every value in $(0,\infty)$, so the range is $(1,\infty)$. $1$ is never reached, which rules out $[1,\infty)$.}
 \mcq{\tagpractice}{The range of $f(x)=\dfrac{2x+1}{x-3}$, $x\ne3$, is}
   {$\R\setminus\{3\}$}{$\R\setminus\{-\frac12\}$}{$\R$}{$\R\setminus\{2\}$}
+\qans{d}{For $\frac{ax+b}{cx+d}$ the excluded value is $a/c=2$: $\frac{2x+1}{x-3}=2$ gives $1=-6$, impossible. $3$ is excluded from the \emph{domain}, not the range.}
 \mcq{\tagpractice}{If $f(x)=x+1$ and $g(x)=2x^2$, then $(g\circ f)(1)$ is}
   {$3$}{$4$}{$9$}{$8$}
+\qans{d}{$(g\circ f)(1)=g(f(1))=g(2)=8$. $3=f(g(1))$ is the reversed composition.}
 \mcq{\tagpractice}{If $f(x)=\dfrac{3x+2}{5x-3}$, $x\ne\frac35$, then $f^{-1}(x)$ is}
   {$\dfrac{5x-3}{3x+2}$}{$\dfrac{3x+2}{5x-3}$}{$\dfrac{3x-2}{5x+3}$}{$\dfrac{2-3x}{5x-3}$}
+\qans{b}{$y(5x-3)=3x+2\Rightarrow x(5y-3)=3y+2$, so $f^{-1}(x)=\frac{3x+2}{5x-3}=f(x)$. Shortcut: $\frac{ax+b}{cx-a}$ is always its own inverse. The reciprocal $\frac1{f}$ in (a) is the classic trap.}
 \mcqlong{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{If $f(x)=\dfrac{\sin x\cos x}{\tan x+\cot x}$, then $f(x)$ is}
   {even}{odd}{both even and odd}{neither even nor odd}
+\qans{a}{$\tan x+\cot x=\frac{1}{\sin x\cos x}$, so $f(x)=\sin^2x\cos^2x$, and $f(-x)=f(x)$: even. (The numerator alone, $\sin x\cos x$, is odd; so is the denominator; odd/odd is even.)}
 \mcqlong{\tagpractice}{The function $f:\R\to\R$, $f(x)=x^2$, is}
   {neither one-one nor onto}{one-one but not onto}{onto but not one-one}{bijective}
+\qans{a}{$f(-1)=f(1)$, so it is not one-one; negative numbers have no pre-image, so it is not onto. Restricting to $[0,\infty)\to[0,\infty)$ would make it bijective.}
 % ---- Points, lines, second-degree curves ----
 \mcq{\tagpractice}{The distance between the parallel lines $5x+12y-13=0$ and $10x+24y+13=0$ is}
   {$\dfrac12$}{$2$}{$\dfrac32$}{$\dfrac{13}{2}$}
+\qans{c}{Halve the second line: $5x+12y+\frac{13}2=0$. $d=\dfrac{|-13-\frac{13}2|}{13}=\dfrac{19.5}{13}=\dfrac32$. Using $c_2=13$ without halving gives $2$.}
 \mcq{\tagpractice}{The area of the triangle with vertices $(1,2)$, $(3,5)$ and $(-2,4)$ is}
   {$13$}{$\dfrac{13}{2}$}{$7$}{$\dfrac{13}{4}$}
+\qans{b}{$\frac12|1(5-4)+3(4-2)+(-2)(2-5)|=\frac12|1+6+6|=\frac{13}2$. $13$ forgets the $\frac12$.}
 \mcq{\tagpractice}{The foot of the perpendicular from $(1,2)$ to the line $x+y-5=0$ is}
   {$(2,3)$}{$(3,2)$}{$(3,4)$}{$(1,4)$}
+\qans{a}{$\frac{x-1}1=\frac{y-2}1=-\frac{1+2-5}{2}=1$, so the foot is $(2,3)$. $(3,4)$ is the \emph{image} (twice the step). $(3,2)$ and $(1,4)$ lie on the line but the segment from $(1,2)$ to them is not perpendicular to it.}
 \mcq{\tagpractice}{The acute angle between the pair of lines $x^2-5xy+4y^2=0$ is}
   {$\tan^{-1}\dfrac53$}{$\tan^{-1}\dfrac34$}{$45^\circ$}{$\tan^{-1}\dfrac35$}
+\qans{d}{$a=1$, $h=-\frac52$, $b=4$: $\tan\theta=\dfrac{2\sqrt{h^2-ab}}{|a+b|}=\dfrac{2\cdot\frac32}{5}=\dfrac35$. Check: the lines are $x=y$ and $x=4y$ (slopes $1,\frac14$).}
 \mcqlong{\tagpractice}{The locus $6x^2-7xy-3y^2-2x-8y-6=0$ is}
   {a circle}{an ellipse}{a hyperbola}{a pair of straight lines}
+\qans{c}{$a=6$, $b=-3$, $h=-\frac72$, $g=-1$, $f=-4$, $c=-6$: $\Delta=abc+2fgh-af^2-bg^2-ch^2=\frac{121}2\ne0$, so it is not a line pair even though $6x^2-7xy-3y^2$ factors. Then $h^2=\frac{49}4>ab=-18$: a hyperbola. On the class board the teacher first wrote ``pair of straight lines'', struck it out, and bracketed the hyperbola.}
 \mcq{\tagpractice}{The locus of the point $x=t+\dfrac1t$, $y=t-\dfrac1t$ ($t\ne0$) is}
   {$x^2+y^2=4$}{$xy=1$}{$x^2-y^2=4$}{$x^2-y^2=2$}
+\qans{c}{$x^2-y^2=\big(t+\frac1t\big)^2-\big(t-\frac1t\big)^2=4$, a rectangular hyperbola. $x^2+y^2=2t^2+\frac2{t^2}$ is not constant, and $xy=t^2-\frac1{t^2}$ is not constant either.}
 % ---- Circles ----
 \mcq{\tagpractice}{The centre and radius of $x^2+y^2-6x+4y-12=0$ are}
   {$(-3,2)$ and $5$}{$(3,-2)$ and $\sqrt{12}$}{$(3,-2)$ and $5$}{$(6,-4)$ and $8$}
+\qans{c}{$2g=-6$, $2f=4$: centre $(-g,-f)=(3,-2)$, $r=\sqrt{9+4+12}=5$. The sign slip gives $(-3,2)$; $\sqrt{12}$ ignores $g^2+f^2$.}
 \mcq{\tagpractice}{The length of the tangent from $(5,3)$ to the circle $x^2+y^2-2x+4y-4=0$ is}
   {$32$}{$6$}{$2\sqrt2$}{$4\sqrt2$}
+\qans{d}{$S_1=25+9-10+12-4=32$, tangent length $=\sqrt{S_1}=4\sqrt2$. $32$ forgets the square root.}
 \mcq{\tagpractice}{The number of common tangents to the circles $x^2+y^2=4$ and $x^2+y^2-6x-8y+16=0$ is}
   {$1$}{$2$}{$4$}{$3$}
+\qans{d}{Centres $(0,0)$ and $(3,4)$, radii $2$ and $\sqrt{9+16-16}=3$. $d=5=r_1+r_2$: they touch externally, so there are 3 common tangents.}
 \mcqlong{\tagpractice}{The equation of the circle on the segment joining $(1,2)$ and $(5,6)$ as diameter is}
   {$x^2+y^2-6x-8y-17=0$}{$x^2+y^2-6x-8y+17=0$}{$x^2+y^2+6x+8y+17=0$}{$x^2+y^2-6x-8y+25=0$}
+\qans{b}{$(x-1)(x-5)+(y-2)(y-6)=0\Rightarrow x^2+y^2-6x-8y+17=0$. Check: centre $(3,4)$, $r^2=9+16-17=8=\frac{(4^2+4^2)}{4}$.}
 % ---- Conic sections ----
 \mcq{\tagmodel{m1_promod_bea2074}}{The eccentricity of the hyperbola $(x-1)^2-4(y-3)^2=2$ is}
   {$\frac52$}{$\frac{\sqrt5}{2}$}{$2$}{$\frac32$}
+\qans{b}{Divide by 2: $\frac{(x-1)^2}{2}-\frac{(y-3)^2}{1/2}=1$, so $a^2=2$, $b^2=\frac12$, $e=\sqrt{1+\frac{b^2}{a^2}}=\sqrt{1+\frac14}=\frac{\sqrt5}2$. Since $e$ depends only on $b^2/a^2$, skipping the division gives the same $e$, but $a$, $b$, the foci and the latus rectum all need the normalised form.}
 \mcq{\tagpractice}{The focus of the parabola $y^2-4y-8x+20=0$ is}
   {$(4,2)$}{$(2,4)$}{$(2,2)$}{$(0,2)$}
+\qans{a}{$(y-2)^2=8x-16=8(x-2)$: vertex $(2,2)$, $4a=8$, $a=2$, focus $(2+2,2)=(4,2)$. $(2,2)$ is the vertex; $(0,2)$ lies on the directrix $x=0$; $(2,4)$ swaps the coordinates.}
 \mcq{\tagpractice}{The length of the latus rectum of the ellipse $16x^2+25y^2=400$ is}
   {$\dfrac{25}{2}$}{$\dfrac{8}{5}$}{$\dfrac{16}{5}$}{$\dfrac{32}{5}$}
+\qans{d}{$\frac{x^2}{25}+\frac{y^2}{16}=1$, $a=5$, $b=4$: $\frac{2b^2}a=\frac{32}5$. $\frac{16}5$ is the semi-latus rectum.}
 \mcq{\tagpractice}{The foci of the hyperbola $9x^2-16y^2=144$ are}
   {$(\pm\sqrt7,0)$}{$(\pm5,0)$}{$(0,\pm5)$}{$(\pm4,0)$}
+\qans{b}{$\frac{x^2}{16}-\frac{y^2}{9}=1$: $c^2=a^2+b^2=25$, foci $(\pm5,0)$ on the transverse ($x$-) axis. $\sqrt7$ uses the ellipse relation $a^2-b^2$; $(\pm4,0)$ are the vertices.}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{If $5x^2+\lambda y^2=3$ represents a rectangular hyperbola, then $\lambda=$}
   {$5$}{$25$}{$-5$}{$-3$}
+\qans{c}{$\frac{x^2}{3/5}+\frac{y^2}{3/\lambda}=1$ is a hyperbola only if $\lambda<0$, and rectangular when $a^2=b^2$: $\frac35=-\frac3\lambda$, so $\lambda=-5$. Equivalently the $x^2$ and $y^2$ coefficients are equal and opposite. $\lambda=5$ gives a circle.}
 \mcqlong{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{If the eccentricity of an ellipse is $\frac{1}{\sqrt2}$, then its latus rectum is equal to its}
   {minor axis}{semi-minor axis}{major axis}{semi-major axis}
+\qans{d}{Latus rectum $=\frac{2b^2}a=2a(1-e^2)=2a\cdot\frac12=a$, the semi-major axis. The model paper printed $e=\frac12$ (radical lost); with $e=\frac12$ the latus rectum would be $\frac{3a}2$, which matches no option, so the key fits $e=\frac1{\sqrt2}$.}
 \mcqlong{\tagmodel{yt_avalon_nIsq_AU4sgs}}{The equation of the normal at the point $(at^2,2at)$ of the parabola $y^2=4ax$ is}
   {$tx+y=at^3+2at$}{$y+tx=at^2$}{$y-tx=at^3+2at$}{$tx+y=at$}
+\qans{a}{$y^2=4ax$ gives $\frac{dy}{dx}=\frac{2a}y=\frac1t$ at $(at^2,2at)$, so the normal has slope $-t$: $y-2at=-t(x-at^2)$, i.e.\ $tx+y=2at+at^3$. (c) uses slope $+t$ instead of $-t$; (b) and (d) do not even pass through $(at^2,2at)$.}
 % ---- Three-dimensional geometry ----
 \mcq{\tagmodel{m1_promod_bea2074}}{The angle between two diagonals of a cube is}
   {$\sin^{-1}\frac13$}{$\cos^{-1}\frac13$}{$\sin^{-1}\frac23$}{$\cos^{-1}\frac23$}
+\qans{b}{Body diagonals have direction ratios $(1,1,1)$ and $(-1,1,1)$: $\cos\theta=\frac{-1+1+1}{\sqrt3\sqrt3}=\frac13$. $\cos^{-1}\frac1{\sqrt3}$ would be diagonal--edge; $\cos^{-1}\frac23$ is not a cube angle.}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{A line makes angles $\alpha,\beta,\gamma$ with the coordinate axes. If $\alpha+\beta=90^\circ$, then $\gamma$ is}
   {$0^\circ$}{$90^\circ$}{$60^\circ$}{$45^\circ$}
+\qans{b}{$\cos\beta=\cos(90^\circ-\alpha)=\sin\alpha$, so $\cos^2\alpha+\cos^2\beta=1$ and $\cos^2\gamma=0$: $\gamma=90^\circ$. The line lies in the $xy$-plane.}
 \mcq{\tagpractice}{The perpendicular distance of $(1,1,1)$ from the plane $2x-y+2z+6=0$ is}
   {$9$}{$1$}{$\dfrac{5}{3}$}{$3$}
+\qans{d}{$\dfrac{|2-1+2+6|}{\sqrt{4+1+4}}=\dfrac93=3$. $9$ forgets the denominator.}
 \mcq{\tagpractice}{The value of $k$ for which the planes $2x+3y+4z=7$ and $2x-ky+5z=9$ are perpendicular is}
   {$6$}{$8$}{$7$}{$9$}
+\qans{b}{Planes are perpendicular when their normals are: $2\cdot2+3(-k)+4\cdot5=24-3k=0$, so $k=8$.}
 \mcq{\tagpractice}{The angle between the line $\dfrac{x+1}{2}=\dfrac{y}{3}=\dfrac{z-3}{6}$ and the plane $3x+y+z=7$ is}
   {$\sin^{-1}\dfrac{13}{7\sqrt{11}}$}{$\cos^{-1}\dfrac{13}{7\sqrt{11}}$}{$\sin^{-1}\dfrac{15}{7\sqrt{11}}$}{$\cos^{-1}\dfrac{15}{7\sqrt{11}}$}
+\qans{c}{A line--plane angle uses $\sin$: $\sin\theta=\dfrac{2\cdot3+3\cdot1+6\cdot1}{\sqrt{49}\sqrt{11}}=\dfrac{15}{7\sqrt{11}}$. The $\cos^{-1}$ options give the angle with the normal; $13$ is an arithmetic slip.}
 \mcq{\tagpractice}{The image of the point $(1,3,4)$ in the plane $2x-y+z+3=0$ is}
   {$(3,5,2)$}{$(3,-5,2)$}{$(-3,5,-2)$}{$(-3,5,2)$}
+\qans{d}{Step $=\frac{-2(2-3+4+3)}{4+1+1}=-2$, so the image is $(1,3,4)-2(2,-1,1)=(-3,5,2)$. Quick option check: the midpoint $(-1,4,3)$ lies on the plane ($-2-4+3+3=0$) and $PP'=(-4,2,-2)\parallel(2,-1,1)$. (c) has the midpoint off the plane.}
 \mcq{\tagpractice}{The line $\dfrac{x-1}{2}=\dfrac{y-2}{-3}=\dfrac{z+3}{4}$ meets the plane $2x+4y-z+1=0$ at}
   {$\big(\frac{10}{3},\frac32,\frac53\big)$}{$\big(\frac{10}{3},-\frac32,\frac53\big)$}{$\big(-\frac{10}{3},\frac32,\frac53\big)$}{$\big(\frac{10}{3},\frac32,-\frac53\big)$}
+\qans{b}{General point $(1+2r,\,2-3r,\,-3+4r)$: $2(1+2r)+4(2-3r)-(-3+4r)+1=14-12r=0$, $r=\frac76$, giving $\big(\frac{10}3,-\frac32,\frac53\big)$. Only (b) satisfies $2x+4y-z+1=0$.}
 \mcq{\tagpractice}{The line $\dfrac{x-2}{2}=\dfrac{y+3}{5}=\dfrac{z-5}{k}$ is parallel to the plane $2x-3y+z=3$ when $k=$}
   {$9$}{$10$}{$11$}{$8$}
+\qans{c}{Line $\parallel$ plane when its direction is perpendicular to the normal: $2\cdot2+5(-3)+k\cdot1=0$, $k=11$.}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{The distance between the parallel planes $3x-4y+12z-1=0$ and $6x-8y+24z+1=0$ is}
   {$\dfrac{3}{15}$}{$\dfrac{3}{16}$}{$\dfrac{3}{26}$}{$\dfrac{3}{24}$}
+\qans{c}{Write the first plane as $6x-8y+24z-2=0$; then $d=\dfrac{|-2-1|}{\sqrt{36+64+576}}=\dfrac3{26}$. Subtracting the constants $-1$ and $+1$ before equalising the coefficients is the usual slip.}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{If the plane $4x+4y-kz=0$ contains the line $\dfrac{x-1}{2}=\dfrac{y+1}{3}=\dfrac{z}{4}$, then $k=$}
   {$1$}{$3$}{$5$}{$7$}
+\qans{c}{The line lies in the plane when its point $(1,-1,0)$ is on the plane ($4-4-0=0$, true for every $k$) and its direction is perpendicular to the normal: $4\cdot2+4\cdot3-4k=0$, $k=5$.}
 \mcq{\tagpractice}{The centre and radius of the sphere $x^2+y^2+z^2-2x+4y-6z-11=0$ are}
   {$(1,-2,3)$ and $5$}{$(-1,2,-3)$ and $5$}{$(1,-2,3)$ and $\sqrt{11}$}{$(2,-4,6)$ and $5$}
+\qans{a}{Centre $(-u,-v,-w)=(1,-2,3)$, $r=\sqrt{1+4+9+11}=5$. (b) is the sign slip; $\sqrt{11}$ ignores $u^2+v^2+w^2$.}
 \mcq{\tagpractice}{The plane $2x+3y-z=5\sqrt{14}$ cuts the sphere $x^2+y^2+z^2=49$ in a circle of radius}
   {$2\sqrt6$}{$5$}{$7$}{$\sqrt{74}$}
+\qans{a}{Distance of the centre from the plane: $p=\frac{5\sqrt{14}}{\sqrt{14}}=5$. Radius $=\sqrt{R^2-p^2}=\sqrt{49-25}=2\sqrt6$. $\sqrt{74}$ adds instead of subtracting.}
 \end{mcqs}
-
-\section{Answer Key}
-\begin{answerkey}
-\ans{1}{b}
-\ans{2}{b}
-\ans{3}{b}
-\ans{4}{c}
-\ans{5}{a}
-\ans{6}{a}
-\ans{7}{c}
-\ans{8}{d}
-\ans{9}{b}
-\ans{10}{d}
-\ans{11}{d}
-\ans{12}{b}
-\ans{13}{c}
-\ans{14}{b}
-\ans{15}{b}
-\ans{16}{c}
-\ans{17}{d}
-\ans{18}{d}
-\ans{19}{b}
-\ans{20}{a}
-\ans{21}{a}
-\ans{22}{c}
-\ans{23}{b}
-\ans{24}{a}
-\ans{25}{d}
-\ans{26}{c}
-\ans{27}{c}
-\ans{28}{c}
-\ans{29}{d}
-\ans{30}{d}
-\ans{31}{b}
-\ans{32}{b}
-\ans{33}{a}
-\ans{34}{d}
-\ans{35}{b}
-\ans{36}{c}
-\ans{37}{d}
-\ans{38}{a}
-\ans{39}{b}
-\ans{40}{b}
-\ans{41}{d}
-\ans{42}{b}
-\ans{43}{c}
-\ans{44}{d}
-\ans{45}{b}
-\ans{46}{c}
-\ans{47}{c}
-\ans{48}{c}
-\ans{49}{a}
-\ans{50}{a}
-\end{answerkey}
-
-\section{Solutions}
-\begin{solutions}
-\sol{1}{(b) $B\cup C=\{5,6,7,8,9\}$, so $(B\cup C)'=U-(B\cup C)=\{0,1,2,3,4\}=A$. The same question appears in the old list without a year, with $D=\{7,8,9\}$ in place of $C$; the answer is again $A$. Option (d) $C$ is the trap of complementing only $B$ and keeping $C$.}
-\sol{2}{(b) The 2079 recall says only ``unit set function''; the stem and options here are reconstructed. A unit (singleton) set has exactly one element, e.g.\ $\{0\}$ or $\{\varnothing\}$. The null set has none; a power set and the universal set are not defined by size. If the paper meant the unit \emph{step} function, revise $u(t)=1$ for $t\ge0$, $0$ for $t<0$ (Transforms chapter).}
-\sol{3}{(b) Wording reconstructed from the 2079 recall ``cos square x+y+z=1''. The direction cosines $l=\cos\alpha$, $m=\cos\beta$, $n=\cos\gamma$ satisfy $l^2+m^2+n^2=1$. Option (c) $2$ is $\sin^2\alpha+\sin^2\beta+\sin^2\gamma$.}
-\sol{4}{(c) A second-degree equation with no $xy$ term is a circle only when the $x^2$ and $y^2$ coefficients are equal: $\frac p3=\frac14$, so $p=\frac34$. The stem is the recalled one; the four options are supplied here. $\frac43$ inverts the ratio; $p=1$ gives an ellipse.}
-\sol{5}{(a) De Morgan: $(A\cup B)'=A'\cap B'$. So the expression is $(A'\cap B')\cup(A'\cap B)=A'\cap(B'\cup B)=A'$. (The scanned mock reads ``$(A\cup B)'$ and $(A'\cap B)$''; it is read here as the union, which matches the mock's highlighted answer $A'$.)}
-\sol{6}{(a) $n(A\cup B)=20+15-5=30$. $35$ forgets to subtract the intersection.}
-\sol{7}{(c) $2^5-1=31$. $32$ counts all subsets; $30$ also removes $\varnothing$ (non-empty proper subsets).}
-\sol{8}{(d) $A\triangle B=(A-B)\cup(B-A)=\{1,2\}\cup\{5\}$. $\{3,4\}$ is $A\cap B$; $\{1,2\}$ is only $A-B$.}
-\sol{9}{(b) $A$ has one element, $\varnothing$, so it has $2^1=2$ subsets: $\varnothing$ and $A=\{\varnothing\}$ itself. (a) misses the empty subset; (d) has three elements, which is impossible for a power set ($2^n$ elements).}
-\sol{10}{(d) $A-(B\cup C)=A\cap(B\cup C)'=A\cap B'\cap C'=(A\cap B')\cap(A\cap C')$. The union form is De Morgan for $A-(B\cap C)$, and so is $A\cap(B'\cup C')$. Counter-example to $(A-B)\cup C$: $A=\{1,2\}$, $B=\{1\}$, $C=\{2\}$ gives $\varnothing$ on the left and $\{2\}$ on the right.}
-\sol{11}{(d) $n(M\cup P\cup C)=30+25+20-12-10-8+5=50$, so none $=60-50=10$. Forgetting the $+5$ gives $45$ and the answer $15$.}
-\sol{12}{(b) $(A\times B)\cap(B\times A)=(A\cap B)\times(B\cap A)=\{3,4\}\times\{3,4\}$, which has $2\times2=4$ pairs. $8=|A\times B|$ is the size of one product, not the intersection.}
-\sol{13}{(c) Every element of $A$ must have exactly one image. (a) gives $1$ two images; (b) and (d) give $4$ no image. In (c) each of $1,2,3,4$ has one image (several share $a$: a many-one function, which is allowed).}
-\sol{14}{(b) $y=2x+3\Rightarrow x=(y-3)/2$, so $f^{-1}(x)=\frac{x-3}2$. Check: $f(1)=5$ and $\frac{5-3}2=1$. $\frac{x+3}2$ has the wrong sign.}
-\sol{15}{(b) Need $x^2-3x+2=(x-1)(x-2)>0$ (strict, because the root is in the denominator): $x<1$ or $x>2$. The closed intervals in (c) would allow division by zero. The model paper printed the function without the square root (its radical was lost in typesetting); without it the domain would be $\R\setminus\{1,2\}$, which is not an option, so the key fits $1/\sqrt{x^2-3x+2}$.}
-\sol{16}{(c) $f(x)=1+\frac1{x^2}$ with $x\ne0$; $\frac1{x^2}$ takes every value in $(0,\infty)$, so the range is $(1,\infty)$. $1$ is never reached, which rules out $[1,\infty)$.}
-\sol{17}{(d) For $\frac{ax+b}{cx+d}$ the excluded value is $a/c=2$: $\frac{2x+1}{x-3}=2$ gives $1=-6$, impossible. $3$ is excluded from the \emph{domain}, not the range.}
-\sol{18}{(d) $(g\circ f)(1)=g(f(1))=g(2)=8$. $3=f(g(1))$ is the reversed composition.}
-\sol{19}{(b) $y(5x-3)=3x+2\Rightarrow x(5y-3)=3y+2$, so $f^{-1}(x)=\frac{3x+2}{5x-3}=f(x)$. Shortcut: $\frac{ax+b}{cx-a}$ is always its own inverse. The reciprocal $\frac1{f}$ in (a) is the classic trap.}
-\sol{20}{(a) $\tan x+\cot x=\frac{1}{\sin x\cos x}$, so $f(x)=\sin^2x\cos^2x$, and $f(-x)=f(x)$: even. (The numerator alone, $\sin x\cos x$, is odd; so is the denominator; odd/odd is even.)}
-\sol{21}{(a) $f(-1)=f(1)$, so it is not one-one; negative numbers have no pre-image, so it is not onto. Restricting to $[0,\infty)\to[0,\infty)$ would make it bijective.}
-\sol{22}{(c) Halve the second line: $5x+12y+\frac{13}2=0$. $d=\dfrac{|-13-\frac{13}2|}{13}=\dfrac{19.5}{13}=\dfrac32$. Using $c_2=13$ without halving gives $2$.}
-\sol{23}{(b) $\frac12|1(5-4)+3(4-2)+(-2)(2-5)|=\frac12|1+6+6|=\frac{13}2$. $13$ forgets the $\frac12$.}
-\sol{24}{(a) $\frac{x-1}1=\frac{y-2}1=-\frac{1+2-5}{2}=1$, so the foot is $(2,3)$. $(3,4)$ is the \emph{image} (twice the step). $(3,2)$ and $(1,4)$ lie on the line but the segment from $(1,2)$ to them is not perpendicular to it.}
-\sol{25}{(d) $a=1$, $h=-\frac52$, $b=4$: $\tan\theta=\dfrac{2\sqrt{h^2-ab}}{|a+b|}=\dfrac{2\cdot\frac32}{5}=\dfrac35$. Check: the lines are $x=y$ and $x=4y$ (slopes $1,\frac14$).}
-\sol{26}{(c) $a=6$, $b=-3$, $h=-\frac72$, $g=-1$, $f=-4$, $c=-6$: $\Delta=abc+2fgh-af^2-bg^2-ch^2=\frac{121}2\ne0$, so it is not a line pair even though $6x^2-7xy-3y^2$ factors. Then $h^2=\frac{49}4>ab=-18$: a hyperbola. On the class board the teacher first wrote ``pair of straight lines'', struck it out, and bracketed the hyperbola.}
-\sol{27}{(c) $x^2-y^2=\big(t+\frac1t\big)^2-\big(t-\frac1t\big)^2=4$, a rectangular hyperbola. $x^2+y^2=2t^2+\frac2{t^2}$ is not constant, and $xy=t^2-\frac1{t^2}$ is not constant either.}
-\sol{28}{(c) $2g=-6$, $2f=4$: centre $(-g,-f)=(3,-2)$, $r=\sqrt{9+4+12}=5$. The sign slip gives $(-3,2)$; $\sqrt{12}$ ignores $g^2+f^2$.}
-\sol{29}{(d) $S_1=25+9-10+12-4=32$, tangent length $=\sqrt{S_1}=4\sqrt2$. $32$ forgets the square root.}
-\sol{30}{(d) Centres $(0,0)$ and $(3,4)$, radii $2$ and $\sqrt{9+16-16}=3$. $d=5=r_1+r_2$: they touch externally, so there are 3 common tangents.}
-\sol{31}{(b) $(x-1)(x-5)+(y-2)(y-6)=0\Rightarrow x^2+y^2-6x-8y+17=0$. Check: centre $(3,4)$, $r^2=9+16-17=8=\frac{(4^2+4^2)}{4}$.}
-\sol{32}{(b) Divide by 2: $\frac{(x-1)^2}{2}-\frac{(y-3)^2}{1/2}=1$, so $a^2=2$, $b^2=\frac12$, $e=\sqrt{1+\frac{b^2}{a^2}}=\sqrt{1+\frac14}=\frac{\sqrt5}2$. Since $e$ depends only on $b^2/a^2$, skipping the division gives the same $e$, but $a$, $b$, the foci and the latus rectum all need the normalised form.}
-\sol{33}{(a) $(y-2)^2=8x-16=8(x-2)$: vertex $(2,2)$, $4a=8$, $a=2$, focus $(2+2,2)=(4,2)$. $(2,2)$ is the vertex; $(0,2)$ lies on the directrix $x=0$; $(2,4)$ swaps the coordinates.}
-\sol{34}{(d) $\frac{x^2}{25}+\frac{y^2}{16}=1$, $a=5$, $b=4$: $\frac{2b^2}a=\frac{32}5$. $\frac{16}5$ is the semi-latus rectum.}
-\sol{35}{(b) $\frac{x^2}{16}-\frac{y^2}{9}=1$: $c^2=a^2+b^2=25$, foci $(\pm5,0)$ on the transverse ($x$-) axis. $\sqrt7$ uses the ellipse relation $a^2-b^2$; $(\pm4,0)$ are the vertices.}
-\sol{36}{(c) $\frac{x^2}{3/5}+\frac{y^2}{3/\lambda}=1$ is a hyperbola only if $\lambda<0$, and rectangular when $a^2=b^2$: $\frac35=-\frac3\lambda$, so $\lambda=-5$. Equivalently the $x^2$ and $y^2$ coefficients are equal and opposite. $\lambda=5$ gives a circle.}
-\sol{37}{(d) Latus rectum $=\frac{2b^2}a=2a(1-e^2)=2a\cdot\frac12=a$, the semi-major axis. The model paper printed $e=\frac12$ (radical lost); with $e=\frac12$ the latus rectum would be $\frac{3a}2$, which matches no option, so the key fits $e=\frac1{\sqrt2}$.}
-\sol{38}{(a) $y^2=4ax$ gives $\frac{dy}{dx}=\frac{2a}y=\frac1t$ at $(at^2,2at)$, so the normal has slope $-t$: $y-2at=-t(x-at^2)$, i.e.\ $tx+y=2at+at^3$. (c) uses slope $+t$ instead of $-t$; (b) and (d) do not even pass through $(at^2,2at)$.}
-\sol{39}{(b) Body diagonals have direction ratios $(1,1,1)$ and $(-1,1,1)$: $\cos\theta=\frac{-1+1+1}{\sqrt3\sqrt3}=\frac13$. $\cos^{-1}\frac1{\sqrt3}$ would be diagonal--edge; $\cos^{-1}\frac23$ is not a cube angle.}
-\sol{40}{(b) $\cos\beta=\cos(90^\circ-\alpha)=\sin\alpha$, so $\cos^2\alpha+\cos^2\beta=1$ and $\cos^2\gamma=0$: $\gamma=90^\circ$. The line lies in the $xy$-plane.}
-\sol{41}{(d) $\dfrac{|2-1+2+6|}{\sqrt{4+1+4}}=\dfrac93=3$. $9$ forgets the denominator.}
-\sol{42}{(b) Planes are perpendicular when their normals are: $2\cdot2+3(-k)+4\cdot5=24-3k=0$, so $k=8$.}
-\sol{43}{(c) A line--plane angle uses $\sin$: $\sin\theta=\dfrac{2\cdot3+3\cdot1+6\cdot1}{\sqrt{49}\sqrt{11}}=\dfrac{15}{7\sqrt{11}}$. The $\cos^{-1}$ options give the angle with the normal; $13$ is an arithmetic slip.}
-\sol{44}{(d) Step $=\frac{-2(2-3+4+3)}{4+1+1}=-2$, so the image is $(1,3,4)-2(2,-1,1)=(-3,5,2)$. Quick option check: the midpoint $(-1,4,3)$ lies on the plane ($-2-4+3+3=0$) and $PP'=(-4,2,-2)\parallel(2,-1,1)$. (c) has the midpoint off the plane.}
-\sol{45}{(b) General point $(1+2r,\,2-3r,\,-3+4r)$: $2(1+2r)+4(2-3r)-(-3+4r)+1=14-12r=0$, $r=\frac76$, giving $\big(\frac{10}3,-\frac32,\frac53\big)$. Only (b) satisfies $2x+4y-z+1=0$.}
-\sol{46}{(c) Line $\parallel$ plane when its direction is perpendicular to the normal: $2\cdot2+5(-3)+k\cdot1=0$, $k=11$.}
-\sol{47}{(c) Write the first plane as $6x-8y+24z-2=0$; then $d=\dfrac{|-2-1|}{\sqrt{36+64+576}}=\dfrac3{26}$. Subtracting the constants $-1$ and $+1$ before equalising the coefficients is the usual slip.}
-\sol{48}{(c) The line lies in the plane when its point $(1,-1,0)$ is on the plane ($4-4-0=0$, true for every $k$) and its direction is perpendicular to the normal: $4\cdot2+4\cdot3-4k=0$, $k=5$.}
-\sol{49}{(a) Centre $(-u,-v,-w)=(1,-2,3)$, $r=\sqrt{1+4+9+11}=5$. (b) is the sign slip; $\sqrt{11}$ ignores $u^2+v^2+w^2$.}
-\sol{50}{(a) Distance of the centre from the plane: $p=\frac{5\sqrt{14}}{\sqrt{14}}=5$. Radius $=\sqrt{R^2-p^2}=\sqrt{49-25}=2\sqrt6$. $\sqrt{74}$ adds instead of subtracting.}
-\end{solutions}

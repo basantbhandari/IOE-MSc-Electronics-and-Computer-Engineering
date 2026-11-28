@@ -899,436 +899,289 @@ questions, many taken from the Avalon Space calculus classes.
 \begin{mcqs}
 % --- Past IOE MSc questions ---
 \mcqlong{\tagpast{Past 2079, recalled topic}{yt_avalon_Kw36dmNOg68}}{$\displaystyle\int\frac{dx}{\sqrt{x-1}+\sqrt{x}}=$}{$\frac23\left[x^{3/2}-(x-1)^{3/2}\right]+C$}{$\frac23\left[x^{3/2}+(x-1)^{3/2}\right]+C$}{$2\left(\sqrt x-\sqrt{x-1}\right)+C$}{none of these}
+\qans{a}{Rationalise: $\dfrac{1}{\sqrt x+\sqrt{x-1}}\cdot\dfrac{\sqrt x-\sqrt{x-1}}{\sqrt x-\sqrt{x-1}}=\sqrt x-\sqrt{x-1}$, because the denominator becomes $x-(x-1)=1$. Integrating term by term gives $\frac23x^{3/2}-\frac23(x-1)^{3/2}$. Option (b) has the wrong sign; option (c) integrates $\sqrt x$ as if it were $\frac{1}{\sqrt x}$. \emph{Recall note:} only the topic was recalled; the wording and options are reconstructed~\cite{yt_avalon_Kw36dmNOg68}.}
 \mcq{\tagpast{Past 2079, recalled topic}{yt_avalon_Kw36dmNOg68}}{The particular integral of $(D^4-6D^2+10)\,y=\sin2x$ is}{$\dfrac{\sin2x}{50}$}{$\dfrac{\sin2x}{10}$}{$-\dfrac{\sin2x}{30}$}{$\dfrac{\cos2x}{50}$}
+\qans{a}{Replace $D^2$ by $-a^2=-4$ (so $D^4\to16$): $16-6(-4)+10=50\neq0$, so PI $=\dfrac{\sin2x}{50}$. Option (b) keeps only the constant term 10 (forgets the $D$ terms); a $\sin$ input with only even powers of $D$ gives a $\sin$ output, so (d) is out. \emph{Recall note:} only the topic was recalled; the wording and options are reconstructed~\cite{yt_avalon_Kw36dmNOg68}.}
 \mcq{\tagpast{Past 2079, recalled topic}{yt_avalon_Kw36dmNOg68}}{$\displaystyle\int_0^{\pi/2}\frac{a\sin x+b\cos x}{\sin x+\cos x}\,dx=$}{$\dfrac{(a+b)\pi}{2}$}{$\dfrac{(a+b)\pi}{4}$}{$(a+b)\pi$}{$\dfrac{(a-b)\pi}{4}$}
+\qans{b}{King's rule $x\to\frac\pi2-x$ swaps $\sin$ and $\cos$: $I=\int_0^{\pi/2}\frac{a\cos x+b\sin x}{\sin x+\cos x}dx$. Adding the two forms, $2I=\int_0^{\pi/2}(a+b)\,dx=(a+b)\frac\pi2$, so $I=\frac{(a+b)\pi}{4}$. Option (a) forgets to halve $2I$. Check: $a=2$, $b=5$ gives $\frac{7\pi}{4}$ numerically. \emph{Recall note:} only the topic was recalled; the wording and options are reconstructed~\cite{yt_avalon_Kw36dmNOg68}.}
 \mcq{\tagpast{Past 2079, recalled topic}{yt_avalon_Kw36dmNOg68}}{The maximum value of $f(x)=3\sin x+4\cos x$ is}{$3$}{$4$}{$5$}{$7$}
+\qans{c}{$a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\alpha)$, so the maximum is $\sqrt{9+16}=5$. Option (d) adds the two maxima, but $\sin x$ and $\cos x$ are never both 1 at the same $x$. \emph{Recall note:} the 2079 paper asked for ``the maximum value of a function $f(x)$'; the function was not recalled, so the standard form is used~\cite{yt_avalon_Kw36dmNOg68}.}
 \mcq{\tagpast{Past 2079, recalled topic}{yt_avalon_Kw36dmNOg68}}{The function $f(x)=\dfrac{x^2-1}{x^2-5x+6}$ is discontinuous at}{$x=1$}{$x=2$ and $x=3$}{$x=-1$}{no point}
+\qans{b}{A rational function is discontinuous exactly where its denominator is zero: $x^2-5x+6=(x-2)(x-3)=0$ at $x=2,3$. The zeros of the \emph{numerator} ($x=\pm1$, options (a), (c)) only make $f=0$ there. \emph{Recall note:} only ``point of discontinuity' was recalled; the function is reconstructed~\cite{yt_avalon_Kw36dmNOg68}.}
 \mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{$\displaystyle\int_0^{\pi/2}\frac{dx}{1+\sqrt{\cot x}}=$}{$\dfrac{\pi}{2}$}{$\dfrac{\pi}{4}$}{$0$}{$\pi$}
+\qans{b}{Write $\dfrac{1}{1+\sqrt{\cot x}}=\dfrac{\sqrt{\sin x}}{\sqrt{\sin x}+\sqrt{\cos x}}$. King's rule turns it into $\dfrac{\sqrt{\cos x}}{\sqrt{\cos x}+\sqrt{\sin x}}$; adding, $2I=\int_0^{\pi/2}dx=\frac\pi2$, so $I=\frac\pi4$ (numerically $0.7854$). Option (a) is $2I$. (Memory-based recall from a 2079 EC candidate; options added.)}
 \mcq{\tagpast{Past 2076}{yt_avalon_Kw36dmNOg68}}{The solution of the differential equation $\tan x\,dx+\tan y\,dy=0$ is}{$\sin x\sin y=c$}{$\cos x\cos y=c$}{$\tan x\tan y=c$}{none of these}
+\qans{b}{Variables are already separated: $\int\tan x\,dx+\int\tan y\,dy=c_1\Rightarrow-\ln\cos x-\ln\cos y=c_1\Rightarrow\cos x\cos y=c$. Option (a) is the answer to the \emph{swapped} equation $\tan y\,dx+\tan x\,dy=0$ (next question); do not mix them up.}
 \mcq{\tagpast{Past 2076}{yt_avalon_Kw36dmNOg68}}{$\displaystyle\int_{-\pi/2}^{\pi/2}\cos x\,dx=$}{$2$}{$0$}{$1$}{$-1$}
+\qans{a}{$\cos x$ is even, so the integral is $2\int_0^{\pi/2}\cos x\,dx=2[\sin x]_0^{\pi/2}=2$. Answer (b) wrongly applies the odd-function rule; that would be $\int\sin x$.}
 \mcq{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{The solution of the differential equation $\tan y\,dx+\tan x\,dy=0$ is}{$\sin x\sin y=c$}{$\cos x\cos y=c$}{$\tan x\tan y=c$}{none of these}
+\qans{a}{Divide by $\tan x\tan y$: $\cot x\,dx+\cot y\,dy=0\Rightarrow\ln\sin x+\ln\sin y=\ln c\Rightarrow\sin x\sin y=c$. This is the 2076 question with $x$ and $y$ swapped in the coefficients, which changes the answer from (b) to (a).}
 \mcq{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{The radius of a circular plate increases at the rate of $0.35$\,cm/s. The rate of change of its area when $r=7$\,cm is}{$4.9\pi\ \text{cm}^2/\text{s}$}{$13.3\pi\ \text{cm}^2/\text{s}$}{$2.45\pi\ \text{cm}^2/\text{s}$}{$9.8\pi\ \text{cm}^2/\text{s}$}
+\qans{a}{$A=\pi r^2\Rightarrow\dfrac{dA}{dt}=2\pi r\dfrac{dr}{dt}=2\pi(7)(0.35)=4.9\pi\approx15.4$\,cm$^2$/s. \emph{Key correction:} the key shown in the source video reads ``$2\pi\cdot7\cdot0.95$' ($=13.3\pi\approx41.8$, option (b)); the formula is right but $0.95$ is a typo for the given $0.35$. Option (c) drops the factor 2 of $\frac{d}{dr}r^2$; (d) doubles it again. Options added.}
 \mcq{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{$\displaystyle\lim_{x\to0}\frac{\sin x+\log(1-x)}{x^2}=$}{$\dfrac12$}{$0$}{$-\dfrac12$}{$-1$}
+\qans{c}{Series: $\sin x=x-\frac{x^3}{6}+\cdots$ and $\log(1-x)=-x-\frac{x^2}{2}-\cdots$ (natural log), so the numerator is $-\frac{x^2}{2}+O(x^3)$ and the limit is $-\frac12$. L'H\^opital twice gives the same: $\frac{-\sin x-(1-x)^{-2}}{2}\to-\frac12$. Option (a) loses the sign of the $\log(1-x)$ series. Options added.}
 \mcq{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{$\displaystyle\lim_{n\to\infty}\frac{1-n^2}{n}=$}{$0$}{$-1$}{$1$}{$-\infty$ (the limit does not exist as a finite number)}
+\qans{d}{$\dfrac{1-n^2}{n}=\dfrac1n-n\to0-\infty=-\infty$. Degree of numerator (2) exceeds degree of denominator (1), so the expression is unbounded; the sign comes from the leading coefficient $-1$. Option (b) is the ratio of leading coefficients, which applies only to equal degrees. (The source screen mixes $x$ and $n$; read here as $n\to\infty$. Options added.)}
 \mcq{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{$\dfrac{d}{dx}\left(\dfrac{\log x}{10}\right)$, where $\log$ is the natural logarithm, equals}{$\dfrac{1}{10x}$}{$\dfrac{10}{x}$}{$\dfrac1x$}{$\dfrac{\log x}{10}$}
+\qans{a}{The constant $\frac1{10}$ stays: $\frac1{10}\cdot\frac1x=\frac{1}{10x}$. \emph{Caution:} if the setter meant $\log_{10}x$, the answer would be $\dfrac{1}{x\ln10}$ (see the trap box), which is why that form is not offered here. (The source screen mixes $n$ and $x$; options added.)}
 \mcq{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{The general solution of $\tan x\dfrac{dy}{dx}+y=\sin x$ is}{$y=\dfrac{\sin x}{2}+C\csc x$}{$y=\dfrac{\cos x}{2}+C\sec x$}{$y\sin x=x+C$}{$y=\sin x+C\csc x$}
+\qans{a}{Divide by $\tan x$: $y'+\cot x\,y=\cos x$. IF $=e^{\int\cot x\,dx}=\sin x$ (the BEA~2074 model paper asks for exactly this IF~\cite{m2_promod_bea2074}). Then $y\sin x=\int\sin x\cos x\,dx=\frac{\sin^2x}{2}+C$, so $y=\frac{\sin x}{2}+C\csc x$. Option (d) forgets the $\frac12$ from $\int\sin x\cos x\,dx$; option (c) integrates $\cos x\cdot\csc x$ wrongly. (Options added; checked by substitution.)}
 \mcq{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{If $u=\tan^{-1}\!\left(\dfrac{x^3+y^3}{x+y}\right)$, then $x\dfrac{\partial u}{\partial x}+y\dfrac{\partial u}{\partial y}=$}{$2u$}{$\sin2u$}{$\dfrac12\sin2u$}{$2\tan u$}
+\qans{b}{$\tan u=\frac{x^3+y^3}{x+y}$ is homogeneous of degree $3-1=2$. Euler's corollary: $xu_x+yu_y=n\dfrac{f(u)}{f'(u)}=2\dfrac{\tan u}{\sec^2u}=2\sin u\cos u=\sin2u$. Option (a) treats $u$ itself as homogeneous; (c) is the degree-1 answer; (d) is $n f(u)$ without dividing by $f'(u)$. Options added.}
 \mcqlong{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{The equation $y''-3y'+6y=0$ has zero right-hand side, so its particular integral is $0$. Its general solution is}{$y=e^{3x/2}\left(c_1\cos\frac{\sqrt{15}}{2}x+c_2\sin\frac{\sqrt{15}}{2}x\right)$}{$y=e^{-3x/2}\left(c_1\cos\frac{\sqrt{15}}{2}x+c_2\sin\frac{\sqrt{15}}{2}x\right)$}{$y=c_1e^{2x}+c_2e^{3x}$}{$y=e^{3x/2}\left(c_1\cos\sqrt{15}\,x+c_2\sin\sqrt{15}\,x\right)$}
+\qans{a}{AE: $m^2-3m+6=0\Rightarrow m=\frac{3\pm\sqrt{9-24}}{2}=\frac32\pm\frac{\sqrt{15}}{2}i$. So $\alpha=\frac32$, $\beta=\frac{\sqrt{15}}{2}$. Option (b) has the wrong sign of $\alpha$ (it solves $y''+3y'+6y=0$); (c) solves $m^2-5m+6=0$; (d) forgets to halve $\beta$. The recalled stem asked for the ``particular integral of $y''-3y'+6y=0$': with right-hand side $0$ the PI is simply $0$ (the right-hand side of the original question was probably not recalled; options added).}
 \mcq{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{The area enclosed between the curves $y=\sin x$ and $y=\cos x$ between two consecutive points of intersection is}{$\sqrt2$}{$2\sqrt2$}{$2$}{$\sqrt2-1$}
+\qans{b}{The curves meet at $x=\frac\pi4$ and $x=\frac{5\pi}{4}$, and $\sin x\ge\cos x$ in between: $\int_{\pi/4}^{5\pi/4}(\sin x-\cos x)\,dx=[-\cos x-\sin x]_{\pi/4}^{5\pi/4}=\sqrt2+\sqrt2=2\sqrt2$. Option (d) is the area between the curves and the $y$-axis for $0\le x\le\frac\pi4$. (The source gives no interval; the consecutive-intersection reading is the standard one. Options added.)}
 % --- Limits, continuity and mean value theorems ---
 \mcq{\tagmodel{m2_promod_bea2074}}{$\displaystyle\lim_{x\to1}(1-x)\tan\frac{\pi x}{2}=$}{$\frac{\pi}{2}$}{$\pi$}{$\frac{2}{\pi}$}{$0$}
+\qans{c}{$0\cdot\infty$ form. Write it as $\dfrac{1-x}{\cot(\pi x/2)}$ (now $\tfrac00$). L'H\^opital: $\dfrac{-1}{-\frac{\pi}{2}\csc^2(\pi x/2)}\to\dfrac{2}{\pi}$. The option $\frac\pi2$ comes from inverting the chain-rule factor.}
 \mcq{\tagmodel{m2_promod_bea2074}}{If $f(x)=\begin{cases}5x-4, & 0<x\le1\\ 4x^2+3bx, & 1<x<2\end{cases}$ is continuous at every point of its domain, then $b=$}{$-1$}{$0$}{$1$}{$2$}
+\qans{a}{Only $x=1$ needs checking. LHL $=f(1)=5-4=1$; RHL $=4+3b$. Setting $4+3b=1$ gives $b=-1$.}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{$\displaystyle\lim_{x\to0}\frac{1+e^{-1/x}}{1-e^{-1/x}}$ is equal to}{$1$}{$-1$}{$0$}{does not exist}
+\qans{d}{As $x\to0^+$, $e^{-1/x}\to0$ and the ratio $\to1$. As $x\to0^-$, $e^{-1/x}\to\infty$; divide by it: $\frac{e^{1/x}+1}{e^{1/x}-1}\to\frac{0+1}{0-1}=-1$. LHL $\neq$ RHL, so (d). Options (a) and (b) are the one-sided limits.}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{If $f$ is differentiable, then $\displaystyle\lim_{x\to a}\frac{af(x)-xf(a)}{x-a}$ equals}{$af'(a)-f(a)$}{$af(a)+f'(a)$}{$af'(a)+f(a)$}{$af(a)-f'(a)$}
+\qans{a}{$\frac00$ form; L'H\^opital in $x$ ($a$ and $f(a)$ are constants): $\dfrac{af'(x)-f(a)}{1}\to af'(a)-f(a)$. Option (c) has the wrong sign: the derivative of $-xf(a)$ is $-f(a)$. (The printed set repeats one option; option (d) replaced.)}
 \mcq{\tagpractice}{If $\displaystyle\lim_{x\to1}\frac{x+x^2+x^3+\cdots+x^n-n}{x-1}=55$, then $n=$}{$5$}{$10$}{$11$}{$55$}
+\qans{b}{L'H\^opital: $\frac{1+2x+\cdots+nx^{n-1}}{1}\to1+2+\cdots+n=\frac{n(n+1)}{2}=55\Rightarrow n=10$ ($n=-11$ rejected)~\cite{yt_avalon_c28}. Option (d) forgets to differentiate.}
 \mcq{\tagpractice}{$\displaystyle\lim_{x\to0}\left(\frac{1+\tan x}{1-\tan x}\right)^{\cot x}=$}{$e$}{$e^2$}{$1$}{$e^{-2}$}
+\qans{b}{$1^\infty$ form. With $t=\tan x$, $\cot x=\frac1t$: $\dfrac{(1+t)^{1/t}}{(1-t)^{1/t}}\to\dfrac{e}{e^{-1}}=e^2$~\cite{yt_avalon_c29}. Or: $e^{\lim\cot x\left(\frac{2\tan x}{1-\tan x}\right)}=e^2$. Option (d) is the limit of $\left(\frac{1-\sin x}{1+\sin x}\right)^{\csc x}$.}
 \mcq{\tagext{GATE CS 2022}{m2_go_2022q24}}{$\displaystyle\lim_{x\to0^+}\frac{\sqrt{x}}{1-e^{2\sqrt{x}}}=$}{$0.5$}{$-0.5$}{$-1$}{$0$}
+\qans{b}{Put $u=\sqrt x\to0^+$: $\dfrac{u}{1-e^{2u}}\approx\dfrac{u}{-2u}=-\dfrac12$. (GATE asked for a numerical answer; options added.) The sign trap gives $0.5$.}
 \mcq{\tagext{GATE CS 2025}{m2_go_2025s1q21}}{$f(x)=ax+b$ for $x<1$ and $f(x)=x^3+x^2+1$ for $x\ge1$. If $f$ is differentiable everywhere, then $b=$}{$5$}{$3$}{$2$}{$-2$}
+\qans{d}{Matching derivatives at $x=1$: $a=3+2=5$. Continuity: $a+b=1+1+1=3$, so $b=-2$. The value $5$ is $a$, not $b$. (Numerical-answer question; options added.)}
 \mcq{\tagext{GATE CS 2021}{m2_go_2021s2q25}}{$f$ is continuous on $[-3,3]$ and differentiable on $(-3,3)$ with $f'(x)\le2$ for all $x$. If $f(-3)=7$, then $f(3)$ is at most}{$19$}{$13$}{$12$}{$7$}
+\qans{a}{LMVT: $f(3)-f(-3)=6f'(c)\le12$, so $f(3)\le7+12=19$. The value 13 uses an interval length of 3 instead of 6. (Numerical-answer question; options added.)}
 \mcq{\tagpractice}{$\displaystyle\lim_{x\to0}\frac{1-\cos2x}{x^2}=$}{$\frac12$}{$1$}{$4$}{$2$}
+\qans{d}{$1-\cos2x=2\sin^2x$, so the limit is $2\bigl(\frac{\sin x}{x}\bigr)^2\to2$. The option $\frac12$ is the limit of $\frac{1-\cos x}{x^2}$.}
 \mcq{\tagpractice}{$\displaystyle\lim_{x\to0}(\cos x)^{1/x^2}=$}{$e^{-1/2}$}{$1$}{$e^{1/2}$}{$e^{-2}$}
+\qans{a}{$1^\infty$ form: $e^{\lim\frac{1}{x^2}(\cos x-1)}=e^{-1/2}$, because $\cos x-1\approx-\frac{x^2}{2}$. Answering 1 treats $1^\infty$ as determinate.}
 \mcq{\tagpractice}{$\displaystyle\lim_{x\to\infty}\left(\sqrt{x^2+3x}-x\right)=$}{$0$}{$\frac32$}{$3$}{$\infty$}
+\qans{b}{Rationalise: $\dfrac{3x}{\sqrt{x^2+3x}+x}=\dfrac{3}{\sqrt{1+3/x}+1}\to\dfrac32$. Forgetting the second $x$ in the denominator gives 3.}
 \mcq{\tagpractice}{$\displaystyle\lim_{x\to0}\frac{\tan x-\sin x}{x^3}=$}{$0$}{$\frac16$}{$\frac12$}{$\frac13$}
+\qans{c}{$\tan x-\sin x=\bigl(x+\frac{x^3}{3}\bigr)-\bigl(x-\frac{x^3}{6}\bigr)+\cdots=\frac{x^3}{2}+\cdots$, so the limit is $\frac12$. Replacing $\tan x$ and $\sin x$ by $x$ alone gives the wrong answer $0$.}
 \mcq{\tagpractice}{$\displaystyle\lim_{x\to-\infty}\frac{\sqrt{x^2+1}}{x}=$}{$1$}{$0$}{does not exist}{$-1$}
+\qans{d}{$\sqrt{x^2+1}=|x|\sqrt{1+1/x^2}$ and $|x|=-x$ for $x<0$, so the ratio tends to $-1$. Writing $\sqrt{x^2}=x$ gives the trap answer $+1$.}
 \mcq{\tagpractice}{$f(x)=\dfrac{e^{2x}-1}{\sin x}$ for $x\neq0$ and $f(0)=k$. $f$ is continuous at $x=0$ if $k=$}{$0$}{$1$}{$2$}{$\frac12$}
+\qans{c}{$\dfrac{e^{2x}-1}{2x}\cdot\dfrac{2x}{\sin x}\to1\cdot2=2$. So $k=2$ removes the discontinuity.}
 \mcq{\tagpractice}{Which function is continuous but \emph{not} differentiable at $x=0$?}{$x|x|$}{$|\sin x|$}{$x^3$}{$\cos x$}
+\qans{b}{$|\sin x|$ has a corner at 0: left derivative $-1$, right derivative $+1$. $x|x|$ is differentiable at 0 (derivative $2|x|\to0$); $x^3$ and $\cos x$ are smooth.}
 \mcq{\tagpractice}{The value of $c$ given by Lagrange's mean value theorem for $f(x)=x^3$ on $[0,3]$ is}{$\frac32$}{$1$}{$\sqrt2$}{$\sqrt3$}
+\qans{d}{$f'(c)=3c^2=\dfrac{27-0}{3-0}=9$, so $c=\sqrt3\in(0,3)$. The midpoint $\frac32$ works only for quadratics.}
 \mcq{\tagpractice}{The value of $c$ given by Rolle's theorem for $f(x)=\tan x$ on $[0,\pi]$ is}{$\dfrac{\pi}{4}$}{$\dfrac{\pi}{2}$}{$\dfrac{3\pi}{4}$}{does not exist}
+\qans{d}{Check the hypotheses first: $\tan x$ is not continuous at $x=\frac\pi2\in[0,\pi]$, so Rolle's theorem does not apply. Indeed $f'=\sec^2x\ge1$ never vanishes~\cite{yt_avalon_c45}. Option (b) is the point of discontinuity itself.}
 % --- Ordinary differentiation ---
 \mcq{\tagmodel{m2_promod_bea2074}}{If $y=1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots\infty$, then $\dfrac{dy}{dx}=$}{$y$}{$y-1$}{$y+1$}{$1$}
+\qans{a}{The series is $e^x$, so $y'=e^x=y$. Differentiating term by term gives the same series again: $0+1+x+\frac{x^2}{2!}+\cdots=y$.}
 \mcq{\tagmodel{m2_promod_bea2074}}{If $f(x)=\log_e(\log_e x)$, then $f'(e)=$}{$e$}{$e^{-1}$}{$1$}{$0$}
+\qans{b}{Chain rule: $f'(x)=\dfrac{1}{\ln x}\cdot\dfrac1x$, so $f'(e)=\dfrac{1}{1\cdot e}=e^{-1}$.}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{If $pv=81$, then $\dfrac{dp}{dv}$ at $v=9$ is}{$1$}{$-1$}{$2$}{$-2$}
+\qans{b}{$p=81v^{-1}\Rightarrow\frac{dp}{dv}=-\frac{81}{v^2}=-\frac{81}{81}=-1$. Dropping the minus sign of $\frac{d}{dv}v^{-1}$ gives (a).}
 \mcq{\tagpractice}{If $y=x^x$, then $\dfrac{dy}{dx}$ at $x=e$ is}{$2e^{e}$}{$e^{e}$}{$e^{e+1}$}{$e^{e}(1+e)$}
+\qans{a}{$\ln y=x\ln x\Rightarrow y'=x^x(1+\ln x)$. At $x=e$: $e^e(1+1)=2e^e$. The option $e^{e}$ keeps only one of the two terms (either $x^x\ln x$ or the power-rule term $x\cdot x^{x-1}=x^x$); $e^{e+1}$ wrongly multiplies by $x$ instead of adding.}
 \mcq{\tagpractice}{$\dfrac{d}{dx}\log_{10}x$ at $x=10$ equals}{$\dfrac1{10}$}{$\dfrac{\ln10}{10}$}{$1$}{$\dfrac{1}{10\ln10}$}
+\qans{d}{$\log_{10}x=\dfrac{\ln x}{\ln10}$, so the derivative is $\dfrac{1}{x\ln10}=\dfrac{1}{10\ln10}\approx0.0434$. The option $\frac1{10}$ forgets the change of base.}
 \mcq{\tagpractice}{For $x=t^2$, $y=t^3$, the value of $\dfrac{d^2y}{dx^2}$ is}{$\dfrac32$}{$\dfrac{3t}{2}$}{$\dfrac{3}{4t}$}{$\dfrac{3}{2t}$}
+\qans{c}{$\dfrac{dy}{dx}=\dfrac{3t^2}{2t}=\dfrac{3t}{2}$. Then $\dfrac{d^2y}{dx^2}=\dfrac{d}{dt}\Bigl(\dfrac{3t}{2}\Bigr)\Big/\dfrac{dx}{dt}=\dfrac{3/2}{2t}=\dfrac{3}{4t}$. The option $\frac32$ forgets to divide by $dx/dt$.}
 \mcq{\tagpractice}{For the curve $x^3+y^3=3xy$, the slope $\dfrac{dy}{dx}$ at the point $\left(\frac32,\frac32\right)$ is}{$-1$}{$1$}{$0$}{$\frac12$}
+\qans{a}{$\dfrac{dy}{dx}=-\dfrac{F_x}{F_y}=-\dfrac{3x^2-3y}{3y^2-3x}$. At $\bigl(\frac32,\frac32\bigr)$ numerator and denominator are both $\frac94-\frac32=\frac34$, so the slope is $-1$. Dropping the minus sign gives $1$.}
 \mcq{\tagpractice}{If $2^x+2^y=2^{x+y}$, then $\dfrac{dy}{dx}=$}{$2^{y-x}$}{$2^{x-y}$}{$-2^{y-x}$}{$-2^{x-y}$}
+\qans{c}{Divide by $2^{x+y}$: $2^{-y}+2^{-x}=1$. Differentiate: $-2^{-y}\ln2\,y'-2^{-x}\ln2=0\Rightarrow y'=-\dfrac{2^{-x}}{2^{-y}}=-2^{y-x}$~\cite{yt_avalon_c32}. Checked at the curve point $x=2$, $2^y=\frac43$.}
 \mcq{\tagpractice}{For $|x|<1$, $\dfrac{d}{dx}\sin^{-1}\!\left(\dfrac{2x}{1+x^2}\right)=$}{$\dfrac{1}{1+x^2}$}{$-\dfrac{2}{1+x^2}$}{$\dfrac{2}{\sqrt{1-x^2}}$}{$\dfrac{2}{1+x^2}$}
+\qans{d}{Put $x=\tan\theta$: $\dfrac{2x}{1+x^2}=\sin2\theta$, so the function is $2\theta=2\tan^{-1}x$ (valid for $|x|<1$). Its derivative is $\dfrac{2}{1+x^2}$. For $|x|>1$ the sign changes, which is why the domain is stated.}
 \mcq{\tagpractice}{$\dfrac{d}{dx}\left[\tan^{-1}\dfrac{2x}{1+3x^2}+\tan^{-1}x\right]=$}{$\dfrac{3}{1+9x^2}$}{$\dfrac{1}{1+x^2}$}{$\dfrac{2}{1+x^2}$}{$\dfrac{3}{1+3x^2}$}
+\qans{a}{$\dfrac{2x}{1+3x^2}=\dfrac{3x-x}{1+(3x)(x)}$, so $\tan^{-1}\frac{2x}{1+3x^2}=\tan^{-1}3x-\tan^{-1}x$ and the whole bracket is $\tan^{-1}3x$, with derivative $\frac{3}{1+9x^2}$~\cite{yt_avalon_c31}. Differentiating term by term also works but is slow.}
 \mcq{\tagpractice}{If $y=x^2e^x$, then the third derivative $y'''$ at $x=0$ is}{$0$}{$2$}{$6$}{$12$}
+\qans{c}{Leibniz with $u=e^x$, $v=x^2$: $y_3=e^x(x^2+3\cdot2x+3\cdot2)=e^x(x^2+6x+6)$, so $y_3(0)=6$. Forgetting the binomial coefficient $\binom32=3$ in the last term gives 2.}
 \mcq{\tagpractice}{The derivative of $\sin x$ with respect to $\cos x$ is}{$-\cot x$}{$\cot x$}{$-\tan x$}{$\tan x$}
+\qans{a}{$\dfrac{d(\sin x)}{d(\cos x)}=\dfrac{\cos x}{-\sin x}=-\cot x$. Inverting the ratio gives $-\tan x$.}
 \mcq{\tagpractice}{The $n$-th derivative of $\dfrac{1}{2x+3}$ is}{$\dfrac{(-1)^n\,n!}{(2x+3)^{n+1}}$}{$\dfrac{(-1)^{n}\,n!\,2^n}{(2x+3)^{n}}$}{$\dfrac{n!\,2^n}{(2x+3)^{n+1}}$}{$\dfrac{(-1)^n\,n!\,2^n}{(2x+3)^{n+1}}$}
+\qans{d}{$D^n(ax+b)^{-1}=\dfrac{(-1)^nn!\,a^n}{(ax+b)^{n+1}}$ with $a=2$. Check $n=1$: $-\dfrac{2}{(2x+3)^2}$. The other options drop $a^n$, the sign, or one power.}
 % --- Partial differentiation ---
 \mcq{\tagmodel{m2_promod_bea2074}}{If $u=f(x,y)=\dfrac{x^2+y^2}{x+y}$ $(x\neq-y)$, then $x\dfrac{\partial u}{\partial x}+y\dfrac{\partial u}{\partial y}=$}{$1$}{$0$}{$u$}{$2u$}
+\qans{c}{$u$ is homogeneous of degree $2-1=1$, so Euler gives $xu_x+yu_y=1\cdot u$. \emph{Source note:} the printed stem asks for $u_x+u_y$ (no multipliers $x$, $y$); the keyed answer $u$ holds only for Euler's form, so the stem has been corrected. Option $2u$ uses the numerator's degree.}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{If $v=x^7\sin\dfrac{y}{x}$, then $xv_x+yv_y=$}{$7v$}{$v$}{$2v$}{$14v$}
+\qans{a}{$\sin\frac yx$ has degree 0, so $v$ is homogeneous of degree $7+0=7$; Euler gives $7v$. Option (b) treats $v$ as degree 1 (looking only at $\sin\frac yx$); option (d) doubles the degree. (The second-order Euler expression would be $n(n-1)v=42v$.)}
 \mcq{\tagext{IOE B.E.\ EM-II 2083}{m2_sjmath_euler}}{If $u=\sin^{-1}\!\left(\dfrac{x^2+y^2}{x+y}\right)$, then $xu_x+yu_y=$}{$u$}{$\tan u$}{$\sin u$}{$2\tan u$}
+\qans{b}{$\sin u$ is homogeneous of degree 1. Corollary: $xu_x+yu_y=n\dfrac{f(u)}{f'(u)}=\dfrac{\sin u}{\cos u}=\tan u$. Answering $u$ wrongly treats $u$ itself as homogeneous.}
 \mcq{\tagpractice}{If $u=x^3+y^3+3x^2y$, then $x^2u_{xx}+2xyu_{xy}+y^2u_{yy}=$}{$3u$}{$6u$}{$9u$}{$0$}
+\qans{b}{$u$ is homogeneous of degree $n=3$; second-order Euler gives $n(n-1)u=6u$. The option $9u$ uses $n^2$; $3u$ is the first-order result.}
 \mcq{\tagpractice}{If $u=\ln\dfrac{x^2+y^2}{x+y}$, then $xu_x+yu_y=$}{$1$}{$u$}{$e^u$}{$0$}
+\qans{a}{$e^u=\dfrac{x^2+y^2}{x+y}$ has degree 1, so $xu_x+yu_y=1\cdot\dfrac{e^u}{e^u}=1$. Directly: $\ln$ of a degree-$n$ function always gives $n$.}
 \mcq{\tagpractice}{If $u=x+y$ and $v=x-y$, then the Jacobian $\dfrac{\partial(x,y)}{\partial(u,v)}=$}{$-2$}{$2$}{$\frac12$}{$-\frac12$}
+\qans{d}{$\dfrac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}1&1\\1&-1\end{vmatrix}=-2$, and $JJ'=1$ gives $-\frac12$. The option $-2$ is the Jacobian the other way round.}
 \mcq{\tagpractice}{If $u=x^2y$ with $x=t^2$ and $y=t^3$, then $\dfrac{du}{dt}$ at $t=1$ is}{$5$}{$7$}{$6$}{$4$}
+\qans{b}{$\dfrac{du}{dt}=u_x\dot x+u_y\dot y=2xy\cdot2t+x^2\cdot3t^2=4+3=7$ at $t=1$. Check: $u=t^7$, $u'=7t^6$.}
 \mcq{\tagpractice}{Which function does \emph{not} satisfy Laplace's equation $u_{xx}+u_{yy}=0$?}{$x^2-y^2$}{$e^x\cos y$}{$x^2+y^2$}{$\ln(x^2+y^2)$}
+\qans{c}{For $x^2+y^2$: $u_{xx}+u_{yy}=2+2=4\neq0$. The other three are standard harmonic functions.}
 \mcq{\tagpractice}{If $u=f\!\left(\dfrac{y}{x}\right)$ for a differentiable $f$, then $xu_x+yu_y=$}{$0$}{$u$}{$1$}{$f'\!\left(\frac yx\right)$}
+\qans{a}{$f(y/x)$ is homogeneous of degree 0, so Euler gives $0\cdot u=0$. Directly: $xu_x=-\frac yxf'$ and $yu_y=\frac yxf'$ cancel.}
 % --- Applications of derivatives ---
 \mcq{\tagmodel{m2_promod_bea2074}}{The point on the curve $y=2x^2-x+1$ at which the tangent is parallel to the line $y=3x+9$ is}{$(2,1)$}{$(1,2)$}{$(3,9)$}{$(-2,1)$}
+\qans{b}{Parallel means equal slope: $y'=4x-1=3\Rightarrow x=1$, and $y(1)=2-1+1=2$. The point is $(1,2)$; $(2,1)$ swaps the coordinates and is not on the curve.}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{For the curve $x=t^2-1$, $y=t^2-t$, the tangent is parallel to the $x$-axis where}{$t=0$}{$t=\frac13$}{$t=\frac12$}{$t=-\frac13$}
+\qans{c}{Horizontal tangent: $\frac{dy}{dx}=\frac{dy/dt}{dx/dt}=\frac{2t-1}{2t}=0\Rightarrow t=\frac12$ (and $\frac{dx}{dt}=1\neq0$ there). At $t=0$ the tangent is \emph{vertical} ($dx/dt=0$), which is the trap in (a).}
 \mcq{\tagext{GATE CS 1997}{m2_go_1997q41}}{The maximum value of $f(x)=2x^2-2x+6$ on the interval $[0,2]$ is}{$6$}{$10$}{$12$}{$5.5$}
+\qans{b}{$f'=4x-2=0$ at $x=\frac12$, which is a \emph{minimum} ($f=5.5$). The maximum is at an endpoint: $f(0)=6$, $f(2)=8-4+6=10$.}
 \mcqlong{\tagext{GATE CS 2023}{m2_go_2023q18}}{For the real function $f(x)=x^3+15x^2-33x-36$, which statement is true?}{$f$ has both a local maximum and a local minimum}{$f$ has neither a local maximum nor a local minimum}{$f$ has a local maximum but no local minimum}{$f$ has a local minimum but no local maximum}
+\qans{a}{$f'=3x^2+30x-33=3(x+11)(x-1)$: two distinct real critical points. $f''=6x+30$ is negative at $x=-11$ (max) and positive at $x=1$ (min). Shortcut: $b^2=225>3ac=-99$. (GATE asked this as a multiple-select item; converted to single answer.)}
 \mcq{\tagext{GATE EC 2017}{m2_goec_calc}}{The minimum value of $f(x)=\frac13x(x^2-3)$ on $-100\le x\le100$ occurs at $x=$}{$1$}{$-1$}{$100$}{$-100$}
+\qans{d}{$f'=x^2-1=0$ at $x=\pm1$; $x=1$ is a local minimum with $f(1)=-\frac23$. But $f(-100)=-\frac{100\cdot9997}{3}\approx-3.3\times10^5$ is far smaller, so the global minimum is at the endpoint $x=-100$. The trap answer is the local minimum $x=1$. (Numerical-answer question; options added.)}
 \mcq{\tagpractice}{The function $f(x)=2x^3-15x^2+36x+5$ is decreasing on}{$(2,3)$}{$(-\infty,2)$}{$(3,\infty)$}{$(-\infty,2)\cup(3,\infty)$}
+\qans{a}{$f'=6(x-2)(x-3)$: positive outside $[2,3]$, negative between the roots (wavy-curve rule)~\cite{yt_avalon_c44}. Options (b)--(d) are where $f$ increases.}
 \mcq{\tagext{GATE EC 2008}{m2_goec_calc}}{In the Taylor series of $e^x+\sin x$ about $x=\pi$, the coefficient of $(x-\pi)^2$ is}{$e^{\pi}$}{$\dfrac{e^{\pi}}{2}+1$}{$\dfrac{e^{\pi}}{2}$}{$\dfrac{e^{\pi}-1}{2}$}
+\qans{c}{Coefficient $=\dfrac{f''(\pi)}{2!}=\dfrac{e^\pi-\sin\pi}{2}=\dfrac{e^\pi}{2}$. Forgetting the $2!$ gives $e^\pi$. (Source options truncated; options rebuilt.)}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{The function $f(x)=e^x+e^{-x}$ has}{one minimum point}{one maximum point}{many extreme points}{no extreme point}
+\qans{a}{$f'=e^x-e^{-x}=0\Rightarrow x=0$; $f''(0)=2>0$, so a single minimum ($f(0)=2$). $f=2\cosh x$ is convex, so no maximum exists.}
 \mcq{\tagpractice}{If $f(x)=x^4-62x^2+ax$ has a maximum at $x=1$, then $a=$}{$120$}{$62$}{$-120$}{$58$}
+\qans{a}{At an interior maximum $f'(1)=0$: $4-124+a=0\Rightarrow a=120$. Check: $f''(1)=12-124<0$, so it is indeed a maximum~\cite{yt_avalon_c46}. Option (c) has a sign slip.}
 \mcq{\tagpractice}{The minimum value of $f(x)=\sin^4x+\cos^4x$ is}{$0$}{$\dfrac12$}{$\dfrac14$}{$1$}
+\qans{b}{$\sin^4x+\cos^4x=(\sin^2x+\cos^2x)^2-2\sin^2x\cos^2x=1-\frac12\sin^22x$, which ranges over $[\frac12,1]$~\cite{yt_avalon_c45}. The minimum $\frac12$ occurs at $x=\frac\pi4$; (d) is the maximum.}
 \mcq{\tagpractice}{The equation of the normal to $y=x^2$ at $(1,1)$ is}{$2x-y=1$}{$x-2y+1=0$}{$2x+y=3$}{$x+2y=3$}
+\qans{d}{Tangent slope $=2$, so normal slope $=-\frac12$: $y-1=-\frac12(x-1)\Rightarrow x+2y=3$. $2x-y=1$ is the tangent; $x-2y+1=0$ has slope $+\frac12$ (sign error).}
 \mcq{\tagpractice}{An error of $1\%$ is made in measuring the radius of a sphere. The approximate percentage error in its volume is}{$3\%$}{$1\%$}{$2\%$}{$4\%$}
+\qans{a}{$V\propto r^3\Rightarrow\dfrac{\delta V}{V}=3\dfrac{\delta r}{r}=3\%$. The surface area would have $2\%$.}
 \mcq{\tagpractice}{For $f(x,y)=x^3+y^3-3xy$, the stationary point $(1,1)$ is}{a local maximum}{a saddle point}{a local minimum}{not a stationary point}
+\qans{c}{$r=f_{xx}=6$, $s=f_{xy}=-3$, $t=f_{yy}=6$; $rt-s^2=27>0$ and $r>0$: minimum ($f=-1$). The saddle is the other stationary point $(0,0)$.}
 \mcq{\tagpractice}{The minimum value of $x^2+y^2+z^2$ subject to $x+y+z=3$ is}{$1$}{$9$}{$\sqrt3$}{$3$}
+\qans{d}{Lagrange: $2x=2y=2z=\lambda\Rightarrow x=y=z=1$, value $3$. (It is the squared distance from the origin to the plane: $(3/\sqrt3)^2=3$.) $\sqrt3$ is the distance itself.}
 \mcq{\tagpractice}{The radius of curvature of $y=e^x$ at the point $(0,1)$ is}{$2\sqrt2$}{$1$}{$\sqrt2$}{$2$}
+\qans{a}{$y_1=y_2=1$ at $x=0$: $\rho=\dfrac{(1+1)^{3/2}}{1}=2\sqrt2$. The option $\sqrt2$ uses the power $\frac12$ instead of $\frac32$.}
 \mcq{\tagpractice}{The oblique asymptote of $y=\dfrac{x^2+1}{x-1}$ is}{$y=x$}{$y=x-1$}{$y=x+2$}{$y=x+1$}
+\qans{d}{Divide: $\dfrac{x^2+1}{x-1}=x+1+\dfrac{2}{x-1}$, so $y=x+1$. ($x=1$ is the vertical asymptote.)}
 \mcqlong{\tagpractice}{The function $f(x)=x^3-3x^2+3x+5$}{has a local maximum at $x=1$}{has a local minimum at $x=1$}{is increasing on $\R$ and has no local extremum}{has one local maximum and one local minimum}
+\qans{c}{$f'=3(x-1)^2\ge0$, zero only at $x=1$, where $f'$ does not change sign: an inflection point, not an extremum. (Cubic test: $b^2=9=3ac$, not $>$.)}
 \mcq{\tagpractice}{Equal squares of side $x$ are cut from the corners of a $12\times12$ sheet and the sides are folded up to make an open box. The volume is maximum when $x=$}{$1$}{$3$}{$6$}{$2$}
+\qans{d}{$V=x(12-2x)^2$, $V'=(12-2x)(12-6x)=0\Rightarrow x=2$ ($x=6$ gives $V=0$). $V(2)=128$ beats $V(3)=108$ and $V(1)=100$.}
 % --- Indefinite integration ---
 \mcq{\tagmodel{m2_promod_bea2074}}{$\displaystyle\int\frac{a^{\sqrt x}}{\sqrt x}\,dx=$}{$2a^{\sqrt x}\log_e a+c$}{$2a^{\sqrt x}\log_a e+c$}{$2a^{\sqrt x}\log_{10}a+c$}{$2a^{\sqrt x}\log_a 10+c$}
+\qans{b}{Put $t=\sqrt x$, $dx/\sqrt x=2\,dt$: $2\int a^t\,dt=\dfrac{2a^t}{\ln a}=2a^{\sqrt x}\log_ae$ since $\frac1{\ln a}=\log_ae$. The option with $\log_ea$ multiplies by $\ln a$ instead of dividing.}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{$\displaystyle\int\sec^4x\tan x\,dx=$}{$\dfrac{\sec^3x}{3}+c$}{$\dfrac{\sec^4x}{4}+c$}{$\dfrac{\tan^4x}{4}+c$}{$\dfrac{\cos^4x}{4}+c$}
+\qans{b}{Write it as $\int\sec^3x\,(\sec x\tan x)\,dx$ and put $u=\sec x$, $du=\sec x\tan x\,dx$: $\int u^3du=\frac{u^4}{4}$. Option (c) would need $\tan^3x\sec^2x$.}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{$\displaystyle\int e^x\bigl(\tan x+\log\sec x\bigr)\,dx=$}{$e^x\log\sec x+c$}{$e^x\tan x+c$}{$e^x\sec x+c$}{$e^x\log x+c$}
+\qans{a}{With $f=\log\sec x$, $f'=\frac{\sec x\tan x}{\sec x}=\tan x$, so the integrand is $e^x(f+f')$ and the integral is $e^xf=e^x\log\sec x$. Option (b) picks the wrong member of the pair as $f$.}
 \mcq{\tagpractice}{$\displaystyle\int e^x\Bigl(\frac1x-\frac1{x^2}\Bigr)dx=$}{$\dfrac{e^x}{x^2}+C$}{$-\dfrac{e^x}{x}+C$}{$\dfrac{e^x}{x}+C$}{$e^x\ln x+C$}
+\qans{c}{With $f=\frac1x$, $f'=-\frac1{x^2}$, the integrand is $e^x(f+f')$, so the integral is $e^xf=\dfrac{e^x}{x}$.}
 \mcq{\tagpractice}{$\displaystyle\int\frac{dx}{x^2+4x+13}=$}{$\dfrac13\tan^{-1}\dfrac{x+2}{3}+C$}{$\tan^{-1}\dfrac{x+2}{3}+C$}{$\dfrac13\tan^{-1}\dfrac{x-2}{3}+C$}{$\dfrac12\tan^{-1}\dfrac{x+2}{2}+C$}
+\qans{a}{Complete the square: $x^2+4x+13=(x+2)^2+3^2$. Then $\int\frac{dx}{u^2+a^2}=\frac1a\tan^{-1}\frac ua$ with $a=3$. Dropping $\frac1a$ is the usual slip.}
 \mcq{\tagpractice}{$\displaystyle\int\frac{dx}{x^2-9}=$}{$\dfrac16\ln\left|\dfrac{x+3}{x-3}\right|+C$}{$\dfrac16\ln\left|\dfrac{x-3}{x+3}\right|+C$}{$\dfrac13\ln\left|\dfrac{x-3}{x+3}\right|+C$}{$\ln\left|x+\sqrt{x^2-9}\right|+C$}
+\qans{b}{$\dfrac{1}{x^2-9}=\dfrac16\Bigl(\dfrac1{x-3}-\dfrac1{x+3}\Bigr)$, giving $\dfrac16\ln\left|\dfrac{x-3}{x+3}\right|$. The swapped fraction has the wrong sign; $\ln|x+\sqrt{x^2-9}|$ is $\int\frac{dx}{\sqrt{x^2-9}}$.}
 \mcq{\tagpractice}{$\displaystyle\int xe^{2x}\,dx=$}{$\dfrac{e^{2x}(x-1)}{2}+C$}{$\dfrac{e^{2x}(2x+1)}{4}+C$}{$\dfrac{xe^{2x}}{2}+C$}{$\dfrac{e^{2x}(2x-1)}{4}+C$}
+\qans{d}{By parts: $\frac{x e^{2x}}{2}-\int\frac{e^{2x}}{2}dx=\frac{xe^{2x}}2-\frac{e^{2x}}4=\frac{e^{2x}(2x-1)}{4}$. Differentiate to check: $\frac{2e^{2x}(2x-1)+2e^{2x}}{4}=xe^{2x}$.}
 \mcq{\tagpractice}{$\displaystyle\int\ln x\,dx=$}{$\dfrac1x+C$}{$x\ln x+x+C$}{$x\ln x-x+C$}{$\dfrac{(\ln x)^2}{2}+C$}
+\qans{c}{By parts with $u=\ln x$, $dv=dx$: $x\ln x-\int x\cdot\frac1x\,dx=x\ln x-x$. $\frac{(\ln x)^2}{2}$ is $\int\frac{\ln x}{x}dx$.}
 \mcq{\tagpractice}{$\displaystyle\int\sin^3x\,dx=$}{$-\cos x+\dfrac{\cos^3x}{3}+C$}{$\cos x-\dfrac{\cos^3x}{3}+C$}{$\dfrac{\sin^4x}{4}+C$}{$-\cos x-\dfrac{\cos^3x}{3}+C$}
+\qans{a}{Odd power: $\sin^3x=(1-\cos^2x)\sin x$; with $t=\cos x$, $-\int(1-t^2)dt=-t+\frac{t^3}{3}$. $\frac{\sin^4x}{4}$ would need an extra factor $\cos x$.}
 \mcq{\tagpractice}{$\displaystyle\int\frac{dx}{1+\cos x}=$}{$\dfrac12\tan\dfrac x2+C$}{$\tan\dfrac x2+C$}{$2\tan\dfrac x2+C$}{$-\cot\dfrac x2+C$}
+\qans{b}{$1+\cos x=2\cos^2\frac x2$, so the integrand is $\frac12\sec^2\frac x2$, whose integral is $\tan\frac x2$ (the $\frac12$ cancels the chain factor 2). $-\cot\frac x2$ is $\int\frac{dx}{1-\cos x}$.}
 \mcq{\tagpractice}{$\displaystyle\int\frac{dx}{x(x^2+1)}=$}{$\ln|x|+\dfrac12\ln(x^2+1)+C$}{$\ln|x|-\ln(x^2+1)+C$}{$\dfrac12\ln|x|-\dfrac12\ln(x^2+1)+C$}{$\ln|x|-\dfrac12\ln(x^2+1)+C$}
+\qans{d}{Partial fractions: $\dfrac{1}{x(x^2+1)}=\dfrac1x-\dfrac{x}{x^2+1}$, and $\int\frac{x}{x^2+1}dx=\frac12\ln(x^2+1)$.}
 \mcq{\tagpractice}{$\displaystyle\int e^x\sin x\,dx=$}{$\dfrac{e^x(\sin x+\cos x)}{2}+C$}{$\dfrac{e^x(\cos x-\sin x)}{2}+C$}{$\dfrac{e^x(\sin x-\cos x)}{2}+C$}{$e^x\sin x+C$}
+\qans{c}{Formula $\int e^{ax}\sin bx\,dx=\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}$ with $a=b=1$. The $+\cos x$ version is $\int e^x\cos x\,dx$.}
 % --- Definite integration ---
 \mcq{\tagmodel{m2_promod_bea2074}}{The value of $\displaystyle\int_{-a}^{a}\frac{dx}{x+x^3}$ (taken as a principal value at $x=0$) is}{$0$}{$2\displaystyle\int_0^a\frac{dx}{x+x^3}$}{$\displaystyle\int_0^a\frac{dx}{1+x^6}$}{$\displaystyle\int_0^a\frac{dx}{1+(a-x)^3}$}
+\qans{a}{$f(-x)=\dfrac{1}{-x-x^3}=-f(x)$: the integrand is odd, so the symmetric integral is 0. \emph{Note:} the integrand blows up at $x=0$, so the ordinary improper integral diverges; the source key (0) is the Cauchy principal value, which the stem now states. $2\int_0^a$ is the rule for \emph{even} functions.}
 \mcq{\tagmodel{m2_promod_bea2074}}{$\displaystyle\int_0^{\pi/2}\sin^4\theta\cos^4\theta\,d\theta=$}{$\dfrac{4}{35}$}{$\dfrac{2}{35}$}{$\dfrac{3\pi}{256}$}{$\dfrac{3\pi}{128}$}
+\qans{c}{Wallis, both powers even: $\dfrac{(3\cdot1)(3\cdot1)}{8\cdot6\cdot4\cdot2}\cdot\dfrac\pi2=\dfrac{9}{384}\cdot\dfrac\pi2=\dfrac{3\pi}{256}$. \emph{Source note:} the BEA key marks $\frac2{35}$, which is $\int_0^{\pi/2}\sin^4\theta\cos^3\theta\,d\theta$ (an odd power, no $\frac\pi2$). None of the printed options was correct, so options (c) and (d) have been replaced.}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{$\displaystyle\int_0^{\pi/2}\sin^3x\cos^5x\,dx=$}{$\frac{1}{25}$}{$\frac{1}{24}$}{$\frac{1}{20}$}{$\frac18$}
+\qans{b}{Wallis (powers not both even, so no $\frac\pi2$): $\dfrac{(2)(4\cdot2)}{8\cdot6\cdot4\cdot2}=\dfrac{16}{384}=\dfrac1{24}$.}
 \mcq{\tagext{GATE CS 2025}{m2_go_2025s2q2}}{The value of $x>1$ satisfying $\displaystyle\int_1^x t\ln t\,dt=\frac14$ is}{$\sqrt e$}{$e$}{$e^2$}{$e-1$}
+\qans{a}{$\int t\ln t\,dt=\frac{t^2}{2}\ln t-\frac{t^2}{4}$. So $\frac{x^2}{2}\ln x-\frac{x^2}4+\frac14=\frac14\Rightarrow\ln x=\frac12\Rightarrow x=\sqrt e$.}
 \mcq{\tagext{GATE CS 2014}{m2_go_2014s3q6}}{If $\displaystyle\int_0^{2\pi}|x\sin x|\,dx=k\pi$, then $k=$}{$1$}{$4$}{$2$}{$3$}
+\qans{b}{$x\sin x\ge0$ on $[0,\pi]$ and $\le0$ on $[\pi,2\pi]$. $\int_0^\pi x\sin x=\pi$, $\int_\pi^{2\pi}x\sin x=-3\pi$. Total $\pi+3\pi=4\pi$. Ignoring the modulus gives $\pi-3\pi=-2\pi$, hence the trap $k=2$. (Numerical-answer question; options added.)}
 \mcq{\tagext{GATE EC 2016}{m2_goec_2016s3q4}}{The improper integral $\displaystyle\int_0^1\frac{dx}{\sqrt{1-x}}$ is}{$1$}{$2$}{$\frac12$}{divergent}
+\qans{b}{$\int_0^1(1-x)^{-1/2}dx=\bigl[-2\sqrt{1-x}\bigr]_0^1=0+2=2$. It converges because the power $\frac12<1$. (Numerical-answer question; options added.)}
 \mcq{\tagpractice}{$\displaystyle\int_0^{\pi/2}\sin^5x\,dx=$}{$\dfrac{4}{15}$}{$\dfrac{8\pi}{30}$}{$\dfrac{8}{15}$}{$\dfrac{16}{15}$}
+\qans{c}{Wallis, odd power: $\dfrac{4\cdot2}{5\cdot3\cdot1}=\dfrac8{15}$, with no $\frac\pi2$ factor. Adding $\frac\pi2$ gives $\frac{8\pi}{30}$; $\frac{16}{15}$ is $\int_0^\pi$.}
 \mcq{\tagpractice}{$\displaystyle\int_0^{3}\frac{\sqrt x}{\sqrt x+\sqrt{3-x}}\,dx=$}{$\dfrac32$}{$3$}{$0$}{$1$}
+\qans{a}{King's rule $x\to3-x$ gives $I=\int_0^3\frac{\sqrt{3-x}}{\sqrt{3-x}+\sqrt x}dx$. Adding: $2I=\int_0^31\,dx=3$, so $I=\frac32$.}
 \mcq{\tagpractice}{$\Gamma\!\left(\frac52\right)=$}{$\dfrac{3\sqrt\pi}{2}$}{$\dfrac{3\sqrt\pi}{4}$}{$\dfrac{\sqrt\pi}{2}$}{$\dfrac{15\sqrt\pi}{8}$}
+\qans{b}{$\Gamma(\frac52)=\frac32\Gamma(\frac32)=\frac32\cdot\frac12\Gamma(\frac12)=\frac34\sqrt\pi$. $\frac{\sqrt\pi}2$ is $\Gamma(\frac32)$ and $\frac{15\sqrt\pi}{8}$ is $\Gamma(\frac72)$.}
 \mcq{\tagpractice}{$\Gamma\!\left(\tfrac14\right)\Gamma\!\left(\tfrac34\right)=$}{$\pi$}{$\sqrt2\,\pi$}{$\dfrac{\pi}{\sqrt2}$}{$2\pi$}
+\qans{b}{Reflection formula $\Gamma(m)\Gamma(1-m)=\dfrac{\pi}{\sin m\pi}$ with $m=\frac14$: $\dfrac{\pi}{\sin(\pi/4)}=\sqrt2\,\pi$~\cite{yt_avalon_c19}. Option (c) multiplies by $\sin\frac\pi4$ instead of dividing.}
 \mcq{\tagpractice}{$\displaystyle\int_0^1x^4(1-x)^2\,dx=$}{$\dfrac{1}{210}$}{$\dfrac{1}{60}$}{$\dfrac{1}{140}$}{$\dfrac{1}{105}$}
+\qans{d}{$B(5,3)=\dfrac{\Gamma(5)\Gamma(3)}{\Gamma(8)}=\dfrac{4!\,2!}{7!}=\dfrac{48}{5040}=\dfrac1{105}$. Remember $B(m,n)$ uses the powers \emph{plus one}.}
 \mcq{\tagpractice}{$\displaystyle\int_0^\infty x^3e^{-2x}\,dx=$}{$\dfrac{3}{16}$}{$6$}{$\dfrac38$}{$\dfrac34$}
+\qans{c}{$\int_0^\infty x^ne^{-ax}dx=\dfrac{n!}{a^{n+1}}=\dfrac{6}{2^4}=\dfrac38$. Using $a^n$ instead of $a^{n+1}$ gives $\frac34$.}
 \mcq{\tagpractice}{$\dfrac{d}{dx}\displaystyle\int_0^{x^2}\cos t\,dt=$}{$\cos x^2$}{$2x\sin x^2$}{$\cos x^2-1$}{$2x\cos x^2$}
+\qans{d}{Leibniz rule: $f(b(x))\,b'(x)=\cos(x^2)\cdot2x$. Forgetting $b'(x)$ gives $\cos x^2$.}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{The slope of the tangent to the curve $y=\displaystyle\int_0^x\frac{dt}{1+t^3}$ at the point whose abscissa is $1$ is}{$2$}{$\frac12$}{$3$}{$\frac13$}
+\qans{b}{Fundamental theorem: $\frac{dy}{dx}=\frac{1}{1+x^3}$, which is $\frac12$ at $x=1$. No integration is needed. Option (d) differentiates the denominator by mistake.}
 \mcq{\tagpractice}{$\displaystyle\int_0^{\pi}\frac{x\sin x}{1+\cos^2x}\,dx=$}{$\dfrac{\pi^2}{4}$}{$\dfrac{\pi}{4}$}{$\dfrac{\pi^2}{2}$}{$\dfrac{\pi^2}{8}$}
+\qans{a}{$\int_0^\pi xf(\sin x)\,dx=\frac\pi2\int_0^\pi f(\sin x)\,dx$, so $I=\frac\pi2\int_0^\pi\frac{\sin x}{1+\cos^2x}dx=\frac\pi2\bigl[-\tan^{-1}(\cos x)\bigr]_0^\pi=\frac\pi2\cdot\frac\pi2=\frac{\pi^2}{4}$.}
 \mcq{\tagpractice}{$\displaystyle\int_0^{3}\lfloor x\rfloor\,dx$, where $\lfloor x\rfloor$ is the greatest integer $\le x$, equals}{$\dfrac92$}{$3$}{$6$}{$0$}
+\qans{b}{Split at the integers: $\int_0^1 0+\int_1^2 1+\int_2^3 2=0+1+2=3$. $\frac92$ is $\int_0^3x\,dx$.}
 \mcq{\tagpractice}{$\displaystyle\int_0^3|2x-5|\,dx=$}{$\dfrac{13}{2}$}{$6$}{$-6$}{$\dfrac{17}{2}$}
+\qans{a}{Split at the zero $x=\frac52$: $\int_0^{5/2}(5-2x)dx+\int_{5/2}^3(2x-5)dx=\frac{25}{4}+\frac14=\frac{13}{2}$~\cite{yt_avalon_c38}. Ignoring the modulus gives the signed value $-6$ (option (c)).}
 \mcq{\tagpractice}{Which improper integral converges?}{$\displaystyle\int_1^\infty\frac{dx}{x^{3/2}}$}{$\displaystyle\int_1^\infty\frac{dx}{x}$}{$\displaystyle\int_0^1\frac{dx}{x^2}$}{$\displaystyle\int_0^1\frac{dx}{x}$}
+\qans{a}{$\int_1^\infty x^{-p}dx$ converges iff $p>1$ (here $p=\frac32$, value 2). $\int_0^1x^{-p}dx$ converges iff $p<1$, so $p=1$ and $p=2$ both diverge there; $\int_1^\infty\frac{dx}{x}$ diverges (logarithm).}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{$\displaystyle\lim_{n\to\infty}\sum_{r=1}^{n}\frac{r^3}{r^4+n^4}=$}{$\frac12\ln2$}{$\frac13\ln2$}{$\frac14\ln3$}{$\frac14\ln2$}
+\qans{d}{Limit of a sum: divide top and bottom by $n^4$: $\frac1n\sum\frac{(r/n)^3}{(r/n)^4+1}\to\int_0^1\frac{x^3}{1+x^4}dx=\frac14\bigl[\ln(1+x^4)\bigr]_0^1=\frac14\ln2$. Option (a) uses the factor $\frac12$ of $\int\frac{x}{1+x^2}$.}
 \mcq{\tagpractice}{$\displaystyle\int_0^1\!\int_0^x xy\,dy\,dx=$}{$\dfrac14$}{$\dfrac18$}{$\dfrac16$}{$\dfrac1{12}$}
+\qans{b}{Inner: $\int_0^x xy\,dy=\frac{x^3}{2}$. Outer: $\int_0^1\frac{x^3}{2}dx=\frac18$. Using limits $0..1$ for both gives $\frac14$.}
 % --- Applications of integration ---
 \mcq{\tagmodel{m2_promod_bea2074}}{The line joining $(0,0)$ and $(b,a)$ is revolved about the $x$-axis. The volume of the solid generated is}{$\frac13\pi ab^2$}{$\frac13\pi a^2b$}{$\frac43\pi ab^2$}{$\frac13\pi ab$}
+\qans{b}{The line is $y=\frac abx$; $V=\pi\int_0^b\frac{a^2}{b^2}x^2dx=\frac13\pi a^2b$: a cone of radius $a$ (the $y$-value at the far end) and height $b$. \emph{Source note:} options (b) and (d) were printed identically on the scan; (d) has been replaced.}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{The region in the first quadrant bounded by $y=x^2$ and $y=2x$ is revolved about the $y$-axis. The volume of the solid is}{$\dfrac{4\pi}{3}$}{$\dfrac{8\pi}{3}$}{$\dfrac{10\pi}{3}$}{$\dfrac{13\pi}{3}$}
+\qans{b}{Shells: $V=2\pi\int_0^2x\,(2x-x^2)\,dx=2\pi\left[\frac{2x^3}{3}-\frac{x^4}{4}\right]_0^2=2\pi\left(\frac{16}{3}-4\right)=\frac{8\pi}{3}$. Revolving about the $x$-axis instead gives $\pi\int_0^2(4x^2-x^4)dx=\frac{64\pi}{15}$. (Option (c) printed as ``$\frac{10}{\pi}$' in the source; read as $\frac{10\pi}{3}$.)}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{The area between the parabola $y^2=4ax$ and its latus rectum is}{$\frac83a$}{$\frac83a^2$}{$\frac43a$}{$\frac43a^2$}
+\qans{b}{The latus rectum is $x=a$: $A=2\int_0^a2\sqrt{ax}\,dx=4\sqrt a\cdot\frac23a^{3/2}=\frac83a^2$. Area must have dimension length$^2$, which rules out (a) and (c); (d) is only the half above the axis.}
 \mcq{\tagpractice}{The area enclosed between $y=x^2$ and $y=x$ is}{$\dfrac13$}{$\dfrac12$}{$\dfrac16$}{$\dfrac1{12}$}
+\qans{c}{The curves meet at $x=0,1$, and $x\ge x^2$ there: $\int_0^1(x-x^2)dx=\frac12-\frac13=\frac16$. $\frac13$ is just the area under $y=x^2$.}
 \mcq{\tagpractice}{The area of the ellipse $\dfrac{x^2}{9}+\dfrac{y^2}{4}=1$ is}{$12\pi$}{$3\pi$}{$36\pi$}{$6\pi$}
+\qans{d}{Area $=\pi ab=\pi\cdot3\cdot2=6\pi$. Using $a^2=9$, $b^2=4$ directly gives $36\pi$.}
 \mcq{\tagpractice}{The length of the curve $y=\frac23x^{3/2}$ from $x=0$ to $x=8$ is}{$\dfrac{52}{3}$}{$\dfrac{26}{3}$}{$18$}{$\dfrac{56}{3}$}
+\qans{a}{$y'=\sqrt x$, $L=\int_0^8\sqrt{1+x}\,dx=\frac23\bigl[(1+x)^{3/2}\bigr]_0^8=\frac23(27-1)=\frac{52}{3}$. Forgetting the lower limit gives $18$.}
 \mcq{\tagpractice}{The region under $y=\sqrt x$, $0\le x\le4$, is revolved about the $x$-axis. The volume is}{$16\pi$}{$4\pi$}{$8\pi$}{$\dfrac{16\pi}{3}$}
+\qans{c}{Disc method: $\pi\int_0^4(\sqrt x)^2dx=\pi\cdot\frac{16}{2}=8\pi$. $\frac{16\pi}{3}$ comes from $\pi\int y\,dx$ (not squaring $y$).}
 \mcq{\tagpractice}{The mean value of $\sin x$ over $[0,\pi]$ is}{$\dfrac{2}{\pi}$}{$\dfrac1\pi$}{$\dfrac12$}{$2$}
+\qans{a}{Mean $=\frac1\pi\int_0^\pi\sin x\,dx=\frac2\pi\approx0.637$. $2$ is the integral itself (forgot to divide by the interval length).}
 \mcq{\tagpractice}{The area enclosed by the cardioid $r=a(1+\cos\theta)$ is}{$3\pi a^2$}{$\pi a^2$}{$\dfrac{3\pi a^2}{4}$}{$\dfrac{3\pi a^2}{2}$}
+\qans{d}{$A=\frac12\int_0^{2\pi}a^2(1+\cos\theta)^2d\theta=\frac{a^2}{2}\bigl(2\pi+0+\pi\bigr)=\frac{3\pi a^2}{2}$. Dropping the polar factor $\frac12$ gives $3\pi a^2$.}
 \mcq{\tagpractice}{The area enclosed between the parabolas $y^2=4x$ and $x^2=4y$ is}{$\dfrac83$}{$\dfrac{16}{3}$}{$\dfrac{32}{3}$}{$4$}
+\qans{b}{They meet at $(0,0)$ and $(4,4)$. Area $=\int_0^4\bigl(2\sqrt x-\frac{x^2}{4}\bigr)dx=\frac{32}{3}-\frac{16}{3}=\frac{16}{3}$ (the formula $\frac{16a^2}{3}$ with $a=1$).}
 \mcq{\tagpractice}{The total area between $y=\sin x$ and the $x$-axis for $0\le x\le2\pi$ is}{$4$}{$0$}{$2$}{$2\pi$}
+\qans{a}{Area needs $|\sin x|$: $2\int_0^\pi\sin x\,dx=4$. The signed integral $\int_0^{2\pi}\sin x\,dx=0$ is the trap.}
 % --- Ordinary differential equations ---
 \mcq{\tagext{GATE EC 2005}{m2_goec_tagde}}{The differential equation $3\dfrac{d^2y}{dt^2}+4\left(\dfrac{dy}{dt}\right)^3+y^2+2=x$ has}{order $1$, degree $2$}{order $2$, degree $3$}{order $2$, degree $1$}{order $3$, degree $4$}
+\qans{c}{The highest derivative is $y''$ (order 2), and it appears to the first power (degree 1). The cube belongs to $y'$, which is not the highest derivative. (Source options truncated; options rebuilt.)}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{The degree of the differential equation $\left(\dfrac{d^2y}{dx^2}\right)^{2/3}+4-3\dfrac{dy}{dx}=0$ is}{$2$}{$1$}{$3$}{$4$}
+\qans{a}{Remove the fractional power first: $\left(y''\right)^{2/3}=3y'-4\Rightarrow(y'')^2=(3y'-4)^3$. The highest derivative $y''$ now appears squared: degree 2 (order 2). The cube sits on $y'$, which is not the highest derivative, so (c) is the trap.}
 \mcq{\tagmodel{m2_promod_bea2074}}{The differential equation $x\,dx-y\,dy=0$ represents a family of}{circles}{ellipses}{parabolas}{hyperbolas}
+\qans{d}{Integrate: $\frac{x^2}{2}-\frac{y^2}{2}=c\Rightarrow x^2-y^2=k$, rectangular hyperbolas. With a plus sign ($x\,dx+y\,dy=0$) it would be circles.}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{The solution of the differential equation $x\,dy-y\,dx=0$ represents}{a rectangular hyperbola}{a parabola with vertex at the origin}{a straight line}{a circle}
+\qans{c}{$\frac{dy}{y}=\frac{dx}{x}\Rightarrow\ln y=\ln x+\ln c\Rightarrow y=cx$: straight lines through the origin. $x\,dy+y\,dx=0$ would give $xy=c$, the rectangular hyperbola of (a).}
 \mcq{\tagext{GATE EC 2008}{m2_goec_de}}{Which of the following is a solution of $\dfrac{dx(t)}{dt}+3x(t)=0$?}{$x(t)=3e^{-t}$}{$x(t)=2e^{-3t}$}{$x(t)=-\frac32t^2$}{$x(t)=3t^2$}
+\qans{b}{The general solution is $x=Ce^{-3t}$; $C=2$ fits. Check $3e^{-t}$: $-3e^{-t}+9e^{-t}\neq0$.}
 \mcq{\tagext{GATE EC 2024}{m2_goec_2024q1}}{The complementary function of a differential equation is $y(t)=(At+B)e^{-2t}$. The equation is}{$\ddot y+4\dot y+4y=f(t)$}{$\ddot y+4y=f(t)$}{$\ddot y+3\dot y+2y=f(t)$}{$\ddot y+5\dot y+6y=f(t)$}
+\qans{a}{Repeated root $m=-2$: $(m+2)^2=m^2+4m+4$. The others have roots $\pm2i$, $\{-1,-2\}$ and $\{-2,-3\}$.}
 \mcq{\tagext{GATE EC 2005}{m2_goec_de}}{A solution of $\dfrac{d^2y}{dx^2}-5\dfrac{dy}{dx}+6y=0$ is}{$y=e^{2x}+e^{-3x}$}{$y=e^{2x}+e^{3x}$}{$y=e^{-2x}+e^{3x}$}{$y=e^{-2x}+e^{-3x}$}
+\qans{b}{AE $m^2-5m+6=0\Rightarrow m=2,3$. Only $e^{2x}+e^{3x}$ uses both roots with the right signs. (Option (d) rebuilt; the source snippet was truncated.)}
 \mcq{\tagext{GATE EC 2020}{m2_goec_de}}{The general solution of $\dfrac{d^2y}{dx^2}-6\dfrac{dy}{dx}+9y=0$ is}{$y=C_1e^{3x}+C_2e^{-3x}$}{$y=(C_1+C_2x)e^{-3x}$}{$y=(C_1+C_2x)e^{3x}$}{$y=C_1\cos3x+C_2\sin3x$}
+\qans{c}{AE $(m-3)^2=0$: repeated root $m=3$, so $y=(C_1+C_2x)e^{3x}$. $e^{-3x}$ has the wrong sign; $\pm3$ and $\pm3i$ belong to $m^2-9$ and $m^2+9$. (Options (c), (d) rebuilt from a truncated snippet.)}
 \mcq{\tagpractice}{The order and degree of $\rho=\dfrac{\left[1+(y')^2\right]^{3/2}}{y''}$ ($\rho$ constant) are}{order $2$, degree $1$}{order $2$, degree $\frac32$}{order $1$, degree $2$}{order $2$, degree $2$}
+\qans{d}{Clear the radical: $\rho^2(y'')^2=\bigl[1+(y')^2\bigr]^3$. Highest derivative $y''$ appears squared: order 2, degree 2. A degree is always a positive integer, so $\frac32$ is impossible.}
 \mcq{\tagpractice}{The general solution of $\dfrac{dy}{dx}+2y=e^{-x}$ is}{$y=e^{-x}+Ce^{2x}$}{$y=-e^{-x}+Ce^{-2x}$}{$y=e^{-x}+Ce^{-2x}$}{$y=xe^{-x}+Ce^{-2x}$}
+\qans{c}{IF $=e^{2x}$: $(ye^{2x})'=e^{x}\Rightarrow ye^{2x}=e^x+C\Rightarrow y=e^{-x}+Ce^{-2x}$.}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{The integrating factor of $x\dfrac{dy}{dx}+5y=x^3$ is}{$x$}{$\dfrac5x$}{$x^5$}{$\dfrac x5$}
+\qans{c}{Divide by $x$: $y'+\frac5xy=x^2$, so $P=\frac5x$ and IF $=e^{5\ln x}=x^5$. Option (b) is $P$ itself, not $e^{\int P\,dx}$.}
 \mcq{\tagpractice}{The substitution that reduces $\dfrac{dy}{dx}+P(x)y=Q(x)y^3$ to a linear equation is}{$z=y^{-3}$}{$z=y^{-2}$}{$z=y^{2}$}{$z=y^{-1}$}
+\qans{b}{Bernoulli with $n=3$: $z=y^{1-n}=y^{-2}$, giving $z'-2Pz=-2Q$. $y^{-3}$ is the factor you divide by, not the new variable.}
 \mcq{\tagpractice}{The solution of the exact equation $(2xy+3)\,dx+(x^2+4y)\,dy=0$ is}{$x^2y+3x+4y^2=c$}{$2x^2y+3x+2y^2=c$}{$x^2y+3x+2y^2=c$}{$x^2y+3x=c$}
+\qans{c}{$M_y=2x=N_x$ (exact). $\int M\,dx=x^2y+3x$; the term of $N$ free of $x$ is $4y$, giving $2y^2$. Total $x^2y+3x+2y^2=c$.}
 \mcq{\tagpractice}{The general solution of $\dfrac{dy}{dx}=\dfrac{x+y}{x}$ $(x>0)$ is}{$y=x\ln x+cx$}{$y=\ln x+cx$}{$y=x\ln x+c$}{$y=\dfrac{x^2}{2}+cx$}
+\qans{a}{Homogeneous (or linear): $y'-\frac yx=1$, IF $=\frac1x$, $(y/x)'=\frac1x\Rightarrow\frac yx=\ln x+c$. So $y=x\ln x+cx$.}
 \mcq{\tagpractice}{The general solution of $y''+2y'+5y=0$ is}{$e^{x}(c_1\cos2x+c_2\sin2x)$}{$e^{-x}(c_1\cos2x+c_2\sin2x)$}{$e^{-2x}(c_1\cos x+c_2\sin x)$}{$c_1e^{-x}+c_2e^{-5x}$}
+\qans{b}{AE $m^2+2m+5=0\Rightarrow m=-1\pm2i$: $\alpha=-1$, $\beta=2$. Swapping $\alpha$ and $\beta$ gives the third option; the last one wrongly factorises.}
 \mcq{\tagpractice}{A particular integral of $(D^2+4)y=\sin2x$ is}{$\dfrac{x}{4}\cos2x$}{$-\dfrac{x}{2}\cos2x$}{$\dfrac{x}{4}\sin2x$}{$-\dfrac{x}{4}\cos2x$}
+\qans{d}{Failure case ($D^2\to-4$ makes the denominator 0): $\frac{1}{D^2+a^2}\sin ax=-\frac{x}{2a}\cos ax$ with $a=2$, giving $-\frac x4\cos2x$. $\frac x4\sin2x$ is the PI for $\cos2x$.}
 \mcq{\tagpractice}{A particular integral of $(D^2-5D+6)\,y=1+e^{3x}$ is}{$\dfrac16+xe^{3x}$}{$1+xe^{3x}$}{$\dfrac16+\dfrac12xe^{3x}$}{$\dfrac16-xe^{3x}$}
+\qans{a}{Treat each term separately. $1=e^{0x}$: put $D=0$, giving $\frac16$. For $e^{3x}$, $f(3)=9-15+6=0$ (failure case), so PI $=x\dfrac{e^{3x}}{f'(3)}=x\dfrac{e^{3x}}{2\cdot3-5}=xe^{3x}$. \emph{Source note:} the class board ends with $1+xe^{3x}$ (option (b)), a slip in the last line; substituting it gives $6+e^{3x}$, not $1+e^{3x}$~\cite{yt_avalon_c43}.}
 \mcq{\tagpractice}{A particular integral of $(D^2-3D+2)y=e^{3x}$ is}{$\dfrac{e^{3x}}{20}$}{$\dfrac{e^{3x}}{2}$}{$xe^{3x}$}{$\dfrac{e^{3x}}{11}$}
+\qans{b}{$\frac{e^{ax}}{f(a)}$ with $f(3)=9-9+2=2$. $\frac{e^{3x}}{20}$ comes from $9+9+2$ (sign slip); $xe^{3x}$ is for the failure case, which this is not.}
 \mcq{\tagpractice}{The general solution of $x^2y''+xy'-4y=0$ $(x>0)$ is}{$c_1e^{2x}+c_2e^{-2x}$}{$(c_1+c_2\ln x)x^2$}{$c_1x^2+c_2x^{-2}$}{$c_1x^4+c_2x^{-1}$}
+\qans{c}{Cauchy--Euler: $m(m-1)+m-4=m^2-4=0\Rightarrow m=\pm2$. So $y=c_1x^2+c_2x^{-2}$. Exponentials are the answer only for constant coefficients.}
 \mcq{\tagpractice}{A population grows at a rate proportional to its size and doubles in 10 years. It triples in about}{$15$ years}{$20$ years}{$30$ years}{$15.8$ years}
+\qans{d}{$N=N_0e^{kt}$ with $k=\frac{\ln2}{10}$. Tripling: $t=\frac{\ln3}{k}=10\frac{\ln3}{\ln2}=10(1.585)\approx15.8$ years. $15$ years assumes linear growth.}
 \mcq{\tagpractice}{The solution of $y''+y=0$ with $y(0)=0$, $y'(0)=2$ is}{$y=\sin2x$}{$y=2\cos x$}{$y=2\sin x$}{$y=\sin x$}
+\qans{c}{$y=c_1\cos x+c_2\sin x$; $y(0)=c_1=0$; $y'(0)=c_2=2$. $\sin2x$ satisfies the initial conditions but not the equation ($y''=-4y$).}
 \end{mcqs}
-
-\section{Answer Key}
-\begin{answerkey}
-\ans{1}{a}
-\ans{2}{a}
-\ans{3}{b}
-\ans{4}{c}
-\ans{5}{b}
-\ans{6}{b}
-\ans{7}{b}
-\ans{8}{a}
-\ans{9}{a}
-\ans{10}{a}
-\ans{11}{c}
-\ans{12}{d}
-\ans{13}{a}
-\ans{14}{a}
-\ans{15}{b}
-\ans{16}{a}
-\ans{17}{b}
-\ans{18}{c}
-\ans{19}{a}
-\ans{20}{d}
-\ans{21}{a}
-\ans{22}{b}
-\ans{23}{b}
-\ans{24}{b}
-\ans{25}{d}
-\ans{26}{a}
-\ans{27}{d}
-\ans{28}{a}
-\ans{29}{b}
-\ans{30}{c}
-\ans{31}{d}
-\ans{32}{c}
-\ans{33}{b}
-\ans{34}{d}
-\ans{35}{d}
-\ans{36}{a}
-\ans{37}{b}
-\ans{38}{b}
-\ans{39}{a}
-\ans{40}{d}
-\ans{41}{c}
-\ans{42}{a}
-\ans{43}{c}
-\ans{44}{d}
-\ans{45}{a}
-\ans{46}{c}
-\ans{47}{a}
-\ans{48}{d}
-\ans{49}{c}
-\ans{50}{a}
-\ans{51}{b}
-\ans{52}{b}
-\ans{53}{a}
-\ans{54}{d}
-\ans{55}{b}
-\ans{56}{c}
-\ans{57}{a}
-\ans{58}{b}
-\ans{59}{c}
-\ans{60}{b}
-\ans{61}{a}
-\ans{62}{d}
-\ans{63}{a}
-\ans{64}{c}
-\ans{65}{a}
-\ans{66}{a}
-\ans{67}{b}
-\ans{68}{d}
-\ans{69}{a}
-\ans{70}{c}
-\ans{71}{d}
-\ans{72}{a}
-\ans{73}{d}
-\ans{74}{c}
-\ans{75}{d}
-\ans{76}{b}
-\ans{77}{b}
-\ans{78}{a}
-\ans{79}{c}
-\ans{80}{a}
-\ans{81}{b}
-\ans{82}{d}
-\ans{83}{c}
-\ans{84}{a}
-\ans{85}{b}
-\ans{86}{d}
-\ans{87}{c}
-\ans{88}{a}
-\ans{89}{c}
-\ans{90}{b}
-\ans{91}{a}
-\ans{92}{b}
-\ans{93}{b}
-\ans{94}{c}
-\ans{95}{a}
-\ans{96}{b}
-\ans{97}{b}
-\ans{98}{d}
-\ans{99}{c}
-\ans{100}{d}
-\ans{101}{b}
-\ans{102}{a}
-\ans{103}{b}
-\ans{104}{a}
-\ans{105}{a}
-\ans{106}{d}
-\ans{107}{b}
-\ans{108}{b}
-\ans{109}{b}
-\ans{110}{b}
-\ans{111}{c}
-\ans{112}{d}
-\ans{113}{a}
-\ans{114}{c}
-\ans{115}{a}
-\ans{116}{d}
-\ans{117}{b}
-\ans{118}{a}
-\ans{119}{c}
-\ans{120}{a}
-\ans{121}{d}
-\ans{122}{c}
-\ans{123}{b}
-\ans{124}{a}
-\ans{125}{b}
-\ans{126}{c}
-\ans{127}{d}
-\ans{128}{c}
-\ans{129}{c}
-\ans{130}{b}
-\ans{131}{c}
-\ans{132}{a}
-\ans{133}{b}
-\ans{134}{d}
-\ans{135}{a}
-\ans{136}{b}
-\ans{137}{c}
-\ans{138}{d}
-\ans{139}{c}
-\end{answerkey}
-
-\section{Solutions}
-\begin{solutions}
-\sol{1}{\textbf{(a)}\enspace Rationalise: $\dfrac{1}{\sqrt x+\sqrt{x-1}}\cdot\dfrac{\sqrt x-\sqrt{x-1}}{\sqrt x-\sqrt{x-1}}=\sqrt x-\sqrt{x-1}$, because the denominator becomes $x-(x-1)=1$. Integrating term by term gives $\frac23x^{3/2}-\frac23(x-1)^{3/2}$. Option (b) has the wrong sign; option (c) integrates $\sqrt x$ as if it were $\frac{1}{\sqrt x}$. \emph{Recall note:} only the topic was recalled; the wording and options are reconstructed~\cite{yt_avalon_Kw36dmNOg68}.}
-\sol{2}{\textbf{(a)}\enspace Replace $D^2$ by $-a^2=-4$ (so $D^4\to16$): $16-6(-4)+10=50\neq0$, so PI $=\dfrac{\sin2x}{50}$. Option (b) keeps only the constant term 10 (forgets the $D$ terms); a $\sin$ input with only even powers of $D$ gives a $\sin$ output, so (d) is out. \emph{Recall note:} only the topic was recalled; the wording and options are reconstructed~\cite{yt_avalon_Kw36dmNOg68}.}
-\sol{3}{\textbf{(b)}\enspace King's rule $x\to\frac\pi2-x$ swaps $\sin$ and $\cos$: $I=\int_0^{\pi/2}\frac{a\cos x+b\sin x}{\sin x+\cos x}dx$. Adding the two forms, $2I=\int_0^{\pi/2}(a+b)\,dx=(a+b)\frac\pi2$, so $I=\frac{(a+b)\pi}{4}$. Option (a) forgets to halve $2I$. Check: $a=2$, $b=5$ gives $\frac{7\pi}{4}$ numerically. \emph{Recall note:} only the topic was recalled; the wording and options are reconstructed~\cite{yt_avalon_Kw36dmNOg68}.}
-\sol{4}{\textbf{(c)}\enspace $a\sin x+b\cos x=\sqrt{a^2+b^2}\,\sin(x+\alpha)$, so the maximum is $\sqrt{9+16}=5$. Option (d) adds the two maxima, but $\sin x$ and $\cos x$ are never both 1 at the same $x$. \emph{Recall note:} the 2079 paper asked for ``the maximum value of a function $f(x)$'; the function was not recalled, so the standard form is used~\cite{yt_avalon_Kw36dmNOg68}.}
-\sol{5}{\textbf{(b)}\enspace A rational function is discontinuous exactly where its denominator is zero: $x^2-5x+6=(x-2)(x-3)=0$ at $x=2,3$. The zeros of the \emph{numerator} ($x=\pm1$, options (a), (c)) only make $f=0$ there. \emph{Recall note:} only ``point of discontinuity' was recalled; the function is reconstructed~\cite{yt_avalon_Kw36dmNOg68}.}
-\sol{6}{\textbf{(b)}\enspace Write $\dfrac{1}{1+\sqrt{\cot x}}=\dfrac{\sqrt{\sin x}}{\sqrt{\sin x}+\sqrt{\cos x}}$. King's rule turns it into $\dfrac{\sqrt{\cos x}}{\sqrt{\cos x}+\sqrt{\sin x}}$; adding, $2I=\int_0^{\pi/2}dx=\frac\pi2$, so $I=\frac\pi4$ (numerically $0.7854$). Option (a) is $2I$. (Memory-based recall from a 2079 EC candidate; options added.)}
-\sol{7}{\textbf{(b)}\enspace Variables are already separated: $\int\tan x\,dx+\int\tan y\,dy=c_1\Rightarrow-\ln\cos x-\ln\cos y=c_1\Rightarrow\cos x\cos y=c$. Option (a) is the answer to the \emph{swapped} equation $\tan y\,dx+\tan x\,dy=0$ (next question); do not mix them up.}
-\sol{8}{\textbf{(a)}\enspace $\cos x$ is even, so the integral is $2\int_0^{\pi/2}\cos x\,dx=2[\sin x]_0^{\pi/2}=2$. Answer (b) wrongly applies the odd-function rule; that would be $\int\sin x$.}
-\sol{9}{\textbf{(a)}\enspace Divide by $\tan x\tan y$: $\cot x\,dx+\cot y\,dy=0\Rightarrow\ln\sin x+\ln\sin y=\ln c\Rightarrow\sin x\sin y=c$. This is the 2076 question with $x$ and $y$ swapped in the coefficients, which changes the answer from (b) to (a).}
-\sol{10}{\textbf{(a)}\enspace $A=\pi r^2\Rightarrow\dfrac{dA}{dt}=2\pi r\dfrac{dr}{dt}=2\pi(7)(0.35)=4.9\pi\approx15.4$\,cm$^2$/s. \emph{Key correction:} the key shown in the source video reads ``$2\pi\cdot7\cdot0.95$' ($=13.3\pi\approx41.8$, option (b)); the formula is right but $0.95$ is a typo for the given $0.35$. Option (c) drops the factor 2 of $\frac{d}{dr}r^2$; (d) doubles it again. Options added.}
-\sol{11}{\textbf{(c)}\enspace Series: $\sin x=x-\frac{x^3}{6}+\cdots$ and $\log(1-x)=-x-\frac{x^2}{2}-\cdots$ (natural log), so the numerator is $-\frac{x^2}{2}+O(x^3)$ and the limit is $-\frac12$. L'H\^opital twice gives the same: $\frac{-\sin x-(1-x)^{-2}}{2}\to-\frac12$. Option (a) loses the sign of the $\log(1-x)$ series. Options added.}
-\sol{12}{\textbf{(d)}\enspace $\dfrac{1-n^2}{n}=\dfrac1n-n\to0-\infty=-\infty$. Degree of numerator (2) exceeds degree of denominator (1), so the expression is unbounded; the sign comes from the leading coefficient $-1$. Option (b) is the ratio of leading coefficients, which applies only to equal degrees. (The source screen mixes $x$ and $n$; read here as $n\to\infty$. Options added.)}
-\sol{13}{\textbf{(a)}\enspace The constant $\frac1{10}$ stays: $\frac1{10}\cdot\frac1x=\frac{1}{10x}$. \emph{Caution:} if the setter meant $\log_{10}x$, the answer would be $\dfrac{1}{x\ln10}$ (see the trap box), which is why that form is not offered here. (The source screen mixes $n$ and $x$; options added.)}
-\sol{14}{\textbf{(a)}\enspace Divide by $\tan x$: $y'+\cot x\,y=\cos x$. IF $=e^{\int\cot x\,dx}=\sin x$ (the BEA~2074 model paper asks for exactly this IF~\cite{m2_promod_bea2074}). Then $y\sin x=\int\sin x\cos x\,dx=\frac{\sin^2x}{2}+C$, so $y=\frac{\sin x}{2}+C\csc x$. Option (d) forgets the $\frac12$ from $\int\sin x\cos x\,dx$; option (c) integrates $\cos x\cdot\csc x$ wrongly. (Options added; checked by substitution.)}
-\sol{15}{\textbf{(b)}\enspace $\tan u=\frac{x^3+y^3}{x+y}$ is homogeneous of degree $3-1=2$. Euler's corollary: $xu_x+yu_y=n\dfrac{f(u)}{f'(u)}=2\dfrac{\tan u}{\sec^2u}=2\sin u\cos u=\sin2u$. Option (a) treats $u$ itself as homogeneous; (c) is the degree-1 answer; (d) is $n f(u)$ without dividing by $f'(u)$. Options added.}
-\sol{16}{\textbf{(a)}\enspace AE: $m^2-3m+6=0\Rightarrow m=\frac{3\pm\sqrt{9-24}}{2}=\frac32\pm\frac{\sqrt{15}}{2}i$. So $\alpha=\frac32$, $\beta=\frac{\sqrt{15}}{2}$. Option (b) has the wrong sign of $\alpha$ (it solves $y''+3y'+6y=0$); (c) solves $m^2-5m+6=0$; (d) forgets to halve $\beta$. The recalled stem asked for the ``particular integral of $y''-3y'+6y=0$': with right-hand side $0$ the PI is simply $0$ (the right-hand side of the original question was probably not recalled; options added).}
-\sol{17}{\textbf{(b)}\enspace The curves meet at $x=\frac\pi4$ and $x=\frac{5\pi}{4}$, and $\sin x\ge\cos x$ in between: $\int_{\pi/4}^{5\pi/4}(\sin x-\cos x)\,dx=[-\cos x-\sin x]_{\pi/4}^{5\pi/4}=\sqrt2+\sqrt2=2\sqrt2$. Option (d) is the area between the curves and the $y$-axis for $0\le x\le\frac\pi4$. (The source gives no interval; the consecutive-intersection reading is the standard one. Options added.)}
-\sol{18}{\textbf{(c)}\enspace $0\cdot\infty$ form. Write it as $\dfrac{1-x}{\cot(\pi x/2)}$ (now $\tfrac00$). L'H\^opital: $\dfrac{-1}{-\frac{\pi}{2}\csc^2(\pi x/2)}\to\dfrac{2}{\pi}$. The option $\frac\pi2$ comes from inverting the chain-rule factor.}
-\sol{19}{\textbf{(a)}\enspace Only $x=1$ needs checking. LHL $=f(1)=5-4=1$; RHL $=4+3b$. Setting $4+3b=1$ gives $b=-1$.}
-\sol{20}{\textbf{(d)}\enspace As $x\to0^+$, $e^{-1/x}\to0$ and the ratio $\to1$. As $x\to0^-$, $e^{-1/x}\to\infty$; divide by it: $\frac{e^{1/x}+1}{e^{1/x}-1}\to\frac{0+1}{0-1}=-1$. LHL $\neq$ RHL, so (d). Options (a) and (b) are the one-sided limits.}
-\sol{21}{\textbf{(a)}\enspace $\frac00$ form; L'H\^opital in $x$ ($a$ and $f(a)$ are constants): $\dfrac{af'(x)-f(a)}{1}\to af'(a)-f(a)$. Option (c) has the wrong sign: the derivative of $-xf(a)$ is $-f(a)$. (The printed set repeats one option; option (d) replaced.)}
-\sol{22}{\textbf{(b)}\enspace L'H\^opital: $\frac{1+2x+\cdots+nx^{n-1}}{1}\to1+2+\cdots+n=\frac{n(n+1)}{2}=55\Rightarrow n=10$ ($n=-11$ rejected)~\cite{yt_avalon_c28}. Option (d) forgets to differentiate.}
-\sol{23}{\textbf{(b)}\enspace $1^\infty$ form. With $t=\tan x$, $\cot x=\frac1t$: $\dfrac{(1+t)^{1/t}}{(1-t)^{1/t}}\to\dfrac{e}{e^{-1}}=e^2$~\cite{yt_avalon_c29}. Or: $e^{\lim\cot x\left(\frac{2\tan x}{1-\tan x}\right)}=e^2$. Option (d) is the limit of $\left(\frac{1-\sin x}{1+\sin x}\right)^{\csc x}$.}
-\sol{24}{\textbf{(b)}\enspace Put $u=\sqrt x\to0^+$: $\dfrac{u}{1-e^{2u}}\approx\dfrac{u}{-2u}=-\dfrac12$. (GATE asked for a numerical answer; options added.) The sign trap gives $0.5$.}
-\sol{25}{\textbf{(d)}\enspace Matching derivatives at $x=1$: $a=3+2=5$. Continuity: $a+b=1+1+1=3$, so $b=-2$. The value $5$ is $a$, not $b$. (Numerical-answer question; options added.)}
-\sol{26}{\textbf{(a)}\enspace LMVT: $f(3)-f(-3)=6f'(c)\le12$, so $f(3)\le7+12=19$. The value 13 uses an interval length of 3 instead of 6. (Numerical-answer question; options added.)}
-\sol{27}{\textbf{(d)}\enspace $1-\cos2x=2\sin^2x$, so the limit is $2\bigl(\frac{\sin x}{x}\bigr)^2\to2$. The option $\frac12$ is the limit of $\frac{1-\cos x}{x^2}$.}
-\sol{28}{\textbf{(a)}\enspace $1^\infty$ form: $e^{\lim\frac{1}{x^2}(\cos x-1)}=e^{-1/2}$, because $\cos x-1\approx-\frac{x^2}{2}$. Answering 1 treats $1^\infty$ as determinate.}
-\sol{29}{\textbf{(b)}\enspace Rationalise: $\dfrac{3x}{\sqrt{x^2+3x}+x}=\dfrac{3}{\sqrt{1+3/x}+1}\to\dfrac32$. Forgetting the second $x$ in the denominator gives 3.}
-\sol{30}{\textbf{(c)}\enspace $\tan x-\sin x=\bigl(x+\frac{x^3}{3}\bigr)-\bigl(x-\frac{x^3}{6}\bigr)+\cdots=\frac{x^3}{2}+\cdots$, so the limit is $\frac12$. Replacing $\tan x$ and $\sin x$ by $x$ alone gives the wrong answer $0$.}
-\sol{31}{\textbf{(d)}\enspace $\sqrt{x^2+1}=|x|\sqrt{1+1/x^2}$ and $|x|=-x$ for $x<0$, so the ratio tends to $-1$. Writing $\sqrt{x^2}=x$ gives the trap answer $+1$.}
-\sol{32}{\textbf{(c)}\enspace $\dfrac{e^{2x}-1}{2x}\cdot\dfrac{2x}{\sin x}\to1\cdot2=2$. So $k=2$ removes the discontinuity.}
-\sol{33}{\textbf{(b)}\enspace $|\sin x|$ has a corner at 0: left derivative $-1$, right derivative $+1$. $x|x|$ is differentiable at 0 (derivative $2|x|\to0$); $x^3$ and $\cos x$ are smooth.}
-\sol{34}{\textbf{(d)}\enspace $f'(c)=3c^2=\dfrac{27-0}{3-0}=9$, so $c=\sqrt3\in(0,3)$. The midpoint $\frac32$ works only for quadratics.}
-\sol{35}{\textbf{(d)}\enspace Check the hypotheses first: $\tan x$ is not continuous at $x=\frac\pi2\in[0,\pi]$, so Rolle's theorem does not apply. Indeed $f'=\sec^2x\ge1$ never vanishes~\cite{yt_avalon_c45}. Option (b) is the point of discontinuity itself.}
-\sol{36}{\textbf{(a)}\enspace The series is $e^x$, so $y'=e^x=y$. Differentiating term by term gives the same series again: $0+1+x+\frac{x^2}{2!}+\cdots=y$.}
-\sol{37}{\textbf{(b)}\enspace Chain rule: $f'(x)=\dfrac{1}{\ln x}\cdot\dfrac1x$, so $f'(e)=\dfrac{1}{1\cdot e}=e^{-1}$.}
-\sol{38}{\textbf{(b)}\enspace $p=81v^{-1}\Rightarrow\frac{dp}{dv}=-\frac{81}{v^2}=-\frac{81}{81}=-1$. Dropping the minus sign of $\frac{d}{dv}v^{-1}$ gives (a).}
-\sol{39}{\textbf{(a)}\enspace $\ln y=x\ln x\Rightarrow y'=x^x(1+\ln x)$. At $x=e$: $e^e(1+1)=2e^e$. The option $e^{e}$ keeps only one of the two terms (either $x^x\ln x$ or the power-rule term $x\cdot x^{x-1}=x^x$); $e^{e+1}$ wrongly multiplies by $x$ instead of adding.}
-\sol{40}{\textbf{(d)}\enspace $\log_{10}x=\dfrac{\ln x}{\ln10}$, so the derivative is $\dfrac{1}{x\ln10}=\dfrac{1}{10\ln10}\approx0.0434$. The option $\frac1{10}$ forgets the change of base.}
-\sol{41}{\textbf{(c)}\enspace $\dfrac{dy}{dx}=\dfrac{3t^2}{2t}=\dfrac{3t}{2}$. Then $\dfrac{d^2y}{dx^2}=\dfrac{d}{dt}\Bigl(\dfrac{3t}{2}\Bigr)\Big/\dfrac{dx}{dt}=\dfrac{3/2}{2t}=\dfrac{3}{4t}$. The option $\frac32$ forgets to divide by $dx/dt$.}
-\sol{42}{\textbf{(a)}\enspace $\dfrac{dy}{dx}=-\dfrac{F_x}{F_y}=-\dfrac{3x^2-3y}{3y^2-3x}$. At $\bigl(\frac32,\frac32\bigr)$ numerator and denominator are both $\frac94-\frac32=\frac34$, so the slope is $-1$. Dropping the minus sign gives $1$.}
-\sol{43}{\textbf{(c)}\enspace Divide by $2^{x+y}$: $2^{-y}+2^{-x}=1$. Differentiate: $-2^{-y}\ln2\,y'-2^{-x}\ln2=0\Rightarrow y'=-\dfrac{2^{-x}}{2^{-y}}=-2^{y-x}$~\cite{yt_avalon_c32}. Checked at the curve point $x=2$, $2^y=\frac43$.}
-\sol{44}{\textbf{(d)}\enspace Put $x=\tan\theta$: $\dfrac{2x}{1+x^2}=\sin2\theta$, so the function is $2\theta=2\tan^{-1}x$ (valid for $|x|<1$). Its derivative is $\dfrac{2}{1+x^2}$. For $|x|>1$ the sign changes, which is why the domain is stated.}
-\sol{45}{\textbf{(a)}\enspace $\dfrac{2x}{1+3x^2}=\dfrac{3x-x}{1+(3x)(x)}$, so $\tan^{-1}\frac{2x}{1+3x^2}=\tan^{-1}3x-\tan^{-1}x$ and the whole bracket is $\tan^{-1}3x$, with derivative $\frac{3}{1+9x^2}$~\cite{yt_avalon_c31}. Differentiating term by term also works but is slow.}
-\sol{46}{\textbf{(c)}\enspace Leibniz with $u=e^x$, $v=x^2$: $y_3=e^x(x^2+3\cdot2x+3\cdot2)=e^x(x^2+6x+6)$, so $y_3(0)=6$. Forgetting the binomial coefficient $\binom32=3$ in the last term gives 2.}
-\sol{47}{\textbf{(a)}\enspace $\dfrac{d(\sin x)}{d(\cos x)}=\dfrac{\cos x}{-\sin x}=-\cot x$. Inverting the ratio gives $-\tan x$.}
-\sol{48}{\textbf{(d)}\enspace $D^n(ax+b)^{-1}=\dfrac{(-1)^nn!\,a^n}{(ax+b)^{n+1}}$ with $a=2$. Check $n=1$: $-\dfrac{2}{(2x+3)^2}$. The other options drop $a^n$, the sign, or one power.}
-\sol{49}{\textbf{(c)}\enspace $u$ is homogeneous of degree $2-1=1$, so Euler gives $xu_x+yu_y=1\cdot u$. \emph{Source note:} the printed stem asks for $u_x+u_y$ (no multipliers $x$, $y$); the keyed answer $u$ holds only for Euler's form, so the stem has been corrected. Option $2u$ uses the numerator's degree.}
-\sol{50}{\textbf{(a)}\enspace $\sin\frac yx$ has degree 0, so $v$ is homogeneous of degree $7+0=7$; Euler gives $7v$. Option (b) treats $v$ as degree 1 (looking only at $\sin\frac yx$); option (d) doubles the degree. (The second-order Euler expression would be $n(n-1)v=42v$.)}
-\sol{51}{\textbf{(b)}\enspace $\sin u$ is homogeneous of degree 1. Corollary: $xu_x+yu_y=n\dfrac{f(u)}{f'(u)}=\dfrac{\sin u}{\cos u}=\tan u$. Answering $u$ wrongly treats $u$ itself as homogeneous.}
-\sol{52}{\textbf{(b)}\enspace $u$ is homogeneous of degree $n=3$; second-order Euler gives $n(n-1)u=6u$. The option $9u$ uses $n^2$; $3u$ is the first-order result.}
-\sol{53}{\textbf{(a)}\enspace $e^u=\dfrac{x^2+y^2}{x+y}$ has degree 1, so $xu_x+yu_y=1\cdot\dfrac{e^u}{e^u}=1$. Directly: $\ln$ of a degree-$n$ function always gives $n$.}
-\sol{54}{\textbf{(d)}\enspace $\dfrac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}1&1\\1&-1\end{vmatrix}=-2$, and $JJ'=1$ gives $-\frac12$. The option $-2$ is the Jacobian the other way round.}
-\sol{55}{\textbf{(b)}\enspace $\dfrac{du}{dt}=u_x\dot x+u_y\dot y=2xy\cdot2t+x^2\cdot3t^2=4+3=7$ at $t=1$. Check: $u=t^7$, $u'=7t^6$.}
-\sol{56}{\textbf{(c)}\enspace For $x^2+y^2$: $u_{xx}+u_{yy}=2+2=4\neq0$. The other three are standard harmonic functions.}
-\sol{57}{\textbf{(a)}\enspace $f(y/x)$ is homogeneous of degree 0, so Euler gives $0\cdot u=0$. Directly: $xu_x=-\frac yxf'$ and $yu_y=\frac yxf'$ cancel.}
-\sol{58}{\textbf{(b)}\enspace Parallel means equal slope: $y'=4x-1=3\Rightarrow x=1$, and $y(1)=2-1+1=2$. The point is $(1,2)$; $(2,1)$ swaps the coordinates and is not on the curve.}
-\sol{59}{\textbf{(c)}\enspace Horizontal tangent: $\frac{dy}{dx}=\frac{dy/dt}{dx/dt}=\frac{2t-1}{2t}=0\Rightarrow t=\frac12$ (and $\frac{dx}{dt}=1\neq0$ there). At $t=0$ the tangent is \emph{vertical} ($dx/dt=0$), which is the trap in (a).}
-\sol{60}{\textbf{(b)}\enspace $f'=4x-2=0$ at $x=\frac12$, which is a \emph{minimum} ($f=5.5$). The maximum is at an endpoint: $f(0)=6$, $f(2)=8-4+6=10$.}
-\sol{61}{\textbf{(a)}\enspace $f'=3x^2+30x-33=3(x+11)(x-1)$: two distinct real critical points. $f''=6x+30$ is negative at $x=-11$ (max) and positive at $x=1$ (min). Shortcut: $b^2=225>3ac=-99$. (GATE asked this as a multiple-select item; converted to single answer.)}
-\sol{62}{\textbf{(d)}\enspace $f'=x^2-1=0$ at $x=\pm1$; $x=1$ is a local minimum with $f(1)=-\frac23$. But $f(-100)=-\frac{100\cdot9997}{3}\approx-3.3\times10^5$ is far smaller, so the global minimum is at the endpoint $x=-100$. The trap answer is the local minimum $x=1$. (Numerical-answer question; options added.)}
-\sol{63}{\textbf{(a)}\enspace $f'=6(x-2)(x-3)$: positive outside $[2,3]$, negative between the roots (wavy-curve rule)~\cite{yt_avalon_c44}. Options (b)--(d) are where $f$ increases.}
-\sol{64}{\textbf{(c)}\enspace Coefficient $=\dfrac{f''(\pi)}{2!}=\dfrac{e^\pi-\sin\pi}{2}=\dfrac{e^\pi}{2}$. Forgetting the $2!$ gives $e^\pi$. (Source options truncated; options rebuilt.)}
-\sol{65}{\textbf{(a)}\enspace $f'=e^x-e^{-x}=0\Rightarrow x=0$; $f''(0)=2>0$, so a single minimum ($f(0)=2$). $f=2\cosh x$ is convex, so no maximum exists.}
-\sol{66}{\textbf{(a)}\enspace At an interior maximum $f'(1)=0$: $4-124+a=0\Rightarrow a=120$. Check: $f''(1)=12-124<0$, so it is indeed a maximum~\cite{yt_avalon_c46}. Option (c) has a sign slip.}
-\sol{67}{\textbf{(b)}\enspace $\sin^4x+\cos^4x=(\sin^2x+\cos^2x)^2-2\sin^2x\cos^2x=1-\frac12\sin^22x$, which ranges over $[\frac12,1]$~\cite{yt_avalon_c45}. The minimum $\frac12$ occurs at $x=\frac\pi4$; (d) is the maximum.}
-\sol{68}{\textbf{(d)}\enspace Tangent slope $=2$, so normal slope $=-\frac12$: $y-1=-\frac12(x-1)\Rightarrow x+2y=3$. $2x-y=1$ is the tangent; $x-2y+1=0$ has slope $+\frac12$ (sign error).}
-\sol{69}{\textbf{(a)}\enspace $V\propto r^3\Rightarrow\dfrac{\delta V}{V}=3\dfrac{\delta r}{r}=3\%$. The surface area would have $2\%$.}
-\sol{70}{\textbf{(c)}\enspace $r=f_{xx}=6$, $s=f_{xy}=-3$, $t=f_{yy}=6$; $rt-s^2=27>0$ and $r>0$: minimum ($f=-1$). The saddle is the other stationary point $(0,0)$.}
-\sol{71}{\textbf{(d)}\enspace Lagrange: $2x=2y=2z=\lambda\Rightarrow x=y=z=1$, value $3$. (It is the squared distance from the origin to the plane: $(3/\sqrt3)^2=3$.) $\sqrt3$ is the distance itself.}
-\sol{72}{\textbf{(a)}\enspace $y_1=y_2=1$ at $x=0$: $\rho=\dfrac{(1+1)^{3/2}}{1}=2\sqrt2$. The option $\sqrt2$ uses the power $\frac12$ instead of $\frac32$.}
-\sol{73}{\textbf{(d)}\enspace Divide: $\dfrac{x^2+1}{x-1}=x+1+\dfrac{2}{x-1}$, so $y=x+1$. ($x=1$ is the vertical asymptote.)}
-\sol{74}{\textbf{(c)}\enspace $f'=3(x-1)^2\ge0$, zero only at $x=1$, where $f'$ does not change sign: an inflection point, not an extremum. (Cubic test: $b^2=9=3ac$, not $>$.)}
-\sol{75}{\textbf{(d)}\enspace $V=x(12-2x)^2$, $V'=(12-2x)(12-6x)=0\Rightarrow x=2$ ($x=6$ gives $V=0$). $V(2)=128$ beats $V(3)=108$ and $V(1)=100$.}
-\sol{76}{\textbf{(b)}\enspace Put $t=\sqrt x$, $dx/\sqrt x=2\,dt$: $2\int a^t\,dt=\dfrac{2a^t}{\ln a}=2a^{\sqrt x}\log_ae$ since $\frac1{\ln a}=\log_ae$. The option with $\log_ea$ multiplies by $\ln a$ instead of dividing.}
-\sol{77}{\textbf{(b)}\enspace Write it as $\int\sec^3x\,(\sec x\tan x)\,dx$ and put $u=\sec x$, $du=\sec x\tan x\,dx$: $\int u^3du=\frac{u^4}{4}$. Option (c) would need $\tan^3x\sec^2x$.}
-\sol{78}{\textbf{(a)}\enspace With $f=\log\sec x$, $f'=\frac{\sec x\tan x}{\sec x}=\tan x$, so the integrand is $e^x(f+f')$ and the integral is $e^xf=e^x\log\sec x$. Option (b) picks the wrong member of the pair as $f$.}
-\sol{79}{\textbf{(c)}\enspace With $f=\frac1x$, $f'=-\frac1{x^2}$, the integrand is $e^x(f+f')$, so the integral is $e^xf=\dfrac{e^x}{x}$.}
-\sol{80}{\textbf{(a)}\enspace Complete the square: $x^2+4x+13=(x+2)^2+3^2$. Then $\int\frac{dx}{u^2+a^2}=\frac1a\tan^{-1}\frac ua$ with $a=3$. Dropping $\frac1a$ is the usual slip.}
-\sol{81}{\textbf{(b)}\enspace $\dfrac{1}{x^2-9}=\dfrac16\Bigl(\dfrac1{x-3}-\dfrac1{x+3}\Bigr)$, giving $\dfrac16\ln\left|\dfrac{x-3}{x+3}\right|$. The swapped fraction has the wrong sign; $\ln|x+\sqrt{x^2-9}|$ is $\int\frac{dx}{\sqrt{x^2-9}}$.}
-\sol{82}{\textbf{(d)}\enspace By parts: $\frac{x e^{2x}}{2}-\int\frac{e^{2x}}{2}dx=\frac{xe^{2x}}2-\frac{e^{2x}}4=\frac{e^{2x}(2x-1)}{4}$. Differentiate to check: $\frac{2e^{2x}(2x-1)+2e^{2x}}{4}=xe^{2x}$.}
-\sol{83}{\textbf{(c)}\enspace By parts with $u=\ln x$, $dv=dx$: $x\ln x-\int x\cdot\frac1x\,dx=x\ln x-x$. $\frac{(\ln x)^2}{2}$ is $\int\frac{\ln x}{x}dx$.}
-\sol{84}{\textbf{(a)}\enspace Odd power: $\sin^3x=(1-\cos^2x)\sin x$; with $t=\cos x$, $-\int(1-t^2)dt=-t+\frac{t^3}{3}$. $\frac{\sin^4x}{4}$ would need an extra factor $\cos x$.}
-\sol{85}{\textbf{(b)}\enspace $1+\cos x=2\cos^2\frac x2$, so the integrand is $\frac12\sec^2\frac x2$, whose integral is $\tan\frac x2$ (the $\frac12$ cancels the chain factor 2). $-\cot\frac x2$ is $\int\frac{dx}{1-\cos x}$.}
-\sol{86}{\textbf{(d)}\enspace Partial fractions: $\dfrac{1}{x(x^2+1)}=\dfrac1x-\dfrac{x}{x^2+1}$, and $\int\frac{x}{x^2+1}dx=\frac12\ln(x^2+1)$.}
-\sol{87}{\textbf{(c)}\enspace Formula $\int e^{ax}\sin bx\,dx=\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}$ with $a=b=1$. The $+\cos x$ version is $\int e^x\cos x\,dx$.}
-\sol{88}{\textbf{(a)}\enspace $f(-x)=\dfrac{1}{-x-x^3}=-f(x)$: the integrand is odd, so the symmetric integral is 0. \emph{Note:} the integrand blows up at $x=0$, so the ordinary improper integral diverges; the source key (0) is the Cauchy principal value, which the stem now states. $2\int_0^a$ is the rule for \emph{even} functions.}
-\sol{89}{\textbf{(c)}\enspace Wallis, both powers even: $\dfrac{(3\cdot1)(3\cdot1)}{8\cdot6\cdot4\cdot2}\cdot\dfrac\pi2=\dfrac{9}{384}\cdot\dfrac\pi2=\dfrac{3\pi}{256}$. \emph{Source note:} the BEA key marks $\frac2{35}$, which is $\int_0^{\pi/2}\sin^4\theta\cos^3\theta\,d\theta$ (an odd power, no $\frac\pi2$). None of the printed options was correct, so options (c) and (d) have been replaced.}
-\sol{90}{\textbf{(b)}\enspace Wallis (powers not both even, so no $\frac\pi2$): $\dfrac{(2)(4\cdot2)}{8\cdot6\cdot4\cdot2}=\dfrac{16}{384}=\dfrac1{24}$.}
-\sol{91}{\textbf{(a)}\enspace $\int t\ln t\,dt=\frac{t^2}{2}\ln t-\frac{t^2}{4}$. So $\frac{x^2}{2}\ln x-\frac{x^2}4+\frac14=\frac14\Rightarrow\ln x=\frac12\Rightarrow x=\sqrt e$.}
-\sol{92}{\textbf{(b)}\enspace $x\sin x\ge0$ on $[0,\pi]$ and $\le0$ on $[\pi,2\pi]$. $\int_0^\pi x\sin x=\pi$, $\int_\pi^{2\pi}x\sin x=-3\pi$. Total $\pi+3\pi=4\pi$. Ignoring the modulus gives $\pi-3\pi=-2\pi$, hence the trap $k=2$. (Numerical-answer question; options added.)}
-\sol{93}{\textbf{(b)}\enspace $\int_0^1(1-x)^{-1/2}dx=\bigl[-2\sqrt{1-x}\bigr]_0^1=0+2=2$. It converges because the power $\frac12<1$. (Numerical-answer question; options added.)}
-\sol{94}{\textbf{(c)}\enspace Wallis, odd power: $\dfrac{4\cdot2}{5\cdot3\cdot1}=\dfrac8{15}$, with no $\frac\pi2$ factor. Adding $\frac\pi2$ gives $\frac{8\pi}{30}$; $\frac{16}{15}$ is $\int_0^\pi$.}
-\sol{95}{\textbf{(a)}\enspace King's rule $x\to3-x$ gives $I=\int_0^3\frac{\sqrt{3-x}}{\sqrt{3-x}+\sqrt x}dx$. Adding: $2I=\int_0^31\,dx=3$, so $I=\frac32$.}
-\sol{96}{\textbf{(b)}\enspace $\Gamma(\frac52)=\frac32\Gamma(\frac32)=\frac32\cdot\frac12\Gamma(\frac12)=\frac34\sqrt\pi$. $\frac{\sqrt\pi}2$ is $\Gamma(\frac32)$ and $\frac{15\sqrt\pi}{8}$ is $\Gamma(\frac72)$.}
-\sol{97}{\textbf{(b)}\enspace Reflection formula $\Gamma(m)\Gamma(1-m)=\dfrac{\pi}{\sin m\pi}$ with $m=\frac14$: $\dfrac{\pi}{\sin(\pi/4)}=\sqrt2\,\pi$~\cite{yt_avalon_c19}. Option (c) multiplies by $\sin\frac\pi4$ instead of dividing.}
-\sol{98}{\textbf{(d)}\enspace $B(5,3)=\dfrac{\Gamma(5)\Gamma(3)}{\Gamma(8)}=\dfrac{4!\,2!}{7!}=\dfrac{48}{5040}=\dfrac1{105}$. Remember $B(m,n)$ uses the powers \emph{plus one}.}
-\sol{99}{\textbf{(c)}\enspace $\int_0^\infty x^ne^{-ax}dx=\dfrac{n!}{a^{n+1}}=\dfrac{6}{2^4}=\dfrac38$. Using $a^n$ instead of $a^{n+1}$ gives $\frac34$.}
-\sol{100}{\textbf{(d)}\enspace Leibniz rule: $f(b(x))\,b'(x)=\cos(x^2)\cdot2x$. Forgetting $b'(x)$ gives $\cos x^2$.}
-\sol{101}{\textbf{(b)}\enspace Fundamental theorem: $\frac{dy}{dx}=\frac{1}{1+x^3}$, which is $\frac12$ at $x=1$. No integration is needed. Option (d) differentiates the denominator by mistake.}
-\sol{102}{\textbf{(a)}\enspace $\int_0^\pi xf(\sin x)\,dx=\frac\pi2\int_0^\pi f(\sin x)\,dx$, so $I=\frac\pi2\int_0^\pi\frac{\sin x}{1+\cos^2x}dx=\frac\pi2\bigl[-\tan^{-1}(\cos x)\bigr]_0^\pi=\frac\pi2\cdot\frac\pi2=\frac{\pi^2}{4}$.}
-\sol{103}{\textbf{(b)}\enspace Split at the integers: $\int_0^1 0+\int_1^2 1+\int_2^3 2=0+1+2=3$. $\frac92$ is $\int_0^3x\,dx$.}
-\sol{104}{\textbf{(a)}\enspace Split at the zero $x=\frac52$: $\int_0^{5/2}(5-2x)dx+\int_{5/2}^3(2x-5)dx=\frac{25}{4}+\frac14=\frac{13}{2}$~\cite{yt_avalon_c38}. Ignoring the modulus gives the signed value $-6$ (option (c)).}
-\sol{105}{\textbf{(a)}\enspace $\int_1^\infty x^{-p}dx$ converges iff $p>1$ (here $p=\frac32$, value 2). $\int_0^1x^{-p}dx$ converges iff $p<1$, so $p=1$ and $p=2$ both diverge there; $\int_1^\infty\frac{dx}{x}$ diverges (logarithm).}
-\sol{106}{\textbf{(d)}\enspace Limit of a sum: divide top and bottom by $n^4$: $\frac1n\sum\frac{(r/n)^3}{(r/n)^4+1}\to\int_0^1\frac{x^3}{1+x^4}dx=\frac14\bigl[\ln(1+x^4)\bigr]_0^1=\frac14\ln2$. Option (a) uses the factor $\frac12$ of $\int\frac{x}{1+x^2}$.}
-\sol{107}{\textbf{(b)}\enspace Inner: $\int_0^x xy\,dy=\frac{x^3}{2}$. Outer: $\int_0^1\frac{x^3}{2}dx=\frac18$. Using limits $0..1$ for both gives $\frac14$.}
-\sol{108}{\textbf{(b)}\enspace The line is $y=\frac abx$; $V=\pi\int_0^b\frac{a^2}{b^2}x^2dx=\frac13\pi a^2b$: a cone of radius $a$ (the $y$-value at the far end) and height $b$. \emph{Source note:} options (b) and (d) were printed identically on the scan; (d) has been replaced.}
-\sol{109}{\textbf{(b)}\enspace Shells: $V=2\pi\int_0^2x\,(2x-x^2)\,dx=2\pi\left[\frac{2x^3}{3}-\frac{x^4}{4}\right]_0^2=2\pi\left(\frac{16}{3}-4\right)=\frac{8\pi}{3}$. Revolving about the $x$-axis instead gives $\pi\int_0^2(4x^2-x^4)dx=\frac{64\pi}{15}$. (Option (c) printed as ``$\frac{10}{\pi}$' in the source; read as $\frac{10\pi}{3}$.)}
-\sol{110}{\textbf{(b)}\enspace The latus rectum is $x=a$: $A=2\int_0^a2\sqrt{ax}\,dx=4\sqrt a\cdot\frac23a^{3/2}=\frac83a^2$. Area must have dimension length$^2$, which rules out (a) and (c); (d) is only the half above the axis.}
-\sol{111}{\textbf{(c)}\enspace The curves meet at $x=0,1$, and $x\ge x^2$ there: $\int_0^1(x-x^2)dx=\frac12-\frac13=\frac16$. $\frac13$ is just the area under $y=x^2$.}
-\sol{112}{\textbf{(d)}\enspace Area $=\pi ab=\pi\cdot3\cdot2=6\pi$. Using $a^2=9$, $b^2=4$ directly gives $36\pi$.}
-\sol{113}{\textbf{(a)}\enspace $y'=\sqrt x$, $L=\int_0^8\sqrt{1+x}\,dx=\frac23\bigl[(1+x)^{3/2}\bigr]_0^8=\frac23(27-1)=\frac{52}{3}$. Forgetting the lower limit gives $18$.}
-\sol{114}{\textbf{(c)}\enspace Disc method: $\pi\int_0^4(\sqrt x)^2dx=\pi\cdot\frac{16}{2}=8\pi$. $\frac{16\pi}{3}$ comes from $\pi\int y\,dx$ (not squaring $y$).}
-\sol{115}{\textbf{(a)}\enspace Mean $=\frac1\pi\int_0^\pi\sin x\,dx=\frac2\pi\approx0.637$. $2$ is the integral itself (forgot to divide by the interval length).}
-\sol{116}{\textbf{(d)}\enspace $A=\frac12\int_0^{2\pi}a^2(1+\cos\theta)^2d\theta=\frac{a^2}{2}\bigl(2\pi+0+\pi\bigr)=\frac{3\pi a^2}{2}$. Dropping the polar factor $\frac12$ gives $3\pi a^2$.}
-\sol{117}{\textbf{(b)}\enspace They meet at $(0,0)$ and $(4,4)$. Area $=\int_0^4\bigl(2\sqrt x-\frac{x^2}{4}\bigr)dx=\frac{32}{3}-\frac{16}{3}=\frac{16}{3}$ (the formula $\frac{16a^2}{3}$ with $a=1$).}
-\sol{118}{\textbf{(a)}\enspace Area needs $|\sin x|$: $2\int_0^\pi\sin x\,dx=4$. The signed integral $\int_0^{2\pi}\sin x\,dx=0$ is the trap.}
-\sol{119}{\textbf{(c)}\enspace The highest derivative is $y''$ (order 2), and it appears to the first power (degree 1). The cube belongs to $y'$, which is not the highest derivative. (Source options truncated; options rebuilt.)}
-\sol{120}{\textbf{(a)}\enspace Remove the fractional power first: $\left(y''\right)^{2/3}=3y'-4\Rightarrow(y'')^2=(3y'-4)^3$. The highest derivative $y''$ now appears squared: degree 2 (order 2). The cube sits on $y'$, which is not the highest derivative, so (c) is the trap.}
-\sol{121}{\textbf{(d)}\enspace Integrate: $\frac{x^2}{2}-\frac{y^2}{2}=c\Rightarrow x^2-y^2=k$, rectangular hyperbolas. With a plus sign ($x\,dx+y\,dy=0$) it would be circles.}
-\sol{122}{\textbf{(c)}\enspace $\frac{dy}{y}=\frac{dx}{x}\Rightarrow\ln y=\ln x+\ln c\Rightarrow y=cx$: straight lines through the origin. $x\,dy+y\,dx=0$ would give $xy=c$, the rectangular hyperbola of (a).}
-\sol{123}{\textbf{(b)}\enspace The general solution is $x=Ce^{-3t}$; $C=2$ fits. Check $3e^{-t}$: $-3e^{-t}+9e^{-t}\neq0$.}
-\sol{124}{\textbf{(a)}\enspace Repeated root $m=-2$: $(m+2)^2=m^2+4m+4$. The others have roots $\pm2i$, $\{-1,-2\}$ and $\{-2,-3\}$.}
-\sol{125}{\textbf{(b)}\enspace AE $m^2-5m+6=0\Rightarrow m=2,3$. Only $e^{2x}+e^{3x}$ uses both roots with the right signs. (Option (d) rebuilt; the source snippet was truncated.)}
-\sol{126}{\textbf{(c)}\enspace AE $(m-3)^2=0$: repeated root $m=3$, so $y=(C_1+C_2x)e^{3x}$. $e^{-3x}$ has the wrong sign; $\pm3$ and $\pm3i$ belong to $m^2-9$ and $m^2+9$. (Options (c), (d) rebuilt from a truncated snippet.)}
-\sol{127}{\textbf{(d)}\enspace Clear the radical: $\rho^2(y'')^2=\bigl[1+(y')^2\bigr]^3$. Highest derivative $y''$ appears squared: order 2, degree 2. A degree is always a positive integer, so $\frac32$ is impossible.}
-\sol{128}{\textbf{(c)}\enspace IF $=e^{2x}$: $(ye^{2x})'=e^{x}\Rightarrow ye^{2x}=e^x+C\Rightarrow y=e^{-x}+Ce^{-2x}$.}
-\sol{129}{\textbf{(c)}\enspace Divide by $x$: $y'+\frac5xy=x^2$, so $P=\frac5x$ and IF $=e^{5\ln x}=x^5$. Option (b) is $P$ itself, not $e^{\int P\,dx}$.}
-\sol{130}{\textbf{(b)}\enspace Bernoulli with $n=3$: $z=y^{1-n}=y^{-2}$, giving $z'-2Pz=-2Q$. $y^{-3}$ is the factor you divide by, not the new variable.}
-\sol{131}{\textbf{(c)}\enspace $M_y=2x=N_x$ (exact). $\int M\,dx=x^2y+3x$; the term of $N$ free of $x$ is $4y$, giving $2y^2$. Total $x^2y+3x+2y^2=c$.}
-\sol{132}{\textbf{(a)}\enspace Homogeneous (or linear): $y'-\frac yx=1$, IF $=\frac1x$, $(y/x)'=\frac1x\Rightarrow\frac yx=\ln x+c$. So $y=x\ln x+cx$.}
-\sol{133}{\textbf{(b)}\enspace AE $m^2+2m+5=0\Rightarrow m=-1\pm2i$: $\alpha=-1$, $\beta=2$. Swapping $\alpha$ and $\beta$ gives the third option; the last one wrongly factorises.}
-\sol{134}{\textbf{(d)}\enspace Failure case ($D^2\to-4$ makes the denominator 0): $\frac{1}{D^2+a^2}\sin ax=-\frac{x}{2a}\cos ax$ with $a=2$, giving $-\frac x4\cos2x$. $\frac x4\sin2x$ is the PI for $\cos2x$.}
-\sol{135}{\textbf{(a)}\enspace Treat each term separately. $1=e^{0x}$: put $D=0$, giving $\frac16$. For $e^{3x}$, $f(3)=9-15+6=0$ (failure case), so PI $=x\dfrac{e^{3x}}{f'(3)}=x\dfrac{e^{3x}}{2\cdot3-5}=xe^{3x}$. \emph{Source note:} the class board ends with $1+xe^{3x}$ (option (b)), a slip in the last line; substituting it gives $6+e^{3x}$, not $1+e^{3x}$~\cite{yt_avalon_c43}.}
-\sol{136}{\textbf{(b)}\enspace $\frac{e^{ax}}{f(a)}$ with $f(3)=9-9+2=2$. $\frac{e^{3x}}{20}$ comes from $9+9+2$ (sign slip); $xe^{3x}$ is for the failure case, which this is not.}
-\sol{137}{\textbf{(c)}\enspace Cauchy--Euler: $m(m-1)+m-4=m^2-4=0\Rightarrow m=\pm2$. So $y=c_1x^2+c_2x^{-2}$. Exponentials are the answer only for constant coefficients.}
-\sol{138}{\textbf{(d)}\enspace $N=N_0e^{kt}$ with $k=\frac{\ln2}{10}$. Tripling: $t=\frac{\ln3}{k}=10\frac{\ln3}{\ln2}=10(1.585)\approx15.8$ years. $15$ years assumes linear growth.}
-\sol{139}{\textbf{(c)}\enspace $y=c_1\cos x+c_2\sin x$; $y(0)=c_1=0$; $y'(0)=c_2=2$. $\sin2x$ satisfies the initial conditions but not the equation ($y''=-4y$).}
-\end{solutions}

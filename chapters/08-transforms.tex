@@ -460,193 +460,126 @@ The first three items are real IOE MSc entrance questions (2076 and an undated o
 \begin{mcqs}
 % --- Past IOE MSc questions ---
 \mcq{\tagpast{Past 2076}{yt_avalon_Kw36dmNOg68}}{What is the Laplace transform of $f(t)=t^2$?}{$\dfrac{\Gamma(2)}{s^3}$}{$\dfrac{s^3}{2}$}{$\dfrac{2}{s^3}$}{$\dfrac{1}{s^3}$}
+\qans{c}{$\Lap\{t^n\}=\dfrac{n!}{s^{n+1}}=\dfrac{\Gamma(n+1)}{s^{n+1}}$; with $n=2$, $\dfrac{2!}{s^3}=\dfrac{\Gamma(3)}{s^3}=\dfrac2{s^3}$. Option (a) uses $\Gamma(n)$ instead of $\Gamma(n+1)$ ($\Gamma(2)=1$, so it equals (d)); (b) is upside down. The same item appears again in the year-unmarked part of the old-question list with options $\frac{2!}{s^3}$, $\frac{3!}{s^4}$, $\frac{4!}{s^5}$, none; the answer there is $\frac{2!}{s^3}$. (The 2076 options overlap on the source screen and are read as shown.)}
 \mcq{\tagpast{Past 2076}{yt_avalon_Kw36dmNOg68}}{$\Lap\{e^{3t}-e^{-3t}\}=$}{$\dfrac{6}{s^2-9}$}{$\dfrac{6}{s^2+9}$}{$\dfrac{s}{s^2-9}$}{$\dfrac{s}{s^2+9}$}
+\qans{a}{Linearity: $\dfrac1{s-3}-\dfrac1{s+3}=\dfrac{(s+3)-(s-3)}{s^2-9}=\dfrac6{s^2-9}$. Equivalently $e^{3t}-e^{-3t}=2\sinh3t\to2\cdot\frac{3}{s^2-9}$. Option (c) is $\Lap\{\cosh3t\}$ (that needs a \emph{plus} sign between the exponentials); (b) and (d) are the circular $\sin$/$\cos$ forms.}
 \mcq{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{The inverse Laplace transform of $\dfrac{s}{s^2+a^2}$ is}{$\cos at$}{$\sin at$}{$\sin^2 at$}{$\cos^2 at$}
+\qans{a}{Table: $\Lap\{\cos at\}=\dfrac{s}{s^2+a^2}$ ($s$ on top for cosine). Option (b) would need $a$ on top; squares of $\sin$ and $\cos$ have transforms with $s(s^2+4a^2)$ below.}
 % --- Laplace table ---
 \mcq{\tagmodel{m2_promod_bea2074}}{Laplace transform of $f(t)=\begin{cases}k, & 0<t<c\\ 0, & t\ge c\end{cases}$ is}{$-\dfrac{k}{s}e^{-cs}$}{$\dfrac{k}{s}\left(1+e^{-cs}\right)$}{$\dfrac{k}{s}\left(1-e^{-cs}\right)$}{$\dfrac{k}{s}\left(1+e^{cs}\right)$}
+\qans{c}{$\int_0^c ke^{-st}dt=\frac ks(1-e^{-cs})$; equivalently $f=k[u(t)-u(t-c)]$. Check: as $c\to\infty$ the answer must tend to $\frac ks$, which only (c) does.}
 \mcq{\tagmodel{m2_promod_bea2074}}{Laplace transform of $t^n e^{at}$ is}{$\dfrac{n!}{(s-a)^{n+1}}$}{$\dfrac{n!}{(s+a)^{n+1}}$}{$\dfrac{n!}{(s-a)^{n}}$}{none of the above}
+\qans{a}{$\Lap\{t^n\}=\frac{n!}{s^{n+1}}$; the first shifting theorem replaces $s$ by $s-a$. Option (b) is the transform of $t^ne^{-at}$; (c) has the wrong power.}
 \mcq{\tagext{GATE EC 1997}{m2_goec_laplace}}{The Laplace transform of $e^{\alpha t}\cos(\alpha t)$ is equal to}{$\dfrac{s-\alpha}{(s-\alpha)^2+\alpha^2}$}{$\dfrac{s+\alpha}{(s-\alpha)^2+\alpha^2}$}{$\dfrac{1}{(s-\alpha)^2}$}{$\dfrac{s}{(s-\alpha)^2+\alpha^2}$}
+\qans{a}{$\Lap\{\cos\alpha t\}=\frac{s}{s^2+\alpha^2}$; replace $s$ by $s-\alpha$ in \emph{both} numerator and denominator. Option (d) shifts only the denominator. (Options (c), (d) rebuilt; source truncated.)}
 \mcq{\tagext{GATE EC 2005}{m2_examside_ecetransform}}{In what range should $\operatorname{Re}(s)$ remain so that the Laplace transform of the function $e^{(a+2)t+5}$ exists?}{$\operatorname{Re}(s)>a+7$}{$\operatorname{Re}(s)<2$}{$\operatorname{Re}(s)>a+5$}{$\operatorname{Re}(s)>a+2$}
+\qans{d}{$e^{(a+2)t+5}=e^5e^{(a+2)t}$, whose transform $\frac{e^5}{s-(a+2)}$ exists for $\operatorname{Re}s>a+2$. The constant factor $e^5$ does not affect convergence. (Distractors rebuilt; source options truncated.)}
 \mcq{\tagpractice}{$\Lap\{\sin^2 2t\}=$}{$\dfrac{4}{(s^2+4)^2}$}{$\dfrac{8}{s(s^2+16)}$}{$\dfrac{2}{s(s^2+16)}$}{$\dfrac{8}{s(s^2+4)}$}
+\qans{b}{$\sin^22t=\frac12(1-\cos4t)\Rightarrow\frac12\bigl(\frac1s-\frac{s}{s^2+16}\bigr)=\frac{8}{s(s^2+16)}$. Squaring $\frac{2}{s^2+4}$ (option (a)) is wrong: $\Lap\{f^2\}\neq F^2$.}
 \mcq{\tagpractice}{$\Lap\{\sin^2 t\}+\Lap\{\cos^2 t\}=$}{$\dfrac{2}{s^2+4}$}{$\dfrac{1}{s}$}{$\dfrac{s^2+2}{s(s^2+4)}$}{$\dfrac{s}{s^2+1}$}
+\qans{b}{By linearity the sum is $\Lap\{\sin^2t+\cos^2t\}=\Lap\{1\}=\dfrac1s$: no table work needed. Option (c) is $\Lap\{\cos^2t\}$ alone, and (a) is the classic error of squaring $\frac{1}{s^2+1}$.}
 \mcq{\tagpractice}{Which of the following functions does \emph{not} have a Laplace transform?}{$t^{-1/2}$}{$t^{10}e^{5t}$}{$e^{t^2}$}{$\cosh 3t$}
+\qans{c}{$e^{t^2}$ grows faster than every $Me^{\alpha t}$ (not of exponential order), so $\int_0^\infty e^{-st}e^{t^2}dt$ diverges for every $s$. $t^{-1/2}$ is unbounded at $0$ but still has $\Lap=\sqrt{\pi/s}$: the existence conditions are only sufficient.}
 \mcq{\tagpractice}{$\Lap\{\sqrt t\,\}=$}{$\sqrt{\dfrac{\pi}{s}}$}{$\dfrac{1}{2s^{3/2}}$}{$\dfrac{\sqrt\pi}{s^{3/2}}$}{$\dfrac{\sqrt\pi}{2s^{3/2}}$}
+\qans{d}{$\Lap\{t^\nu\}=\frac{\Gamma(\nu+1)}{s^{\nu+1}}$ with $\nu=\frac12$: $\Gamma(\frac32)=\frac{\sqrt\pi}{2}$, giving $\frac{\sqrt\pi}{2s^{3/2}}$. Option (a) is $\Lap\{t^{-1/2}\}$.}
 \mcq{\tagpractice}{The unit step function is $u(t-a)=0$ for $t<a$ and $1$ for $t>a$. Then $\Lap\{3\,u(t-2)\}=$}{$\dfrac{3e^{2s}}{s}$}{$3e^{-2s}$}{$\dfrac{3e^{-2s}}{s^2}$}{$\dfrac{3e^{-2s}}{s}$}
+\qans{d}{$\int_2^\infty3e^{-st}dt=\dfrac{3e^{-2s}}{s}$, i.e.\ $\Lap\{u(t-a)\}=\dfrac{e^{-as}}{s}$. Option (a) has the wrong sign in the exponent; (b) is $\Lap\{3\delta(t-2)\}$; (c) is $\Lap\{3(t-2)u(t-2)\}$.}
 % --- Laplace theorems ---
 \mcq{\tagext{GATE EC 1999}{m2_goec_laplace}}{If $\Lap[f(t)]=F(s)$, then $\Lap[f(t-T)\,u(t-T)]$ is equal to}{$e^{sT}F(s)$}{$e^{-sT}F(s)$}{$\dfrac{F(s)}{1-e^{sT}}$}{$F(s-T)$}
+\qans{b}{Second shifting (time-delay) theorem: delaying by $T$ multiplies the transform by $e^{-sT}$. Option (d) confuses it with the first shift (multiplying by $e^{Tt}$); (c) looks like the periodic-function formula. (Source prints $f(t-T)$; the delayed function is understood as $f(t-T)u(t-T)$. Options (c), (d) partly rebuilt.)}
 \mcq{\tagext{GATE EC 1995}{m2_examside_ecetransform}}{If $\Lap[f(t)]=\dfrac{2(s+1)}{s^{2}+2s+5}$, then $f(0^+)$ and $f(\infty)$ are given by}{$0,\ 2$ respectively}{$2,\ 0$ respectively}{$0,\ 1$ respectively}{$2,\ $ does not exist}
+\qans{b}{IVT: $\lim_{s\to\infty}\frac{2s(s+1)}{s^2+2s+5}=2$. Poles $-1\pm2j$ are in the LHP, so FVT gives $\lim_{s\to0}sF=0$. Indeed $f=2e^{-t}\cos2t$. (Options (c), (d) rebuilt; source truncated.)}
 \mcq{\tagext{GATE EC 2026}{m2_goec_laplace}}{The Laplace transform of the signal $x(t)=u(t-2)*\bigl(t\,u(t)\bigr)$, where $*$ denotes convolution, is}{$\dfrac{e^{-2s}}{s^{2}}$}{$\dfrac{e^{2s}}{s^{3}}$}{$\dfrac{e^{-2s}}{s^{3}}$}{$\dfrac{e^{-2s}}{s^{2}(s-2)}$}
+\qans{c}{Convolution becomes a product: $\Lap\{u(t-2)\}\cdot\Lap\{t\}=\frac{e^{-2s}}{s}\cdot\frac{1}{s^2}=\frac{e^{-2s}}{s^3}$. (Source options truncated; options rebuilt around the computed answer.)}
 \mcq{\tagext{IOE B.E.\ EM-II 2082}{m2_sjmath_laplacedirect}}{$\Lap\{t\sin 3t\}=$}{$\dfrac{3}{(s^2+9)^2}$}{$\dfrac{-6s}{(s^2+9)^2}$}{$\dfrac{s^2-9}{(s^2+9)^2}$}{$\dfrac{6s}{(s^2+9)^2}$}
+\qans{d}{$\Lap\{tf\}=-F'(s)=-\frac{d}{ds}\frac{3}{s^2+9}=\frac{6s}{(s^2+9)^2}$. Option (b) forgets the minus sign; (c) is $\Lap\{t\cos3t\}$.}
 \mcq{\tagext{IOE B.E.\ EM-II 2081, 2083}{m2_sjmath_laplacedirect}}{$\Lap\left\{\dfrac{1-e^{t}}{t}\right\}=$ \ ($s>1$)}{$\ln\dfrac{s-1}{s}$}{$\ln\dfrac{s}{s-1}$}{$\dfrac1s-\dfrac{1}{s-1}$}{$\dfrac{1}{s(s-1)}$}
+\qans{a}{Division by $t$: $\int_s^\infty\bigl(\frac1u-\frac1{u-1}\bigr)du=\bigl[\ln\frac{u}{u-1}\bigr]_s^\infty=0-\ln\frac{s}{s-1}=\ln\frac{s-1}{s}$. Option (b) has the sign reversed (note $1-e^t<0$, and $\ln\frac{s-1}{s}<0$). Option (c) is $F(s)$ itself.}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{The Laplace transform of $\dfrac{\sin t}{t}$ is}{$\dfrac{\pi}{2}-\cos^{-1}s$}{$\dfrac{\pi}{2}-\tan^{-1}s$}{$\sin^{-1}s$}{$\dfrac{\pi}{2}-\sin^{-1}s$}
+\qans{b}{Division by $t$: $\displaystyle\int_s^\infty\frac{du}{u^2+1}=\Bigl[\tan^{-1}u\Bigr]_s^\infty=\frac\pi2-\tan^{-1}s=\cot^{-1}s=\tan^{-1}\frac1s$. The other options contain $\sin^{-1}s$ or $\cos^{-1}s$, which are not even defined for $s>1$.}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{The Laplace transform of $t\,e^{2t}\sin4t$ is}{$\dfrac{8s}{(s^2+16)^2}$}{$\dfrac{8(s-2)}{(s^2-4s+20)^2}$}{$\dfrac{8}{(s^2-4s+20)^2}$}{$\dfrac{8(s-2)}{s^2+16}$}
+\qans{b}{$\Lap\{t\sin4t\}=-\frac{d}{ds}\frac{4}{s^2+16}=\frac{8s}{(s^2+16)^2}$; then shift $s\to s-2$: $(s-2)^2+16=s^2-4s+20$, giving $\frac{8(s-2)}{(s^2-4s+20)^2}$. Option (a) is unshifted; (d) shifts only the numerator. (Corrected: the source printed option (b) with denominator $s^2-4s+2$ and no square, so no printed option was right; the source key was (b).)}
 \mcq{\tagpractice}{If $\Lap\{f(t)\}=\dfrac{1}{s(s+1)}$, then $\Lap\{f(2t)\}=$}{$\dfrac{1}{2s(2s+1)}$}{$\dfrac{1}{s(s+2)}$}{$\dfrac{4}{s(s+2)}$}{$\dfrac{2}{s(s+2)}$}
+\qans{d}{$\Lap\{f(at)\}=\frac1aF(\frac sa)=\frac12\cdot\frac{1}{\frac s2(\frac s2+1)}=\frac12\cdot\frac{4}{s(s+2)}=\frac2{s(s+2)}$. Option (c) forgets the $\frac1a$; (a) uses $F(as)$. Check: $f=1-e^{-t}$, $f(2t)=1-e^{-2t}\to\frac1s-\frac1{s+2}=\frac2{s(s+2)}$.}
 \mcq{\tagpractice}{$\Lap\{t\,u(t-1)\}=$}{$e^{-s}\left(\dfrac{1}{s^2}+\dfrac1s\right)$}{$\dfrac{e^{-s}}{s^2}$}{$e^{-s}\left(\dfrac{1}{s^2}-\dfrac1s\right)$}{$\dfrac{e^{-s}}{s^2}+\dfrac1s$}
+\qans{a}{Write $t=(t-1)+1$: $t\,u(t-1)=(t-1)u(t-1)+u(t-1)\to e^{-s}\bigl(\frac1{s^2}+\frac1s\bigr)$. Option (b) is $\Lap\{(t-1)u(t-1)\}$ --- the trap of shifting without rewriting $t$.}
 \mcq{\tagpractice}{Using Laplace transforms, $\displaystyle\int_0^\infty t\,e^{-3t}\sin t\,dt=$}{$\dfrac{1}{10}$}{$\dfrac{3}{50}$}{$\dfrac{6}{10}$}{$\dfrac{3}{100}$}
+\qans{b}{$\int_0^\infty e^{-st}t\sin t\,dt=\Lap\{t\sin t\}=\frac{2s}{(s^2+1)^2}$; at $s=3$: $\frac{6}{100}=\frac3{50}$. Option (a) is $\Lap\{\sin t\}$ at $s=3$.}
 \mcq{\tagpractice}{$\Lap\left\{\displaystyle\int_0^t e^{-\tau}\cos\tau\,d\tau\right\}=$}{$\dfrac{s+1}{s^2+2s+2}$}{$\dfrac{s}{(s+1)(s^2+1)}$}{$\dfrac{s(s+1)}{s^2+2s+2}$}{$\dfrac{s+1}{s\,(s^2+2s+2)}$}
+\qans{d}{$\Lap\{e^{-t}\cos t\}=\frac{s+1}{(s+1)^2+1}$; integration from $0$ to $t$ divides by $s$. Option (c) multiplies by $s$ (that is differentiation).}
 \mcq{\tagpractice}{If $\Lap\{y(t)\}=Y(s)$, $y(0)=1$ and $y'(0)=2$, then $\Lap\{y''(t)\}=$}{$s^2Y-2s-1$}{$s^2Y+s+2$}{$s^2Y-s-2$}{$s^2Y-s$}
+\qans{c}{$\Lap\{y''\}=s^2Y-sy(0)-y'(0)=s^2Y-s-2$. Option (a) swaps the roles of $y(0)$ and $y'(0)$.}
 \mcq{\tagpractice}{For $F(s)=\dfrac{5}{s(s^2+4)}$, the final value $\lim_{t\to\infty}f(t)$ is}{$\dfrac54$}{does not exist}{$0$}{$\infty$}
+\qans{b}{$sF(s)=\frac5{s^2+4}$ has poles at $\pm2j$ on the imaginary axis, so FVT does not apply. Indeed $f=\frac54(1-\cos2t)$ oscillates between $0$ and $\frac52$. Blindly using FVT gives the trap $\frac54$ (which is only the average value).}
 % --- Inverse Laplace and ODEs ---
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{The inverse Laplace transform of $\dfrac{1}{(s-2)(s+4)}$ is}{$\tfrac16e^{2t}+\tfrac16e^{-4t}$}{$\tfrac16e^{2t}-\tfrac16e^{-4t}$}{$\tfrac16e^{4t}+e^{2t}$}{$e^{2t}-e^{-4t}$}
+\qans{b}{Cover-up: at $s=2$, $\frac1{2+4}=\frac16$; at $s=-4$, $\frac1{-4-2}=-\frac16$. So $f=\frac16(e^{2t}-e^{-4t})$. Check: $f(0)$ must be $\lim sF=0$, which rules out (a) and (c); (d) forgets the factor $\frac16$.}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{The inverse Laplace transform of $\dfrac{s}{s^2-9}$ is}{$\sin3t$}{$\cos3t$}{$\sinh3t$}{$\cosh3t$}
+\qans{d}{$\Lap\{\cosh at\}=\dfrac{s}{s^2-a^2}$ with $a=3$. Option (b) belongs to $s^2+9$; (c) would need $3$ on top. (The source printed option (d) as ``$\cos\lambda3t$'', a garbled $\cosh3t$; its key (d) is right.)}
 \mcq{\tagmodel{m2_promod_bea2074}}{Inverse Laplace transform of $\dfrac{s}{(s+3)^2+1}$ is}{$e^{-3t}(\cos t-3\sin t)$}{$e^{-3t}(\cos t+3\sin t)$}{$e^{-3t}(3\sin t-\cos t)$}{$e^{-3t}(3\sin t+\cos t)$}
+\qans{a}{Write $s=(s+3)-3$: $\frac{s+3}{(s+3)^2+1}-\frac{3}{(s+3)^2+1}\to e^{-3t}\cos t-3e^{-3t}\sin t$. Quick check: $f(0^+)=\lim sF=1$, which rules out (c); and $f'(0)=\lim s(sF-1)=-6$ picks (a) over (b), (d).}
 \mcq{\tagext{IOE B.E.\ EM-II 2082}{m2_sjmath_laplaceinv}}{$\Lap^{-1}\left\{\cot^{-1}(s+1)\right\}=$}{$e^{-t}\sin t$}{$\dfrac{e^{t}\sin t}{t}$}{$\dfrac{e^{-t}\cos t}{t}$}{$\dfrac{e^{-t}\sin t}{t}$}
+\qans{d}{$\frac{d}{ds}\cot^{-1}(s+1)=-\frac{1}{(s+1)^2+1}$, whose inverse is $-e^{-t}\sin t$. Since $\Lap\{tf\}=-F'$, $tf=e^{-t}\sin t$, so $f=\frac{e^{-t}\sin t}{t}$.}
 \mcq{\tagext{IOE B.E.\ EM-II 2081}{m2_sjmath_laplaceinv}}{$\Lap^{-1}\left\{\dfrac{s}{(s+2)^3}\right\}=$}{$\tfrac12t^2e^{-2t}$}{$(t-t^2)e^{-2t}$}{$(t-2t^2)e^{-2t}$}{$(1-t)e^{-2t}$}
+\qans{b}{$\frac{s}{(s+2)^3}=\frac{(s+2)-2}{(s+2)^3}=\frac1{(s+2)^2}-\frac2{(s+2)^3}\to te^{-2t}-2\cdot\frac{t^2}{2}e^{-2t}$. Option (c) forgets to divide by $2!$. (Source gives no answer; solved here.)}
 \mcq{\tagext{IOE B.E.\ EM-II 2083}{m2_sjmath_laplaceode}}{The solution of $y''+4y'+4y=e^{-t}$ with $y(0)=0$, $y'(0)=0$ is}{$e^{-t}-(1+2t)e^{-2t}$}{$e^{-t}-e^{-2t}$}{$e^{-t}-(1+t)e^{-2t}$}{$e^{-t}+(1+t)e^{-2t}$}
+\qans{c}{$(s+2)^2Y=\frac1{s+1}\Rightarrow Y=\frac1{(s+1)(s+2)^2}=\frac1{s+1}-\frac1{s+2}-\frac1{(s+2)^2}$, so $y=e^{-t}-e^{-2t}-te^{-2t}$. Check: (a) gives $y'(0)=-1+2-2=-1\neq0$; (d) gives $y(0)=2$. (The source listing omits the initial conditions; $y(0)=y'(0)=0$ are the ones matching its answer.)}
 \mcq{\tagext{IOE B.E.\ EM-II 2081}{m2_sjmath_laplaceode}}{If $y''-y'+6y=e^{-t}$ with $y(0)=y'(0)=0$, then $Y(s)=\Lap\{y\}$ is}{$\dfrac{1}{(s-1)(s^2-s+6)}$}{$\dfrac{1}{(s+1)(s^2+s+6)}$}{$\dfrac{1}{(s+1)(s^2-s+6)}$}{$\dfrac{s+1}{s^2-s+6}$}
+\qans{c}{With zero initial conditions, $(s^2-s+6)Y=\frac1{s+1}$. Option (b) flips the sign of the $y'$ term. (The source gives neither initial conditions nor answer; zero conditions are assumed and the question is recast as an MCQ.)}
 \mcq{\tagpractice}{$\Lap^{-1}\left\{\dfrac{3s+2}{s^2+4}\right\}=$}{$3\cos2t+2\sin2t$}{$3\cos2t+\sin2t$}{$3\cos4t+\sin4t$}{$3\cosh2t+\sinh2t$}
+\qans{b}{$3\frac{s}{s^2+4}+\frac{2}{s^2+4}\to3\cos2t+\sin2t$. Option (a) forgets that $\frac{2}{s^2+4}$ (not $\frac{1}{s^2+4}$) is $\sin2t$; (d) belongs to $s^2-4$.}
 \mcq{\tagpractice}{$\Lap^{-1}\left\{\dfrac{e^{-2s}}{s^2}\right\}=$}{$t\,u(t-2)$}{$(t+2)\,u(t+2)$}{$t-2$}{$(t-2)\,u(t-2)$}
+\qans{d}{$\Lap^{-1}\{\frac1{s^2}\}=t$; the factor $e^{-2s}$ delays it: $(t-2)u(t-2)$. Option (c) misses the step (it would be negative for $t<2$).}
 \mcq{\tagpractice}{$\Lap^{-1}\left\{\dfrac{1}{s^2+2s+5}\right\}=$}{$\tfrac12e^{-t}\sin2t$}{$e^{-t}\sin2t$}{$\tfrac12e^{t}\sin2t$}{$e^{-t}\cos2t$}
+\qans{a}{$s^2+2s+5=(s+1)^2+4$, so $\frac{1}{2}\cdot\frac{2}{(s+1)^2+4}\to\frac12e^{-t}\sin2t$. Option (b) forgets the $\frac12$.}
 \mcq{\tagpractice}{The solution of $y'+2y=4$, $y(0)=1$, is}{$2+e^{-2t}$}{$1+e^{-2t}$}{$2-e^{-2t}$}{$2-e^{2t}$}
+\qans{c}{$sY-1+2Y=\frac4s\Rightarrow Y=\frac{s+4}{s(s+2)}=\frac2s-\frac1{s+2}$, so $y=2-e^{-2t}$. Check $y(0)=1$: (a) gives 3 and (b) gives 2; (d) is unstable.}
 \mcq{\tagpractice}{The solution of $y''+y=0$, $y(0)=1$, $y'(0)=2$, is}{$\cos t+2\sin t$}{$2\cos t+\sin t$}{$\cosh t+2\sinh t$}{$\cos t-2\sin t$}
+\qans{a}{$s^2Y-s-2+Y=0\Rightarrow Y=\frac{s+2}{s^2+1}\to\cos t+2\sin t$. Option (b) has $y(0)=2$.}
 % --- Fourier series ---
 \mcq{\tagpractice}{The period of $|\sin3x|$ is}{$\dfrac{2\pi}{3}$}{$\dfrac{\pi}{3}$}{$\pi$}{$\dfrac{\pi}{6}$}
+\qans{b}{$\sin3x$ has period $\frac{2\pi}{3}$; taking the modulus folds the negative half up, so the period halves: $\frac{2\pi/3}{2}=\frac\pi3$. Option (a) is the period of $\sin3x$ itself; (c) is the period of $|\sin x|$.}
 \mcqlong{\tagmodel{m2_promod_bea2074}}{The Fourier series of the function $f(x)=x$, $-\pi<x<\pi$, is}{$2\displaystyle\sum_{n=1}^{\infty}(-1)^{n+1}\frac{\sin nx}{n}$}{$2\displaystyle\sum_{n=1}^{\infty}(-1)^{n}\frac{\sin nx}{n}$}{$\displaystyle\sum_{n=1}^{\infty}\frac{\sin nx}{n}$}{$\displaystyle\sum_{n=1}^{\infty}(-1)^n\frac{\sin nx}{n^2}$}
+\qans{a}{$f$ is odd, so only $b_n=\frac2\pi\int_0^\pi x\sin nx\,dx=-\frac{2\cos n\pi}{n}=\frac{2(-1)^{n+1}}{n}$. Sign check: $b_1=2>0$ because $x\sin x\ge0$ on $(-\pi,\pi)$; (b) has $b_1<0$. (The scan of the source stem is partly illegible; the key implies $f(x)=x$.)}
 \mcq{\tagpractice}{On $(-\pi,\pi)$, which function has a Fourier series containing \emph{only cosine terms} (and possibly a constant)?}{$x\cos x$}{$x^3$}{$e^{x}$}{$x\sin x$}
+\qans{d}{Only even functions give pure cosine series. $x\sin x$ is (odd)(odd) $=$ even. $x\cos x$ and $x^3$ are odd (sine series); $e^x$ is neither (both kinds of terms).}
 \mcq{\tagpractice}{The constant term $\frac{a_0}{2}$ in the Fourier series of $f(x)=x^2$ on $(-\pi,\pi)$ is}{$\dfrac{2\pi^2}{3}$}{$\dfrac{\pi^2}{6}$}{$\dfrac{\pi^2}{3}$}{$0$}
+\qans{c}{Constant term $=$ mean value $=\frac1{2\pi}\int_{-\pi}^{\pi}x^2dx=\frac{\pi^2}{3}$. Option (a) is $a_0$ itself (forgetting the $\frac12$).}
 \mcq{\tagpractice}{In the Fourier series of $f(x)=x^2$ on $(-\pi,\pi)$, the coefficient $a_n$ ($n\ge1$) is}{$\dfrac{2(-1)^n}{n^2}$}{$\dfrac{4(-1)^{n+1}}{n^2}$}{$\dfrac{4(-1)^n}{n^2\pi}$}{$\dfrac{4(-1)^n}{n^2}$}
+\qans{d}{$a_n=\frac2\pi\int_0^\pi x^2\cos nx\,dx=\frac2\pi\cdot\frac{2\pi(-1)^n}{n^2}=\frac{4(-1)^n}{n^2}$. Sign check at $x=0$: $0=\frac{\pi^2}{3}+\sum a_n$ needs $\sum a_n<0$, so $a_1<0$: rules out (b).}
 \mcq{\tagpractice}{For $f(x)=|x|$ on $(-\pi,\pi)$, the Fourier coefficient $a_n$ for odd $n$ is}{$\dfrac{4}{\pi n^2}$}{$-\dfrac{4}{\pi n^2}$}{$-\dfrac{2}{\pi n^2}$}{$0$}
+\qans{b}{$a_n=\frac2\pi\int_0^\pi x\cos nx\,dx=\frac{2}{\pi n^2}\bigl((-1)^n-1\bigr)$, which is $-\frac{4}{\pi n^2}$ for odd $n$ and $0$ for even $n$. Option (d) is the value for even $n$.}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{If $f(x)=|x|$ for $-\pi<x<\pi$, then the Fourier coefficient $a_0$ is}{$0$}{$\pi$}{$\dfrac{\pi}{2}$}{$2\pi$}
+\qans{b}{$|x|$ is even: $a_0=\frac2\pi\int_0^\pi x\,dx=\frac2\pi\cdot\frac{\pi^2}{2}=\pi$. The constant term of the series is $\frac{a_0}{2}=\frac\pi2$ (option (c)), so read the question carefully: it asks for $a_0$. Option (a) would be right only for an odd function.}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{If $f(x)=x$ for $0<x<2\pi$, then the Fourier coefficient $a_0$ is}{$\pi$}{$2\pi$}{$3\pi$}{$4\pi$}
+\qans{b}{$a_0=\frac1\pi\int_0^{2\pi}x\,dx=\frac1\pi\cdot2\pi^2=2\pi$; the constant term is $\frac{a_0}2=\pi$ (option (a)). For completeness $a_n=0$ and $b_n=-\frac2n$, so $x=\pi-2\sum\frac{\sin nx}{n}$ on $(0,2\pi)$. (Corrected: the source stem asks for $a_n$, which is $0$ and matches no option; its key $2\pi$ is $a_0$.)}
 \mcq{\tagpractice}{For $f(x)=x\sin x$ on $(-\pi,\pi)$, the Fourier coefficient $a_0$ is}{$0$}{$1$}{$2$}{$\pi$}
+\qans{c}{$x\sin x$ is even (odd$\times$odd), so $a_0=\frac2\pi\int_0^\pi x\sin x\,dx=\frac2\pi\bigl[-x\cos x+\sin x\bigr]_0^\pi=\frac2\pi\cdot\pi=2$. Option (a) is what parity gives for the $b_n$ (all zero), not for $a_0$.}
 \mcq{\tagpractice}{$f(x)=x$ on $(-\pi,\pi)$ is extended periodically with period $2\pi$. Its Fourier series at $x=\pi$ converges to}{$0$}{$\pi$}{$-\pi$}{$\dfrac{\pi}{2}$}
+\qans{a}{The extension jumps from $\pi$ (left limit) to $-\pi$ (right limit) at $x=\pi$; Dirichlet gives the average $\frac{\pi+(-\pi)}{2}=0$. Every term $\sin n\pi=0$ confirms it.}
 \mcq{\tagpractice}{$f(x)=-1$ for $-\pi<x<0$ and $f(x)=2$ for $0<x<\pi$. Its Fourier series at $x=0$ converges to}{$2$}{$-1$}{$\dfrac32$}{$\dfrac12$}
+\qans{d}{At a jump the series converges to $\frac{f(0^-)+f(0^+)}{2}=\frac{-1+2}{2}=\frac12$. Option (c) is half the jump size, not the midpoint.}
 \mcq{\tagpractice}{Which function on $(-\pi,\pi)$ does \emph{not} satisfy the Dirichlet conditions?}{$|x|$}{$\sin\dfrac1x$}{$\operatorname{sgn}x$}{$x^2+x$}
+\qans{b}{$\sin\frac1x$ has infinitely many maxima and minima near $x=0$. $\operatorname{sgn}x$ has a single finite jump, which is allowed; $|x|$ and $x^2+x$ are continuous.}
 \mcq{\tagpractice}{Using the Fourier series of $|x|$ on $(-\pi,\pi)$, the sum $1+\dfrac{1}{3^2}+\dfrac{1}{5^2}+\cdots$ equals}{$\dfrac{\pi^2}{6}$}{$\dfrac{\pi^2}{12}$}{$\dfrac{\pi^2}{8}$}{$\dfrac{\pi^2}{4}$}
+\qans{c}{At $x=0$: $0=\frac\pi2-\frac4\pi\sum_{\text{odd}}\frac1{n^2}\Rightarrow\sum_{\text{odd}}\frac1{n^2}=\frac{\pi^2}{8}$. Option (a) is the sum over all $n$; (b) is the alternating sum.}
 \mcq{\tagpractice}{The Fourier sine coefficient $b_n$ of $f(x)=x$ on $(-1,1)$ (period 2) is}{$\dfrac{2(-1)^{n+1}}{n\pi}$}{$\dfrac{2(-1)^{n+1}}{n}$}{$\dfrac{(-1)^{n+1}}{n\pi}$}{$\dfrac{4(-1)^{n+1}}{n\pi}$}
+\qans{a}{$l=1$: $b_n=\frac{2}{1}\int_0^1x\sin n\pi x\,dx=-\frac{2\cos n\pi}{n\pi}=\frac{2(-1)^{n+1}}{n\pi}$. Option (b) is the $(-\pi,\pi)$ result copied without rescaling.}
 \mcqlong{\tagpractice}{The Fourier series of the square wave $f(x)=-1$ on $(-\pi,0)$, $f(x)=1$ on $(0,\pi)$ is}{$\dfrac2\pi\left(\sin x+\dfrac{\sin3x}{3}+\dfrac{\sin5x}{5}+\cdots\right)$}{$\dfrac4\pi\left(\sin x+\dfrac{\sin2x}{2}+\dfrac{\sin3x}{3}+\cdots\right)$}{$\dfrac4\pi\left(\cos x-\dfrac{\cos3x}{3}+\dfrac{\cos5x}{5}-\cdots\right)$}{$\dfrac4\pi\left(\sin x+\dfrac{\sin3x}{3}+\dfrac{\sin5x}{5}+\cdots\right)$}
+\qans{d}{Odd function: $b_n=\frac2\pi\int_0^\pi\sin nx\,dx=\frac{2(1-(-1)^n)}{n\pi}$, i.e.\ $\frac4{n\pi}$ for odd $n$, $0$ for even $n$ (half-wave symmetry). Cosine terms are impossible for an odd function.}
 \mcq{\tagpractice}{For $f(x)=x+x^2$ on $(-\pi,\pi)$, the coefficient $b_n$ equals}{$0$}{$\dfrac{2(-1)^{n+1}}{n}$}{$\dfrac{4(-1)^{n}}{n^2}$}{$\dfrac{2(-1)^{n+1}}{n}+\dfrac{4(-1)^n}{n^2}$}
+\qans{b}{$x^2$ is even and contributes nothing to $b_n$; the odd part $x$ gives $b_n=\frac{2(-1)^{n+1}}{n}$. Option (c) is $a_n$ (from $x^2$).}
 % --- Half-range, Parseval ---
 \mcq{\tagmodel{m2_promod_bea2074}}{If $f(x)=x^2$ $(0\le x\le1)$, then in the half-range cosine series the Fourier coefficient $a_n=$}{$\dfrac{4}{n^2\pi^2}$}{$\dfrac{2}{n^2\pi^2}$}{$\dfrac{4(-1)^n}{n^2\pi^2}$}{$\dfrac{2(-1)^n}{n^2\pi^2}$}
+\qans{c}{$l=1$: $a_n=2\int_0^1x^2\cos n\pi x\,dx=2\cdot\frac{2(-1)^n}{n^2\pi^2}$. Option (d) forgets the factor $\frac2l=2$; (a) drops $\cos n\pi=(-1)^n$.}
 \mcqlong{\tagpractice}{The half-range sine series of $f(x)=1$ on $(0,\pi)$ has $b_n=$}{$\dfrac{2}{n\pi}$ for all $n$}{$\dfrac{4}{n\pi}$ for odd $n$, $0$ for even $n$}{$\dfrac{2}{n\pi}$ for odd $n$, $0$ for even $n$}{$\dfrac{4}{n\pi}$ for all $n$}
+\qans{b}{$b_n=\frac2\pi\int_0^\pi\sin nx\,dx=\frac{2(1-(-1)^n)}{n\pi}$. The odd extension is the $\pm1$ square wave.}
 \mcq{\tagpractice}{For $f(x)=x$ on $(0,2)$, the half-range cosine series has $a_n$ ($n\ge1$) equal to}{$\dfrac{2\left((-1)^n-1\right)}{n^2\pi^2}$}{$\dfrac{4(-1)^{n+1}}{n\pi}$}{$\dfrac{8\left((-1)^n-1\right)}{n^2\pi^2}$}{$\dfrac{4\left((-1)^n-1\right)}{n^2\pi^2}$}
+\qans{d}{$l=2$: $a_n=\frac22\int_0^2x\cos\frac{n\pi x}{2}dx=\frac{2l((-1)^n-1)}{n^2\pi^2}$ with $l=2$. Option (b) is $b_n$ of the half-range \emph{sine} series.}
 \mcq{\tagpractice}{The half-range sine series of $f(x)=x$ on $(0,\pi)$, evaluated at $x=\pi$, gives}{$\pi$}{$\dfrac\pi2$}{$0$}{$-\pi$}
+\qans{c}{The odd extension jumps from $\pi$ to $-\pi$ at $x=\pi$, so the series gives $0$ (every $\sin n\pi=0$). The cosine series, by contrast, would give $\pi$.}
 \mcq{\tagpractice}{The half-range cosine series of $\sin x$ on $(0,\pi)$ has constant term $\dfrac{a_0}{2}$ equal to}{$\dfrac{2}{\pi}$}{$\dfrac{4}{\pi}$}{$0$}{$\dfrac{1}{\pi}$}
+\qans{a}{$a_0=\frac2\pi\int_0^\pi\sin x\,dx=\frac4\pi$, so $\frac{a_0}{2}=\frac2\pi$ (the mean of $|\sin x|$). Option (b) is $a_0$; (c) would follow from the (wrong) idea that $\sin x$ is odd --- the even extension is $|\sin x|$.}
 \mcq{\tagpractice}{Applying Parseval's identity to the Fourier series of $x^2$ on $(-\pi,\pi)$ gives $\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^4}=$}{$\dfrac{\pi^4}{96}$}{$\dfrac{\pi^4}{90}$}{$\dfrac{\pi^4}{45}$}{$\dfrac{\pi^4}{72}$}
+\qans{b}{$\frac1\pi\int_{-\pi}^\pi x^4dx=\frac{2\pi^4}{5}=\frac{a_0^2}{2}+\sum a_n^2=\frac{2\pi^4}{9}+16\sum\frac1{n^4}$, so $\sum\frac1{n^4}=\frac1{16}\cdot\frac{8\pi^4}{45}=\frac{\pi^4}{90}$. Option (a) is the sum over odd $n$ only.}
 \end{mcqs}
-
-\section{Answer Key}
-\begin{answerkey}
-\ans{1}{c}
-\ans{2}{a}
-\ans{3}{a}
-\ans{4}{c}
-\ans{5}{a}
-\ans{6}{a}
-\ans{7}{d}
-\ans{8}{b}
-\ans{9}{b}
-\ans{10}{c}
-\ans{11}{d}
-\ans{12}{d}
-\ans{13}{b}
-\ans{14}{b}
-\ans{15}{c}
-\ans{16}{d}
-\ans{17}{a}
-\ans{18}{b}
-\ans{19}{b}
-\ans{20}{d}
-\ans{21}{a}
-\ans{22}{b}
-\ans{23}{d}
-\ans{24}{c}
-\ans{25}{b}
-\ans{26}{b}
-\ans{27}{d}
-\ans{28}{a}
-\ans{29}{d}
-\ans{30}{b}
-\ans{31}{c}
-\ans{32}{c}
-\ans{33}{b}
-\ans{34}{d}
-\ans{35}{a}
-\ans{36}{c}
-\ans{37}{a}
-\ans{38}{b}
-\ans{39}{a}
-\ans{40}{d}
-\ans{41}{c}
-\ans{42}{d}
-\ans{43}{b}
-\ans{44}{b}
-\ans{45}{b}
-\ans{46}{c}
-\ans{47}{a}
-\ans{48}{d}
-\ans{49}{b}
-\ans{50}{c}
-\ans{51}{a}
-\ans{52}{d}
-\ans{53}{b}
-\ans{54}{c}
-\ans{55}{b}
-\ans{56}{d}
-\ans{57}{c}
-\ans{58}{a}
-\ans{59}{b}
-\end{answerkey}
-
-\section{Solutions}
-\begin{solutions}
-\sol{1}{(c) $\Lap\{t^n\}=\dfrac{n!}{s^{n+1}}=\dfrac{\Gamma(n+1)}{s^{n+1}}$; with $n=2$, $\dfrac{2!}{s^3}=\dfrac{\Gamma(3)}{s^3}=\dfrac2{s^3}$. Option (a) uses $\Gamma(n)$ instead of $\Gamma(n+1)$ ($\Gamma(2)=1$, so it equals (d)); (b) is upside down. The same item appears again in the year-unmarked part of the old-question list with options $\frac{2!}{s^3}$, $\frac{3!}{s^4}$, $\frac{4!}{s^5}$, none; the answer there is $\frac{2!}{s^3}$. (The 2076 options overlap on the source screen and are read as shown.)}
-\sol{2}{(a) Linearity: $\dfrac1{s-3}-\dfrac1{s+3}=\dfrac{(s+3)-(s-3)}{s^2-9}=\dfrac6{s^2-9}$. Equivalently $e^{3t}-e^{-3t}=2\sinh3t\to2\cdot\frac{3}{s^2-9}$. Option (c) is $\Lap\{\cosh3t\}$ (that needs a \emph{plus} sign between the exponentials); (b) and (d) are the circular $\sin$/$\cos$ forms.}
-\sol{3}{(a) Table: $\Lap\{\cos at\}=\dfrac{s}{s^2+a^2}$ ($s$ on top for cosine). Option (b) would need $a$ on top; squares of $\sin$ and $\cos$ have transforms with $s(s^2+4a^2)$ below.}
-\sol{4}{(c) $\int_0^c ke^{-st}dt=\frac ks(1-e^{-cs})$; equivalently $f=k[u(t)-u(t-c)]$. Check: as $c\to\infty$ the answer must tend to $\frac ks$, which only (c) does.}
-\sol{5}{(a) $\Lap\{t^n\}=\frac{n!}{s^{n+1}}$; the first shifting theorem replaces $s$ by $s-a$. Option (b) is the transform of $t^ne^{-at}$; (c) has the wrong power.}
-\sol{6}{(a) $\Lap\{\cos\alpha t\}=\frac{s}{s^2+\alpha^2}$; replace $s$ by $s-\alpha$ in \emph{both} numerator and denominator. Option (d) shifts only the denominator. (Options (c), (d) rebuilt; source truncated.)}
-\sol{7}{(d) $e^{(a+2)t+5}=e^5e^{(a+2)t}$, whose transform $\frac{e^5}{s-(a+2)}$ exists for $\operatorname{Re}s>a+2$. The constant factor $e^5$ does not affect convergence. (Distractors rebuilt; source options truncated.)}
-\sol{8}{(b) $\sin^22t=\frac12(1-\cos4t)\Rightarrow\frac12\bigl(\frac1s-\frac{s}{s^2+16}\bigr)=\frac{8}{s(s^2+16)}$. Squaring $\frac{2}{s^2+4}$ (option (a)) is wrong: $\Lap\{f^2\}\neq F^2$.}
-\sol{9}{(b) By linearity the sum is $\Lap\{\sin^2t+\cos^2t\}=\Lap\{1\}=\dfrac1s$: no table work needed. Option (c) is $\Lap\{\cos^2t\}$ alone, and (a) is the classic error of squaring $\frac{1}{s^2+1}$.}
-\sol{10}{(c) $e^{t^2}$ grows faster than every $Me^{\alpha t}$ (not of exponential order), so $\int_0^\infty e^{-st}e^{t^2}dt$ diverges for every $s$. $t^{-1/2}$ is unbounded at $0$ but still has $\Lap=\sqrt{\pi/s}$: the existence conditions are only sufficient.}
-\sol{11}{(d) $\Lap\{t^\nu\}=\frac{\Gamma(\nu+1)}{s^{\nu+1}}$ with $\nu=\frac12$: $\Gamma(\frac32)=\frac{\sqrt\pi}{2}$, giving $\frac{\sqrt\pi}{2s^{3/2}}$. Option (a) is $\Lap\{t^{-1/2}\}$.}
-\sol{12}{(d) $\int_2^\infty3e^{-st}dt=\dfrac{3e^{-2s}}{s}$, i.e.\ $\Lap\{u(t-a)\}=\dfrac{e^{-as}}{s}$. Option (a) has the wrong sign in the exponent; (b) is $\Lap\{3\delta(t-2)\}$; (c) is $\Lap\{3(t-2)u(t-2)\}$.}
-\sol{13}{(b) Second shifting (time-delay) theorem: delaying by $T$ multiplies the transform by $e^{-sT}$. Option (d) confuses it with the first shift (multiplying by $e^{Tt}$); (c) looks like the periodic-function formula. (Source prints $f(t-T)$; the delayed function is understood as $f(t-T)u(t-T)$. Options (c), (d) partly rebuilt.)}
-\sol{14}{(b) IVT: $\lim_{s\to\infty}\frac{2s(s+1)}{s^2+2s+5}=2$. Poles $-1\pm2j$ are in the LHP, so FVT gives $\lim_{s\to0}sF=0$. Indeed $f=2e^{-t}\cos2t$. (Options (c), (d) rebuilt; source truncated.)}
-\sol{15}{(c) Convolution becomes a product: $\Lap\{u(t-2)\}\cdot\Lap\{t\}=\frac{e^{-2s}}{s}\cdot\frac{1}{s^2}=\frac{e^{-2s}}{s^3}$. (Source options truncated; options rebuilt around the computed answer.)}
-\sol{16}{(d) $\Lap\{tf\}=-F'(s)=-\frac{d}{ds}\frac{3}{s^2+9}=\frac{6s}{(s^2+9)^2}$. Option (b) forgets the minus sign; (c) is $\Lap\{t\cos3t\}$.}
-\sol{17}{(a) Division by $t$: $\int_s^\infty\bigl(\frac1u-\frac1{u-1}\bigr)du=\bigl[\ln\frac{u}{u-1}\bigr]_s^\infty=0-\ln\frac{s}{s-1}=\ln\frac{s-1}{s}$. Option (b) has the sign reversed (note $1-e^t<0$, and $\ln\frac{s-1}{s}<0$). Option (c) is $F(s)$ itself.}
-\sol{18}{(b) Division by $t$: $\displaystyle\int_s^\infty\frac{du}{u^2+1}=\Bigl[\tan^{-1}u\Bigr]_s^\infty=\frac\pi2-\tan^{-1}s=\cot^{-1}s=\tan^{-1}\frac1s$. The other options contain $\sin^{-1}s$ or $\cos^{-1}s$, which are not even defined for $s>1$.}
-\sol{19}{(b) $\Lap\{t\sin4t\}=-\frac{d}{ds}\frac{4}{s^2+16}=\frac{8s}{(s^2+16)^2}$; then shift $s\to s-2$: $(s-2)^2+16=s^2-4s+20$, giving $\frac{8(s-2)}{(s^2-4s+20)^2}$. Option (a) is unshifted; (d) shifts only the numerator. (Corrected: the source printed option (b) with denominator $s^2-4s+2$ and no square, so no printed option was right; the source key was (b).)}
-\sol{20}{(d) $\Lap\{f(at)\}=\frac1aF(\frac sa)=\frac12\cdot\frac{1}{\frac s2(\frac s2+1)}=\frac12\cdot\frac{4}{s(s+2)}=\frac2{s(s+2)}$. Option (c) forgets the $\frac1a$; (a) uses $F(as)$. Check: $f=1-e^{-t}$, $f(2t)=1-e^{-2t}\to\frac1s-\frac1{s+2}=\frac2{s(s+2)}$.}
-\sol{21}{(a) Write $t=(t-1)+1$: $t\,u(t-1)=(t-1)u(t-1)+u(t-1)\to e^{-s}\bigl(\frac1{s^2}+\frac1s\bigr)$. Option (b) is $\Lap\{(t-1)u(t-1)\}$ --- the trap of shifting without rewriting $t$.}
-\sol{22}{(b) $\int_0^\infty e^{-st}t\sin t\,dt=\Lap\{t\sin t\}=\frac{2s}{(s^2+1)^2}$; at $s=3$: $\frac{6}{100}=\frac3{50}$. Option (a) is $\Lap\{\sin t\}$ at $s=3$.}
-\sol{23}{(d) $\Lap\{e^{-t}\cos t\}=\frac{s+1}{(s+1)^2+1}$; integration from $0$ to $t$ divides by $s$. Option (c) multiplies by $s$ (that is differentiation).}
-\sol{24}{(c) $\Lap\{y''\}=s^2Y-sy(0)-y'(0)=s^2Y-s-2$. Option (a) swaps the roles of $y(0)$ and $y'(0)$.}
-\sol{25}{(b) $sF(s)=\frac5{s^2+4}$ has poles at $\pm2j$ on the imaginary axis, so FVT does not apply. Indeed $f=\frac54(1-\cos2t)$ oscillates between $0$ and $\frac52$. Blindly using FVT gives the trap $\frac54$ (which is only the average value).}
-\sol{26}{(b) Cover-up: at $s=2$, $\frac1{2+4}=\frac16$; at $s=-4$, $\frac1{-4-2}=-\frac16$. So $f=\frac16(e^{2t}-e^{-4t})$. Check: $f(0)$ must be $\lim sF=0$, which rules out (a) and (c); (d) forgets the factor $\frac16$.}
-\sol{27}{(d) $\Lap\{\cosh at\}=\dfrac{s}{s^2-a^2}$ with $a=3$. Option (b) belongs to $s^2+9$; (c) would need $3$ on top. (The source printed option (d) as ``$\cos\lambda3t$'', a garbled $\cosh3t$; its key (d) is right.)}
-\sol{28}{(a) Write $s=(s+3)-3$: $\frac{s+3}{(s+3)^2+1}-\frac{3}{(s+3)^2+1}\to e^{-3t}\cos t-3e^{-3t}\sin t$. Quick check: $f(0^+)=\lim sF=1$, which rules out (c); and $f'(0)=\lim s(sF-1)=-6$ picks (a) over (b), (d).}
-\sol{29}{(d) $\frac{d}{ds}\cot^{-1}(s+1)=-\frac{1}{(s+1)^2+1}$, whose inverse is $-e^{-t}\sin t$. Since $\Lap\{tf\}=-F'$, $tf=e^{-t}\sin t$, so $f=\frac{e^{-t}\sin t}{t}$.}
-\sol{30}{(b) $\frac{s}{(s+2)^3}=\frac{(s+2)-2}{(s+2)^3}=\frac1{(s+2)^2}-\frac2{(s+2)^3}\to te^{-2t}-2\cdot\frac{t^2}{2}e^{-2t}$. Option (c) forgets to divide by $2!$. (Source gives no answer; solved here.)}
-\sol{31}{(c) $(s+2)^2Y=\frac1{s+1}\Rightarrow Y=\frac1{(s+1)(s+2)^2}=\frac1{s+1}-\frac1{s+2}-\frac1{(s+2)^2}$, so $y=e^{-t}-e^{-2t}-te^{-2t}$. Check: (a) gives $y'(0)=-1+2-2=-1\neq0$; (d) gives $y(0)=2$. (The source listing omits the initial conditions; $y(0)=y'(0)=0$ are the ones matching its answer.)}
-\sol{32}{(c) With zero initial conditions, $(s^2-s+6)Y=\frac1{s+1}$. Option (b) flips the sign of the $y'$ term. (The source gives neither initial conditions nor answer; zero conditions are assumed and the question is recast as an MCQ.)}
-\sol{33}{(b) $3\frac{s}{s^2+4}+\frac{2}{s^2+4}\to3\cos2t+\sin2t$. Option (a) forgets that $\frac{2}{s^2+4}$ (not $\frac{1}{s^2+4}$) is $\sin2t$; (d) belongs to $s^2-4$.}
-\sol{34}{(d) $\Lap^{-1}\{\frac1{s^2}\}=t$; the factor $e^{-2s}$ delays it: $(t-2)u(t-2)$. Option (c) misses the step (it would be negative for $t<2$).}
-\sol{35}{(a) $s^2+2s+5=(s+1)^2+4$, so $\frac{1}{2}\cdot\frac{2}{(s+1)^2+4}\to\frac12e^{-t}\sin2t$. Option (b) forgets the $\frac12$.}
-\sol{36}{(c) $sY-1+2Y=\frac4s\Rightarrow Y=\frac{s+4}{s(s+2)}=\frac2s-\frac1{s+2}$, so $y=2-e^{-2t}$. Check $y(0)=1$: (a) gives 3 and (b) gives 2; (d) is unstable.}
-\sol{37}{(a) $s^2Y-s-2+Y=0\Rightarrow Y=\frac{s+2}{s^2+1}\to\cos t+2\sin t$. Option (b) has $y(0)=2$.}
-\sol{38}{(b) $\sin3x$ has period $\frac{2\pi}{3}$; taking the modulus folds the negative half up, so the period halves: $\frac{2\pi/3}{2}=\frac\pi3$. Option (a) is the period of $\sin3x$ itself; (c) is the period of $|\sin x|$.}
-\sol{39}{(a) $f$ is odd, so only $b_n=\frac2\pi\int_0^\pi x\sin nx\,dx=-\frac{2\cos n\pi}{n}=\frac{2(-1)^{n+1}}{n}$. Sign check: $b_1=2>0$ because $x\sin x\ge0$ on $(-\pi,\pi)$; (b) has $b_1<0$. (The scan of the source stem is partly illegible; the key implies $f(x)=x$.)}
-\sol{40}{(d) Only even functions give pure cosine series. $x\sin x$ is (odd)(odd) $=$ even. $x\cos x$ and $x^3$ are odd (sine series); $e^x$ is neither (both kinds of terms).}
-\sol{41}{(c) Constant term $=$ mean value $=\frac1{2\pi}\int_{-\pi}^{\pi}x^2dx=\frac{\pi^2}{3}$. Option (a) is $a_0$ itself (forgetting the $\frac12$).}
-\sol{42}{(d) $a_n=\frac2\pi\int_0^\pi x^2\cos nx\,dx=\frac2\pi\cdot\frac{2\pi(-1)^n}{n^2}=\frac{4(-1)^n}{n^2}$. Sign check at $x=0$: $0=\frac{\pi^2}{3}+\sum a_n$ needs $\sum a_n<0$, so $a_1<0$: rules out (b).}
-\sol{43}{(b) $a_n=\frac2\pi\int_0^\pi x\cos nx\,dx=\frac{2}{\pi n^2}\bigl((-1)^n-1\bigr)$, which is $-\frac{4}{\pi n^2}$ for odd $n$ and $0$ for even $n$. Option (d) is the value for even $n$.}
-\sol{44}{(b) $|x|$ is even: $a_0=\frac2\pi\int_0^\pi x\,dx=\frac2\pi\cdot\frac{\pi^2}{2}=\pi$. The constant term of the series is $\frac{a_0}{2}=\frac\pi2$ (option (c)), so read the question carefully: it asks for $a_0$. Option (a) would be right only for an odd function.}
-\sol{45}{(b) $a_0=\frac1\pi\int_0^{2\pi}x\,dx=\frac1\pi\cdot2\pi^2=2\pi$; the constant term is $\frac{a_0}2=\pi$ (option (a)). For completeness $a_n=0$ and $b_n=-\frac2n$, so $x=\pi-2\sum\frac{\sin nx}{n}$ on $(0,2\pi)$. (Corrected: the source stem asks for $a_n$, which is $0$ and matches no option; its key $2\pi$ is $a_0$.)}
-\sol{46}{(c) $x\sin x$ is even (odd$\times$odd), so $a_0=\frac2\pi\int_0^\pi x\sin x\,dx=\frac2\pi\bigl[-x\cos x+\sin x\bigr]_0^\pi=\frac2\pi\cdot\pi=2$. Option (a) is what parity gives for the $b_n$ (all zero), not for $a_0$.}
-\sol{47}{(a) The extension jumps from $\pi$ (left limit) to $-\pi$ (right limit) at $x=\pi$; Dirichlet gives the average $\frac{\pi+(-\pi)}{2}=0$. Every term $\sin n\pi=0$ confirms it.}
-\sol{48}{(d) At a jump the series converges to $\frac{f(0^-)+f(0^+)}{2}=\frac{-1+2}{2}=\frac12$. Option (c) is half the jump size, not the midpoint.}
-\sol{49}{(b) $\sin\frac1x$ has infinitely many maxima and minima near $x=0$. $\operatorname{sgn}x$ has a single finite jump, which is allowed; $|x|$ and $x^2+x$ are continuous.}
-\sol{50}{(c) At $x=0$: $0=\frac\pi2-\frac4\pi\sum_{\text{odd}}\frac1{n^2}\Rightarrow\sum_{\text{odd}}\frac1{n^2}=\frac{\pi^2}{8}$. Option (a) is the sum over all $n$; (b) is the alternating sum.}
-\sol{51}{(a) $l=1$: $b_n=\frac{2}{1}\int_0^1x\sin n\pi x\,dx=-\frac{2\cos n\pi}{n\pi}=\frac{2(-1)^{n+1}}{n\pi}$. Option (b) is the $(-\pi,\pi)$ result copied without rescaling.}
-\sol{52}{(d) Odd function: $b_n=\frac2\pi\int_0^\pi\sin nx\,dx=\frac{2(1-(-1)^n)}{n\pi}$, i.e.\ $\frac4{n\pi}$ for odd $n$, $0$ for even $n$ (half-wave symmetry). Cosine terms are impossible for an odd function.}
-\sol{53}{(b) $x^2$ is even and contributes nothing to $b_n$; the odd part $x$ gives $b_n=\frac{2(-1)^{n+1}}{n}$. Option (c) is $a_n$ (from $x^2$).}
-\sol{54}{(c) $l=1$: $a_n=2\int_0^1x^2\cos n\pi x\,dx=2\cdot\frac{2(-1)^n}{n^2\pi^2}$. Option (d) forgets the factor $\frac2l=2$; (a) drops $\cos n\pi=(-1)^n$.}
-\sol{55}{(b) $b_n=\frac2\pi\int_0^\pi\sin nx\,dx=\frac{2(1-(-1)^n)}{n\pi}$. The odd extension is the $\pm1$ square wave.}
-\sol{56}{(d) $l=2$: $a_n=\frac22\int_0^2x\cos\frac{n\pi x}{2}dx=\frac{2l((-1)^n-1)}{n^2\pi^2}$ with $l=2$. Option (b) is $b_n$ of the half-range \emph{sine} series.}
-\sol{57}{(c) The odd extension jumps from $\pi$ to $-\pi$ at $x=\pi$, so the series gives $0$ (every $\sin n\pi=0$). The cosine series, by contrast, would give $\pi$.}
-\sol{58}{(a) $a_0=\frac2\pi\int_0^\pi\sin x\,dx=\frac4\pi$, so $\frac{a_0}{2}=\frac2\pi$ (the mean of $|\sin x|$). Option (b) is $a_0$; (c) would follow from the (wrong) idea that $\sin x$ is odd --- the even extension is $|\sin x|$.}
-\sol{59}{(b) $\frac1\pi\int_{-\pi}^\pi x^4dx=\frac{2\pi^4}{5}=\frac{a_0^2}{2}+\sum a_n^2=\frac{2\pi^4}{9}+16\sum\frac1{n^4}$, so $\sum\frac1{n^4}=\frac1{16}\cdot\frac{8\pi^4}{45}=\frac{\pi^4}{90}$. Option (a) is the sum over odd $n$ only.}
-\end{solutions}

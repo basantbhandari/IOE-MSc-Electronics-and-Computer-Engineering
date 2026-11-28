@@ -489,221 +489,143 @@ firewall'' is not a firewall type.
 \section{Practice Questions}
 \begin{mcqs}
 \mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{Size of IPv6 header is \underline{\hspace{1.5cm}}.}{20 bytes}{40 bytes}{60 bytes}{128 bytes}
+\qans{b}{The IPv6 base header has a fixed length of 40 bytes: version, traffic class, flow label, payload length, next header, hop limit (8 bytes) plus two 128-bit (16-byte) addresses. 20--60 bytes is the IPv4 header; 128 is the IPv6 address length in \emph{bits}. The memory-based sheet gives the stem and the answer only; the options are ours~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.}
 \mcq{\tagpast{Past 2079}{yt_pradipbudhachhetri_65PLJWk4PA8}}{ARP provides the \underline{\hspace{1.5cm}} corresponding to an IP address.}{IP address of the default gateway}{MAC address}{host (domain) name}{port number}
+\qans{b}{ARP (Address Resolution Protocol) broadcasts ``who has this IP?\textquotedblright{} and the owner replies with its 48-bit MAC address. The reverse mapping, MAC to IP, is RARP; name to IP is DNS. The sheet is partly illegible (``ARP address provides \dots\ IP address\textquotedblright); the stem is reconstructed and the options are ours~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.}
 \mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{Which of the following is an example of a physical layer protocol?}{Ethernet}{TCP}{HTTP}{ISP}
+\qans{a}{Ethernet (IEEE 802.3) specifies both the physical layer (cabling, signalling) and the MAC sublayer. It is the only option with a physical-layer part: TCP is transport, HTTP is application, and an ISP is a service provider, not a protocol. The source gives no key; this is our answer.}
 \mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{The PPP of the OSI model operates at:}{Physical layer}{Data link layer}{Network layer}{Transport layer}
+\qans{b}{PPP frames packets over a point-to-point serial link (with byte stuffing, LCP and NCP), so it is a data-link protocol. The source has no key; this is our answer.}
 \mcq{\tagext{NEC Licence Model (AExE)}{ec2_scribd_necec}}{If you use either Telnet or FTP, which is the highest layer you are using to transmit data?}{Presentation}{Application}{Session}{Transport}
+\qans{b}{Telnet and FTP are application-layer protocols, so the highest layer in use is the application layer. They run over TCP (transport), which is the trap. The source has no key; this is our answer.}
 \mcqlong{\tagext{GATE CS 2007}{ec2_mywbut_cn}}{Match: P.\ SMTP, Q.\ BGP, R.\ TCP, S.\ PPP with 1.\ Application, 2.\ Transport, 3.\ Data link, 4.\ Network, 5.\ Physical layer.}{P-2, Q-1, R-3, S-5}{P-1, Q-4, R-2, S-3}{P-1, Q-4, R-2, S-5}{P-2, Q-4, R-1, S-3}
+\qans{b}{SMTP is application (1), BGP is treated as network-layer routing (4), TCP is transport (2), and PPP is data link (3). Option (c) wrongly puts PPP at the physical layer.}
 \mcq{\tagext{GATE CS 2012}{ec2_mywbut_cn}}{The Protocol Data Unit (PDU) for the application layer in the Internet stack is:}{Segment}{Datagram}{Message}{Frame}
+\qans{c}{The PDUs are: application message, transport segment (or UDP datagram), network packet/datagram, link frame. So the answer is message.}
 \mcq{\tagpractice}{Process-to-process (end-to-end) delivery using port numbers is the responsibility of the:}{Network layer}{Data link layer}{Session layer}{Transport layer}
+\qans{d}{Ports identify processes, and they belong to the transport layer. The network layer delivers host-to-host, and the data-link layer node-to-node (hop-to-hop).}
 \mcq{\tagpractice}{A 24-port Layer-2 switch (no VLANs) creates how many collision domains and broadcast domains?}{24 and 1}{1 and 1}{24 and 24}{1 and 24}
+\qans{a}{Each switch port is its own collision domain, which gives 24. A switch forwards broadcasts out of every port, so there is 1 broadcast domain. Only routers or VLANs split broadcast domains.}
 \mcq{\tagpractice}{As a packet passes through a router from one Ethernet LAN to another, which field is normally rewritten?}{Source IP address}{Destination MAC address}{Destination TCP port}{TCP sequence number}
+\qans{b}{The router builds a new layer-2 header for the next hop, so the source and destination MAC addresses change. IP addresses (without NAT), ports and sequence numbers are carried end to end. The router also decrements the TTL.}
 \mcq{\tagpractice}{The Internet layer of the TCP/IP model corresponds to which OSI layer?}{Data link}{Transport}{Network}{Session}
+\qans{c}{The TCP/IP Internet layer, home of IP, corresponds to the OSI network layer.}
 \mcqlong{\tagmodel{yt_avalon_wlFXlByiZro}}{Which of the following layers is an addition to the OSI model when compared with the TCP/IP model?}{Application layer}{Presentation layer}{Session layer}{Session and Presentation layer}
+\qans{d}{The TCP/IP application layer absorbs OSI layers 5--7, so OSI adds the session and presentation layers. Options (b) and (c) are each only half the answer; the application layer exists in both models.}
 \mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{In the OSI model, when data is sent from device A to device B, the 5th layer to receive the data at B is:}{Application layer}{Transport layer}{Link layer}{Session layer}
+\qans{d}{At the receiver data climbs the stack from the bottom: physical (1st), data link (2nd), network (3rd), transport (4th), session (5th). Do not count down from the application layer: data enters B at the physical layer. The transport layer (b) is the 4th, one too early.}
 \mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{Which addresses are used on the Internet by a host employing the TCP/IP protocols?}{Physical and logical addresses}{Port address}{Specific address}{All of the mentioned}
+\qans{d}{Forouzan lists four levels of address in a TCP/IP internet: physical (MAC), logical (IP), port, and specific (e.g.\ e-mail address or URL). All of them are used, so (d).}
 \mcq{\tagmodel{yt_avalon_wlFXlByiZro}}{The transmission data rate is decided by the:}{Network layer}{Physical layer}{Data link layer}{Transport layer}
+\qans{b}{The physical layer defines the signalling: bit duration, hence the data rate, line coding and the medium. The data link layer works with frames and the network layer with routing; neither sets the bit rate.}
 \mcq{\tagext{NEC Licence 2080 (recall)}{ec2_yashi_scribd}}{What causes propagation delay?}{Network congestion}{Router processing time}{Distance between routers}{Packet size}
+\qans{c}{$T_p=d/v$ depends on distance and signal speed only. Congestion causes queueing delay, and packet size affects transmission delay.}
 \mcq{\tagpractice}{The transmission delay of a 1000-byte packet on a 1 Mbps link is:}{1 ms}{8 ms}{0.125 ms}{80 ms}
+\qans{b}{$T_t=L/R=8000/10^6=8$ ms. Choosing 1 ms means forgetting to convert bytes to bits.}
 \mcq{\tagpractice}{Two stations are 2000 km apart on a link with signal speed $2\times10^8$ m/s. The one-way propagation delay is:}{1 ms}{100 ms}{20 ms}{10 ms}
+\qans{d}{$T_p=2\times10^6/(2\times10^8)=10$ ms. The round-trip time would be 20 ms.}
 \mcq{\tagpractice}{A 10 Mbps Ethernet uses Manchester encoding. The required signalling (baud) rate is:}{5 Mbaud}{10 Mbaud}{20 Mbaud}{40 Mbaud}
+\qans{c}{Manchester has a transition in the middle of every bit, giving 2 signal elements per bit. So the baud rate is $2\times10=20$ Mbaud.}
 \mcq{\tagpractice}{Which transmission medium is practically immune to electromagnetic interference?}{Optical fibre}{Unshielded twisted pair}{Coaxial cable}{Microwave link}
+\qans{a}{Fibre carries light, so external electromagnetic fields do not induce noise in it. UTP and coax carry electrical signals, and microwave is a radio link, so all three are affected by EMI to some degree.}
 \mcq{\tagext{GATE CS 2007}{ec2_mywbut_cn}}{The message 11001001 is to be transmitted using the CRC polynomial $x^3+1$ to protect it from errors. The message that should be transmitted is:}{11001001000}{11001001011}{11001010}{110010010011}
+\qans{b}{The generator is 1001 (degree 3), so append 000 to get 11001001000. Dividing mod 2 by 1001 leaves remainder 011, so we transmit 11001001\,011. Option (a) forgets to add the remainder, and (d) appends 4 bits.}
 \mcq{\tagpractice}{How many Hamming check bits are needed for single-error correction of 12 data bits?}{3}{4}{5}{6}
+\qans{c}{Find the smallest $r$ with $2^r\ge m+r+1$. For $r=4$: $16\ge17$ fails. For $r=5$: $32\ge18$ holds, so $r=5$. Answer 4 is the trap, because 4 bits only cover up to 11 data bits.}
 \mcq{\tagpractice}{A code has minimum Hamming distance 5. It can detect up to $s$ errors and correct up to $t$ errors, where $(s,t)$ is:}{(5, 2)}{(4, 2)}{(4, 3)}{(2, 4)}
+\qans{b}{Detection needs $d_{min}\ge s+1$, so $s=4$. Correction needs $d_{min}\ge 2t+1$, so $t=2$.}
 \mcq{\tagpractice}{The Hamming distance between the code words 10101 and 11110 is:}{3}{2}{4}{1}
+\qans{a}{$10101\oplus11110=01011$, which has three 1s. The distance is 3.}
 \mcq{\tagpractice}{Using HDLC bit stuffing, the data 01111110 is transmitted as:}{01111110}{011111100}{0111110110}{011111010}
+\qans{d}{After five consecutive 1s the sender inserts a 0: $0\,11111\,\underline{0}\,10$, which gives 011111010 (9 bits).}
 \mcq{\tagpractice}{A simple even-parity check fails to detect:}{any single-bit error}{an even number of bit errors}{any odd number of bit errors}{an error in the parity bit itself}
+\qans{b}{Flipping two (or any even number of) bits leaves the parity unchanged, so the error is missed. An odd number of flips, including a flipped parity bit, is always caught.}
 \mcq{\tagext{GATE CS 2005}{ec2_mywbut_cn}}{The maximum window size for data transmission using the selective reject (selective repeat) protocol with $n$-bit frame sequence numbers is:}{$2^n$}{$2^{n-1}$}{$2^n-1$}{$2^{n-2}$}
+\qans{b}{In selective repeat the sender and receiver windows must not overlap across the sequence space, so $W\le 2^n/2=2^{n-1}$. The value $2^n-1$ is the Go-Back-N limit.}
 \mcq{\tagpractice}{A stop-and-wait link has transmission time 1 ms and one-way propagation delay 2 ms. The link utilisation is:}{33.3\%}{50\%}{25\%}{20\%}
+\qans{d}{$\eta=T_t/(T_t+2T_p)=1/(1+4)=20\%$. The answer 33.3\% uses $1/(1+a)$, which drops the ACK return trip.}
 \mcq{\tagpractice}{With 3-bit sequence numbers, the maximum sender window in Go-Back-N is:}{8}{7}{4}{3}
+\qans{b}{For GBN, $W\le2^n-1=7$. A window of 8 cannot tell a new frame 0 from a retransmitted one. The value 4 is the selective-repeat limit.}
 \mcq{\tagext{NEC Licence Model (AExE)}{ec2_scribd_necec}}{In Ethernet CSMA/CD, the special bit sequence transmitted by media access management to handle a collision is called:}{Preamble}{Postamble}{Jam}{Jitter}
+\qans{c}{On detecting a collision a station sends a 32/48-bit jam signal so that every station notices the collision. The preamble is for clock synchronisation. The source has no key; this is our answer.}
 \mcqlong{\tagext{GATE CS 2004}{ec2_mywbut_cn}}{Which of the following is NOT true with respect to a transparent bridge and a router?}{Both bridge and router selectively forward data packets}{A bridge uses IP addresses while a router uses MAC addresses}{A bridge builds up its routing table by inspecting incoming packets}{A router can connect between a LAN and a WAN}
+\qans{b}{It is the other way round: a bridge forwards on MAC addresses (layer 2) and a router on IP addresses (layer 3). The other three statements are true. (The source misspells ``forward\textquotedblright{}; corrected here.)}
 \mcq{\tagext{GATE CS 2005}{ec2_mywbut_cn}}{In a network of LANs connected by bridges with multiple possible paths, why is the spanning tree algorithm used?}{For shortest path routing between LANs}{For avoiding loops in the routing paths}{For fault tolerance}{For minimizing collisions}
+\qans{b}{Transparent bridges flood unknown and broadcast frames, so redundant links would create endless loops (broadcast storms). STP blocks ports to form a loop-free tree. It does not guarantee shortest paths.}
 \mcq{\tagpractice}{The maximum throughput of pure ALOHA is approximately:}{36.8\%}{18.4\%}{50\%}{100\%}
+\qans{b}{$S=Ge^{-2G}$ peaks at $G=0.5$, giving $1/(2e)\approx0.184$. The figure 36.8\% belongs to slotted ALOHA.}
 \mcq{\tagpractice}{A 10 Mbps CSMA/CD bus is 2.5 km long with signal speed $2\times10^8$ m/s. The minimum frame size for collision detection is:}{125 bits}{250 bits}{500 bits}{512 bits}
+\qans{b}{$T_p=2500/(2\times10^8)=12.5\,\mu$s, so $L_{min}=2T_pR=2\times12.5\times10^{-6}\times10^7=250$ bits. The answer 125 bits uses $T_p$ instead of $2T_p$.}
 \mcq{\tagpractice}{Wireless LANs (IEEE 802.11) use CSMA/CA instead of CSMA/CD mainly because:}{a station cannot reliably detect collisions while transmitting}{wireless frames are shorter}{there is no carrier to sense}{collisions never occur in wireless}
+\qans{a}{A radio transmitter swamps its own receiver, and hidden terminals make collisions invisible to the sender. So 802.11 avoids collisions (IFS, backoff, RTS/CTS) and uses ACKs.}
 \mcq{\tagpractice}{Which is a characteristic of circuit switching but NOT of datagram packet switching?}{Packets may arrive out of order}{Store-and-forward at each node}{Resources are reserved for the whole call}{Each packet carries the full destination address}
+\qans{c}{Circuit switching sets up a dedicated path and reserves bandwidth even when the line is idle (PSTN). The other three options describe datagram networks.}
 \mcq{\tagext{NEC Licence Model (AExE)}{ec2_scribd_necec}}{An IPv4 address is a \underline{\hspace{1.5cm}} address, which is categorised into different IP classes.}{256 bits}{128 bits}{16 bits}{32 bits}
+\qans{d}{IPv4 addresses are 32 bits (four octets). 128 bits is IPv6. The source has no key; this is our answer.}
 \mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{Which command is used in Windows to view the ARP cache?}{ipconfig}{arp -a}{ping}{netstat}
+\qans{b}{\code{arp -a} lists the IP-to-MAC cache. \code{ipconfig} shows interface settings and \code{netstat} shows connections. The source has no key; this is our answer.}
 \mcq{\tagext{GATE CS 2008}{ec2_mywbut_cn}}{A class B network on the Internet has a subnet mask of 255.255.248.0. What is the maximum number of hosts per subnet?}{1022}{1023}{2046}{2047}
+\qans{c}{248 is 11111000, so the mask is /21 and leaves 11 host bits. Hosts $=2^{11}-2=2046$.}
 \mcq{\tagext{GATE CS 2010}{ec2_mywbut_cn}}{Computers A and B have IP addresses 10.105.1.113 and 10.105.1.91 and use the same netmask N. Which value of N should NOT be used if A and B are to be in the same network?}{255.255.255.0}{255.255.255.128}{255.255.255.192}{255.255.255.224}
+\qans{d}{Last octets: 113 and 91. With /26 (block 64) both give 64, so they are together. With /27 (block 32) they give 96 and 64, so they are different. Hence 255.255.255.224 must not be used.}
 \mcq{\tagext{GATE CS 2012}{ec2_mywbut_cn}}{In the IPv4 addressing format, the number of networks allowed under Class C addresses is:}{$2^{14}$}{$2^{7}$}{$2^{21}$}{$2^{24}$}
+\qans{c}{Class C has 24 network bits, of which the first 3 are fixed (110). That leaves $2^{21}$ networks. $2^{14}$ is the class B figure.}
 \mcqlong{\tagext{GATE CS 2004}{ec2_mywbut_cn}}{A router has the table: 128.75.43.0 / 255.255.255.0 $\to$ Eth0; 128.75.43.0 / 255.255.255.128 $\to$ Eth1; 192.12.17.5 / 255.255.255.255 $\to$ Eth3; default $\to$ Eth2. On which interfaces will it forward packets to 128.75.43.16 and to 192.12.17.10 respectively?}{Eth1 and Eth2}{Eth0 and Eth2}{Eth0 and Eth3}{Eth1 and Eth3}
+\qans{a}{128.75.43.16 matches both the /24 and the /25 (0--127). The longest prefix wins, so Eth1. 192.12.17.10 does not match the /32 host route for .5, so it takes the default, Eth2.}
 \mcq{\tagpractice}{The network address of the host 172.16.45.200/26 is:}{172.16.45.128}{172.16.45.192}{172.16.45.200}{172.16.45.224}
+\qans{b}{A /26 has block size 64, giving blocks 0, 64, 128, 192. Since $200\in[192,255]$, the network is .192 (and the broadcast .255). The answer .224 uses a block of 32.}
 \mcq{\tagpractice}{A subnet must hold 500 hosts. The longest (most specific) mask that is sufficient is:}{255.255.255.0}{255.255.252.0}{255.255.254.0}{255.255.255.128}
+\qans{c}{We need $2^h-2\ge500$, so $h=9$ (510 hosts). That is /23 $=$ 255.255.254.0. A /24 gives only 254 hosts, and a /22 works but is not the most specific.}
 \mcq{\tagpractice}{The address 172.20.5.4 is a:}{Class B private address}{Class A private address}{Class C public address}{Class B loopback address}
+\qans{a}{A first octet of 172 is in 128--191, so class B. 172.16.0.0/12 (172.16--172.31) is a private range, so it is private.}
 \mcq{\tagpractice}{The main purpose of the TTL field in the IPv4 header is to:}{set the TCP retransmission timer}{prevent packets from circulating forever in routing loops}{measure the round-trip time}{limit the reassembly time of fragments only}
+\qans{b}{Each router decrements the TTL and discards the packet at 0, sending ICMP Time Exceeded. This bounds the packet lifetime when loops occur. Traceroute exploits this.}
 \mcq{\tagpractice}{A class C network 200.1.1.0/24 is divided using mask 255.255.255.224. The number of subnets and usable hosts per subnet are:}{8 and 30}{8 and 32}{6 and 30}{16 and 14}
+\qans{a}{224 borrows 3 bits, giving $2^3=8$ subnets with 5 host bits each, so $2^5-2=30$ hosts. Under the old convention ($2^s-2$) there would be 6 subnets; modern CIDR practice gives 8.}
 \mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{Which of the following is a type of routing algorithm used in the network layer?}{Link-state routing}{Distance-vector routing}{Path-vector routing}{All of the above}
+\qans{d}{OSPF is link-state, RIP is distance-vector and BGP is path-vector, so all three are used. The source has no key; this is our answer.}
 \mcq{\tagext{NEC Licence 2080 (recall)}{ec2_yashi_scribd}}{What does distance vector routing depend on?}{Hop counts}{Bandwidth}{Latency}{IP addresses}
+\qans{a}{Classic distance-vector routing (RIP) uses hop count as its metric, with a maximum of 15.}
 \mcq{\tagpractice}{The count-to-infinity problem is associated with:}{Link-state routing}{Distance-vector routing}{Flooding}{Static routing}
+\qans{b}{In distance-vector routing, routers learn only from neighbours, so bad news (a failed link) spreads slowly while routers count upwards. Link-state routing floods the topology and avoids this.}
 \mcq{\tagpractice}{OSPF computes routes using:}{Bellman--Ford algorithm}{Kruskal's algorithm}{Dijkstra's shortest path algorithm}{Hop-count flooding}
+\qans{c}{OSPF is link-state: each router builds the topology map from LSAs and runs Dijkstra. Bellman--Ford is used by distance-vector (RIP).}
 \mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{Which protocol is responsible for error detection and correction at the transport layer?}{TCP}{UDP}{ICMP}{ARP}
+\qans{a}{TCP detects errors with a checksum and recovers from them by retransmitting (ACK/timeout). UDP only detects errors and never recovers. ICMP and ARP are not transport protocols. The source has no key; this is our answer.}
 \mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{Which protocol provides connectionless, unreliable service?}{TCP}{UDP}{ICMP}{HTTP}
+\qans{b}{UDP has no handshake, no ACKs and no retransmission. It is the transport protocol for best-effort service. The source has no key; this is our answer.}
 \mcq{\tagext{GATE CS 2005}{ec2_mywbut_cn}}{Packets of the same session may be routed through different paths in:}{TCP, but not UDP}{TCP and UDP}{UDP, but not TCP}{Neither TCP nor UDP}
+\qans{b}{Routing is done by IP, a datagram service, for each packet separately. TCP is connection-oriented only at the end hosts, so both TCP and UDP packets may take different paths.}
 \mcq{\tagext{GATE CS 2008}{ec2_mywbut_cn}}{In the slow start phase of the TCP congestion control algorithm, the size of the congestion window:}{Does not increase}{Increases linearly}{Increases quadratically}{Increases exponentially}
+\qans{d}{Cwnd grows by 1 MSS per ACK, which doubles it every RTT, so the growth is exponential. Linear growth belongs to congestion avoidance.}
 \mcq{\tagpractice}{A client sends SYN with sequence number 100. The server replies SYN+ACK with sequence number 500. The acknowledgement number in the server's SYN+ACK is:}{100}{500}{101}{501}
+\qans{c}{The SYN consumes one sequence number, so the server acknowledges $100+1=101$. The client's final ACK will carry ack $=501$.}
 \mcq{\tagpractice}{A TCP connection has cwnd $=24$ MSS when a retransmission timeout occurs. The new ssthresh and cwnd are:}{12 MSS and 12 MSS}{12 MSS and 1 MSS}{24 MSS and 1 MSS}{23 MSS and 12 MSS}
+\qans{b}{On a timeout, ssthresh $=24/2=12$ and cwnd $=1$ MSS (slow start again). Option (a) is the Reno fast-recovery reaction to 3 duplicate ACKs.}
 \mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{Which application layer protocol is used for sending and receiving emails?}{HTTP}{FTP}{SMTP}{POP}
+\qans{c}{SMTP moves mail between clients and servers, and is the classic ``e-mail protocol\textquotedblright{}. POP only retrieves mail to the client, so it cannot \emph{send}. The stem is loosely worded; SMTP is the intended answer. The source has no key; this is our answer.}
 \mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{Port number 25 is associated with which protocol?}{HTTP}{FTP}{SMTP}{Telnet}
+\qans{c}{SMTP uses 25. The others are HTTP 80, FTP 20/21 and Telnet 23. The source has no key; this is our answer.}
 \mcq{\tagext{GATE CS 2007}{ec2_mywbut_cn}}{Which one of the following uses UDP as the transport protocol?}{HTTP}{Telnet}{DNS}{SMTP}
+\qans{c}{DNS queries use UDP port 53, for one short request and one short reply. HTTP, Telnet and SMTP all need TCP's reliable stream.}
 \mcq{\tagpractice}{The default port for HTTPS is:}{80}{8080}{443}{22}
+\qans{c}{HTTPS (HTTP over TLS) uses port 443. HTTP uses 80, 8080 is a common alternative HTTP port, and SSH uses 22.}
 \mcq{\tagpractice}{A user reads mail from several devices and wants messages and folders to stay on the server. The best retrieval protocol is:}{POP3}{SMTP}{IMAP}{SNMP}
+\qans{c}{IMAP keeps mail and folders on the server and syncs them across devices. POP3 usually downloads and deletes. SMTP only sends.}
 \mcq{\tagpractice}{Which DNS resource record identifies the mail server of a domain?}{A}{CNAME}{PTR}{MX}
+\qans{d}{MX is the mail-exchanger record. A maps a name to an IPv4 address, CNAME is an alias, and PTR is used for reverse lookup.}
 \mcq{\tagpractice}{In the DHCP address-assignment exchange, the first message sent by a new client is:}{DHCPDISCOVER}{DHCPREQUEST}{DHCPOFFER}{DHCPACK}
+\qans{a}{The sequence is DORA: Discover (client broadcast), Offer, Request, Ack. The client has no IP yet, so it broadcasts from 0.0.0.0 over UDP 68 to 67.}
 \mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{Which layer of the OSI model does SSL operate on?}{Application}{Transport}{Network}{Data Link}
+\qans{b}{SSL/TLS sits just above TCP and secures the transport connection. Among these options ``Transport\textquotedblright{} is the intended answer. Some texts place it in the session or presentation layer, which are not offered here. The source has no key; this is our answer.}
 \mcq{\tagext{NEC Licence Model (ACtE)}{ec2_nec_actemodel}}{Which of the following is not a common type of firewall?}{Packet-filtering firewall}{Stateful inspection firewall}{Proxy firewall}{Encryption firewall}
+\qans{d}{The standard types are packet filter, stateful inspection and proxy/application gateway. Encryption is done by VPN or TLS, not by a ``firewall type\textquotedblright{}. The source has no key; this is our answer.}
 \mcq{\tagpractice}{In RSA with $p=3$, $q=11$ and public exponent $e=3$, the private exponent $d$ is:}{3}{7}{11}{13}
+\qans{b}{$\phi=(3-1)(11-1)=20$. We need $3d\equiv1\pmod{20}$, and $d=7$ gives $21\equiv1$. Check with 13: $39\equiv19$, so it fails.}
 \mcq{\tagpractice}{To create a digital signature, the sender encrypts the message digest with:}{the receiver's public key}{the sender's private key}{the sender's public key}{a shared secret session key}
+\qans{b}{Only the sender holds its private key, so the signature proves origin (non-repudiation). Anyone verifies it with the sender's public key. The receiver's public key is used for confidentiality, not signing.}
 \mcq{\tagpractice}{Ten users each need a private channel with every other user using symmetric-key cryptography. The number of distinct keys needed is:}{10}{20}{90}{45}
+\qans{d}{Each pair needs one key: $\binom{10}{2}=10\cdot9/2=45$. The answer 90 counts each pair twice. With public-key cryptography only $2n=20$ keys would be needed.}
 \mcq{\tagpractice}{IPSec provides security at the:}{Network layer}{Data link layer}{Application layer}{Physical layer}
+\qans{a}{IPSec (AH/ESP) protects IP packets, so it works at the network layer and is used for VPNs. TLS works above TCP, and PGP at the application layer.}
 \end{mcqs}
-
-\section{Answer Key}
-\begin{answerkey}
-\ans{1}{b}
-\ans{2}{b}
-\ans{3}{a}
-\ans{4}{b}
-\ans{5}{b}
-\ans{6}{b}
-\ans{7}{c}
-\ans{8}{d}
-\ans{9}{a}
-\ans{10}{b}
-\ans{11}{c}
-\ans{12}{d}
-\ans{13}{d}
-\ans{14}{d}
-\ans{15}{b}
-\ans{16}{c}
-\ans{17}{b}
-\ans{18}{d}
-\ans{19}{c}
-\ans{20}{a}
-\ans{21}{b}
-\ans{22}{c}
-\ans{23}{b}
-\ans{24}{a}
-\ans{25}{d}
-\ans{26}{b}
-\ans{27}{b}
-\ans{28}{d}
-\ans{29}{b}
-\ans{30}{c}
-\ans{31}{b}
-\ans{32}{b}
-\ans{33}{b}
-\ans{34}{b}
-\ans{35}{a}
-\ans{36}{c}
-\ans{37}{d}
-\ans{38}{b}
-\ans{39}{c}
-\ans{40}{d}
-\ans{41}{c}
-\ans{42}{a}
-\ans{43}{b}
-\ans{44}{c}
-\ans{45}{a}
-\ans{46}{b}
-\ans{47}{a}
-\ans{48}{d}
-\ans{49}{a}
-\ans{50}{b}
-\ans{51}{c}
-\ans{52}{a}
-\ans{53}{b}
-\ans{54}{b}
-\ans{55}{d}
-\ans{56}{c}
-\ans{57}{b}
-\ans{58}{c}
-\ans{59}{c}
-\ans{60}{c}
-\ans{61}{c}
-\ans{62}{c}
-\ans{63}{d}
-\ans{64}{a}
-\ans{65}{b}
-\ans{66}{d}
-\ans{67}{b}
-\ans{68}{b}
-\ans{69}{d}
-\ans{70}{a}
-\end{answerkey}
-
-\section{Solutions}
-\begin{solutions}
-\sol{1}{\textbf{(b)}\enspace The IPv6 base header has a fixed length of 40 bytes: version, traffic class, flow label, payload length, next header, hop limit (8 bytes) plus two 128-bit (16-byte) addresses. 20--60 bytes is the IPv4 header; 128 is the IPv6 address length in \emph{bits}. The memory-based sheet gives the stem and the answer only; the options are ours~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.}
-\sol{2}{\textbf{(b)}\enspace ARP (Address Resolution Protocol) broadcasts ``who has this IP?\textquotedblright{} and the owner replies with its 48-bit MAC address. The reverse mapping, MAC to IP, is RARP; name to IP is DNS. The sheet is partly illegible (``ARP address provides \dots\ IP address\textquotedblright); the stem is reconstructed and the options are ours~\cite{yt_pradipbudhachhetri_65PLJWk4PA8}.}
-\sol{3}{\textbf{(a)}\enspace Ethernet (IEEE 802.3) specifies both the physical layer (cabling, signalling) and the MAC sublayer. It is the only option with a physical-layer part: TCP is transport, HTTP is application, and an ISP is a service provider, not a protocol. The source gives no key; this is our answer.}
-\sol{4}{\textbf{(b)}\enspace PPP frames packets over a point-to-point serial link (with byte stuffing, LCP and NCP), so it is a data-link protocol. The source has no key; this is our answer.}
-\sol{5}{\textbf{(b)}\enspace Telnet and FTP are application-layer protocols, so the highest layer in use is the application layer. They run over TCP (transport), which is the trap. The source has no key; this is our answer.}
-\sol{6}{\textbf{(b)}\enspace SMTP is application (1), BGP is treated as network-layer routing (4), TCP is transport (2), and PPP is data link (3). Option (c) wrongly puts PPP at the physical layer.}
-\sol{7}{\textbf{(c)}\enspace The PDUs are: application message, transport segment (or UDP datagram), network packet/datagram, link frame. So the answer is message.}
-\sol{8}{\textbf{(d)}\enspace Ports identify processes, and they belong to the transport layer. The network layer delivers host-to-host, and the data-link layer node-to-node (hop-to-hop).}
-\sol{9}{\textbf{(a)}\enspace Each switch port is its own collision domain, which gives 24. A switch forwards broadcasts out of every port, so there is 1 broadcast domain. Only routers or VLANs split broadcast domains.}
-\sol{10}{\textbf{(b)}\enspace The router builds a new layer-2 header for the next hop, so the source and destination MAC addresses change. IP addresses (without NAT), ports and sequence numbers are carried end to end. The router also decrements the TTL.}
-\sol{11}{\textbf{(c)}\enspace The TCP/IP Internet layer, home of IP, corresponds to the OSI network layer.}
-\sol{12}{\textbf{(d)}\enspace The TCP/IP application layer absorbs OSI layers 5--7, so OSI adds the session and presentation layers. Options (b) and (c) are each only half the answer; the application layer exists in both models.}
-\sol{13}{\textbf{(d)}\enspace At the receiver data climbs the stack from the bottom: physical (1st), data link (2nd), network (3rd), transport (4th), session (5th). Do not count down from the application layer: data enters B at the physical layer. The transport layer (b) is the 4th, one too early.}
-\sol{14}{\textbf{(d)}\enspace Forouzan lists four levels of address in a TCP/IP internet: physical (MAC), logical (IP), port, and specific (e.g.\ e-mail address or URL). All of them are used, so (d).}
-\sol{15}{\textbf{(b)}\enspace The physical layer defines the signalling: bit duration, hence the data rate, line coding and the medium. The data link layer works with frames and the network layer with routing; neither sets the bit rate.}
-\sol{16}{\textbf{(c)}\enspace $T_p=d/v$ depends on distance and signal speed only. Congestion causes queueing delay, and packet size affects transmission delay.}
-\sol{17}{\textbf{(b)}\enspace $T_t=L/R=8000/10^6=8$ ms. Choosing 1 ms means forgetting to convert bytes to bits.}
-\sol{18}{\textbf{(d)}\enspace $T_p=2\times10^6/(2\times10^8)=10$ ms. The round-trip time would be 20 ms.}
-\sol{19}{\textbf{(c)}\enspace Manchester has a transition in the middle of every bit, giving 2 signal elements per bit. So the baud rate is $2\times10=20$ Mbaud.}
-\sol{20}{\textbf{(a)}\enspace Fibre carries light, so external electromagnetic fields do not induce noise in it. UTP and coax carry electrical signals, and microwave is a radio link, so all three are affected by EMI to some degree.}
-\sol{21}{\textbf{(b)}\enspace The generator is 1001 (degree 3), so append 000 to get 11001001000. Dividing mod 2 by 1001 leaves remainder 011, so we transmit 11001001\,011. Option (a) forgets to add the remainder, and (d) appends 4 bits.}
-\sol{22}{\textbf{(c)}\enspace Find the smallest $r$ with $2^r\ge m+r+1$. For $r=4$: $16\ge17$ fails. For $r=5$: $32\ge18$ holds, so $r=5$. Answer 4 is the trap, because 4 bits only cover up to 11 data bits.}
-\sol{23}{\textbf{(b)}\enspace Detection needs $d_{min}\ge s+1$, so $s=4$. Correction needs $d_{min}\ge 2t+1$, so $t=2$.}
-\sol{24}{\textbf{(a)}\enspace $10101\oplus11110=01011$, which has three 1s. The distance is 3.}
-\sol{25}{\textbf{(d)}\enspace After five consecutive 1s the sender inserts a 0: $0\,11111\,\underline{0}\,10$, which gives 011111010 (9 bits).}
-\sol{26}{\textbf{(b)}\enspace Flipping two (or any even number of) bits leaves the parity unchanged, so the error is missed. An odd number of flips, including a flipped parity bit, is always caught.}
-\sol{27}{\textbf{(b)}\enspace In selective repeat the sender and receiver windows must not overlap across the sequence space, so $W\le 2^n/2=2^{n-1}$. The value $2^n-1$ is the Go-Back-N limit.}
-\sol{28}{\textbf{(d)}\enspace $\eta=T_t/(T_t+2T_p)=1/(1+4)=20\%$. The answer 33.3\% uses $1/(1+a)$, which drops the ACK return trip.}
-\sol{29}{\textbf{(b)}\enspace For GBN, $W\le2^n-1=7$. A window of 8 cannot tell a new frame 0 from a retransmitted one. The value 4 is the selective-repeat limit.}
-\sol{30}{\textbf{(c)}\enspace On detecting a collision a station sends a 32/48-bit jam signal so that every station notices the collision. The preamble is for clock synchronisation. The source has no key; this is our answer.}
-\sol{31}{\textbf{(b)}\enspace It is the other way round: a bridge forwards on MAC addresses (layer 2) and a router on IP addresses (layer 3). The other three statements are true. (The source misspells ``forward\textquotedblright{}; corrected here.)}
-\sol{32}{\textbf{(b)}\enspace Transparent bridges flood unknown and broadcast frames, so redundant links would create endless loops (broadcast storms). STP blocks ports to form a loop-free tree. It does not guarantee shortest paths.}
-\sol{33}{\textbf{(b)}\enspace $S=Ge^{-2G}$ peaks at $G=0.5$, giving $1/(2e)\approx0.184$. The figure 36.8\% belongs to slotted ALOHA.}
-\sol{34}{\textbf{(b)}\enspace $T_p=2500/(2\times10^8)=12.5\,\mu$s, so $L_{min}=2T_pR=2\times12.5\times10^{-6}\times10^7=250$ bits. The answer 125 bits uses $T_p$ instead of $2T_p$.}
-\sol{35}{\textbf{(a)}\enspace A radio transmitter swamps its own receiver, and hidden terminals make collisions invisible to the sender. So 802.11 avoids collisions (IFS, backoff, RTS/CTS) and uses ACKs.}
-\sol{36}{\textbf{(c)}\enspace Circuit switching sets up a dedicated path and reserves bandwidth even when the line is idle (PSTN). The other three options describe datagram networks.}
-\sol{37}{\textbf{(d)}\enspace IPv4 addresses are 32 bits (four octets). 128 bits is IPv6. The source has no key; this is our answer.}
-\sol{38}{\textbf{(b)}\enspace \code{arp -a} lists the IP-to-MAC cache. \code{ipconfig} shows interface settings and \code{netstat} shows connections. The source has no key; this is our answer.}
-\sol{39}{\textbf{(c)}\enspace 248 is 11111000, so the mask is /21 and leaves 11 host bits. Hosts $=2^{11}-2=2046$.}
-\sol{40}{\textbf{(d)}\enspace Last octets: 113 and 91. With /26 (block 64) both give 64, so they are together. With /27 (block 32) they give 96 and 64, so they are different. Hence 255.255.255.224 must not be used.}
-\sol{41}{\textbf{(c)}\enspace Class C has 24 network bits, of which the first 3 are fixed (110). That leaves $2^{21}$ networks. $2^{14}$ is the class B figure.}
-\sol{42}{\textbf{(a)}\enspace 128.75.43.16 matches both the /24 and the /25 (0--127). The longest prefix wins, so Eth1. 192.12.17.10 does not match the /32 host route for .5, so it takes the default, Eth2.}
-\sol{43}{\textbf{(b)}\enspace A /26 has block size 64, giving blocks 0, 64, 128, 192. Since $200\in[192,255]$, the network is .192 (and the broadcast .255). The answer .224 uses a block of 32.}
-\sol{44}{\textbf{(c)}\enspace We need $2^h-2\ge500$, so $h=9$ (510 hosts). That is /23 $=$ 255.255.254.0. A /24 gives only 254 hosts, and a /22 works but is not the most specific.}
-\sol{45}{\textbf{(a)}\enspace A first octet of 172 is in 128--191, so class B. 172.16.0.0/12 (172.16--172.31) is a private range, so it is private.}
-\sol{46}{\textbf{(b)}\enspace Each router decrements the TTL and discards the packet at 0, sending ICMP Time Exceeded. This bounds the packet lifetime when loops occur. Traceroute exploits this.}
-\sol{47}{\textbf{(a)}\enspace 224 borrows 3 bits, giving $2^3=8$ subnets with 5 host bits each, so $2^5-2=30$ hosts. Under the old convention ($2^s-2$) there would be 6 subnets; modern CIDR practice gives 8.}
-\sol{48}{\textbf{(d)}\enspace OSPF is link-state, RIP is distance-vector and BGP is path-vector, so all three are used. The source has no key; this is our answer.}
-\sol{49}{\textbf{(a)}\enspace Classic distance-vector routing (RIP) uses hop count as its metric, with a maximum of 15.}
-\sol{50}{\textbf{(b)}\enspace In distance-vector routing, routers learn only from neighbours, so bad news (a failed link) spreads slowly while routers count upwards. Link-state routing floods the topology and avoids this.}
-\sol{51}{\textbf{(c)}\enspace OSPF is link-state: each router builds the topology map from LSAs and runs Dijkstra. Bellman--Ford is used by distance-vector (RIP).}
-\sol{52}{\textbf{(a)}\enspace TCP detects errors with a checksum and recovers from them by retransmitting (ACK/timeout). UDP only detects errors and never recovers. ICMP and ARP are not transport protocols. The source has no key; this is our answer.}
-\sol{53}{\textbf{(b)}\enspace UDP has no handshake, no ACKs and no retransmission. It is the transport protocol for best-effort service. The source has no key; this is our answer.}
-\sol{54}{\textbf{(b)}\enspace Routing is done by IP, a datagram service, for each packet separately. TCP is connection-oriented only at the end hosts, so both TCP and UDP packets may take different paths.}
-\sol{55}{\textbf{(d)}\enspace cwnd grows by 1 MSS per ACK, which doubles it every RTT, so the growth is exponential. Linear growth belongs to congestion avoidance.}
-\sol{56}{\textbf{(c)}\enspace The SYN consumes one sequence number, so the server acknowledges $100+1=101$. The client's final ACK will carry ack $=501$.}
-\sol{57}{\textbf{(b)}\enspace On a timeout, ssthresh $=24/2=12$ and cwnd $=1$ MSS (slow start again). Option (a) is the Reno fast-recovery reaction to 3 duplicate ACKs.}
-\sol{58}{\textbf{(c)}\enspace SMTP moves mail between clients and servers, and is the classic ``e-mail protocol\textquotedblright{}. POP only retrieves mail to the client, so it cannot \emph{send}. The stem is loosely worded; SMTP is the intended answer. The source has no key; this is our answer.}
-\sol{59}{\textbf{(c)}\enspace SMTP uses 25. The others are HTTP 80, FTP 20/21 and Telnet 23. The source has no key; this is our answer.}
-\sol{60}{\textbf{(c)}\enspace DNS queries use UDP port 53, for one short request and one short reply. HTTP, Telnet and SMTP all need TCP's reliable stream.}
-\sol{61}{\textbf{(c)}\enspace HTTPS (HTTP over TLS) uses port 443. HTTP uses 80, 8080 is a common alternative HTTP port, and SSH uses 22.}
-\sol{62}{\textbf{(c)}\enspace IMAP keeps mail and folders on the server and syncs them across devices. POP3 usually downloads and deletes. SMTP only sends.}
-\sol{63}{\textbf{(d)}\enspace MX is the mail-exchanger record. A maps a name to an IPv4 address, CNAME is an alias, and PTR is used for reverse lookup.}
-\sol{64}{\textbf{(a)}\enspace The sequence is DORA: Discover (client broadcast), Offer, Request, Ack. The client has no IP yet, so it broadcasts from 0.0.0.0 over UDP 68 to 67.}
-\sol{65}{\textbf{(b)}\enspace SSL/TLS sits just above TCP and secures the transport connection. Among these options ``Transport\textquotedblright{} is the intended answer. Some texts place it in the session or presentation layer, which are not offered here. The source has no key; this is our answer.}
-\sol{66}{\textbf{(d)}\enspace The standard types are packet filter, stateful inspection and proxy/application gateway. Encryption is done by VPN or TLS, not by a ``firewall type\textquotedblright{}. The source has no key; this is our answer.}
-\sol{67}{\textbf{(b)}\enspace $\phi=(3-1)(11-1)=20$. We need $3d\equiv1\pmod{20}$, and $d=7$ gives $21\equiv1$. Check with 13: $39\equiv19$, so it fails.}
-\sol{68}{\textbf{(b)}\enspace Only the sender holds its private key, so the signature proves origin (non-repudiation). Anyone verifies it with the sender's public key. The receiver's public key is used for confidentiality, not signing.}
-\sol{69}{\textbf{(d)}\enspace Each pair needs one key: $\binom{10}{2}=10\cdot9/2=45$. The answer 90 counts each pair twice. With public-key cryptography only $2n=20$ keys would be needed.}
-\sol{70}{\textbf{(a)}\enspace IPSec (AH/ESP) protects IP packets, so it works at the network layer and is used for VPNs. TLS works above TCP, and PGP at the application layer.}
-\end{solutions}

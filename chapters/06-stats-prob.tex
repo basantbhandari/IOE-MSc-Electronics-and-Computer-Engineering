@@ -414,167 +414,109 @@ Poisson with mean 5: $E[(X+2)^2]=\operatorname{Var}X+(\mu+2)^2=5+49=54$.
 \begin{mcqs}
 % --- Past questions ---
 \mcq{\tagpast{Past 2079, recalled topic}{yt_avalon_Kw36dmNOg68}}{A fair die is rolled once. The probability of getting a number greater than 4 is}{$\frac16$}{$\frac13$}{$\frac12$}{$\frac23$}
+\qans{b}{Outcomes greater than 4 are 5 and 6: $\frac26=\frac13$. $\frac16$ counts only the 6; $\frac12$ reads ``4 or more''. The 2079 paper's wording survives only as a topic (``probability of getting more than 4 in roll of dice''); the stem and options are reconstructed.}
 \mcq{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{Three of ten balls are defective. If four balls are drawn at random, the probability of getting exactly one defective ball is}{$\frac16$}{$\frac{3}{10}$}{$\frac12$}{$0.4116$}
+\qans{c}{$\dfrac{\binom31\binom73}{\binom{10}{4}}=\dfrac{3\times35}{210}=\dfrac12$. $\frac16=\binom74/\binom{10}4$ is ``no defective''; $0.4116=4(0.3)(0.7)^3$ wrongly treats the draws as independent (with replacement). The source gives the stem without options; the options are added here.}
 \mcq{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{If the mean is 4 and the standard deviation is 25, the coefficient of variation is}{$16\%$}{$6.25\%$}{$0.16\%$}{$625\%$}
+\qans{d}{$CV=\frac{\sigma}{\bar x}\times100\%=\frac{25}{4}\times100\%=625\%$. $16\%$ inverts the ratio. The numbers are unusual (SD far above the mean) but the formula is what is tested. Options added; the source gives the stem only.}
 \mcq{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{A fair coin is tossed 5 times in succession. The probability of getting at least one head is}{$\frac{31}{32}$}{$\frac{1}{32}$}{$\frac{5}{32}$}{$\frac12$}
+\qans{a}{$1-P(\text{no head})=1-\left(\frac12\right)^5=\frac{31}{32}$. $\frac{5}{32}$ is exactly one head; $\frac1{32}$ is all tails. Options added to the recalled stem.}
 \mcq{\tagpast{Past, year n/a}{yt_avalon_Kw36dmNOg68}}{A fair die is rolled. The probability of getting an odd number is}{$\frac13$}{$\frac12$}{$\frac23$}{$\frac16$}
+\qans{b}{Odd faces $1,3,5$: $\frac36=\frac12$. Options added to the recalled stem.}
 % --- Averages, partition values, dispersion ---
 \mcqlong{\tagmodel{m2_promod_bea2074}}{Which of the following statements is NOT true?}{In a negatively skewed distribution, mode $>$ mean $>$ median}{In a positively skewed distribution, mean $>$ median $>$ mode}{In a symmetric distribution, mean, median and mode are equal}{Karl Pearson's coefficient of skewness is a relative (unit-free) measure}
+\qans{a}{Negative skew gives mode $>$ median $>$ mean; the median always lies between mean and mode, so the first statement is false. The source's option (d) read ``the measure of skewness is dependent upon the amount of dispersion'', which is also arguably false (Pearson's coefficient divides by $\sigma$); it has been reworded to a true statement so the item has one answer. Source key (a) stands.}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{Which of the following is the most stable measure of central tendency?}{median}{mean}{mode}{range}
+\qans{b}{The mean uses every observation and fluctuates least from sample to sample, so it is the most stable average; the median and mode depend on only a few values. Range is a measure of dispersion, not of central tendency. Model-paper key (b) confirmed.}
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{The mean of 50 observations is 36. If two observations, 30 and 42, are excluded, the mean of the remaining observations is}{$36$}{$30$}{$48$}{$50$}
+\qans{a}{$\sum x=50\times36=1800$; remove $30+42=72$: $\frac{1728}{48}=36$. The two removed values average 36, so the mean does not change. Model-paper key (a) confirmed.}
 \mcq{\tagpractice}{The mean age of a combined group of men and women is 30 years. The mean age of the men is 32 and that of the women is 27. The percentage of men in the group is}{$40\%$}{$50\%$}{$60\%$}{$55\%$}
+\qans{c}{$30=\frac{32n_1+27n_2}{n_1+n_2}\Rightarrow2n_1=3n_2$, so $n_1:n_2=3:2$ and men are $\frac35=60\%$. Shortcut: $\frac{n_1}{n_2}=\frac{30-27}{32-30}=\frac32$. $40\%$ is the women's share.}
 \mcq{\tagpractice}{The (population) variance of the observations $2,4,6,8,10$ is}{$10$}{$2\sqrt2$}{$6$}{$8$}
+\qans{d}{$\bar x=6$, deviations $-4,-2,0,2,4$, $\sigma^2=\frac{16+4+0+4+16}{5}=8$. The value 10 divides by $n-1$; $2\sqrt2$ is the SD.}
 \mcq{\tagpractice}{The standard deviation of a data set is 4. Each observation is multiplied by $-3$ and then 5 is added. The new standard deviation is}{$-7$}{$17$}{$12$}{$36$}
+\qans{c}{$\sigma_{ax+b}=|a|\sigma_x=3\times4=12$. Adding 5 has no effect; $36=9\times4$ wrongly applies $a^2$ to the SD; $-7=-3(4)+5$ applies $a\sigma+b$.}
 \mcq{\tagpractice}{The median of $7,\ 3,\ 9,\ 4,\ 12,\ 5$ is}{$6.67$}{$6$}{$6.5$}{$5.5$}
+\qans{b}{Sorted: $3,4,5,7,9,12$; median $=\frac{5+7}{2}=6$. $6.67$ is the mean; $6.5$ averages the unsorted middle pair $9,4$.}
 \mcq{\tagpractice}{In a moderately asymmetrical distribution the mode and the mean are $6\lambda$ and $9\lambda$. The median is}{$7\lambda$}{$6\lambda$}{$8\lambda$}{$7.5\lambda$}
+\qans{c}{Mode $=3\,$Median$-2\,$Mean: $6\lambda=3M-18\lambda\Rightarrow M=8\lambda$. $7.5\lambda$ simply averages mode and mean; the median lies between them but closer to the mean.}
 \mcq{\tagpractice}{A distribution has mean 45, mode 48 and standard deviation 6. Karl Pearson's coefficient of skewness is}{$0.5$}{$-2$}{$-0.125$}{$-0.5$}
+\qans{d}{$S_k=\frac{45-48}{6}=-0.5$ (negatively skewed). $+0.5$ reverses the order of subtraction.}
 \mcq{\tagpractice}{The upper quartile of the observations $20,18,15,16,19,25,12,14,22$ is}{$21$}{$20$}{$22$}{$19$}
+\qans{a}{Sorted: $12,14,15,16,18,19,20,22,25$ ($n=9$). $Q_3$ is the $3\cdot\frac{10}{4}=7.5$th item $=20+0.5(22-20)=21$. 20 and 22 are the 7th and 8th items alone.}
 \mcq{\tagpractice}{The coefficient of range of the observations $2,3,5,5,5,7,14,18,6,25$ is}{$0.23$}{$0.25$}{$0.75$}{$0.85$}
+\qans{d}{$\frac{25-2}{25+2}=\frac{23}{27}\approx0.85$. The data need not be sorted; only the extremes matter.}
 \mcq{\tagpractice}{The coefficient of quartile deviation of the observations $12,14,15,16,18,19,20,22,25$ is about}{$0.20$}{$0.18$}{$0.22$}{$3.25$}
+\qans{b}{$n=9$: $Q_1$ is the $2.5$th item $=14+0.5(1)=14.5$; $Q_3$ is the $7.5$th item $=21$. Coefficient $=\frac{21-14.5}{21+14.5}=\frac{6.5}{35.5}\approx0.18$. $3.25$ is the quartile deviation itself, $\frac12(Q_3-Q_1)$, not its coefficient.}
 \mcq{\tagpractice}{The arithmetic mean and geometric mean of two positive numbers are 10 and 8. Their harmonic mean is}{$6$}{$8$}{$6.4$}{$12.5$}
+\qans{c}{$G^2=AH\Rightarrow H=\frac{64}{10}=6.4$. (The numbers are 16 and 4.) $12.5=A^2/G$ inverts the relation and violates $H\le G$.}
 % --- Correlation and regression ---
 \mcq{\tagpractice}{The two regression coefficients are $b_{yx}=0.8$ and $b_{xy}=0.45$. The correlation coefficient is}{$0.36$}{$-0.6$}{$1.25$}{$0.6$}
+\qans{d}{$r=+\sqrt{0.8\times0.45}=\sqrt{0.36}=0.6$, positive like both coefficients. 0.36 is $r^2$.}
 \mcq{\tagpractice}{The regression lines of a bivariate distribution are $3x+2y=26$ and $6x+y=31$. The means $(\bar x,\bar y)$ are}{$(4,7)$}{$(7,4)$}{$(2,10)$}{$(5,5.5)$}
+\qans{a}{Both lines pass through $(\bar x,\bar y)$. From the second, $y=31-6x$; substituting, $3x+62-12x=26\Rightarrow x=4$, $y=7$.}
 \mcq{\tagpractice}{For the regression lines $3x+2y=26$ and $6x+y=31$, the correlation coefficient is}{$\frac12$}{$-\frac12$}{$-\frac14$}{$-2$}
+\qans{b}{Taking the first as $y$ on $x$: $b_{yx}=-\frac32$; second as $x$ on $y$: $b_{xy}=-\frac16$; product $\frac14\le1$, so $r=-\frac12$. The reverse assignment gives product $4>1$ (impossible). $-\frac14$ forgets the square root.}
 \mcq{\tagpractice}{The correlation between $x$ and $y$ is $0.6$. If $u=2x+3$ and $v=-3y+1$, the correlation between $u$ and $v$ is}{$0.6$}{$-3.6$}{$-0.4$}{$-0.6$}
+\qans{d}{$r$ is unaffected by change of origin and by scale except for sign; the scale factors $2$ and $-3$ have opposite signs, so $r_{uv}=-0.6$. $-3.6$ multiplies by the factors.}
 \mcq{\tagpractice}{Five candidates are ranked by two judges and the sum of squared rank differences is $\sum d^2=10$. Spearman's rank correlation coefficient is}{$0.75$}{$0.25$}{$0.5$}{$-0.5$}
+\qans{c}{$\rho=1-\frac{6\times10}{5(25-1)}=1-\frac{60}{120}=0.5$.}
 \mcq{\tagpractice}{Given $\bar x=10$, $\bar y=20$, $\sigma_x=2$, $\sigma_y=3$ and $r=0.8$, the estimated value of $y$ when $x=12$ is}{$21.07$}{$21.6$}{$22.4$}{$23.0$}
+\qans{c}{$b_{yx}=r\frac{\sigma_y}{\sigma_x}=1.2$; $y=20+1.2(12-10)=22.4$. $21.07$ uses $b_{xy}=0.533$ (wrong line); $21.6$ uses $r$ as the slope.}
 % --- Probability: basics, addition rule, odds ---
 \mcq{\tagmodel{m2_promod_bea2074}}{The probabilities of solving a question by three students are $\frac12,\frac14,\frac16$ respectively. The probability that the question will be solved is}{$\frac{33}{48}$}{$\frac{35}{48}$}{$\frac{31}{48}$}{$\frac{37}{48}$}
+\qans{a}{Solved $=1-P(\text{nobody})=1-\frac12\cdot\frac34\cdot\frac56=1-\frac{15}{48}=\frac{33}{48}\,(=\frac{11}{16})$. Source key (a) confirmed.}
 \mcq{\tagmodel{yt_avalon_xrp2cZ6B7SM}}{A box has 5 red, 6 green and 7 blue balls. One ball is drawn at random. The probability that it is either red or blue is}{$\frac56$}{$\frac59$}{$\frac34$}{$\frac23$}
+\qans{d}{Red and blue are mutually exclusive: $\frac{5+7}{18}=\frac{12}{18}=\frac23$. Red or green would be $\frac{11}{18}$; the other options match no combination of colours. Model-paper key (d) confirmed.}
 \mcq{\tagpractice}{A coin is flipped twice. The total number of events in the sample space is}{$4$}{$16$}{$64$}{$256$}
+\qans{b}{$S=\{HH,HT,TH,TT\}$ has 4 outcomes; an event is any subset, so there are $2^4=16$ events. 4 counts outcomes, not events.}
 \mcq{\tagpractice}{Two fair dice are thrown. The probability that the sum is 8 is}{$\frac16$}{$\frac{5}{36}$}{$\frac19$}{$\frac{7}{36}$}
+\qans{b}{Favourable pairs $(2,6),(3,5),(4,4),(5,3),(6,2)$: 5 of 36. $\frac16$ is the answer for sum 7.}
 \mcq{\tagpractice}{The probability that a leap year selected at random has 53 Sundays is}{$\frac{53}{366}$}{$\frac17$}{$\frac27$}{$\frac37$}
+\qans{c}{$366=52\times7+2$. The two extra days are one of 7 equally likely pairs (Sun--Mon, Mon--Tue, \dots, Sat--Sun); two contain a Sunday, so $\frac27$. $\frac17$ is the non-leap-year answer; $\frac{53}{366}$ is meaningless here.}
 \mcq{\tagpractice}{The odds against a man living to the age of 90 are $14:9$. The probability that he lives to 90 is}{$\frac{5}{14}$}{$\frac{9}{14}$}{$\frac{14}{23}$}{$\frac{9}{23}$}
+\qans{d}{Odds against $14:9$ means 14 unfavourable to 9 favourable: $P=\frac{9}{14+9}=\frac{9}{23}$. $\frac{14}{23}$ is the probability of dying before 90; $\frac9{14}$ reads the odds as a probability.}
 \mcq{\tagpractice}{A natural number is chosen at random from 1 to 500. The probability that it is divisible by 3 or 5 is}{$0.466$}{$0.532$}{$0.266$}{$0.598$}
+\qans{a}{Multiples of 3: 166; of 5: 100; of 15: 33. $P=\frac{166+100-33}{500}=\frac{233}{500}=0.466$. $0.532=\frac{266}{500}$ forgets to subtract the common multiples.}
 \mcq{\tagpractice}{Events $A$ and $B$ have probabilities 0.25 and 0.5, and the probability that both occur is 0.14. The probability that neither $A$ nor $B$ occurs is}{$0.61$}{$0.39$}{$0.89$}{$0.69$}
+\qans{b}{$P(A\cup B)=0.25+0.5-0.14=0.61$; $P(A'\cap B')=1-0.61=0.39$. $0.61$ is $P(A\cup B)$ itself.}
 \mcq{\tagpractice}{$A$ and $B$ are independent events with $P(A)=0.3$ and $P(B)=0.4$. Then $P(A\cup B)=$}{$0.58$}{$0.70$}{$0.12$}{$0.88$}
+\qans{a}{$P(A\cup B)=0.3+0.4-0.3\times0.4=0.58$. $0.70$ treats them as mutually exclusive; $0.88=1-0.12$.}
 \mcqlong{\tagpractice}{If $A$ and $B$ are mutually exclusive events with $P(A)>0$ and $P(B)>0$, then $A$ and $B$ are}{always independent}{independent only if $P(A)=P(B)$}{complementary}{always dependent}
+\qans{d}{$P(A\cap B)=0$ but $P(A)P(B)>0$, so the product rule fails: they are dependent. Mutually exclusive does not mean complementary either (that needs $P(A)+P(B)=1$).}
 % --- Conditional probability, total probability, Bayes ---
 \mcq{\tagpractice}{A couple has two children and at least one of them is a boy. The probability that both are boys is}{$\frac12$}{$\frac14$}{$\frac13$}{$\frac34$}
+\qans{c}{Reduced sample space $\{BB,BG,GB\}$; $P=\frac13$. $\frac12$ wrongly fixes which child is the boy.}
 \mcq{\tagpractice}{A bag has 5 red and 3 black balls. Two balls are drawn without replacement. The probability that both are red is}{$\frac{25}{64}$}{$\frac{5}{14}$}{$\frac{15}{28}$}{$\frac{3}{28}$}
+\qans{b}{$\frac{\binom52}{\binom82}=\frac{10}{28}=\frac5{14}$ (or $\frac58\cdot\frac47$). $\frac{25}{64}$ assumes replacement; $\frac{15}{28}$ is one of each colour; $\frac3{28}$ is both black.}
 \mcq{\tagpractice}{In a population 40\% are men, 35\% women and 25\% children; 10\% of the men, 15\% of the women and 5\% of the children are colour-blind. The probability that a person chosen at random is colour-blind is}{$0.10$}{$0.30$}{$0.105$}{$0.0525$}
+\qans{c}{Total probability: $0.4(0.10)+0.35(0.15)+0.25(0.05)=0.04+0.0525+0.0125=0.105$. $0.10$ is the plain average of the three rates; $0.30$ adds them; $0.0525$ is the women's term alone.}
 \mcq{\tagpractice}{Machines $A$, $B$, $C$ produce 50\%, 30\% and 20\% of a factory's output, with defective rates 2\%, 3\% and 4\%. An item picked at random is defective. The probability that it came from $C$ is}{$0.20$}{$\frac{8}{27}$}{$0.04$}{$\frac{10}{27}$}
+\qans{b}{Joint probabilities $0.010,0.009,0.008$; total $0.027$. $P(C\mid D)=\frac{0.008}{0.027}=\frac{8}{27}$. $\frac{10}{27}$ is $P(A\mid D)$; $0.04$ is $P(D\mid C)$.}
 % --- Random variables and expectation ---
 \mcq{\tagpractice}{$X$ takes the values $0,1,\dots,7$ with probabilities $0,\ k,\ 2k,\ 2k,\ 3k,\ k^2,\ 2k^2,\ 7k^2+k$. Then $P(X\ge6)=$}{$0.19$}{$0.81$}{$0.51$}{$0.10$}
+\qans{a}{$\sum p=10k^2+9k=1\Rightarrow k=\frac1{10}$ (reject $k=-1$, it gives negative probabilities). $P(X\ge6)=2k^2+7k^2+k=0.09+0.1=0.19$. $0.81=P(X\le5)$; $0.51=P(2<X<6)$; $0.10$ is $k$.}
 \mcq{\tagpractice}{If $f(x)=kx^2$ for $0<x<3$ (and 0 elsewhere) is a probability density function, then $k=$}{$\frac13$}{$\frac19$}{$\frac1{27}$}{$9$}
+\qans{b}{$\int_0^3kx^2\,dx=9k=1\Rightarrow k=\frac19$. $\frac1{27}$ forgets the factor $\frac13$ from integration.}
 \mcq{\tagpractice}{$X$ takes the values $0,1,2$ with probabilities $0.2,0.5,0.3$. Then $\operatorname{Var}(2X+3)=$}{$0.98$}{$4.96$}{$0.49$}{$1.96$}
+\qans{d}{$E[X]=1.1$, $E[X^2]=0.5+1.2=1.7$, $\operatorname{Var}X=1.7-1.21=0.49$; $\operatorname{Var}(2X+3)=4(0.49)=1.96$. $4.96$ adds the 3; $0.98$ multiplies by 2 instead of 4.}
 % --- Binomial, Poisson, normal ---
 \mcq{\tagmodel{yt_avalon_nIsq_AU4sgs}}{Successive trials in a binomial distribution are}{dependent}{independent}{equally likely}{mutually exclusive}
+\qans{b}{A binomial needs $n$ independent trials with the same $p$; each toss does not affect the next. Model-paper key (b) confirmed.}
 \mcq{\tagpractice}{A binomial distribution has mean 9 and variance $\frac94$. The number of trials $n$ is}{$16$}{$9$}{$12$}{$36$}
+\qans{c}{$q=\frac{\sigma^2}{\mu}=\frac{9/4}{9}=\frac14$, $p=\frac34$, $n=\frac{9}{3/4}=12$. $36=9\div\frac14$ divides by $q$ instead of $p$.}
 \mcq{\tagpractice}{For a binomial distribution with 5 trials, the sum of the mean and the variance is 4.8. The probability of success $p$ is}{$0.2$}{$0.8$}{$0.6$}{$0.4$}
+\qans{b}{$np+npq=5p(2-p)=4.8\Rightarrow5p^2-10p+4.8=0\Rightarrow p=0.8$ or $1.2$; only $p=0.8$ is a probability. $0.2$ is $q$.}
 \mcq{\tagpractice}{Five fair coins are tossed. The probability of exactly three heads is}{$\frac35$}{$\frac{1}{32}$}{$\frac{3}{16}$}{$\frac{5}{16}$}
+\qans{d}{$\binom53\left(\frac12\right)^5=\frac{10}{32}=\frac5{16}$. $\frac1{32}$ omits the $\binom53$ arrangements.}
 \mcq{\tagext{GATE CS 2021}{m2_go_2021s2q22}}{A biased coin shows heads with probability 0.4. It is tossed 1000 times and $X$ is the number of heads. The standard deviation of $X$ (to two decimals) is}{$240.00$}{$24.49$}{$15.49$}{$12.65$}
+\qans{c}{$\sigma=\sqrt{npq}=\sqrt{1000(0.4)(0.6)}=\sqrt{240}=15.49$. 240 is the variance. (Numerical-answer item converted to MCQ.)}
 \mcq{\tagext{GATE CS 2017}{m2_go_2017s2q48}}{$X$ has a Poisson distribution with mean 5. Then $E\left[(X+2)^2\right]=$}{$49$}{$34$}{$59$}{$54$}
+\qans{d}{$E[(X+2)^2]=\operatorname{Var}X+(E[X]+2)^2=5+49=54$. 49 ignores the variance. (Numerical-answer item converted to MCQ.)}
 \mcq{\tagpractice}{For a Poisson variable $X$, $P(X=1)=P(X=2)$. Then $P(X=0)=$}{$e^{-1}$}{$2e^{-2}$}{$e^{-2}$}{$e^{-4}$}
+\qans{c}{$\lambda e^{-\lambda}=\frac{\lambda^2}{2}e^{-\lambda}\Rightarrow\lambda=2$, so $P(X=0)=e^{-2}\approx0.135$. $2e^{-2}$ is $P(X=1)$.}
 \mcq{\tagpractice}{2\% of the cotter-pins a factory makes are defective. Pins are sold in boxes of 100 with a guarantee of at most 2 defectives. Using the Poisson approximation, the probability that a box fails the guarantee is about}{$0.677$}{$0.323$}{$0.594$}{$0.135$}
+\qans{b}{$\lambda=np=100\times0.02=2$. Fails when $X>2$: $1-e^{-2}\left(1+2+\frac{4}{2}\right)=1-5e^{-2}\approx0.323$ (exact binomial: $0.323$). $0.677$ is the probability of meeting the guarantee; $0.594=1-3e^{-2}$ stops at $X=1$; $0.135=e^{-2}$.}
 \mcq{\tagpractice}{$X\sim N(50,\,10^2)$. Then $P(X>70)$ is about}{$0.0228$}{$0.0456$}{$0.4772$}{$0.9772$}
+\qans{a}{$z=\frac{70-50}{10}=2$; $P(Z>2)=1-0.9772=0.0228$. $0.0456$ counts both tails; $0.9772$ is $P(X<70)$.}
 \end{mcqs}
-
-\section{Answer Key}\label{ch:stats:key}
-\begin{answerkey}
-\ans{1}{b}
-\ans{2}{c}
-\ans{3}{d}
-\ans{4}{a}
-\ans{5}{b}
-\ans{6}{a}
-\ans{7}{b}
-\ans{8}{a}
-\ans{9}{c}
-\ans{10}{d}
-\ans{11}{c}
-\ans{12}{b}
-\ans{13}{c}
-\ans{14}{d}
-\ans{15}{a}
-\ans{16}{d}
-\ans{17}{b}
-\ans{18}{c}
-\ans{19}{d}
-\ans{20}{a}
-\ans{21}{b}
-\ans{22}{d}
-\ans{23}{c}
-\ans{24}{c}
-\ans{25}{a}
-\ans{26}{d}
-\ans{27}{b}
-\ans{28}{b}
-\ans{29}{c}
-\ans{30}{d}
-\ans{31}{a}
-\ans{32}{b}
-\ans{33}{a}
-\ans{34}{d}
-\ans{35}{c}
-\ans{36}{b}
-\ans{37}{c}
-\ans{38}{b}
-\ans{39}{a}
-\ans{40}{b}
-\ans{41}{d}
-\ans{42}{b}
-\ans{43}{c}
-\ans{44}{b}
-\ans{45}{d}
-\ans{46}{c}
-\ans{47}{d}
-\ans{48}{c}
-\ans{49}{b}
-\ans{50}{a}
-\end{answerkey}
-
-\section{Solutions}\label{ch:stats:solutions}
-\begin{solutions}
-\sol{1}{(b) Outcomes greater than 4 are 5 and 6: $\frac26=\frac13$. $\frac16$ counts only the 6; $\frac12$ reads ``4 or more''. The 2079 paper's wording survives only as a topic (``probability of getting more than 4 in roll of dice''); the stem and options are reconstructed.}
-\sol{2}{(c) $\dfrac{\binom31\binom73}{\binom{10}{4}}=\dfrac{3\times35}{210}=\dfrac12$. $\frac16=\binom74/\binom{10}4$ is ``no defective''; $0.4116=4(0.3)(0.7)^3$ wrongly treats the draws as independent (with replacement). The source gives the stem without options; the options are added here.}
-\sol{3}{(d) $CV=\frac{\sigma}{\bar x}\times100\%=\frac{25}{4}\times100\%=625\%$. $16\%$ inverts the ratio. The numbers are unusual (SD far above the mean) but the formula is what is tested. Options added; the source gives the stem only.}
-\sol{4}{(a) $1-P(\text{no head})=1-\left(\frac12\right)^5=\frac{31}{32}$. $\frac{5}{32}$ is exactly one head; $\frac1{32}$ is all tails. Options added to the recalled stem.}
-\sol{5}{(b) Odd faces $1,3,5$: $\frac36=\frac12$. Options added to the recalled stem.}
-\sol{6}{(a) Negative skew gives mode $>$ median $>$ mean; the median always lies between mean and mode, so the first statement is false. The source's option (d) read ``the measure of skewness is dependent upon the amount of dispersion'', which is also arguably false (Pearson's coefficient divides by $\sigma$); it has been reworded to a true statement so the item has one answer. Source key (a) stands.}
-\sol{7}{(b) The mean uses every observation and fluctuates least from sample to sample, so it is the most stable average; the median and mode depend on only a few values. Range is a measure of dispersion, not of central tendency. Model-paper key (b) confirmed.}
-\sol{8}{(a) $\sum x=50\times36=1800$; remove $30+42=72$: $\frac{1728}{48}=36$. The two removed values average 36, so the mean does not change. Model-paper key (a) confirmed.}
-\sol{9}{(c) $30=\frac{32n_1+27n_2}{n_1+n_2}\Rightarrow2n_1=3n_2$, so $n_1:n_2=3:2$ and men are $\frac35=60\%$. Shortcut: $\frac{n_1}{n_2}=\frac{30-27}{32-30}=\frac32$. $40\%$ is the women's share.}
-\sol{10}{(d) $\bar x=6$, deviations $-4,-2,0,2,4$, $\sigma^2=\frac{16+4+0+4+16}{5}=8$. The value 10 divides by $n-1$; $2\sqrt2$ is the SD.}
-\sol{11}{(c) $\sigma_{ax+b}=|a|\sigma_x=3\times4=12$. Adding 5 has no effect; $36=9\times4$ wrongly applies $a^2$ to the SD; $-7=-3(4)+5$ applies $a\sigma+b$.}
-\sol{12}{(b) Sorted: $3,4,5,7,9,12$; median $=\frac{5+7}{2}=6$. $6.67$ is the mean; $6.5$ averages the unsorted middle pair $9,4$.}
-\sol{13}{(c) Mode $=3\,$Median$-2\,$Mean: $6\lambda=3M-18\lambda\Rightarrow M=8\lambda$. $7.5\lambda$ simply averages mode and mean; the median lies between them but closer to the mean.}
-\sol{14}{(d) $S_k=\frac{45-48}{6}=-0.5$ (negatively skewed). $+0.5$ reverses the order of subtraction.}
-\sol{15}{(a) Sorted: $12,14,15,16,18,19,20,22,25$ ($n=9$). $Q_3$ is the $3\cdot\frac{10}{4}=7.5$th item $=20+0.5(22-20)=21$. 20 and 22 are the 7th and 8th items alone.}
-\sol{16}{(d) $\frac{25-2}{25+2}=\frac{23}{27}\approx0.85$. The data need not be sorted; only the extremes matter.}
-\sol{17}{(b) $n=9$: $Q_1$ is the $2.5$th item $=14+0.5(1)=14.5$; $Q_3$ is the $7.5$th item $=21$. Coefficient $=\frac{21-14.5}{21+14.5}=\frac{6.5}{35.5}\approx0.18$. $3.25$ is the quartile deviation itself, $\frac12(Q_3-Q_1)$, not its coefficient.}
-\sol{18}{(c) $G^2=AH\Rightarrow H=\frac{64}{10}=6.4$. (The numbers are 16 and 4.) $12.5=A^2/G$ inverts the relation and violates $H\le G$.}
-\sol{19}{(d) $r=+\sqrt{0.8\times0.45}=\sqrt{0.36}=0.6$, positive like both coefficients. 0.36 is $r^2$.}
-\sol{20}{(a) Both lines pass through $(\bar x,\bar y)$. From the second, $y=31-6x$; substituting, $3x+62-12x=26\Rightarrow x=4$, $y=7$.}
-\sol{21}{(b) Taking the first as $y$ on $x$: $b_{yx}=-\frac32$; second as $x$ on $y$: $b_{xy}=-\frac16$; product $\frac14\le1$, so $r=-\frac12$. The reverse assignment gives product $4>1$ (impossible). $-\frac14$ forgets the square root.}
-\sol{22}{(d) $r$ is unaffected by change of origin and by scale except for sign; the scale factors $2$ and $-3$ have opposite signs, so $r_{uv}=-0.6$. $-3.6$ multiplies by the factors.}
-\sol{23}{(c) $\rho=1-\frac{6\times10}{5(25-1)}=1-\frac{60}{120}=0.5$.}
-\sol{24}{(c) $b_{yx}=r\frac{\sigma_y}{\sigma_x}=1.2$; $y=20+1.2(12-10)=22.4$. $21.07$ uses $b_{xy}=0.533$ (wrong line); $21.6$ uses $r$ as the slope.}
-\sol{25}{(a) Solved $=1-P(\text{nobody})=1-\frac12\cdot\frac34\cdot\frac56=1-\frac{15}{48}=\frac{33}{48}\,(=\frac{11}{16})$. Source key (a) confirmed.}
-\sol{26}{(d) Red and blue are mutually exclusive: $\frac{5+7}{18}=\frac{12}{18}=\frac23$. Red or green would be $\frac{11}{18}$; the other options match no combination of colours. Model-paper key (d) confirmed.}
-\sol{27}{(b) $S=\{HH,HT,TH,TT\}$ has 4 outcomes; an event is any subset, so there are $2^4=16$ events. 4 counts outcomes, not events.}
-\sol{28}{(b) Favourable pairs $(2,6),(3,5),(4,4),(5,3),(6,2)$: 5 of 36. $\frac16$ is the answer for sum 7.}
-\sol{29}{(c) $366=52\times7+2$. The two extra days are one of 7 equally likely pairs (Sun--Mon, Mon--Tue, \dots, Sat--Sun); two contain a Sunday, so $\frac27$. $\frac17$ is the non-leap-year answer; $\frac{53}{366}$ is meaningless here.}
-\sol{30}{(d) Odds against $14:9$ means 14 unfavourable to 9 favourable: $P=\frac{9}{14+9}=\frac{9}{23}$. $\frac{14}{23}$ is the probability of dying before 90; $\frac9{14}$ reads the odds as a probability.}
-\sol{31}{(a) Multiples of 3: 166; of 5: 100; of 15: 33. $P=\frac{166+100-33}{500}=\frac{233}{500}=0.466$. $0.532=\frac{266}{500}$ forgets to subtract the common multiples.}
-\sol{32}{(b) $P(A\cup B)=0.25+0.5-0.14=0.61$; $P(A'\cap B')=1-0.61=0.39$. $0.61$ is $P(A\cup B)$ itself.}
-\sol{33}{(a) $P(A\cup B)=0.3+0.4-0.3\times0.4=0.58$. $0.70$ treats them as mutually exclusive; $0.88=1-0.12$.}
-\sol{34}{(d) $P(A\cap B)=0$ but $P(A)P(B)>0$, so the product rule fails: they are dependent. Mutually exclusive does not mean complementary either (that needs $P(A)+P(B)=1$).}
-\sol{35}{(c) Reduced sample space $\{BB,BG,GB\}$; $P=\frac13$. $\frac12$ wrongly fixes which child is the boy.}
-\sol{36}{(b) $\frac{\binom52}{\binom82}=\frac{10}{28}=\frac5{14}$ (or $\frac58\cdot\frac47$). $\frac{25}{64}$ assumes replacement; $\frac{15}{28}$ is one of each colour; $\frac3{28}$ is both black.}
-\sol{37}{(c) Total probability: $0.4(0.10)+0.35(0.15)+0.25(0.05)=0.04+0.0525+0.0125=0.105$. $0.10$ is the plain average of the three rates; $0.30$ adds them; $0.0525$ is the women's term alone.}
-\sol{38}{(b) Joint probabilities $0.010,0.009,0.008$; total $0.027$. $P(C\mid D)=\frac{0.008}{0.027}=\frac{8}{27}$. $\frac{10}{27}$ is $P(A\mid D)$; $0.04$ is $P(D\mid C)$.}
-\sol{39}{(a) $\sum p=10k^2+9k=1\Rightarrow k=\frac1{10}$ (reject $k=-1$, it gives negative probabilities). $P(X\ge6)=2k^2+7k^2+k=0.09+0.1=0.19$. $0.81=P(X\le5)$; $0.51=P(2<X<6)$; $0.10$ is $k$.}
-\sol{40}{(b) $\int_0^3kx^2\,dx=9k=1\Rightarrow k=\frac19$. $\frac1{27}$ forgets the factor $\frac13$ from integration.}
-\sol{41}{(d) $E[X]=1.1$, $E[X^2]=0.5+1.2=1.7$, $\operatorname{Var}X=1.7-1.21=0.49$; $\operatorname{Var}(2X+3)=4(0.49)=1.96$. $4.96$ adds the 3; $0.98$ multiplies by 2 instead of 4.}
-\sol{42}{(b) A binomial needs $n$ independent trials with the same $p$; each toss does not affect the next. Model-paper key (b) confirmed.}
-\sol{43}{(c) $q=\frac{\sigma^2}{\mu}=\frac{9/4}{9}=\frac14$, $p=\frac34$, $n=\frac{9}{3/4}=12$. $36=9\div\frac14$ divides by $q$ instead of $p$.}
-\sol{44}{(b) $np+npq=5p(2-p)=4.8\Rightarrow5p^2-10p+4.8=0\Rightarrow p=0.8$ or $1.2$; only $p=0.8$ is a probability. $0.2$ is $q$.}
-\sol{45}{(d) $\binom53\left(\frac12\right)^5=\frac{10}{32}=\frac5{16}$. $\frac1{32}$ omits the $\binom53$ arrangements.}
-\sol{46}{(c) $\sigma=\sqrt{npq}=\sqrt{1000(0.4)(0.6)}=\sqrt{240}=15.49$. 240 is the variance. (Numerical-answer item converted to MCQ.)}
-\sol{47}{(d) $E[(X+2)^2]=\operatorname{Var}X+(E[X]+2)^2=5+49=54$. 49 ignores the variance. (Numerical-answer item converted to MCQ.)}
-\sol{48}{(c) $\lambda e^{-\lambda}=\frac{\lambda^2}{2}e^{-\lambda}\Rightarrow\lambda=2$, so $P(X=0)=e^{-2}\approx0.135$. $2e^{-2}$ is $P(X=1)$.}
-\sol{49}{(b) $\lambda=np=100\times0.02=2$. Fails when $X>2$: $1-e^{-2}\left(1+2+\frac{4}{2}\right)=1-5e^{-2}\approx0.323$ (exact binomial: $0.323$). $0.677$ is the probability of meeting the guarantee; $0.594=1-3e^{-2}$ stops at $X=1$; $0.135=e^{-2}$.}
-\sol{50}{(a) $z=\frac{70-50}{10}=2$; $P(Z>2)=1-0.9772=0.0228$. $0.0456$ counts both tails; $0.9772$ is $P(X<70)$.}
-\end{solutions}

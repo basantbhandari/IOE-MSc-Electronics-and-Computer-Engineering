@@ -3,8 +3,8 @@
 
 Usage: tools/check.py FILE.tex [FILE.tex ...]
 Exit 0 only if every file passes:
-  - #questions (\\mcq{ + \\begin{mcqx}) == #\\ans == #\\sol
-  - \\ans numbers and \\sol numbers are exactly 1..N in order
+  - chapters: every question (\\mcq{, \\mcqlong{, \\begin{mcqx}) is followed by \\qans{letter}{solution}
+  - mocks: #questions == #\\ans == #\\sol, numbered 1..N in order
   - every answer letter is a, b, c or d
   - every key used in \\tagpast{..}{key} / \\tagmodel{key} / \\tagext{..}{key} / \\cite{key} exists in sources.bib
 """
@@ -35,21 +35,12 @@ def check(path: Path, keys: set) -> tuple:
     errs = []
     t = strip_comments(path.read_text(encoding="utf-8"))
     nq = len(re.findall(r"\\mcq(?:long)?\s*\{", t)) + len(re.findall(r"\\begin\{mcqx\}", t))
-    ans = re.findall(r"\\ans\{\s*(\d+)\s*\}\{\s*([^}]*)\s*\}", t)
-    sols = re.findall(r"\\sol\{\s*(\d+)\s*\}", t)
     if nq == 0:
         errs.append("no questions found")
-    if not (nq == len(ans) == len(sols)):
-        errs.append(f"count mismatch: questions={nq} answers={len(ans)} solutions={len(sols)}")
-    nums = [int(n) for n, _ in ans]
-    if nums != list(range(1, len(nums) + 1)):
-        errs.append(f"answer numbering not 1..N (first bad near {_first_bad(nums)})")
-    snums = [int(n) for n in sols]
-    if snums != list(range(1, len(snums) + 1)):
-        errs.append(f"solution numbering not 1..N (first bad near {_first_bad(snums)})")
-    for n, a in ans:
-        if a.strip() not in {"a", "b", "c", "d"}:
-            errs.append(f"answer {n} has invalid letter '{a}'")
+    if "\\qans{" in t:
+        errs += check_inline(t, nq)
+    else:
+        errs += check_end_key(t, nq)
     used = set(re.findall(r"\\tagmodel\{\s*([^}]*)\}", t))
     used |= set(re.findall(r"\\tagext\{[^}]*\}\{\s*([^}]*)\}", t))
     used |= set(re.findall(r"\\tagpast\{[^}]*\}\{\s*([^}]*)\}", t))
@@ -65,6 +56,44 @@ def check(path: Path, keys: set) -> tuple:
         if len(re.findall(r"\\options\s*\{", m.group(1))) != 1:
             errs.append("an mcqx block lacks exactly one \\options")
     return nq, errs
+
+
+def check_inline(t: str, nq: int) -> list:
+    """Chapters: every question is followed by \\qans{letter}{solution} before the next question."""
+    errs = []
+    events = sorted(
+        [(m.start(), "Q") for m in re.finditer(r"\\mcq(?:long)?\s*\{|\\begin\{mcqx\}", t)]
+        + [(m.start(), m.group(1).strip()) for m in re.finditer(r"\\qans\{([^}]*)\}", t)]
+    )
+    seq = [e for _, e in events]
+    na = len(seq) - seq.count("Q")
+    if na != nq:
+        errs.append(f"count mismatch: questions={nq} answers={na}")
+    for i, e in enumerate(seq):
+        if e == "Q" and (i + 1 == len(seq) or seq[i + 1] == "Q"):
+            errs.append(f"question {seq[:i + 1].count('Q')} has no \\qans after it")
+        elif e != "Q" and e not in {"a", "b", "c", "d"}:
+            errs.append(f"answer after question {seq[:i].count('Q')} has invalid letter '{e}'")
+    return errs
+
+
+def check_end_key(t: str, nq: int) -> list:
+    """Mocks: \\ans{n}{letter} and \\sol{n}{...} numbered 1..N at the end."""
+    errs = []
+    ans = re.findall(r"\\ans\{\s*(\d+)\s*\}\{\s*([^}]*)\s*\}", t)
+    sols = re.findall(r"\\sol\{\s*(\d+)\s*\}", t)
+    if not (nq == len(ans) == len(sols)):
+        errs.append(f"count mismatch: questions={nq} answers={len(ans)} solutions={len(sols)}")
+    nums = [int(n) for n, _ in ans]
+    if nums != list(range(1, len(nums) + 1)):
+        errs.append(f"answer numbering not 1..N (first bad near {_first_bad(nums)})")
+    snums = [int(n) for n in sols]
+    if snums != list(range(1, len(snums) + 1)):
+        errs.append(f"solution numbering not 1..N (first bad near {_first_bad(snums)})")
+    for n, a in ans:
+        if a.strip() not in {"a", "b", "c", "d"}:
+            errs.append(f"answer {n} has invalid letter '{a}'")
+    return errs
 
 
 def _first_bad(nums):
