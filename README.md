@@ -67,9 +67,5 @@ builds a fresh `build/main.pdf`:
 
     make
 
-Check question/answer structure after editing (plain python3, optional):
-
-    python3 tools/check.py chapters/*.tex mocks/*.tex
-
 Build one chapter on its own: `tools/build_one.sh chapters/03-algebra.tex 3`.
 Sources of the past and model questions (not printed in the book): `research/`; the source key in each question tag matches an entry in `research/*.bib`.
